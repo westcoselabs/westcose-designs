@@ -13,9 +13,7 @@
 .wc-cinema-opening__grid i:last-child { height: 1px; inset: 50% 0 auto; }
 .wc-cinema-opening__edition { position: absolute; right: var(--wc-page-gutter); top: var(--wc-page-gutter); font: .6rem var(--wc-font-mono); letter-spacing: .16em; text-transform: uppercase; color: #aaa99e; }
 .wc-cinema-opening .wc-scene-loader__skip { border-radius: 2rem; min-height: 44px; }
-.wc-home-scene__label, .wc-home-progress, .wc-home-cursor-state, .wc-brand-development__beat-number, .wc-brand-development__nav li span, .wc-scene-project-brief__index > p { display: none !important; }
-.wc-brand-development__beat figcaption { grid-template-columns: 1fr; }
-.wc-brand-development__nav li { color: #b6b4aa; }
+.wc-home-scene__label, .wc-home-progress, .wc-home-cursor-state, .wc-scene-project-brief__index > p { display: none !important; }
 .wc-scene-illustrations__caption { color: #d4d0c5; }
 .wc-scene-illustrations__number { display: none; }
 .wc-scene-illustrations__identity > span { color: #b6b4aa; }

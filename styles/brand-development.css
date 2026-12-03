@@ -1,0 +1,788 @@
+/*
+ * Scene 03 — Brand Development / Identity Systems.
+ * A precise camera dolly through six identity boards that resolves into a
+ * wall of marks. Choreography: brand-development-scene-motion.tsx.
+ * Layers, back to front: atmosphere, 3D viewport, scrim, HUD, letterbox, grain.
+ */
+
+@property --wc-brand-glow {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #c8283a;
+}
+
+.wc-scene-brand-development .wc-home-scene__stage {
+  background: var(--wc-black);
+  color: var(--wc-bone);
+}
+
+.wc-brand-development-motion {
+  /* The focus point every layer shares: boards, guides, glow and wall. */
+  --wc-brand-development-anchor-x: 63%;
+  --wc-brand-development-anchor-y: 46%;
+  --wc-brand-development-board: min(54vw, (100svh - 15rem) * 16 / 9);
+  --wc-brand-development-inset: max(var(--wc-page-gutter), min(7.5rem, 8.333vw));
+  --wc-brand-development-edge: calc(
+    var(--wc-brand-development-anchor-x) - var(--wc-brand-development-board) / 2 - 1.5rem
+  );
+  --wc-brand-development-bars: 0;
+  --wc-brand-development-finale: 0;
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* Atmosphere ------------------------------------------------------------ */
+
+.wc-brand-development__atmosphere {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.wc-brand-development__atmosphere::before {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgb(236 232 220 / 4%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(236 232 220 / 4%) 1px, transparent 1px);
+  background-position: var(--wc-brand-development-anchor-x) var(--wc-brand-development-anchor-y);
+  background-size: 4.5rem 4.5rem;
+  content: "";
+  mask-image: radial-gradient(
+    ellipse 70% 75% at var(--wc-brand-development-anchor-x) var(--wc-brand-development-anchor-y),
+    #000 15%,
+    transparent 80%
+  );
+}
+
+.wc-brand-development__glow,
+.wc-brand-development__spectrum {
+  position: absolute;
+  top: var(--wc-brand-development-anchor-y);
+  left: var(--wc-brand-development-anchor-x);
+  pointer-events: none;
+}
+
+.wc-brand-development__glow {
+  width: calc(var(--wc-brand-development-board) * 1.9);
+  aspect-ratio: 1.5;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--wc-brand-glow) 32%, transparent),
+    color-mix(in srgb, var(--wc-brand-glow) 9%, transparent) 55%,
+    transparent
+  );
+  transform: translate(-50%, -50%);
+  transition: --wc-brand-glow 1200ms var(--wc-ease-soft);
+}
+
+.wc-brand-development__spectrum {
+  width: calc(var(--wc-brand-development-board) * 1.35);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    #22a447,
+    #f7941d,
+    #7a3fa0,
+    #2aa8e0,
+    #2a3fd1,
+    #22a447
+  );
+  mask-image: radial-gradient(closest-side, rgb(0 0 0 / 45%), rgb(0 0 0 / 14%) 55%, transparent);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+}
+
+.wc-brand-development__chapter-word {
+  position: absolute;
+  top: 74%;
+  left: 50%;
+  color: rgb(236 232 220 / 2.5%);
+  font-family: var(--wc-font-display);
+  font-size: clamp(9rem, 42svh, 30rem);
+  font-weight: var(--wc-weight-bold);
+  letter-spacing: -0.01em;
+  line-height: 0.8;
+  opacity: 0;
+  text-transform: uppercase;
+  transform: translate(-50%, -50%);
+  visibility: hidden;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  -webkit-text-stroke: 1px rgb(236 232 220 / 20%);
+}
+
+.wc-brand-development__chapter-word:first-of-type {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 3D viewport ------------------------------------------------------------ */
+
+.wc-brand-development__viewport {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  perspective: 1400px;
+  perspective-origin: var(--wc-brand-development-anchor-x) var(--wc-brand-development-anchor-y);
+  pointer-events: none;
+}
+
+.wc-brand-development__camera,
+.wc-brand-development__world {
+  position: absolute;
+  inset: 0;
+  transform-origin: var(--wc-brand-development-anchor-x) var(--wc-brand-development-anchor-y);
+  transform-style: preserve-3d;
+}
+
+.wc-brand-development__board,
+.wc-brand-development__guides,
+.wc-brand-development__tile {
+  position: absolute;
+  top: var(--wc-brand-development-anchor-y);
+  left: var(--wc-brand-development-anchor-x);
+  transform: translate(-50%, -50%);
+}
+
+.wc-brand-development__board {
+  width: var(--wc-brand-development-board);
+  margin: 0;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.wc-brand-development__board:not(:first-of-type) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.wc-brand-development__media {
+  position: relative;
+  overflow: clip;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.375rem;
+  background: var(--wc-graphite);
+  box-shadow:
+    0 0 0 1px rgb(236 232 220 / 16%),
+    0 2.5rem 6rem -1rem rgb(0 0 0 / 72%),
+    0 0 8rem -2rem color-mix(in srgb, var(--wc-brand-accent) 50%, transparent);
+}
+
+.wc-brand-development__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wc-brand-development__sheen,
+.wc-brand-development__fog {
+  position: absolute;
+  pointer-events: none;
+}
+
+.wc-brand-development__sheen {
+  top: -15%;
+  bottom: -15%;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 253 250 / 20%) 48%,
+    rgb(255 253 250 / 30%) 50%,
+    rgb(255 253 250 / 20%) 52%,
+    transparent
+  );
+  opacity: 0;
+}
+
+.wc-brand-development__fog {
+  inset: 0;
+  background: var(--wc-black);
+  opacity: 0;
+}
+
+.wc-brand-development__board figcaption {
+  display: none;
+}
+
+/* Construction guides: they draw out from a board once it settles. */
+.wc-brand-development__guides {
+  --wc-guide-settle: 0;
+  --wc-guide-offset: -0.9rem;
+  width: var(--wc-brand-development-board);
+  aspect-ratio: 16 / 9;
+  pointer-events: none;
+}
+
+.wc-brand-development__guides [data-guide] {
+  position: absolute;
+  background: rgb(236 232 220 / 18%);
+  opacity: var(--wc-guide-settle);
+}
+
+.wc-brand-development__guides [data-guide="top"],
+.wc-brand-development__guides [data-guide="bottom"] {
+  right: -70vw;
+  left: -70vw;
+  height: 1px;
+  transform: scaleX(var(--wc-guide-settle));
+}
+
+.wc-brand-development__guides [data-guide="left"],
+.wc-brand-development__guides [data-guide="right"] {
+  top: -70svh;
+  bottom: -70svh;
+  width: 1px;
+  transform: scaleY(var(--wc-guide-settle));
+}
+
+.wc-brand-development__guides [data-guide="top"] { top: var(--wc-guide-offset); }
+.wc-brand-development__guides [data-guide="bottom"] { bottom: var(--wc-guide-offset); }
+.wc-brand-development__guides [data-guide="left"] { left: var(--wc-guide-offset); }
+.wc-brand-development__guides [data-guide="right"] { right: var(--wc-guide-offset); }
+
+.wc-brand-development__guides [data-corner] {
+  position: absolute;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 0 solid rgb(236 232 220 / 72%);
+  opacity: var(--wc-guide-settle);
+}
+
+.wc-brand-development__guides [data-corner^="top"] {
+  top: calc(var(--wc-guide-offset) - 0.7rem);
+  border-top-width: 1px;
+}
+
+.wc-brand-development__guides [data-corner^="bottom"] {
+  bottom: calc(var(--wc-guide-offset) - 0.7rem);
+  border-bottom-width: 1px;
+}
+
+.wc-brand-development__guides [data-corner$="left"] {
+  left: calc(var(--wc-guide-offset) - 0.7rem);
+  border-left-width: 1px;
+}
+
+.wc-brand-development__guides [data-corner$="right"] {
+  right: calc(var(--wc-guide-offset) - 0.7rem);
+  border-right-width: 1px;
+}
+
+.wc-brand-development__guides [data-guide-label] {
+  position: absolute;
+  bottom: calc(100% + 1.6rem);
+  left: 0;
+  color: rgb(236 232 220 / 64%);
+  font-family: var(--wc-font-mono);
+  font-size: var(--wc-font-size-micro);
+  letter-spacing: 0.12em;
+  line-height: 1;
+  opacity: 0;
+  text-transform: uppercase;
+  text-shadow: 0 0 0.75rem rgb(0 0 0 / 90%);
+  transform: translateY(0.4rem);
+  transition:
+    opacity 360ms var(--wc-ease-soft),
+    transform 520ms var(--wc-ease-snap);
+  white-space: nowrap;
+}
+
+.wc-brand-development__guides [data-guide-label][data-active] {
+  opacity: var(--wc-guide-settle);
+  transform: none;
+}
+
+/* The wall of marks the final board pulls back into. */
+.wc-brand-development__wall {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.wc-brand-development__tile {
+  width: calc(var(--wc-brand-development-board) * 0.36);
+  aspect-ratio: 16 / 9;
+  border-radius: 0.375rem;
+  box-shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / 65%);
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.wc-brand-development__tile[data-tone="light"] {
+  background: url("/experience/paper-grain.svg"), var(--wc-bone);
+}
+
+.wc-brand-development__tile[data-tone="dark"] {
+  background: url("/experience/paper-grain.svg"), var(--wc-charcoal);
+  box-shadow:
+    inset 0 0 0 1px rgb(236 232 220 / 12%),
+    0 1.5rem 3rem -1rem rgb(0 0 0 / 65%);
+}
+
+.wc-brand-development__tile img {
+  position: absolute;
+  top: 13%;
+  left: 15%;
+  display: block;
+  width: 70%;
+  height: 74%;
+  object-fit: contain;
+}
+
+/* Legibility scrim: always on behind the copy, full during the finale. */
+.wc-brand-development__scrim {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(12 12 11 / 78%),
+      rgb(12 12 11 / 46%) calc(var(--wc-brand-development-edge) * 0.7),
+      transparent var(--wc-brand-development-edge)
+    ),
+    linear-gradient(0deg, rgb(12 12 11 / 88%), transparent 24%);
+  pointer-events: none;
+}
+
+.wc-brand-development__scrim::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgb(12 12 11 / 96%),
+    rgb(12 12 11 / 86%) calc(var(--wc-brand-development-edge) * 0.8),
+    transparent calc(var(--wc-brand-development-edge) + 8%)
+  );
+  content: "";
+  opacity: min(1, var(--wc-brand-development-finale) * 2);
+}
+
+/* HUD ---------------------------------------------------------------------- */
+
+.wc-brand-development__hud {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+}
+
+.wc-brand-development__copy {
+  position: absolute;
+  top: var(--wc-brand-development-anchor-y);
+  left: var(--wc-brand-development-inset);
+  display: grid;
+  width: min(
+    30rem,
+    var(--wc-brand-development-anchor-x) - var(--wc-brand-development-board) / 2 -
+      var(--wc-brand-development-inset) - 3rem
+  );
+  transform: translateY(-50%);
+}
+
+.wc-brand-development__copy > * {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.wc-brand-development__intro {
+  display: grid;
+  gap: var(--wc-space-5);
+}
+
+.wc-brand-development__intro .wc-body,
+.wc-brand-development__project,
+.wc-brand-development__detail {
+  text-shadow: 0 0.2rem 1.5rem rgb(0 0 0 / 80%);
+}
+
+.wc-brand-development__line {
+  display: block;
+}
+
+.wc-brand-development__intro .wc-heading-1 {
+  max-width: 8ch;
+  margin: 0;
+  font-size: clamp(3rem, 5.2vw, 6.5rem);
+}
+
+.wc-brand-development__caption {
+  display: grid;
+  gap: var(--wc-space-4);
+}
+
+.wc-brand-development__project {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  color: rgb(236 232 220 / 78%);
+  font-family: var(--wc-font-mono);
+  font-size: var(--wc-font-size-micro);
+  letter-spacing: 0.12em;
+  line-height: var(--wc-leading-meta);
+  text-transform: uppercase;
+}
+
+.wc-brand-development__project::before {
+  width: 1.75rem;
+  height: 2px;
+  background: var(--wc-brand-accent);
+  box-shadow: 0 0 0.75rem var(--wc-brand-accent);
+  content: "";
+}
+
+.wc-brand-development__caption h3 {
+  margin: 0;
+  color: var(--wc-bone);
+  font-family: var(--wc-font-display);
+  font-size: clamp(2.2rem, 3.8vw, 4.6rem);
+  font-weight: var(--wc-weight-bold);
+  letter-spacing: -0.02em;
+  line-height: 0.94;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.wc-brand-development__detail {
+  max-width: 24rem;
+  margin: 0;
+  color: var(--wc-stone-300);
+  font-family: var(--wc-font-sans);
+  font-size: var(--wc-font-size-body);
+  line-height: var(--wc-leading-body);
+}
+
+/* Word masks: enter from below, leave upward, staggered left to right. */
+.wc-brand-development__word {
+  display: inline-block;
+  overflow: clip;
+  margin-block: -0.08em;
+  padding-block: 0.08em;
+  vertical-align: top;
+}
+
+.wc-brand-development__word > span {
+  display: inline-block;
+  transform: translate3d(0, 112%, 0);
+  transition: transform 760ms var(--wc-ease-snap);
+  transition-delay: calc(240ms + var(--i) * 55ms);
+}
+
+[data-state="active"] .wc-brand-development__word > span {
+  transform: none;
+}
+
+[data-state="past"] .wc-brand-development__word > span {
+  transform: translate3d(0, -112%, 0);
+  transition-duration: 420ms;
+  transition-timing-function: var(--wc-ease-cinematic);
+  transition-delay: calc(var(--i) * 25ms);
+}
+
+.wc-brand-development__project,
+.wc-brand-development__detail,
+.wc-brand-development__intro .wc-body {
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition:
+    opacity 480ms var(--wc-ease-soft) 420ms,
+    transform 680ms var(--wc-ease-snap) 420ms;
+}
+
+[data-state="active"] .wc-brand-development__project,
+[data-state="active"] .wc-brand-development__detail,
+[data-state="active"] .wc-body {
+  opacity: 1;
+  transform: none;
+}
+
+[data-state="past"] .wc-brand-development__project,
+[data-state="past"] .wc-brand-development__detail,
+[data-state="past"] .wc-body {
+  transform: translateY(-0.5rem);
+  transition-delay: 0ms;
+  transition-duration: 260ms;
+}
+
+/* Chapter rail: one track per stage, filled by the camera's travel. */
+.wc-brand-development__rail {
+  position: absolute;
+  right: var(--wc-brand-development-inset);
+  bottom: calc(var(--wc-space-6) + var(--wc-brand-development-bars) * 4.5svh);
+  left: var(--wc-brand-development-inset);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--wc-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wc-brand-development__rail li {
+  display: grid;
+  gap: 0.7rem;
+  color: rgb(236 232 220 / 44%);
+  font-family: var(--wc-font-mono);
+  font-size: var(--wc-font-size-micro);
+  letter-spacing: 0.08em;
+  line-height: var(--wc-leading-meta);
+  text-transform: uppercase;
+  transition: color 320ms var(--wc-ease-soft);
+}
+
+.wc-brand-development__rail li[data-active] {
+  color: var(--wc-bone);
+}
+
+.wc-brand-development__rail i {
+  display: block;
+  overflow: clip;
+  height: 1px;
+  background: rgb(236 232 220 / 16%);
+}
+
+.wc-brand-development__rail b {
+  display: block;
+  height: 100%;
+  background: var(--wc-brand-accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* Cinematic frame ------------------------------------------------------- */
+
+.wc-brand-development__letterbox {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+.wc-brand-development__letterbox::before,
+.wc-brand-development__letterbox::after {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: calc(var(--wc-brand-development-bars) * 4.5svh);
+  background: #000;
+  content: "";
+}
+
+.wc-brand-development__letterbox::before { top: 0; }
+.wc-brand-development__letterbox::after { bottom: 0; }
+
+.wc-brand-development__grain {
+  position: absolute;
+  z-index: 5;
+  inset: -50%;
+  background: url("/experience/paper-grain.svg");
+  opacity: 0.55;
+  pointer-events: none;
+  animation: wc-brand-development-grain 1s steps(6) infinite;
+}
+
+@keyframes wc-brand-development-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -4%); }
+  60% { transform: translate(-4%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Portrait tablets: board above, copy below. */
+@media (min-width: 48rem) and (max-aspect-ratio: 5 / 4) {
+  .wc-brand-development-motion {
+    --wc-brand-development-anchor-x: 50%;
+    --wc-brand-development-anchor-y: 36%;
+    --wc-brand-development-board: min(84vw, (100svh - 24rem) * 16 / 9);
+  }
+
+  .wc-brand-development__copy {
+    top: calc(
+      var(--wc-brand-development-anchor-y) + var(--wc-brand-development-board) * 9 / 32 + 3.5rem
+    );
+    right: var(--wc-brand-development-inset);
+    width: auto;
+    transform: none;
+  }
+
+  .wc-brand-development__copy > * {
+    align-self: start;
+  }
+
+  .wc-brand-development__scrim {
+    background: linear-gradient(0deg, rgb(12 12 11 / 94%), rgb(12 12 11 / 70%) 42%, transparent 60%);
+  }
+
+  .wc-brand-development__rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Phones and reduced motion: an authored, normal-flow story. Phones with
+   motion keep the cinematic Falling Studio (cinematic-home.css), and the
+   paper still lands on the first board here. */
+@media (max-width: 47.999rem), (prefers-reduced-motion: reduce) {
+  .wc-scene-brand-development {
+    min-height: auto;
+  }
+
+  .wc-scene-brand-development .wc-home-scene__stage {
+    position: relative;
+    display: block;
+    min-height: auto;
+    overflow: visible;
+  }
+
+  .wc-brand-development-motion {
+    display: grid;
+    height: auto;
+    gap: var(--wc-space-10);
+    overflow: visible;
+    padding: calc(var(--wc-header-height) + var(--wc-space-12)) var(--wc-page-gutter) var(--wc-space-16);
+  }
+
+  .wc-brand-development__atmosphere,
+  .wc-brand-development__scrim,
+  .wc-brand-development__letterbox,
+  .wc-brand-development__grain,
+  .wc-brand-development__guides,
+  .wc-brand-development__rail,
+  .wc-brand-development__caption,
+  .wc-brand-development__sheen,
+  .wc-brand-development__fog {
+    display: none;
+  }
+
+  .wc-brand-development__hud,
+  .wc-brand-development__copy,
+  .wc-brand-development__viewport,
+  .wc-brand-development__camera,
+  .wc-brand-development__world,
+  .wc-brand-development__wall {
+    position: static;
+    width: auto;
+    perspective: none;
+    transform: none !important;
+  }
+
+  .wc-brand-development__intro .wc-heading-1 {
+    max-width: 10ch;
+    font-size: clamp(2.8rem, 12vw, 5.4rem);
+  }
+
+  .wc-brand-development__intro .wc-body,
+  .wc-brand-development__word > span {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .wc-brand-development__world {
+    display: grid;
+    gap: var(--wc-space-12);
+  }
+
+  .wc-brand-development__board,
+  .wc-brand-development__board:not(:first-of-type),
+  .wc-brand-development__tile {
+    position: relative;
+    top: auto;
+    left: auto;
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
+
+  .wc-brand-development__board {
+    display: grid;
+    width: 100%;
+    gap: var(--wc-space-3);
+  }
+
+  .wc-brand-development__board figcaption {
+    display: grid;
+    gap: var(--wc-space-2);
+  }
+
+  .wc-brand-development__board figcaption p,
+  .wc-brand-development__board figcaption small {
+    margin: 0;
+    color: var(--wc-stone-300);
+    font-family: var(--wc-font-mono);
+    font-size: var(--wc-font-size-micro);
+    letter-spacing: 0.07em;
+    line-height: var(--wc-leading-meta);
+    text-transform: uppercase;
+  }
+
+  .wc-brand-development__board figcaption p {
+    color: var(--wc-bone);
+  }
+
+  .wc-brand-development__board figcaption h3 {
+    margin: 0;
+    color: var(--wc-bone);
+    font-family: var(--wc-font-display);
+    font-size: clamp(1.6rem, 6vw, 2.5rem);
+    line-height: 0.98;
+  }
+
+  .wc-brand-development__wall {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--wc-space-3);
+  }
+
+  .wc-brand-development__tile {
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 48rem) {
+  .wc-brand-development-motion {
+    padding-inline: var(--wc-brand-development-inset);
+  }
+
+  .wc-brand-development__world {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--wc-space-10) var(--wc-space-6);
+  }
+
+  .wc-brand-development__wall {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (forced-colors: active) {
+  .wc-brand-development__media,
+  .wc-brand-development__tile {
+    border: 1px solid CanvasText;
+  }
+
+  .wc-brand-development__atmosphere,
+  .wc-brand-development__grain,
+  .wc-brand-development__letterbox {
+    display: none;
+  }
+}

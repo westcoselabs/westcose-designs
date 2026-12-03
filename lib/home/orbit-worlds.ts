@@ -56,7 +56,7 @@ export function getOrbitMotionProgress(progress: number) {
 export type OrbitWorld = {
   readonly id: OrbitWorldId;
   readonly label: string;
-  readonly href: "/work" | `https://${string}`;
+  readonly href: "/work" | "/shop/" | `https://${string}`;
   readonly ctaLabel: string;
   readonly cardLabel: string;
   readonly previewSrc: `/experience/orbit/stills/${string}.webp`;
@@ -212,7 +212,7 @@ export const ORBIT_WORLDS = [
   {
     id: "shop",
     label: "WestCose Shop",
-    href: "https://shop.westcose.com",
+    href: "/shop/",
     ctaLabel: "Shop WestCose merch ↗",
     cardLabel: "Shop merch",
     previewSrc: "/experience/orbit/stills/shop.webp",

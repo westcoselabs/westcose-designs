@@ -8,7 +8,7 @@ import { Scene03Greenfield } from "@/components/home/scenes/scene-03-greenfield"
 import { Scene04Apparel } from "@/components/home/scenes/scene-04-apparel";
 import { Scene05Studio } from "@/components/home/scenes/scene-05-studio";
 import { Scene06Orbit } from "@/components/home/scenes/scene-06-orbit";
-import { Scene07ProjectBrief } from "@/components/home/scenes/scene-07-project-brief";
+import { Scene07Daylight } from "@/components/home/scenes/scene-07-daylight";
 
 export function HomeExperience() {
   return (
@@ -22,7 +22,7 @@ export function HomeExperience() {
       <Scene04Apparel />
       <Scene05Studio />
       <Scene06Orbit />
-      <Scene07ProjectBrief />
+      <Scene07Daylight />
     </HomeSceneController>
   );
 }

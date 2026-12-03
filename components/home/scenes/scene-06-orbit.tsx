@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { CSSProperties } from "react";
 
 import { EcosystemOrbitRuntime } from "@/components/home/motion/ecosystem-orbit-runtime";
@@ -107,7 +106,8 @@ export function Scene06Orbit() {
         </div>
       </EcosystemOrbitRuntime>
 
-      <div className="wc-scene-orbit__handoff">
+      {/* Bone iris that opens out of the central W into Scene 07. */}
+      <div className="wc-scene-orbit__handoff" aria-hidden="true">
         <Image
           src="/brand/westcose-monogram.svg"
           alt=""
@@ -115,12 +115,6 @@ export function Scene06Orbit() {
           height={640}
           unoptimized
         />
-        <div className="wc-scene-orbit__handoff-copy">
-          <p>THE NEXT THING DOESN&rsquo;T EXIST YET.</p>
-          <Link href="#scene-07" className="wc-scene-orbit__start">
-            Start
-          </Link>
-        </div>
       </div>
     </SceneShell>
   );

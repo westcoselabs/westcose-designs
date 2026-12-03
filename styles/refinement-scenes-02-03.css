@@ -245,218 +245,15 @@
   list-style: none;
 }
 
-/* Scene 03 — a capability-led, multi-project identity sequence. */
-.wc-scene-brand-development .wc-home-scene__stage {
-  background:
-    radial-gradient(circle at 75% 42%, rgb(49 91 125 / 13%), transparent 34%),
-    linear-gradient(rgb(236 232 220 / 4%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(236 232 220 / 4%) 1px, transparent 1px),
-    var(--wc-black);
-  background-size: auto, 4.5rem 4.5rem, 4.5rem 4.5rem, auto;
-}
-
-.wc-brand-development-motion {
-  --wc-brand-development-progress: 0;
-  position: relative;
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
-  overflow: clip;
-}
-
-.wc-scene-brand-development .wc-scene-greenfield__layout {
-  position: relative;
-  display: grid;
-  min-height: 100vh;
-  min-height: 100svh;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--wc-grid-gap);
-  padding-top: calc(var(--wc-header-height) + var(--wc-space-10));
-  padding-bottom: var(--wc-space-12);
-}
-
-.wc-scene-brand-development .wc-scene-greenfield__copy {
-  z-index: 4;
-  grid-column: 1 / 5;
-  grid-row: 1;
-  align-self: center;
-  gap: var(--wc-space-5);
-  padding-right: var(--wc-space-5);
-  text-shadow: 0 0.2rem 2rem rgb(0 0 0 / 78%);
-}
-
-.wc-scene-brand-development .wc-scene-greenfield__copy .wc-heading-1 {
-  max-width: 8ch;
-  font-size: clamp(3rem, 5.2vw, 6.5rem);
-}
-
-.wc-brand-development__nav {
-  z-index: 5;
-  display: grid;
-  grid-column: 1 / 5;
-  grid-row: 2;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--wc-space-2) var(--wc-space-4);
-  margin: 0;
-  padding: var(--wc-space-4) 0 0;
-  border-top: 1px solid rgb(236 232 220 / 20%);
-  list-style: none;
-}
-
-.wc-brand-development__nav li {
-  display: flex;
-  align-items: center;
-  gap: var(--wc-space-2);
-  color: rgb(236 232 220 / 42%);
-  font-family: var(--wc-font-mono);
-  font-size: var(--wc-font-size-micro);
-  letter-spacing: 0.07em;
-  line-height: var(--wc-leading-meta);
-  text-transform: uppercase;
-  transition: color 160ms var(--wc-ease-soft);
-}
-
-.wc-brand-development__nav li::before {
-  width: 0.75rem;
-  height: 1px;
-  background: currentColor;
-  content: "";
-  transition: width 160ms var(--wc-ease-soft);
-}
-
-.wc-brand-development__nav li[data-active] {
-  color: var(--wc-bone);
-}
-
-.wc-brand-development__nav li[data-active]::before {
-  width: 1.75rem;
-  background: var(--wc-orange-soft);
-}
-
-.wc-brand-development__nav li span {
-  color: rgb(236 232 220 / 32%);
-}
-
-.wc-brand-development__visual {
-  position: relative;
-  z-index: 2;
-  min-width: 0;
-  min-height: min(72vh, 50rem);
-  grid-column: 5 / 13;
-  grid-row: 1 / 3;
-  align-self: center;
-  perspective: 75rem;
-}
-
-.wc-brand-development__beat {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  align-content: center;
-  margin: 0;
-  opacity: 0;
-  visibility: hidden;
-  will-change: transform, opacity;
-}
-
-.wc-brand-development__beat:first-child {
-  opacity: 1;
-  visibility: visible;
-}
-
-.wc-brand-development__beat figure {
-  display: grid;
-  width: 100%;
-  gap: var(--wc-space-4);
-  margin: 0;
-}
-
-.wc-brand-development__media {
-  position: relative;
-  overflow: clip;
-  aspect-ratio: 16 / 9;
-  border: 1px solid rgb(236 232 220 / 24%);
-  background:
-    linear-gradient(135deg, rgb(236 232 220 / 5%), transparent 48%),
-    var(--wc-graphite);
-  box-shadow: 0 2rem 6rem rgb(0 0 0 / 48%);
-}
-
-.wc-brand-development__media::after {
-  position: absolute;
-  inset: 0;
-  border: 0.35rem solid color-mix(in srgb, var(--wc-brand-accent) 22%, transparent);
-  content: "";
-  pointer-events: none;
-}
-
-.wc-brand-development__media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.wc-brand-development__beat figcaption {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: var(--wc-space-5);
-  padding-inline: var(--wc-space-2);
-}
-
-.wc-brand-development__beat-number,
-.wc-brand-development__beat figcaption p,
-.wc-brand-development__beat figcaption small {
-  font-family: var(--wc-font-mono);
-  font-size: var(--wc-font-size-micro);
-  letter-spacing: 0.07em;
-  line-height: var(--wc-leading-meta);
-  text-transform: uppercase;
-}
-
-.wc-brand-development__beat-number {
-  padding-top: 0.2em;
-  color: var(--wc-brand-accent);
-}
-
-.wc-brand-development__beat figcaption div {
-  display: grid;
-  grid-template-columns: minmax(0, auto) minmax(12rem, 1fr);
-  align-items: baseline;
-  gap: var(--wc-space-2) var(--wc-space-5);
-}
-
-.wc-brand-development__beat figcaption p {
-  color: var(--wc-bone);
-}
-
-.wc-brand-development__beat figcaption h3 {
-  grid-column: 1 / -1;
-  color: var(--wc-bone);
-  font-family: var(--wc-font-display);
-  font-size: clamp(1.4rem, 2.2vw, 2.5rem);
-  line-height: 0.98;
-}
-
-.wc-brand-development__beat figcaption small {
-  color: var(--wc-stone-300);
-  text-align: right;
-}
-
 /* Small screens and reduced motion become an authored, normal-flow story.
    Phones with motion keep the cinematic Falling Studio (cinematic-home.css,
-   mobile-scenes.css); Brand Development stays a stacked story on phones. */
+   mobile-scenes.css); Brand Development lives in brand-development.css. */
 @media (max-width: 47.999rem), (prefers-reduced-motion: reduce) {
-  .wc-scene-falling--refined,
-  .wc-scene-brand-development {
+  .wc-scene-falling--refined {
     min-height: auto;
   }
 
-  .wc-scene-falling--refined .wc-home-scene__stage,
-  .wc-scene-brand-development .wc-home-scene__stage {
+  .wc-scene-falling--refined .wc-home-scene__stage {
     position: relative;
     display: block;
     min-height: auto;
@@ -551,111 +348,12 @@
   .wc-refined-falling__static-story figcaption small {
     color: var(--wc-stone-300);
   }
-
-  .wc-brand-development-motion {
-    min-height: auto;
-    overflow: visible;
-  }
-
-  .wc-scene-brand-development .wc-scene-greenfield__layout {
-    display: grid;
-    min-height: auto;
-    grid-template-columns: 1fr;
-    grid-template-rows: none;
-    align-items: start;
-    gap: var(--wc-space-8);
-    padding-top: calc(var(--wc-header-height) + var(--wc-space-12));
-    padding-bottom: var(--wc-space-16);
-  }
-
-  .wc-scene-brand-development .wc-scene-greenfield__copy,
-  .wc-brand-development__nav,
-  .wc-brand-development__visual {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  .wc-scene-brand-development .wc-scene-greenfield__copy {
-    max-width: 42rem;
-    padding-right: 0;
-    opacity: 1 !important;
-    visibility: visible !important;
-    transform: none !important;
-  }
-
-  .wc-scene-brand-development .wc-scene-greenfield__copy .wc-heading-1 {
-    max-width: 10ch;
-    font-size: clamp(2.8rem, 12vw, 5.4rem);
-  }
-
-  .wc-brand-development__nav {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .wc-brand-development__nav li {
-    color: var(--wc-stone-300);
-  }
-
-  .wc-brand-development__visual {
-    display: grid;
-    min-height: 0;
-    grid-template-columns: 1fr;
-    gap: var(--wc-space-12);
-  }
-
-  .wc-brand-development__beat,
-  .wc-brand-development__beat:first-child {
-    position: relative;
-    display: block;
-    inset: auto;
-    opacity: 1 !important;
-    visibility: visible !important;
-    transform: none !important;
-  }
-
-  .wc-brand-development__beat figure {
-    gap: var(--wc-space-3);
-  }
-
-  .wc-brand-development__beat figcaption {
-    gap: var(--wc-space-3);
-    padding-inline: 0;
-  }
-
-  .wc-brand-development__beat figcaption div {
-    grid-template-columns: 1fr;
-    gap: var(--wc-space-2);
-  }
-
-  .wc-brand-development__beat figcaption small {
-    text-align: left;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) and (min-width: 48rem) {
   .wc-refined-falling__static-story {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     padding-inline: max(var(--wc-page-gutter), 7.5rem);
-  }
-
-  .wc-scene-brand-development .wc-scene-greenfield__layout {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-
-  .wc-scene-brand-development .wc-scene-greenfield__copy,
-  .wc-brand-development__nav {
-    grid-column: 1 / 5;
-  }
-
-  .wc-brand-development__visual {
-    grid-column: 5 / 13;
-    grid-row: 1 / 3;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--wc-space-8) var(--wc-space-5);
-  }
-
-  .wc-brand-development__beat figcaption {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -665,9 +363,7 @@
   }
 
   .wc-refined-falling__artwork-media,
-  .wc-refined-falling__static-media,
-  .wc-brand-development__media,
-  .wc-brand-development__nav {
+  .wc-refined-falling__static-media {
     border-color: CanvasText;
   }
 }

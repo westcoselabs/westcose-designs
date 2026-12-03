@@ -38,6 +38,7 @@ import {
   type OrbitQualityTier,
   type OrbitWorldId,
 } from "@/lib/home/orbit-worlds";
+import { getHomeScene } from "@/lib/home/scene-registry";
 import { ScrollTrigger, useGSAP } from "@/lib/motion/gsap";
 
 const OrbitCanvas = dynamic(
@@ -56,6 +57,8 @@ const FORCED_COLORS_QUERY = "(forced-colors: active)";
 const FULL_QUALITY_QUERY =
   "(min-width: 64rem) and (hover: hover) and (pointer: fine)";
 const SPLIT_LAYOUT_QUERY = "(min-width: 64rem)";
+// Handoff progress at which the bone iris has swallowed the nav.
+const DAYLIGHT_NAV_HANDOFF = 0.55;
 const FOCUSABLE_SELECTOR = [
   "a[href]",
   "button:not([disabled])",
@@ -378,6 +381,9 @@ export function EcosystemOrbitRuntime({
 
       // The canvas steers the still while WebGL renders; otherwise it lands on
       // the static Designs artwork.
+      const siteHeader = document.querySelector<HTMLElement>("[data-site-header]");
+      const orbitNavTheme = getHomeScene("scene-06").navTheme;
+      const daylightNavTheme = getHomeScene("scene-07").navTheme;
       const renderFallbackBridge = (arrival: number) => {
         if (!bridgeArt || rendererRef.current === "webgl") {
           return;
@@ -446,6 +452,15 @@ export function EcosystemOrbitRuntime({
             : handoffProgress > 0.001
               ? "active"
               : "idle";
+
+        // Once the iris covers the nav, it switches to Scene 07's theme early.
+        if (siteHeader && document.documentElement.dataset.homeScene === "scene-06") {
+          const navTheme =
+            handoffProgress > DAYLIGHT_NAV_HANDOFF ? daylightNavTheme : orbitNavTheme;
+          if (siteHeader.dataset.navTheme !== navTheme) {
+            siteHeader.dataset.navTheme = navTheme;
+          }
+        }
 
         if (bridgeActive) {
           renderFallbackBridge(arrival);

@@ -13,7 +13,7 @@ import { ArrowLink } from "@/components/ui/arrow-link";
 import { IconBadge } from "@/components/ui/icon-badge";
 import { DisplayHeading, Eyebrow, Lede } from "@/components/ui/typography";
 import { LiquidHeroReveal } from "@/components/home/motion/liquid-hero-reveal";
-import heroArtwork from "@/portfolio/hero4.png";
+import heroArtwork from "@/public/experience/hero/coastal-hero-desktop.png";
 import heroMobileArtwork from "@/public/experience/hero/coastal-hero-mobile.webp";
 
 const HERO_ART_ALT =
