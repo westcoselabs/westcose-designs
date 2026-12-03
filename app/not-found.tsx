@@ -1,20 +1,16 @@
-import { ButtonLink } from "@/components/ui/button";
+import { NotFoundContent } from "@/components/interior/not-found-content";
+import { InteriorChoreography } from "@/components/interior/motion/interior-choreography";
+import { InteriorNavTheme } from "@/components/navigation/interior-nav-theme";
+import "@/styles/interiors.css";
+import "@/styles/interior-editorial.css";
+import "@/styles/interior-motion.css";
+import "@/styles/interior-premium.css";
+import "@/styles/interior-refinement.css";
 
 export default function NotFoundPage() {
-  return (
-    <main id="main-content" className="wc-state-page">
-      <section className="wc-state-panel" aria-labelledby="not-found-title">
-        <p className="wc-eyebrow">System notice / 404</p>
-        <h1 id="not-found-title" className="wc-heading-1">
-          Page not found
-        </h1>
-        <p className="wc-body-lg">
-          The page you requested does not exist.
-        </p>
-        <ButtonLink href="/" variant="outline">
-          Return home
-        </ButtonLink>
-      </section>
-    </main>
-  );
+  return <main id="main-content" tabIndex={-1} className="wc-interior" data-nav-surface="dark">
+    <NotFoundContent />
+    <InteriorChoreography />
+    <InteriorNavTheme />
+  </main>;
 }

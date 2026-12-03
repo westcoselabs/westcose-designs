@@ -1,9 +1,20 @@
 import type { NextConfig } from "next";
+import { securityHeaders } from "./lib/release/security-headers";
 
 const nextConfig: NextConfig = {
   agentRules: false,
   poweredByHeader: false,
   reactStrictMode: true,
+  trailingSlash: true,
+  skipTrailingSlashRedirect: true,
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
+  outputFileTracingIncludes: {
+    "/api/capabilities": ["./output/pdf/westcose-capabilities-review.pdf"],
+    "/api/proof-media/*": ["./content/proof-media/**/*"],
+    "/api/proof-motion/*": ["./content/proof-motion/**/*"],
+  },
   turbopack: {
     root: process.cwd(),
   },

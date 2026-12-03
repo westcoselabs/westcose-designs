@@ -1,12 +1,9 @@
 "use client";
+import { emitStudioEvent } from "@/lib/analytics/events";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useRef, useState } from "react";
-import {
-  useForm,
-  type FieldErrors,
-  type SubmitHandler,
-} from "react-hook-form";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useForm, type FieldErrors, type SubmitHandler } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -29,6 +26,7 @@ const FIELD_LABELS: Record<ProjectInquiryVisibleField, string> = {
 
 type ContactResponse = {
   ok?: boolean;
+  submissionId?: string;
   message?: string;
   fieldErrors?: Partial<Record<keyof ProjectInquiry, string[]>>;
 };
@@ -39,15 +37,27 @@ function fieldErrorId(field: ProjectInquiryVisibleField) {
   return `project-brief-${field}-error`;
 }
 
-export function ProjectBriefForm() {
+const subscribeToHydration = () => () => {};
+
+export function ProjectBriefForm({
+  initialProjectType,
+}: {
+  initialProjectType?: ProjectInquiry["projectType"];
+} = {}) {
+  const enhanced = useSyncExternalStore(
+    subscribeToHydration,
+    () => true,
+    () => false,
+  );
   const [submissionAttempt, setSubmissionAttempt] = useState<{
     id: string;
     signature: string;
   } | null>(null);
   const successRef = useRef<HTMLDivElement>(null);
   const [serverMessage, setServerMessage] = useState<string | null>(null);
-  const [successContact, setSuccessContact] =
-    useState<SuccessContact | null>(null);
+  const [successContact, setSuccessContact] = useState<SuccessContact | null>(
+    null,
+  );
   const {
     formState: { errors, isSubmitting },
     handleSubmit,
@@ -61,6 +71,7 @@ export function ProjectBriefForm() {
     reValidateMode: "onChange",
     shouldFocusError: true,
     defaultValues: {
+      projectType: initialProjectType,
       submissionId: "",
       name: "",
       company: "",
@@ -130,12 +141,14 @@ export function ProjectBriefForm() {
     });
 
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("/api/contact/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(submission),
       });
-      const payload = (await response.json().catch(() => ({}))) as ContactResponse;
+      const payload = (await response
+        .json()
+        .catch(() => ({}))) as ContactResponse;
 
       if (!response.ok || !payload.ok) {
         if (payload.fieldErrors) {
@@ -164,6 +177,8 @@ export function ProjectBriefForm() {
         return;
       }
 
+      if (payload.submissionId === submissionId)
+        emitStudioEvent("inquiry_accepted");
       setSuccessContact({ email: submission.email, name: submission.name });
     } catch {
       setServerMessage(
@@ -193,14 +208,24 @@ export function ProjectBriefForm() {
   return (
     <form
       className="wc-project-brief"
+      method="post"
+      action="/api/contact/"
       aria-busy={isSubmitting}
       aria-labelledby="project-brief-form-title"
       noValidate
       onSubmit={handleSubmit(submitBrief, handleInvalid)}
+      onFocusCapture={(event) => {
+        if (!event.currentTarget.dataset.started) {
+          event.currentTarget.dataset.started = "true";
+          emitStudioEvent("brief_start");
+        }
+      }}
     >
       <div className="wc-project-brief__header">
         <p className="wc-project-brief__eyebrow">Open a creative brief</p>
-        <h3 id="project-brief-form-title">Your project, in a few clear lines.</h3>
+        <h3 id="project-brief-form-title">
+          Your project, in a few clear lines.
+        </h3>
         <p>
           Start with what you know. Budget and timing can stay open while the
           idea takes shape.
@@ -270,7 +295,10 @@ export function ProjectBriefForm() {
             ))}
           </select>
           {errors.projectType?.message ? (
-            <p id={fieldErrorId("projectType")} className="wc-project-brief__field-error">
+            <p
+              id={fieldErrorId("projectType")}
+              className="wc-project-brief__field-error"
+            >
               {errors.projectType.message}
             </p>
           ) : null}
@@ -292,7 +320,10 @@ export function ProjectBriefForm() {
             {...register("name")}
           />
           {errors.name?.message ? (
-            <p id={fieldErrorId("name")} className="wc-project-brief__field-error">
+            <p
+              id={fieldErrorId("name")}
+              className="wc-project-brief__field-error"
+            >
               {errors.name.message}
             </p>
           ) : null}
@@ -314,7 +345,10 @@ export function ProjectBriefForm() {
             {...register("company")}
           />
           {errors.company?.message ? (
-            <p id={fieldErrorId("company")} className="wc-project-brief__field-error">
+            <p
+              id={fieldErrorId("company")}
+              className="wc-project-brief__field-error"
+            >
               {errors.company.message}
             </p>
           ) : null}
@@ -337,7 +371,10 @@ export function ProjectBriefForm() {
             {...register("email")}
           />
           {errors.email?.message ? (
-            <p id={fieldErrorId("email")} className="wc-project-brief__field-error">
+            <p
+              id={fieldErrorId("email")}
+              className="wc-project-brief__field-error"
+            >
               {errors.email.message}
             </p>
           ) : null}
@@ -361,7 +398,10 @@ export function ProjectBriefForm() {
             required
             {...register("projectSummary")}
           />
-          <p id="project-brief-summary-help" className="wc-project-brief__field-help">
+          <p
+            id="project-brief-summary-help"
+            className="wc-project-brief__field-help"
+          >
             What are you building, what needs to change, and why does it matter?
           </p>
           {errors.projectSummary?.message ? (
@@ -384,11 +424,16 @@ export function ProjectBriefForm() {
             maxLength={160}
             placeholder="A range or an open question"
             aria-invalid={Boolean(errors.budget)}
-            aria-describedby={errors.budget ? fieldErrorId("budget") : undefined}
+            aria-describedby={
+              errors.budget ? fieldErrorId("budget") : undefined
+            }
             {...register("budget")}
           />
           {errors.budget?.message ? (
-            <p id={fieldErrorId("budget")} className="wc-project-brief__field-error">
+            <p
+              id={fieldErrorId("budget")}
+              className="wc-project-brief__field-error"
+            >
               {errors.budget.message}
             </p>
           ) : null}
@@ -410,7 +455,10 @@ export function ProjectBriefForm() {
             {...register("timeline")}
           />
           {errors.timeline?.message ? (
-            <p id={fieldErrorId("timeline")} className="wc-project-brief__field-error">
+            <p
+              id={fieldErrorId("timeline")}
+              className="wc-project-brief__field-error"
+            >
               {errors.timeline.message}
             </p>
           ) : null}
@@ -418,10 +466,16 @@ export function ProjectBriefForm() {
       </div>
 
       <div className="wc-project-brief__footer">
+        {!enhanced && (
+          <p>
+            The brief needs JavaScript to send. Please use the email link above
+            to contact the studio.
+          </p>
+        )}
         <p>
           We use these details only to review and respond to your project brief.
         </p>
-        <Button type="submit" size="lg" disabled={isSubmitting}>
+        <Button type="submit" size="lg" disabled={!enhanced || isSubmitting}>
           {isSubmitting ? "Sending brief..." : "Send project brief"}
         </Button>
       </div>

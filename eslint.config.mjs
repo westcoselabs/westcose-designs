@@ -10,5 +10,8 @@ export default defineConfig([
     "build/**",
     "out/**",
     "next-env.d.ts",
+    "studio/node_modules/**",
+    "studio/dist/**",
+    "studio/.sanity/**",
   ]),
 ]);

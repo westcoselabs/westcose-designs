@@ -5,9 +5,10 @@ export const PROJECT_TYPE_OPTIONS = [
   "Logo Design",
   "Illustration",
   "Apparel Design",
-  "Brand Development",
-  "Corporate Collateral",
-  "Ongoing Design Support",
+  "Packaging & Labels",
+  "Business Cards, Flyers & Signs",
+  "Web Design",
+  "Game Artwork",
   "Not Sure Yet",
 ] as const;
 

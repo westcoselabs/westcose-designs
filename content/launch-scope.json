@@ -1,0 +1,16 @@
+{
+  "decidedAt": "2026-11-14",
+  "projects": {
+    "features": 8,
+    "plates": 23
+  },
+  "services": 8,
+  "deferredProjects": [
+    "garces-high-school"
+  ],
+  "evidence": "Owner removed Med-Ed Angels and KW Investigations because they did not design those logos; requested ten additional clients and nine priority clients. Retain three less-favored projects at the end. Use iCloud modification dates for ordering. Garces remains deferred.",
+  "excludedProjects": [
+    "med-ed-angels",
+    "kw-investigations"
+  ]
+}

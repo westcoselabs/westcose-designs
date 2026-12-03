@@ -1,0 +1,782 @@
+[
+  {
+    "id": "industry-education",
+    "type": "industry",
+    "slug": "education",
+    "title": "Identity with a shared purpose",
+    "eyebrow": "Design for education & institutions",
+    "summary": "Connected identities, mascots and communication materials for schools and education organizations.",
+    "publication": "review",
+    "draft": true,
+    "revision": "2026-11-13",
+    "seo": {
+      "title": "Identity with a shared purpose",
+      "description": "Connected identities, mascots and communication materials for schools and education organizations.",
+      "noIndex": true
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "shared-and-local",
+        "title": "One organization. Distinct identities.",
+        "paragraphs": [
+          "A district identity and an individual school mark have different responsibilities. The district needs a recognizable umbrella; a school needs a character that its community can identify with. Good design makes those relationships clear without making every institution look interchangeable.",
+          "Greenfield provides the identity-family example: a district identity and six distinct school marks. The case study shows how a shared visual system can give each school its own recognizable character."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "review",
+        "title": "Make review easier to navigate.",
+        "paragraphs": [
+          "Education projects often involve several perspectives. Name the person coordinating feedback, identify who approves the work and agree the applications that matter most before developing the direction. Consolidated feedback helps the design respond to a clear decision rather than competing revisions.",
+          "Bring the existing marks, names, spelling conventions and any identity rules that need to be preserved. If mascots or symbols have an established history, explain what the community considers essential."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "use",
+        "title": "Plan for the places it will appear.",
+        "paragraphs": [
+          "A mark may need to live on a sign, a uniform, a document and a small digital avatar. Those uses should shape the scope. A simple signature and a detailed mascot can work together, with different versions chosen for different reading conditions.",
+          "Production files, staff-facing guidance and supplier requirements can be included in the handoff. Student photographs, names and personal records are not needed to demonstrate a visual identity."
+        ]
+      }
+    ],
+    "relatedProjects": [
+      "greenfield"
+    ],
+    "relatedServices": [
+      "brand-identity",
+      "illustration",
+      "apparel-merchandise"
+    ],
+    "relatedArticles": [
+      "building-a-school-identity-family"
+    ],
+    "heroProject": "greenfield",
+    "proofProjectMinimum": 1
+  },
+  {
+    "id": "industry-industrial-trade",
+    "type": "industry",
+    "slug": "industrial-trade",
+    "title": "Clear identity. Practical applications.",
+    "eyebrow": "Design for industrial & trade businesses",
+    "summary": "Identity, illustration and communication design for businesses whose work needs to be understood in the field and in print.",
+    "publication": "review",
+    "draft": true,
+    "revision": "2026-11-13",
+    "seo": {
+      "title": "Clear identity. Practical applications.",
+      "description": "Identity, illustration and communication design for businesses whose work needs to be understood in the field and in print.",
+      "noIndex": true
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "recognition",
+        "title": "Recognizable where the work happens.",
+        "paragraphs": [
+          "A trade business may be encountered on a shirt, a vehicle, a door hanger or an event graphic. The business name and the role of the piece need to remain clear across those settings. A detailed illustration can carry a campaign; a compact signature may work better for an everyday application.",
+          "West Coast Construction shows the relationship between a wide identity, a small mark and practical applications. Proformance Diesel and Cal Coast bring automotive and industrial subjects into graphic artwork."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "technical-content",
+        "title": "Give technical content an owner.",
+        "paragraphs": [
+          "Specialist subjects need accurate source information. Provide reviewed copy, correct terminology, current contact details and any technical constraints before production. WestCose can design the hierarchy and visual treatment; technical claims still need approval from the people responsible for them.",
+          "The Kern Energy selection is a campaign exploration, not a verified process diagram. The distinction between a conceptual visual and an explanatory technical graphic should stay explicit."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "production",
+        "title": "Make the supplier part of the brief.",
+        "paragraphs": [
+          "A large sign, a garment graphic and a printed handout have different output needs. Identify the supplier, dimensions and intended use early. Confirm production specifications before artwork is released, and assign responsibility for any site measurements or installation requirements.",
+          "A useful first conversation includes the current identity, the next applications needed and the materials your team already has. That gives the work a practical starting point."
+        ]
+      }
+    ],
+    "relatedProjects": [
+      "west-coast-construction",
+      "proformance",
+      "cal-coast",
+      "kern-energy"
+    ],
+    "relatedServices": [
+      "brand-identity",
+      "print-design",
+      "apparel-merchandise"
+    ],
+    "relatedArticles": [
+      "preparing-artwork-for-apparel"
+    ],
+    "heroProject": "west-coast-construction"
+  },
+  {
+    "id": "industry-consumer-lifestyle",
+    "type": "industry",
+    "slug": "consumer-lifestyle",
+    "title": "Build a brand people recognize",
+    "eyebrow": "Design for consumer & lifestyle brands",
+    "summary": "Identity, packaging and collection graphics with enough character to stand out and enough structure to stay connected.",
+    "publication": "review",
+    "draft": true,
+    "revision": "2026-11-13",
+    "seo": {
+      "title": "Build a brand people recognize",
+      "description": "Identity, packaging and collection graphics with enough character to stand out and enough structure to stay connected.",
+      "noIndex": true
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "collection",
+        "title": "Let the range feel like a family.",
+        "paragraphs": [
+          "A consumer brand often needs several kinds of visual work at once: a signature, packaging, apparel, promotional graphics and the next collection. The identity provides continuity, while individual products or pieces need enough distinction to be recognized on their own.",
+          "Lafferty Daniels combines a monogram, script signature and collection artwork. Strands California uses a wider vocabulary of coastal graphics. Off-Label demonstrates a restrained label hierarchy across a packaging family."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "range",
+        "title": "Separate the fixed and the flexible.",
+        "paragraphs": [
+          "Decide which parts carry the identity and which parts can change. A name, type treatment or label structure might remain stable while illustrations, colors and collection graphics vary. That distinction makes expansion more deliberate.",
+          "Bring the actual product or garment list into the brief. A single strong artwork may not solve every placement, and a product family may need different copy lengths to work within the same structure."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "handoff",
+        "title": "Prepare the next release carefully.",
+        "paragraphs": [
+          "Collect the current supplier specifications, reviewed copy and production schedule before the handoff. Label mockups as presentations and leave time for appropriate supplier proofs. A screen image helps compare the design; it cannot confirm the finished material.",
+          "Ongoing support can keep later launches and campaign pieces aligned with the established direction. The working rhythm and approval responsibilities should match the team and the actual workload."
+        ]
+      }
+    ],
+    "relatedProjects": [
+      "lafferty-daniels",
+      "strands-co",
+      "off-label"
+    ],
+    "relatedServices": [
+      "brand-identity",
+      "packaging-labels",
+      "apparel-merchandise"
+    ],
+    "relatedArticles": [
+      "keeping-a-packaging-range-consistent",
+      "preparing-artwork-for-apparel"
+    ],
+    "heroProject": "lafferty-daniels"
+  },
+  {
+    "id": "article-building-a-school-identity-family",
+    "type": "article",
+    "slug": "building-a-school-identity-family",
+    "title": "Building a school identity family",
+    "eyebrow": "Field notes / Identity",
+    "summary": "How to connect a district and its schools without asking every mark to do the same job.",
+    "publication": "review",
+    "draft": true,
+    "revision": "2026-11-13",
+    "seo": {
+      "title": "Building a school identity family",
+      "description": "How to connect a district and its schools without asking every mark to do the same job.",
+      "noIndex": true
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "define-the-relationship",
+        "title": "Start with the relationship, not the logo.",
+        "paragraphs": [
+          "Before drawing a new mark, decide what the identity needs to connect. Is the district the visible parent on every application, or does each school lead in its own communications? Which names must appear together? Which marks need to stand alone? Those questions establish the structure that the artwork will need to support.",
+          "A shared family does not require identical mascots or a repeated shape. It needs a clear relationship that can be explained and used. Naming conventions, signature arrangements and a consistent approach to supporting information can create that relationship while leaving room for local character."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "design-for-use",
+        "title": "List the real applications.",
+        "paragraphs": [
+          "A school identity is used by more people than the designer who created it. Staff may need a document header; a supplier may need garment artwork; a digital profile may need a square icon. Start with those actual situations and identify the versions they require.",
+          "A detailed mascot can be expressive at a large size and difficult to read when reduced. A simpler signature gives the system another option. Test the intended uses while the direction is being developed, rather than discovering the problem at the export stage."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "preserve-character",
+        "title": "Give each school room to be itself.",
+        "paragraphs": [
+          "The Greenfield selection shows a district signature alongside six school marks. The useful lesson is the relationship between the parent identity and the individual artwork. Each school can have its own subject and personality while still belonging to a coordinated collection.",
+          "Do not invent a common construction rule after the work is finished. Explain the relationships that are actually visible, and document any usage decisions that have been agreed. The purpose of guidance is to help the next person use the system, not to make the presentation seem more complicated."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "organize-review",
+        "title": "Make decisions easy to locate.",
+        "paragraphs": [
+          "Set review responsibilities early. One person should gather feedback, and the project should identify who can approve names, identity direction and final artwork. Distinguish a factual correction from a preference or a new scope request so each can be handled clearly.",
+          "Keep versions named and dated. When feedback refers to a specific mark or application, include that reference in the review. This reduces the chance of approving one version while a supplier receives another."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "handoff",
+        "title": "Hand over a usable family.",
+        "paragraphs": [
+          "A useful handoff contains the agreed marks, clearly named exports and concise guidance on which version to use. Include the approved naming and any application-specific requirements. Editable source files and supplier coordination belong in the agreed scope.",
+          "The final test is practical: can someone who did not attend the design reviews find the right file and understand its purpose? If the answer is unclear, the handoff needs attention even when the artwork is finished."
+        ]
+      }
+    ],
+    "relatedProjects": [
+      "greenfield"
+    ],
+    "relatedServices": [
+      "brand-identity",
+      "illustration"
+    ],
+    "relatedArticles": [
+      "preparing-artwork-for-apparel"
+    ],
+    "heroProject": "greenfield"
+  },
+  {
+    "id": "article-preparing-artwork-for-apparel",
+    "type": "article",
+    "slug": "preparing-artwork-for-apparel",
+    "title": "Preparing artwork for apparel",
+    "eyebrow": "Field notes / Production",
+    "summary": "The questions to settle before a graphic leaves the screen and goes to a garment supplier.",
+    "publication": "review",
+    "draft": true,
+    "revision": "2026-11-13",
+    "seo": {
+      "title": "Preparing artwork for apparel",
+      "description": "The questions to settle before a graphic leaves the screen and goes to a garment supplier.",
+      "noIndex": true
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "choose-the-application",
+        "title": "Know the garment and the method.",
+        "paragraphs": [
+          "Start with the actual use: garment type, base color, placement and the supplier’s production method. A small embroidered mark and a large printed back graphic have different requirements. The artwork should be developed with those differences in mind.",
+          "Do not assume that a file prepared for one supplier will be right for another. Ask for their current specifications and confirm who is responsible for final production preparation. The brief should include any coordination expected from the designer."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "placement",
+        "title": "Treat placement as a design decision.",
+        "paragraphs": [
+          "A strong graphic can still feel wrong when its proportion or placement changes. Review the artwork on the intended garment shape and compare related pieces as a collection. A compact chest signature may need a different treatment from the main illustration.",
+          "Lafferty Daniels and Strands California show how several applications can share an identity without using the same arrangement. A presentation sheet helps make the relationships visible. It should not be mistaken for a photograph of a manufactured sample."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "detail",
+        "title": "Check what survives at size.",
+        "paragraphs": [
+          "Look at linework, gaps, small lettering and contrast at the intended output scale. The production method and substrate determine which details need adjustment. The supplier is the right source for specific limits; generic numbers are not a substitute for their requirements.",
+          "If a simplified version is needed, treat it as an intentional variation. Preserve the identifying features and review the change alongside the original artwork. Avoid an automatic cleanup that alters the character of the design without discussion."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "files",
+        "title": "Make the handoff unambiguous.",
+        "paragraphs": [
+          "The final delivery should identify the approved artwork, placement, intended dimensions and relevant color instructions. Use file names that distinguish garments, locations and versions. Keep preview images separate from files intended for production.",
+          "Confirm whether the supplier needs vector artwork, raster artwork, separations or another format. A high-resolution image and an editable vector file solve different needs. Do not promise a file type or a separation process that was not prepared and checked."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "proof",
+        "title": "Review the supplier proof.",
+        "paragraphs": [
+          "Digital mockups communicate the design intention. A supplier proof or sample provides a different kind of evidence about the actual output. Agree who reviews it and what needs to be checked before a larger run proceeds.",
+          "Keep an approved version of the artwork and the relevant production notes. When the design returns for another collection or supplier, those records make the next conversation more precise. The goal is a clear, repeatable handoff—not simply a large folder of exports."
+        ]
+      }
+    ],
+    "relatedProjects": [
+      "lafferty-daniels",
+      "strands-co",
+      "puck-heads"
+    ],
+    "relatedServices": [
+      "apparel-merchandise",
+      "illustration"
+    ],
+    "relatedArticles": [
+      "building-a-school-identity-family",
+      "from-illustration-to-game-asset"
+    ],
+    "heroProject": "lafferty-daniels"
+  },
+  {
+    "id": "article-keeping-a-packaging-range-consistent",
+    "type": "article",
+    "slug": "keeping-a-packaging-range-consistent",
+    "title": "Keeping a packaging range consistent",
+    "eyebrow": "Field notes / Packaging",
+    "summary": "A practical way to decide what stays the same and what changes as a product family grows.",
+    "publication": "review",
+    "draft": true,
+    "revision": "2026-11-13",
+    "seo": {
+      "title": "Keeping a packaging range consistent",
+      "description": "A practical way to decide what stays the same and what changes as a product family grows.",
+      "noIndex": true
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "hierarchy",
+        "title": "Give the information a stable order.",
+        "paragraphs": [
+          "A packaging range needs to help people identify the brand and distinguish individual products. Establish the hierarchy before adding more variants: where the name sits, how the product identifier is treated and where supporting information belongs.",
+          "Consistency is useful when it makes comparison easier. It becomes restrictive when every product is forced into a layout that cannot accommodate its actual content. Test the range with the real names and reviewed copy, including the longest and shortest examples."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "fixed-and-flexible",
+        "title": "Separate the fixed from the flexible.",
+        "paragraphs": [
+          "Decide which elements carry the family resemblance. That might be typography, position, a label shape or a recurring graphic. Then decide how variants can differ through a product name, color or other approved distinction.",
+          "The Off-Label presentations show a restrained structure carried across several vial mockups. The visual lesson is the repeated hierarchy. It does not establish anything about the products’ performance, manufacturing or regulatory status."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "container",
+        "title": "Design around the actual container.",
+        "paragraphs": [
+          "A flat layout does not show every condition the finished package will encounter. Curved surfaces, seams, folds and closures can change what is visible. Work from the actual container specification or approved dieline, and confirm the supplier’s requirements.",
+          "A mockup helps explain the proposed appearance. It is not a substitute for checking dimensions or reviewing an appropriate physical proof. If the container changes, revisit the artwork instead of assuming the previous file still fits."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "copy",
+        "title": "Give product copy a clear approval path.",
+        "paragraphs": [
+          "Product identifiers, quantities, claims and mandatory information need an accountable owner. Keep the approved copy associated with the correct variant and make changes traceable. A visually consistent range can still contain a serious content error if information is copied between products carelessly.",
+          "The designer can organize the information and make it readable. Legal, regulatory and specialist product review belong with the client and the appropriate qualified reviewers. Build those reviews into the production schedule."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "expand",
+        "title": "Create a repeatable extension process.",
+        "paragraphs": [
+          "When another variant is added, use the established structure and check where the new content puts pressure on it. Review the new label in the context of the whole range, then check the individual output file.",
+          "Keep the source artwork, current specifications and approved variant list organized. A concise set of layout rules and a clear file structure are often more useful than an elaborate presentation that does not explain how to make the next piece."
+        ]
+      }
+    ],
+    "relatedProjects": [
+      "off-label",
+      "lafferty-daniels"
+    ],
+    "relatedServices": [
+      "packaging-labels",
+      "brand-identity"
+    ],
+    "relatedArticles": [
+      "preparing-artwork-for-apparel"
+    ],
+    "heroProject": "off-label"
+  },
+  {
+    "id": "article-from-illustration-to-game-asset",
+    "type": "article",
+    "slug": "from-illustration-to-game-asset",
+    "title": "From illustration to game asset",
+    "eyebrow": "Field notes / Game artwork",
+    "summary": "Follow the destination of the artwork: a sign, a texture, a model or a screen inside a playable world.",
+    "publication": "review",
+    "draft": true,
+    "revision": "2026-11-13",
+    "seo": {
+      "title": "From illustration to game asset",
+      "description": "Follow the destination of the artwork: a sign, a texture, a model or a screen inside a playable world.",
+      "noIndex": true
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "destination",
+        "title": "Begin with where it will live.",
+        "paragraphs": [
+          "An illustration does not become a useful game asset simply by being exported at a larger size. The asset has a purpose in the world, a camera distance and technical constraints. A sign needs to read from its intended viewpoint; a garment graphic needs to fit a texture layout; interface artwork needs clear states.",
+          "Start with the asset list and the implementation context. Agree the required formats, dimensions and integration responsibilities with the team doing the build. That information keeps the visual work connected to its destination."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "separate-stages",
+        "title": "Keep the stages visible.",
+        "paragraphs": [
+          "WestCose World separates original graphic artwork, generated contributions, adapted assets and actual game captures. Those distinctions matter when explaining what was designed and how the result was assembled.",
+          "The pier-sign study shows the source artwork alongside later asset stages and an in-engine view. The sequence is useful because the evidence exists. A case study should not invent sketches or intermediate versions to make the workflow appear more traditional or more elaborate."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "texture",
+        "title": "Treat a texture as a specific application.",
+        "paragraphs": [
+          "Texture artwork has to account for the surface that will receive it. A UV layout determines how the image maps onto the model, so placement and boundaries matter. What looks centered on a flat image may not read correctly once it wraps onto the object.",
+          "Use the supplied layout and check the result in context. In World, apparel artwork and its texture atlas are shown separately from the final appearance. That makes it possible to see the relationship between the drawing and the asset."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "in-context",
+        "title": "Review the actual game view.",
+        "paragraphs": [
+          "A presentation render can help inspect an asset, but it does not show every condition in the game. Lighting, surrounding detail, camera distance and motion can all affect readability. Use actual captures to evaluate the result where it will be encountered.",
+          "The World reel is an in-engine walkthrough. Its promotional opening is labeled separately. That separation lets a viewer distinguish the atmosphere of the promotion from the state of the working experience."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "handoff",
+        "title": "Record the contribution and the handoff.",
+        "paragraphs": [
+          "Name files clearly and include the agreed export requirements. Record the origin and rights of any sourced or generated material, along with the adaptation work performed. Credits should describe the actual contribution rather than collapse every stage into one authorship claim.",
+          "A successful visual handoff gives the implementation team what it needs to use the asset and gives the portfolio enough evidence to explain it honestly. The artwork stays central, while the technical context makes the result understandable."
+        ]
+      }
+    ],
+    "relatedProjects": [
+      "westcose-world",
+      "westcose-illustration"
+    ],
+    "relatedServices": [
+      "game-artwork",
+      "illustration",
+      "web-interface"
+    ],
+    "relatedArticles": [
+      "preparing-artwork-for-apparel"
+    ],
+    "heroProject": "westcose-world"
+  },
+  {
+    "id": "page-studio",
+    "type": "page",
+    "slug": "studio",
+    "title": "A studio with a point of view",
+    "eyebrow": "WestCose Designs / Bakersfield, California",
+    "summary": "Independent graphic design, illustration and visual systems. Work with character, developed with attention to the places it will be used.",
+    "publication": "review",
+    "draft": true,
+    "revision": "2026-11-13",
+    "seo": {
+      "title": "A studio with a point of view",
+      "description": "Independent graphic design, illustration and visual systems. Work with character, developed with attention to the places it will be used.",
+      "noIndex": true
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "practice",
+        "title": "A practice built around the work.",
+        "paragraphs": [
+          "WestCose moves between brand identity, illustration, apparel graphics and practical communication design. The work can be a detailed drawing, a coordinated school identity or a compact mark on a garment. Each needs an approach suited to its purpose.",
+          "The studio’s own projects create room to explore the connection between artwork and digital experiences. WestCose World is one example: graphic design and visual assets become part of a playable environment."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "collaboration",
+        "title": "A clear point of contact.",
+        "paragraphs": [
+          "Projects start with a conversation about the audience, the job to be done and the material already available. The proposal defines the deliverables, responsibilities and review checkpoints. If your organization has an internal brand, marketing or development team, the work can be scoped around that collaboration.",
+          "The process and handoff should make the work easier to use after the final presentation. Files, production requirements and any ongoing support are agreed around the actual project."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "two-practices",
+        "title": "Design and the technical build.",
+        "paragraphs": [
+          "WestCose Designs is the home for identity, visual design and artwork. WestCose Labs is the technical side of the practice. A project can involve both, with the design and implementation responsibilities made explicit."
+        ]
+      }
+    ],
+    "relatedProjects": [
+      "greenfield",
+      "westcose-world"
+    ],
+    "relatedServices": [
+      "brand-identity",
+      "illustration"
+    ],
+    "relatedArticles": [],
+    "heroProject": "westcose-illustration"
+  },
+  {
+    "id": "page-process",
+    "type": "page",
+    "slug": "process",
+    "title": "Good work starts with a clear brief",
+    "eyebrow": "The process / Six useful checkpoints",
+    "summary": "A shared direction, considered review and a handoff your team can use.",
+    "publication": "review",
+    "draft": true,
+    "revision": "2026-11-13",
+    "seo": {
+      "title": "Good work starts with a clear brief",
+      "description": "A shared direction, considered review and a handoff your team can use.",
+      "noIndex": true
+    },
+    "sections": [
+      {
+        "type": "process",
+        "id": "six-stages",
+        "title": "From the first conversation to the final files.",
+        "items": [
+          {
+            "title": "01 / Briefing",
+            "description": "We define the audience, purpose and applications. You share the current assets, constraints and decision-makers. The result is a proposed scope with clear responsibilities."
+          },
+          {
+            "title": "02 / Direction",
+            "description": "We establish the visual approach. You review the direction against the brief and provide consolidated feedback. The result is an agreed basis for development."
+          },
+          {
+            "title": "03 / Development",
+            "description": "We develop the selected direction across the agreed deliverables. You provide the reviewed copy and technical requirements needed for those applications."
+          },
+          {
+            "title": "04 / Review",
+            "description": "We check the work together at the agreed checkpoints. You confirm decisions and identify factual corrections. The approved version becomes the basis for production preparation."
+          },
+          {
+            "title": "05 / Production",
+            "description": "We prepare the agreed files against confirmed specifications. You or the named supplier checks proofs and production details where required."
+          },
+          {
+            "title": "06 / Handoff",
+            "description": "We deliver the approved files and agreed guidance. You receive a clear file structure and a record of what was supplied. Any continuing work is scoped separately."
+          }
+        ]
+      },
+      {
+        "type": "story",
+        "id": "working-together",
+        "title": "A rhythm suited to the project.",
+        "paragraphs": [
+          "Timelines depend on the scope, the number of applications, available source material and the review process. A focused logo project and a district identity family do not need the same schedule. Milestones, feedback rounds and delivery dates are agreed in the proposal.",
+          "Bring a target date early, especially when production or an event creates a hard deadline. We can work backward from the required handoff and identify the decisions that need to happen first."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "ownership",
+        "title": "Know what the handoff includes.",
+        "paragraphs": [
+          "The proposal defines the deliverables, editable files, usage and ownership terms. Supplier coordination, additional versions and ongoing support should be explicit. This keeps the final delivery tied to the project that was actually agreed."
+        ]
+      }
+    ],
+    "relatedProjects": [
+      "greenfield",
+      "lafferty-daniels"
+    ],
+    "relatedServices": [
+      "brand-identity"
+    ],
+    "relatedArticles": []
+  },
+  {
+    "id": "page-contact-us",
+    "type": "page",
+    "slug": "contact-us",
+    "title": "Let’s talk",
+    "eyebrow": "Contact WestCose",
+    "summary": "Tell us what you are making, who it is for and where the design needs to work.",
+    "publication": "review",
+    "draft": true,
+    "revision": "2026-11-13",
+    "seo": {
+      "title": "Let’s talk",
+      "description": "Tell us what you are making, who it is for and where the design needs to work.",
+      "noIndex": true
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "first-message",
+        "title": "A useful first message.",
+        "paragraphs": [
+          "Share a short description of the project, the services you are considering and any timing or production requirements. Links to your current site or identity can help establish the starting point.",
+          "Use the project brief if you have the details ready, or send an email to hello@westcosedesigns.com. Expect a reply within one business day. Based in Bakersfield, California, and working with teams across the US."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "before-files",
+        "title": "Start with the essentials.",
+        "paragraphs": [
+          "You do not need to prepare a complete creative brief before getting in touch. A clear explanation of the need is enough to begin working out the next step. Avoid sending passwords, payment details or sensitive personal records in the inquiry."
+        ]
+      }
+    ],
+    "relatedProjects": [],
+    "relatedServices": [
+      "brand-identity"
+    ],
+    "relatedArticles": []
+  },
+  {
+    "id": "page-westcose-labs",
+    "type": "page",
+    "slug": "westcose-labs",
+    "title": "Design meets the build",
+    "eyebrow": "WestCose Labs",
+    "summary": "The software and technical side of the WestCose practice.",
+    "publication": "review",
+    "draft": true,
+    "revision": "2026-11-13",
+    "seo": {
+      "title": "Design meets the build",
+      "description": "The software and technical side of the WestCose practice.",
+      "noIndex": true
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "the-connection",
+        "title": "Two disciplines. One conversation.",
+        "paragraphs": [
+          "WestCose Designs handles identity, visual design and artwork. WestCose Labs focuses on software implementation and technical projects. When a project needs both, the scope identifies where the design work ends and the implementation responsibilities begin."
+        ],
+        "action": {
+          "label": "Visit WestCose Labs",
+          "href": "https://westcoselabs.com"
+        }
+      },
+      {
+        "type": "story",
+        "id": "world",
+        "title": "A working connection.",
+        "paragraphs": [
+          "WestCose World brings the disciplines together. This site documents the graphic artwork, asset preparation and visual decisions. The World project has its own playable experience and technical context.",
+          "Explore the case study to see original artwork, adapted assets and actual game captures with their contributions labeled."
+        ]
+      }
+    ],
+    "relatedProjects": [
+      "westcose-world"
+    ],
+    "relatedServices": [
+      "game-artwork",
+      "web-interface"
+    ],
+    "relatedArticles": [],
+    "heroProject": "westcose-world"
+  },
+  {
+    "id": "page-shop",
+    "type": "page",
+    "slug": "shop",
+    "title": "The next chapter is coming",
+    "eyebrow": "WestCose Shop",
+    "summary": "The shop is moving to a new home.",
+    "publication": "review",
+    "draft": true,
+    "revision": "2026-11-13",
+    "seo": {
+      "title": "The next chapter is coming",
+      "description": "The shop is moving to a new home.",
+      "noIndex": true
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "shop-update",
+        "title": "A new home for the store.",
+        "paragraphs": [
+          "The store on this site is closed while the replacement shop is prepared. There is no checkout here. For a question about an existing order, email hello@westcosedesigns.com with your order reference and the details of your question.",
+          "Please do not include payment-card information in your message. Product availability and the new shop address will be shared when they are confirmed."
+        ]
+      }
+    ],
+    "relatedProjects": [],
+    "relatedServices": [],
+    "relatedArticles": []
+  },
+  {
+    "id": "page-privacy-policy",
+    "type": "page",
+    "slug": "privacy-policy",
+    "title": "Privacy",
+    "eyebrow": "Your project information",
+    "summary": "How information submitted through the project inquiry is used.",
+    "publication": "review",
+    "draft": true,
+    "revision": "2026-11-13",
+    "seo": {
+      "title": "Privacy",
+      "description": "How information submitted through the project inquiry is used.",
+      "noIndex": true
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "inquiries",
+        "title": "Information you choose to send.",
+        "paragraphs": [
+          "The project brief asks for contact details and information about the work you are considering. WestCose uses that information to review the inquiry, respond and discuss the project. Please provide only what is needed for that conversation."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "delivery",
+        "title": "Delivering the inquiry.",
+        "paragraphs": [
+          "Submissions are sent to the studio through Resend, the email delivery provider used by the site. If you contact the studio directly by email, your message is handled through the email services involved in that exchange.",
+          "Do not include passwords, payment-card information or sensitive personal records in the project summary. If a project requires confidential material, discuss an appropriate way to share it first."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "questions",
+        "title": "Questions about your information.",
+        "paragraphs": [
+          "Contact hello@westcosedesigns.com with questions about information you have supplied or to request an update or removal. Include enough context to identify the relevant inquiry, without adding unrelated sensitive information."
+        ]
+      },
+      {
+        "type": "story",
+        "id": "site-use",
+        "title": "Site operation.",
+        "paragraphs": [
+          "The website and its hosting services process the requests needed to display pages and handle forms. Contact the studio if you have questions about your use of the site or information you have shared."
+        ]
+      }
+    ],
+    "relatedProjects": [],
+    "relatedServices": [],
+    "relatedArticles": []
+  }
+]

@@ -1,5 +1,11 @@
 # Dependencies
 /node_modules
+/studio/node_modules
+/studio/dist
+/studio/schema.json
+/studio/.sanity
+/studio/.env*
+!/studio/.env.example
 /.pnp
 .pnp.*
 
@@ -35,3 +41,8 @@ next-env.d.ts
 .DS_Store
 Thumbs.db
 *.pem
+
+# Private research exports and generated release reports
+/docs/google-data/
+/docs/semrush/
+/output/release/

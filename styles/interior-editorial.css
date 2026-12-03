@@ -1,0 +1,374 @@
+/* Phase 5 compositions. Scoped to the interior route group. */
+.wi-projects--plates .wi-project--feature {
+  grid-column: span 6;
+}
+.wi-school-gallery:has(> :nth-child(2):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.wi-service-cover--ink {
+  --wi-muted: #b7b3a7;
+  --wi-line: rgb(236 232 220 / 24%);
+  background: #0c0c0b;
+  color: #ece8dc;
+}
+.wi-service-cover--ink .wi-artwork__image {
+  background: #242422;
+}
+.wi-service-cover--sheet .wi-artwork__image {
+  background: #fffdfa;
+  padding: 7%;
+  box-shadow: 0 16px 36px #0c0c0b0d;
+}
+.wi-service-cover--ink .wi-service-opening {
+  grid-template-columns: 1.05fr 1fr;
+}
+.wi-service-cover--ink .wi-service-opening .wi-artwork__image {
+  aspect-ratio: 4/5;
+}
+.wi-project-cover {
+  padding-bottom: 4rem;
+}
+.wi-project-cover .wi-heading h1 {
+  white-space: pre-line;
+  max-width: 15ch;
+}
+.wi-project-cover .wi-artwork__image {
+  background: var(--wi-project-surface, #ded9ce);
+}
+.wi-project-cover .wi-artwork__image img {
+  max-height: 820px;
+  object-fit: contain;
+  padding: 2rem;
+}
+.wi-project-cover--poster {
+  background: #101719;
+  color: #ece8dc;
+  --wi-muted: #b7b3a7;
+}
+.wi-project-cover--poster > .wi-wrap {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  gap: 7%;
+  align-items: center;
+  padding-top: 11rem;
+}
+.wi-project-cover--poster .wi-heading {
+  padding: 0;
+}
+.wi-project-cover--poster .wi-artwork__image {
+  background: #101719;
+}
+.wi-project-cover--poster .wi-artwork__image img {
+  padding: 0;
+}
+.wi-project-cover--collection {
+  background: #e2ddcf;
+}
+.wi-project-cover--collection .wi-heading {
+  max-width: none;
+  display: grid;
+  grid-template-columns: 1fr 0.7fr;
+  gap: 0 8%;
+  align-items: end;
+}
+.wi-project-cover--collection .wi-eyebrow {
+  grid-column: 1/-1;
+}
+.wi-project-cover--collection .wi-heading h1 {
+  font-size: clamp(4rem, 7vw, 7.5rem);
+}
+.wi-project-cover--product {
+  background: #f3f3ef;
+}
+.wi-project-cover--product .wi-heading {
+  margin-inline: auto;
+  text-align: center;
+}
+.wi-project-cover--product .wi-heading h1 {
+  margin-inline: auto;
+  max-width: 15ch;
+}
+.wi-project-cover--product .wi-lede {
+  margin-inline: auto;
+}
+.wi-project-cover--product .wi-artwork__image img {
+  padding: 0;
+}
+.wi-project-cover--trade .wi-artwork {
+  width: 78%;
+  margin-left: auto;
+}
+.wi-project-cover--trade .wi-artwork__image img {
+  max-height: 540px;
+  padding: 8%;
+}
+.wi-sector-opening {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 6%;
+  align-items: center;
+  padding-top: 11rem;
+}
+.wi-sector-opening .wi-heading {
+  padding: 0 0 3rem;
+}
+.wi-sector-opening h1 {
+  font-size: clamp(3.8rem, 6.6vw, 7rem);
+}
+.wi-sector-opening .wi-artwork__image {
+  background: #e0dccf;
+}
+.wi-sector-opening .wi-artwork__image img {
+  max-height: 600px;
+  object-fit: contain;
+  padding: 5%;
+}
+.wi-editorial--studio .wi-editorial-opening {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 6%;
+  align-items: center;
+  padding-top: 11rem;
+}
+.wi-editorial--studio .wi-heading {
+  padding: 0;
+}
+.wi-editorial--studio .wi-artwork__image img {
+  max-height: 660px;
+  object-fit: contain;
+}
+.wi-editorial--page .wi-editorial-opening > .wi-artwork img {
+  max-height: 700px;
+  object-fit: contain;
+}
+.wi-contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 1000px;
+  padding: clamp(2rem, 5vw, 5rem);
+  background: #0c0c0b;
+  color: #ece8dc;
+  font-style: normal;
+}
+.wi-contact-card > a:first-of-type {
+  font: 600 clamp(1.2rem, 3.3vw, 3rem)/1.25 var(--wc-font-display);
+  overflow-wrap: anywhere;
+}
+.wi-contact-card > span {
+  font-size: 0.9rem;
+}
+.wi-contact-card > a:last-child {
+  color: #f5834e;
+  min-height: 44px;
+  padding-block: 0.7rem;
+  align-self: flex-start;
+}
+.wi-editorial-utility {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  padding-bottom: 5rem;
+}
+.wi-editorial-utility a {
+  display: inline-block;
+  min-height: 44px;
+  padding: 0.7rem 0;
+}
+.wi-notes-index {
+  padding: 2rem 0 5rem;
+}
+.wi-notes-index > a {
+  display: flex;
+  gap: 3rem;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 3rem 1.2rem;
+  border-top: 1px solid var(--wi-line);
+  text-decoration: none;
+  transition:
+    background-color 180ms,
+    color 180ms;
+}
+.wi-notes-index > a:hover {
+  background: #0c0c0b;
+  color: #ece8dc;
+  --wi-muted: #b7b3a7;
+}
+.wi-notes-index > a > div {
+  flex: 1;
+}
+.wi-notes-index h2 {
+  font-size: clamp(2.5rem, 4.2vw, 4.5rem);
+  margin-bottom: 1.5rem;
+  max-width: 22ch;
+}
+.wi-notes-index .wi-eyebrow {
+  margin-bottom: 1rem;
+}
+.wi-index-number {
+  font: 0.8rem/1.5 var(--wc-font-mono);
+  color: var(--wi-muted);
+}
+.wi-back-link {
+  display: inline-block;
+  margin-top: 10rem;
+  min-height: 44px;
+}
+.wi-editorial--article .wi-heading {
+  padding-top: 2rem;
+}
+.wi-editorial--article .wi-heading h1 {
+  font-size: clamp(3.8rem, 7.2vw, 7.5rem);
+  max-width: 17ch;
+}
+.wi-article-meta {
+  border-top: 1px solid var(--wi-line);
+  padding-top: 1.5rem;
+  color: var(--wi-muted);
+}
+.wi-article-contents {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 4rem 0 1rem;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+.wi-article-contents a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+.wi-reading {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+.wi-reading .wi-story--margin {
+  display: block;
+  padding-block: 3.5rem;
+}
+.wi-reading h2 {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  margin-bottom: 2rem;
+}
+.wi-reading p {
+  max-width: none;
+  font-size: 1.1rem;
+  line-height: 1.85;
+}
+.wi-reading section {
+  scroll-margin-top: 8rem;
+}
+.wi-article-evidence {
+  max-width: 960px;
+  margin: 2rem auto 6rem;
+}
+.wi-article-evidence img {
+  max-height: 680px;
+  object-fit: contain;
+}
+.wi-editorial--shop,
+.wi-editorial--privacy-policy {
+  padding-bottom: 5rem;
+}
+.wi-capabilities-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 5rem;
+}
+.wi-print-button {
+  min-height: 44px;
+  padding: 0.8rem 1.2rem;
+  background: transparent;
+  border: 1px solid var(--wi-line);
+  color: inherit;
+}
+.wi-capabilities-work {
+  padding-block: 4rem;
+}
+.wi-capabilities-work .wi-artwork {
+  max-width: 900px;
+}
+.wi-capabilities-work .wi-artwork img {
+  max-height: 600px;
+  object-fit: contain;
+}
+@media (max-width: 1000px) {
+  .wi-sector-opening,
+  .wi-editorial--studio .wi-editorial-opening {
+    grid-template-columns: 1fr;
+    padding-top: 9rem;
+  }
+  .wi-sector-opening .wi-artwork,
+  .wi-editorial--studio .wi-artwork {
+    max-width: 700px;
+  }
+  .wi-project-cover--collection .wi-heading {
+    display: block;
+  }
+}
+@media (max-width: 760px) {
+  .wi-projects--plates .wi-project--feature {
+    grid-column: 1/-1;
+  }
+  .wi-school-gallery:has(> :nth-child(2):last-child) {
+    grid-template-columns: 1fr;
+  }
+  .wi-service-cover--ink .wi-service-opening,
+  .wi-project-cover--poster > .wi-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+  .wi-project-cover--poster > .wi-wrap {
+    padding-top: 8rem;
+  }
+  .wi-project-cover {
+    padding-bottom: 2.5rem;
+  }
+  .wi-project-cover .wi-artwork__image img {
+    padding: 1rem;
+    max-height: 600px;
+  }
+  .wi-project-cover--trade .wi-artwork {
+    width: 100%;
+  }
+  .wi-project-cover--product .wi-artwork__image img,
+  .wi-project-cover--poster .wi-artwork__image img {
+    padding: 0;
+  }
+  .wi-project-cover--collection .wi-heading h1,
+  .wi-sector-opening h1 {
+    font-size: clamp(3.4rem, 13vw, 5rem);
+  }
+  .wi-editorial--studio .wi-editorial-opening {
+    gap: 3rem;
+  }
+  .wi-notes-index > a {
+    gap: 1rem;
+    padding: 2rem 0;
+  }
+  .wi-notes-index > a > .wi-index-number {
+    display: none;
+  }
+  .wi-back-link {
+    margin-top: 8rem;
+  }
+  .wi-editorial--article .wi-heading h1 {
+    font-size: clamp(3.2rem, 12vw, 4.5rem);
+  }
+  .wi-reading p {
+    font-size: 1rem;
+  }
+  .wi-reading .wi-story--margin {
+    padding-block: 2.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wi-notes-index > a {
+    transition: none;
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "westcose-editorial-studio",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": { "dev": "sanity dev --host 127.0.0.1", "build": "sanity build", "typecheck": "tsc --noEmit", "schema:extract": "sanity schema extract --path ./schema.json --force" },
+  "engines": { "node": ">=22.12.0" },
+  "dependencies": { "sanity": "6.23.0", "react": "19.3.1", "react-dom": "19.3.1", "styled-components": "6.6.0" },
+  "devDependencies": { "typescript": "6.0.3", "@types/react": "19.2.18" },
+  "overrides": { "js-yaml@3.13.1": "3.15.2", "smol-toml": "1.9.1" }
+}

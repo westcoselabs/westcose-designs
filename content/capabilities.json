@@ -1,0 +1,66 @@
+{
+  "revision": "2026-11-19",
+  "publication": "review",
+  "title": "Technical capabilities",
+  "intro": "I move between drawing, production artwork and development. These are the tools I use and the files they produce.",
+  "projects": [],
+  "groups": [
+    {
+      "title": "Drawing and visual systems",
+      "services": [
+        "logo-design",
+        "brand-identity",
+        "illustration"
+      ],
+      "tools": [
+        {
+          "title": "Illustrator",
+          "description": "Multi-artboard concept sheets, vector marks, repeat patterns, spot colors and production PDFs."
+        },
+        {
+          "title": "Procreate",
+          "description": "Composition sketches, hand-drawn linework and layered drawings for large-format artwork."
+        },
+        {
+          "title": "Photoshop",
+          "description": "Layered apparel mockups, product imagery, color separations and web-ready assets."
+        }
+      ]
+    },
+    {
+      "title": "Web and game production",
+      "services": [
+        "web-interface",
+        "game-artwork"
+      ],
+      "tools": [
+        {
+          "title": "VS Code, HTML and CSS",
+          "description": "Responsive page structure, component styling and keyboard-accessible interfaces."
+        },
+        {
+          "title": "Next.js",
+          "description": "Reusable page templates, image delivery and site builds across screen sizes."
+        },
+        {
+          "title": "Game textures and sprite sheets",
+          "description": "Frame sequences and transparent exports for 2D characters, plus correctly oriented artwork for a model’s UV layout."
+        }
+      ]
+    },
+    {
+      "title": "Print preparation",
+      "services": [
+        "print-design",
+        "packaging-labels",
+        "apparel-merchandise"
+      ],
+      "tools": [
+        {
+          "title": "Preflight and handoff",
+          "description": "Printer-supplied dielines, trim and bleed, spot plates, garment placement and proofs checked at output size."
+        }
+      ]
+    }
+  ]
+}

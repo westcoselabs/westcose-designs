@@ -1,0 +1,51 @@
+{
+  "status": "pending",
+  "approvedBy": "",
+  "approvedAt": "",
+  "checks": {
+    "ownerPreview": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "contentAndRights": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "schoolAttribution": {
+      "status": "passed",
+      "evidence": "Garces remains excluded pending attribution. Owner revised the portfolio to 31 projects on 14 November 2026. Med-Ed Angels and KW Investigations were removed following the owner authorship correction. Greenfield is the sole education case study, showing district and school identities."
+    },
+    "commerceAndMediaMigration": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "privacyAndAnalytics": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "inboxDelivery": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "hostAndCanonicalDomain": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "realDeviceAndPerformance": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "wordpressBackupAndRestore": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "deploymentRollback": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "backlinkAndSearchReview": {
+      "status": "pending",
+      "evidence": ""
+    }
+  }
+}

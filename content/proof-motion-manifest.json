@@ -1,0 +1,22 @@
+[
+  {
+    "file": "pier-sign.glb",
+    "source": "D:/Projects/westcose-labs/public/models/projects/westcose-world/pier-sign.glb",
+    "sourceHash": "274a9ecd0f6ed50d4e0e1fc57c30c0c965e083fa5b17929db4e98cae34c9f61d",
+    "outputHash": "274a9ecd0f6ed50d4e0e1fc57c30c0c965e083fa5b17929db4e98cae34c9f61d",
+    "bytes": 1775008,
+    "provenance": "Adapted",
+    "edit": "Unchanged packaged model",
+    "approval": "review-required"
+  },
+  {
+    "file": "world-reel.mp4",
+    "source": "D:/Projects/westcose-labs/public/media/westcose-world/world-walkthrough.mp4",
+    "sourceHash": "33130fc6c85579bb8af5d62b30c46ae111585b0fa8e5677f5fe27045a6539c71",
+    "outputHash": "4b0306c54a0db4ef62e98591f852032ec590de77431f4d2c7550cc00891943d0",
+    "bytes": 1094885,
+    "provenance": "Sourced",
+    "edit": "Trimmed to 9.8 seconds; silent; H.264 web derivative",
+    "approval": "review-required"
+  }
+]

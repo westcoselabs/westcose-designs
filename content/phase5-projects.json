@@ -1,0 +1,1835 @@
+[
+  {
+    "id": "project-kern-energy",
+    "type": "project",
+    "slug": "kern-energy",
+    "title": "Kern Energy",
+    "client": "Kern Energy",
+    "kind": "feature",
+    "summary": "Hydrogen Recovery poster explorations: industrial subject matter, an illustrated landscape and a strong typographic frame.",
+    "role": "Campaign visual exploration",
+    "deliverables": [
+      "Poster concepts",
+      "Alternate compositions"
+    ],
+    "status": "Concept studies; final production status unconfirmed",
+    "services": [
+      "print-design",
+      "illustration"
+    ],
+    "industry": "industrial-trade",
+    "surface": "#101719",
+    "hero": {
+      "src": "/api/proof-media/kern-poster.webp",
+      "fullSrc": "/api/proof-media/kern-poster-full.webp",
+      "smallSrc": "/api/proof-media/kern-poster-small.webp",
+      "width": 1067,
+      "height": 1600,
+      "alt": "Hydrogen Recovery poster concept with refinery illustration and blue, yellow and black typography.",
+      "caption": "Poster concept from the Hydrogen Recovery exploration. Image provenance and final production status remain under review.",
+      "provenance": "Unverified",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Kern Energy — Design & Artwork",
+      "description": "Hydrogen Recovery poster explorations: industrial subject matter, an illustrated landscape and a strong typographic frame.",
+      "noIndex": true
+    },
+    "openingDevice": "poster",
+    "opening": {
+      "eyebrow": "Kern Energy / Campaign exploration",
+      "title": "Industry.\nIllustrated.",
+      "intro": "A series of Hydrogen Recovery poster studies puts the industrial subject at the center of the composition."
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "the-study",
+        "title": "A technical subject.\nA visual invitation.",
+        "paragraphs": [
+          "The selected studies use a refinery illustration as their focal point. Blue, yellow and black link the landscape, geometric frame and type into one poster composition. The work shown here is a visual exploration; it is not a technical drawing of the recovery process.",
+          "In the light composition, the headline and illustration share the upper field while the project information sits below. The darker study gives the illustration a tighter frame and moves the title beneath it. Comparing the two makes the change in emphasis visible without inventing an earlier sketch or a production stage."
+        ]
+      },
+      {
+        "type": "media",
+        "id": "alternate",
+        "title": "A different balance.",
+        "artwork": {
+          "src": "/api/proof-media/kern-dark.webp",
+          "fullSrc": "/api/proof-media/kern-dark-full.webp",
+          "smallSrc": "/api/proof-media/kern-dark-small.webp",
+          "width": 1122,
+          "height": 1402,
+          "alt": "Dark Hydrogen Recovery concept with refinery illustration inside a geometric frame.",
+          "caption": "Alternate concept composition. Shown as an exploration, not an installed or manufactured application.",
+          "provenance": "Unverified",
+          "approval": "review",
+          "fit": "contain"
+        }
+      },
+      {
+        "type": "story",
+        "id": "scope",
+        "title": "What the study shows.",
+        "paragraphs": [
+          "This selection demonstrates campaign composition and the treatment of a specialist subject. It does not establish that a poster was printed, installed or approved for technical communication. Claims embedded in the supplied artwork are not independent findings by WestCose.",
+          "Image provenance and the final production status remain part of the private publication review. The case study will use confirmed credits before public release."
+        ]
+      }
+    ],
+    "close": {
+      "title": "Make something with character.",
+      "service": "print-design"
+    },
+    "relatedProjects": [
+      "west-coast-construction",
+      "cal-coast"
+    ]
+  },
+  {
+    "id": "project-lafferty-daniels",
+    "type": "project",
+    "slug": "lafferty-daniels",
+    "title": "Lafferty Daniels",
+    "client": "Lafferty Daniels",
+    "kind": "feature",
+    "summary": "A compact monogram, an expressive script and collection artwork that carry a clothing identity across different applications.",
+    "role": "Identity and apparel graphic design",
+    "deliverables": [
+      "Monogram and wordmark",
+      "Patch treatments",
+      "Collection graphics",
+      "Garment presentation sheets"
+    ],
+    "status": "Identity and collection artwork",
+    "services": [
+      "brand-identity",
+      "apparel-merchandise"
+    ],
+    "industry": "consumer-lifestyle",
+    "surface": "#e2ddcf",
+    "hero": {
+      "src": "/api/proof-media/lafferty-hats.webp",
+      "fullSrc": "/api/proof-media/lafferty-hats-full.webp",
+      "smallSrc": "/api/proof-media/lafferty-hats-small.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Twelve Lafferty Daniels hat presentation mockups with different patch treatments.",
+      "caption": "Hat presentation mockups; shown as design applications, not production photography.",
+      "provenance": "Adapted",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Lafferty Daniels — Design & Artwork",
+      "description": "A compact monogram, an expressive script and collection artwork that carry a clothing identity across different applications.",
+      "noIndex": true
+    },
+    "openingDevice": "collection",
+    "opening": {
+      "eyebrow": "Lafferty Daniels / Identity & collections",
+      "title": "One name.\nMany ways to wear it.",
+      "intro": "From the small mark on a cap to a repeating pattern on a polo, the identity changes scale without losing its character."
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "identity",
+        "title": "A signature with range.",
+        "paragraphs": [
+          "Lafferty Daniels combines two distinct voices: a compact LD monogram and a script wordmark. The monogram gives small applications a simple silhouette. The full signature carries the name when there is more room to read it.",
+          "The hat sheet shows several patch and lettering treatments together. Each application gives the identity a different proportion and surrounding shape; the presentation makes those choices easy to compare. These are design mockups, not evidence of manufactured inventory."
+        ]
+      },
+      {
+        "type": "gallery",
+        "id": "signatures",
+        "title": "The name and the mark.",
+        "items": [
+          {
+            "title": "Monogram",
+            "artwork": {
+              "src": "/api/proof-media/lafferty-mark.webp",
+              "fullSrc": "/api/proof-media/lafferty-mark-full.webp",
+              "smallSrc": "/api/proof-media/lafferty-mark-small.webp",
+              "width": 1248,
+              "height": 1600,
+              "alt": "Black LD monogram for Lafferty Daniels.",
+              "caption": "Lafferty Daniels monogram.",
+              "provenance": "Original",
+              "approval": "review",
+              "fit": "contain"
+            }
+          },
+          {
+            "title": "Script signature",
+            "artwork": {
+              "src": "/api/proof-media/lafferty-script.webp",
+              "fullSrc": "/api/proof-media/lafferty-script-full.webp",
+              "smallSrc": "/api/proof-media/lafferty-script-small.webp",
+              "width": 1600,
+              "height": 261,
+              "alt": "Lafferty Daniels script wordmark.",
+              "caption": "The script signature carries the name alongside the compact monogram.",
+              "provenance": "Original",
+              "approval": "review",
+              "fit": "contain"
+            }
+          }
+        ]
+      },
+      {
+        "type": "media",
+        "id": "collection-sheet",
+        "title": "From identity to a collection.",
+        "artwork": {
+          "src": "/api/proof-media/lafferty-polo.webp",
+          "fullSrc": "/api/proof-media/lafferty-polo-full.webp",
+          "smallSrc": "/api/proof-media/lafferty-polo-small.webp",
+          "width": 1600,
+          "height": 1600,
+          "alt": "Waterbury polo and hat design sheet in pale blue and white.",
+          "caption": "Waterbury collection design sheet. Garment illustration and palette, not a manufactured sample.",
+          "provenance": "Original",
+          "approval": "review",
+          "fit": "contain"
+        }
+      },
+      {
+        "type": "story",
+        "id": "collection-logic",
+        "title": "A quieter supporting graphic.",
+        "paragraphs": [
+          "The Waterbury collection uses a pale blue repeat to support the identity rather than compete with it. The garment sheet brings the repeat, small chest mark and hat treatment into one view.",
+          "A clothing collection needs decisions at several scales: the piece noticed from a distance, the mark read close up and the pattern that carries across a surface. The selected files show that relationship directly, without pretending every garment uses the same layout."
+        ]
+      },
+      {
+        "type": "media",
+        "id": "repeat",
+        "title": "The repeat, on its own.",
+        "artwork": {
+          "src": "/api/proof-media/lafferty-pattern.webp",
+          "fullSrc": "/api/proof-media/lafferty-pattern-full.webp",
+          "smallSrc": "/api/proof-media/lafferty-pattern-small.webp",
+          "width": 1600,
+          "height": 1600,
+          "alt": "Repeating pale blue flag motif on white.",
+          "caption": "Waterbury collection repeat pattern.",
+          "provenance": "Original",
+          "approval": "review",
+          "fit": "contain"
+        }
+      }
+    ],
+    "close": {
+      "title": "Make something with character.",
+      "service": "brand-identity"
+    },
+    "relatedProjects": [
+      "strands-co",
+      "hillbilly-flannel",
+      "nutra-zone"
+    ]
+  },
+  {
+    "id": "project-off-label",
+    "type": "project",
+    "slug": "off-label",
+    "title": "Off-Label",
+    "client": "Off-Label",
+    "kind": "feature",
+    "summary": "A restrained packaging family built around consistent typography, product distinction and a clear white label.",
+    "role": "Packaging and label design",
+    "deliverables": [
+      "Label layouts",
+      "Product-family presentation",
+      "Vial mockups"
+    ],
+    "status": "Packaging design presentations",
+    "services": [
+      "packaging-labels",
+      "brand-identity"
+    ],
+    "industry": "consumer-lifestyle",
+    "surface": "#e7e7e3",
+    "hero": {
+      "src": "/api/proof-media/offlabel-hero.webp",
+      "fullSrc": "/api/proof-media/offlabel-hero-full.webp",
+      "smallSrc": "/api/proof-media/offlabel-hero-small.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Three Off-Label product vial mockups on a white circular display.",
+      "caption": "Off-Label packaging presentation. Product names are shown as design content; this is not product or medical guidance.",
+      "provenance": "Unverified",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Off-Label — Design & Artwork",
+      "description": "A restrained packaging family built around consistent typography, product distinction and a clear white label.",
+      "noIndex": true
+    },
+    "openingDevice": "product",
+    "opening": {
+      "eyebrow": "Off-Label / Packaging",
+      "title": "A family.\nClearly related.",
+      "intro": "A consistent label structure gives a small package a clear identity while allowing the product information to change."
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "hierarchy",
+        "title": "Consistency earns its place.",
+        "paragraphs": [
+          "The Off-Label presentations use a simple arrangement: brand first, product identifier next, then supporting information. Keeping those positions consistent lets the differences between products become the point of comparison.",
+          "The white label and dark typography carry the system across clear and amber vial presentations. The mockups show how the graphic treatment reads around a small cylindrical surface. They are presentation images, not verification of a manufactured product."
+        ]
+      },
+      {
+        "type": "media",
+        "id": "family",
+        "title": "One structure across a range.",
+        "artwork": {
+          "src": "/api/proof-media/offlabel-family.webp",
+          "fullSrc": "/api/proof-media/offlabel-family-full.webp",
+          "smallSrc": "/api/proof-media/offlabel-family-small.webp",
+          "width": 700,
+          "height": 700,
+          "alt": "Four Off-Label vial mockups with a consistent typographic label system.",
+          "caption": "A family of packaging mockups using a shared label hierarchy.",
+          "provenance": "Adapted",
+          "approval": "review",
+          "fit": "contain"
+        }
+      },
+      {
+        "type": "media",
+        "id": "single",
+        "title": "The individual label.",
+        "artwork": {
+          "src": "/api/proof-media/offlabel-vial.webp",
+          "fullSrc": "/api/proof-media/offlabel-vial-full.webp",
+          "smallSrc": "/api/proof-media/offlabel-vial-small.webp",
+          "width": 1150,
+          "height": 1600,
+          "alt": "Amber Off-Label vial mockup showing centered typography and a white label.",
+          "caption": "Single-vial packaging mockup, not a photograph of a verified manufactured product.",
+          "provenance": "Adapted",
+          "approval": "review",
+          "fit": "contain"
+        }
+      },
+      {
+        "type": "story",
+        "id": "design-scope",
+        "title": "The boundary of the work.",
+        "paragraphs": [
+          "This case study covers visual design and packaging presentation. Product names and quantities visible in the artwork are supplied design content; the page makes no claims about safety, efficacy, certification or suitability for use.",
+          "A real packaging handoff also needs the current container specification, printer requirements and client-approved copy. Any regulatory or product claims must be reviewed by the appropriate client specialists before production."
+        ]
+      }
+    ],
+    "close": {
+      "title": "Make something with character.",
+      "service": "packaging-labels"
+    },
+    "relatedProjects": [
+      "lafferty-daniels",
+      "strands-co"
+    ]
+  },
+  {
+    "id": "project-west-coast-construction",
+    "type": "project",
+    "slug": "west-coast-construction",
+    "title": "West Coast Construction",
+    "client": "West Coast Construction",
+    "kind": "feature",
+    "summary": "A saw-blade signature and practical identity applications for a construction business: compact marks, workwear and door-hanger artwork.",
+    "role": "Identity and application design",
+    "deliverables": [
+      "Primary lockup",
+      "Compact signature",
+      "Door-hanger artwork",
+      "Workwear graphics"
+    ],
+    "status": "Identity and application artwork",
+    "services": [
+      "brand-identity",
+      "print-design",
+      "apparel-merchandise"
+    ],
+    "industry": "industrial-trade",
+    "surface": "#dddcd7",
+    "hero": {
+      "src": "/api/proof-media/wcc-mark.webp",
+      "fullSrc": "/api/proof-media/wcc-mark-full.webp",
+      "smallSrc": "/api/proof-media/wcc-mark-small.webp",
+      "width": 1600,
+      "height": 1600,
+      "alt": "West Coast Construction logo with a saw-blade monogram and wide wordmark.",
+      "caption": "West Coast Construction identity lockup.",
+      "provenance": "Original",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "West Coast Construction — Design & Artwork",
+      "description": "A saw-blade signature and practical identity applications for a construction business: compact marks, workwear and door-hanger artwork.",
+      "noIndex": true
+    },
+    "openingDevice": "trade",
+    "opening": {
+      "eyebrow": "West Coast Construction / Identity in use",
+      "title": "Built to\nshow up.",
+      "intro": "A construction identity needs to read in several places. The wide signature, compact mark and application artwork each have a specific job."
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "signature",
+        "title": "The trade is in the mark.",
+        "paragraphs": [
+          "A saw-blade form gives the WCC monogram a direct connection to the trade. The wider lockup pairs that symbol with the full business name; the compact version removes the extra width when the available space changes.",
+          "The selected work follows the identity into workwear and a neighborhood door hanger. These are different reading situations, so the mark is placed and scaled for each one. The relationship comes from the signature and restrained palette, rather than repeating an identical layout."
+        ]
+      },
+      {
+        "type": "gallery",
+        "id": "applications",
+        "title": "Compact mark. Everyday applications.",
+        "items": [
+          {
+            "title": "WCC monogram",
+            "artwork": {
+              "src": "/api/proof-media/wcc-icon.webp",
+              "fullSrc": "/api/proof-media/wcc-icon-full.webp",
+              "smallSrc": "/api/proof-media/wcc-icon-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "WCC saw-blade monogram in black and gray.",
+              "caption": "Compact WCC signature.",
+              "provenance": "Original",
+              "approval": "review",
+              "fit": "contain"
+            }
+          },
+          {
+            "title": "Workwear mockup",
+            "artwork": {
+              "src": "/api/proof-media/wcc-shirts.webp",
+              "fullSrc": "/api/proof-media/wcc-shirts-full.webp",
+              "smallSrc": "/api/proof-media/wcc-shirts-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "Front and back white shirt mockups carrying the WCC identity.",
+              "caption": "Workwear presentation mockup.",
+              "provenance": "Adapted",
+              "approval": "review",
+              "fit": "contain"
+            }
+          },
+          {
+            "title": "Door-hanger artwork",
+            "artwork": {
+              "src": "/api/proof-media/wcc-hanger.webp",
+              "fullSrc": "/api/proof-media/wcc-hanger-full.webp",
+              "smallSrc": "/api/proof-media/wcc-hanger-small.webp",
+              "width": 685,
+              "height": 1600,
+              "alt": "Black patterned West Coast Construction door hanger design.",
+              "caption": "Door-hanger artwork. The visible outline belongs to the supplied design file.",
+              "provenance": "Original",
+              "approval": "review",
+              "fit": "contain"
+            }
+          }
+        ]
+      },
+      {
+        "type": "story",
+        "id": "handoff",
+        "title": "Designing for the next use.",
+        "paragraphs": [
+          "The standalone logo and application files give the business a practical starting point for future communication. New formats still need their own checks: size, contrast, placement and the details a viewer needs to read.",
+          "The garment image is a mockup and the door hanger is flat artwork. Installation photography and confirmed production specifications are not part of this selection."
+        ]
+      }
+    ],
+    "close": {
+      "title": "Make something with character.",
+      "service": "brand-identity"
+    },
+    "relatedProjects": [
+      "proformance",
+      "cal-coast",
+      "conspiracy-cards"
+    ]
+  },
+  {
+    "id": "project-simply-decorated",
+    "type": "project",
+    "slug": "simply-decorated",
+    "title": "Simply Decorated by Riley",
+    "client": "Simply Decorated by Riley",
+    "kind": "plate",
+    "summary": "A birdcage signature and clear event communications for Simply Decorated by Riley.",
+    "role": "Graphic design",
+    "deliverables": [
+      "Identity artwork",
+      "Event flyer"
+    ],
+    "status": "Selected artwork",
+    "services": [
+      "logo-design",
+      "print-design"
+    ],
+    "industry": "consumer-lifestyle",
+    "surface": "#e7e5dc",
+    "hero": {
+      "src": "/api/proof-media/simply-mark.webp",
+      "fullSrc": "/api/proof-media/simply-mark-full.webp",
+      "smallSrc": "/api/proof-media/simply-mark-small.webp",
+      "width": 800,
+      "height": 500,
+      "alt": "Simply Decorated by Riley script logo with a birdcage and turquoise birds.",
+      "caption": "Simply Decorated by Riley identity.",
+      "provenance": "Original",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [
+      {
+        "src": "/api/proof-media/simply-flyer.webp",
+        "fullSrc": "/api/proof-media/simply-flyer-full.webp",
+        "smallSrc": "/api/proof-media/simply-flyer-small.webp",
+        "width": 1236,
+        "height": 1600,
+        "alt": "Turquoise and white Simply Decorated estate-sale flyer with large event typography.",
+        "caption": "Archived event flyer; dates and contact details are part of the original artwork, not a current event listing.",
+        "provenance": "Original",
+        "approval": "review",
+        "fit": "contain"
+      }
+    ],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Simply Decorated by Riley — Design & Artwork",
+      "description": "A birdcage signature and clear event communications for Simply Decorated by Riley.",
+      "noIndex": true
+    },
+    "openingDevice": "plate",
+    "opening": {
+      "eyebrow": "Selected work",
+      "title": "Simply Decorated by Riley",
+      "intro": "A birdcage signature and clear event communications for Simply Decorated by Riley."
+    },
+    "sections": [],
+    "close": {
+      "title": "Make something with character.",
+      "service": "logo-design"
+    },
+    "relatedProjects": [
+      "strands-co",
+      "lafferty-daniels"
+    ]
+  },
+  {
+    "id": "project-proformance",
+    "type": "project",
+    "slug": "proformance",
+    "title": "Proformance Diesel",
+    "client": "Proformance Diesel",
+    "kind": "plate",
+    "summary": "Automotive lettering, turbocharger illustration and event artwork with a direct connection to diesel culture.",
+    "role": "Graphic design",
+    "deliverables": [
+      "Graphic artwork",
+      "Event flyer"
+    ],
+    "status": "Selected artwork",
+    "services": [
+      "illustration",
+      "apparel-merchandise",
+      "print-design"
+    ],
+    "industry": "industrial-trade",
+    "surface": "#121212",
+    "hero": {
+      "src": "/api/proof-media/proformance-mark.webp",
+      "fullSrc": "/api/proof-media/proformance-mark-full.webp",
+      "smallSrc": "/api/proof-media/proformance-mark-small.webp",
+      "width": 1600,
+      "height": 1600,
+      "alt": "Proformance Diesel graphic with a turbocharger and red and white lettering on black.",
+      "caption": "Proformance Diesel artwork, retaining the spelling shown in the supplied design.",
+      "provenance": "Original",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [
+      {
+        "src": "/api/proof-media/proformance-flyer.webp",
+        "fullSrc": "/api/proof-media/proformance-flyer-full.webp",
+        "smallSrc": "/api/proof-media/proformance-flyer-small.webp",
+        "width": 1245,
+        "height": 1600,
+        "alt": "Blue and black Proformance Diesel Dyno Night event flyer.",
+        "caption": "Archived Dyno Night event artwork, not a current event announcement.",
+        "provenance": "Adapted",
+        "approval": "review",
+        "fit": "contain"
+      }
+    ],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Proformance Diesel — Design & Artwork",
+      "description": "Automotive lettering, turbocharger illustration and event artwork with a direct connection to diesel culture.",
+      "noIndex": true
+    },
+    "openingDevice": "plate",
+    "opening": {
+      "eyebrow": "Selected work",
+      "title": "Proformance Diesel",
+      "intro": "Automotive lettering, turbocharger illustration and event artwork with a direct connection to diesel culture."
+    },
+    "sections": [],
+    "close": {
+      "title": "Make something with character.",
+      "service": "illustration"
+    },
+    "relatedProjects": [
+      "cal-coast",
+      "west-coast-construction"
+    ]
+  },
+  {
+    "id": "project-nutra-zone",
+    "type": "project",
+    "slug": "nutra-zone",
+    "title": "Nutra Zone",
+    "client": "Nutra Zone",
+    "kind": "plate",
+    "summary": "A collection of bold red, black and white apparel graphics, with compact chest marks and larger illustrated placements.",
+    "role": "Graphic design",
+    "deliverables": [
+      "Apparel graphic collection"
+    ],
+    "status": "Selected artwork",
+    "services": [
+      "apparel-merchandise"
+    ],
+    "industry": "consumer-lifestyle",
+    "surface": "#121212",
+    "hero": {
+      "src": "/api/proof-media/nutra-collection.webp",
+      "fullSrc": "/api/proof-media/nutra-collection-full.webp",
+      "smallSrc": "/api/proof-media/nutra-collection-small.webp",
+      "width": 900,
+      "height": 1600,
+      "alt": "Nutra Zone apparel artwork sheet in red, black and white.",
+      "caption": "Nutra Zone collection artwork sheet. Third-party names and imagery require final rights review.",
+      "provenance": "Unverified",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Nutra Zone — Design & Artwork",
+      "description": "A collection of bold red, black and white apparel graphics, with compact chest marks and larger illustrated placements.",
+      "noIndex": true
+    },
+    "openingDevice": "plate",
+    "opening": {
+      "eyebrow": "Selected work",
+      "title": "Nutra Zone",
+      "intro": "A collection of bold red, black and white apparel graphics, with compact chest marks and larger illustrated placements."
+    },
+    "sections": [],
+    "close": {
+      "title": "Make something with character.",
+      "service": "apparel-merchandise"
+    },
+    "relatedProjects": [
+      "lafferty-daniels",
+      "hillbilly-flannel"
+    ]
+  },
+  {
+    "id": "project-mnt",
+    "type": "project",
+    "slug": "mnt",
+    "title": "MNT",
+    "client": "MNT",
+    "kind": "plate",
+    "summary": "A recurring bear character moves between surf and golf illustrations, with each setting carrying its own color and supporting detail.",
+    "role": "Graphic design",
+    "deliverables": [
+      "Character illustrations"
+    ],
+    "status": "Selected artwork",
+    "services": [
+      "illustration",
+      "apparel-merchandise"
+    ],
+    "industry": "consumer-lifestyle",
+    "surface": "#101a1b",
+    "hero": {
+      "src": "/api/proof-media/mnt-surf.webp",
+      "fullSrc": "/api/proof-media/mnt-surf-full.webp",
+      "smallSrc": "/api/proof-media/mnt-surf-small.webp",
+      "width": 1600,
+      "height": 1600,
+      "alt": "Illustrated bear surfing a blue wave against an orange sun.",
+      "caption": "MNT surf-bear artwork.",
+      "provenance": "Unverified",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [
+      {
+        "src": "/api/proof-media/mnt-golf.webp",
+        "fullSrc": "/api/proof-media/mnt-golf-full.webp",
+        "smallSrc": "/api/proof-media/mnt-golf-small.webp",
+        "width": 1252,
+        "height": 1600,
+        "alt": "Illustrated bear swinging a golf club beside trees.",
+        "caption": "MNT golf-bear artwork.",
+        "provenance": "Unverified",
+        "approval": "review",
+        "fit": "contain"
+      }
+    ],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "MNT — Design & Artwork",
+      "description": "A recurring bear character moves between surf and golf illustrations, with each setting carrying its own color and supporting detail.",
+      "noIndex": true
+    },
+    "openingDevice": "plate",
+    "opening": {
+      "eyebrow": "Selected work",
+      "title": "MNT",
+      "intro": "A recurring bear character moves between surf and golf illustrations, with each setting carrying its own color and supporting detail."
+    },
+    "sections": [],
+    "close": {
+      "title": "Make something with character.",
+      "service": "illustration"
+    },
+    "relatedProjects": [
+      "puck-heads",
+      "westcose-illustration"
+    ]
+  },
+  {
+    "id": "project-cal-coast",
+    "type": "project",
+    "slug": "cal-coast",
+    "title": "Cal Coast Acidizing",
+    "client": "Cal Coast Acidizing",
+    "kind": "plate",
+    "summary": "An anniversary illustration combines an industrial truck, drilling imagery and a warm, high-contrast sky.",
+    "role": "Graphic design",
+    "deliverables": [
+      "Anniversary graphic"
+    ],
+    "status": "Selected artwork",
+    "services": [
+      "illustration",
+      "apparel-merchandise"
+    ],
+    "industry": "industrial-trade",
+    "surface": "#15110f",
+    "hero": {
+      "src": "/api/proof-media/calcoast-art.webp",
+      "fullSrc": "/api/proof-media/calcoast-art-full.webp",
+      "smallSrc": "/api/proof-media/calcoast-art-small.webp",
+      "width": 1150,
+      "height": 1600,
+      "alt": "Cal Coast Acidizing anniversary graphic with a truck, drilling structure and orange sky.",
+      "caption": "Cal Coast anniversary artwork. Anniversary wording is part of the supplied design.",
+      "provenance": "Unverified",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Cal Coast Acidizing — Design & Artwork",
+      "description": "An anniversary illustration combines an industrial truck, drilling imagery and a warm, high-contrast sky.",
+      "noIndex": true
+    },
+    "openingDevice": "plate",
+    "opening": {
+      "eyebrow": "Selected work",
+      "title": "Cal Coast Acidizing",
+      "intro": "An anniversary illustration combines an industrial truck, drilling imagery and a warm, high-contrast sky."
+    },
+    "sections": [],
+    "close": {
+      "title": "Make something with character.",
+      "service": "illustration"
+    },
+    "relatedProjects": [
+      "kern-energy",
+      "proformance"
+    ]
+  },
+  {
+    "id": "project-strands-co",
+    "type": "project",
+    "slug": "strands-co",
+    "title": "Strands California",
+    "client": "Strands California",
+    "kind": "plate",
+    "summary": "Coastal symbols, expressive lettering and a coordinated garment presentation build a varied collection vocabulary.",
+    "role": "Graphic design",
+    "deliverables": [
+      "Collection graphics",
+      "Garment presentation"
+    ],
+    "status": "Selected artwork",
+    "services": [
+      "apparel-merchandise",
+      "illustration"
+    ],
+    "industry": "consumer-lifestyle",
+    "surface": "#e6dfcf",
+    "hero": {
+      "src": "/api/proof-media/strands-collection.webp",
+      "fullSrc": "/api/proof-media/strands-collection-full.webp",
+      "smallSrc": "/api/proof-media/strands-collection-small.webp",
+      "width": 900,
+      "height": 1600,
+      "alt": "Strands California collection of coastal marks, palm trees and sun graphics.",
+      "caption": "Strands collection presentation sheet.",
+      "provenance": "Original",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [
+      {
+        "src": "/api/proof-media/strands-suit.webp",
+        "fullSrc": "/api/proof-media/strands-suit-full.webp",
+        "smallSrc": "/api/proof-media/strands-suit-small.webp",
+        "width": 1280,
+        "height": 1600,
+        "alt": "Blue Strands sweatshirt and sweatpants design sheet.",
+        "caption": "Sweatsuit design presentation, not a manufactured garment photograph.",
+        "provenance": "Original",
+        "approval": "review",
+        "fit": "contain"
+      }
+    ],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Strands California — Design & Artwork",
+      "description": "Coastal symbols, expressive lettering and a coordinated garment presentation build a varied collection vocabulary.",
+      "noIndex": true
+    },
+    "openingDevice": "plate",
+    "opening": {
+      "eyebrow": "Selected work",
+      "title": "Strands California",
+      "intro": "Coastal symbols, expressive lettering and a coordinated garment presentation build a varied collection vocabulary."
+    },
+    "sections": [],
+    "close": {
+      "title": "Make something with character.",
+      "service": "apparel-merchandise"
+    },
+    "relatedProjects": [
+      "lafferty-daniels",
+      "mnt"
+    ]
+  },
+  {
+    "id": "project-fur-fresh",
+    "type": "project",
+    "slug": "fur-fresh",
+    "title": "Fur Fresh",
+    "client": "Fur Fresh",
+    "kind": "plate",
+    "summary": "An expressive dog mascot, grooming tools and blue bubbles bring the service into the identity.",
+    "role": "Graphic design",
+    "deliverables": [
+      "Illustrated identity"
+    ],
+    "status": "Selected artwork",
+    "services": [
+      "logo-design",
+      "illustration"
+    ],
+    "industry": "consumer-lifestyle",
+    "surface": "#dfedf0",
+    "hero": {
+      "src": "/api/proof-media/furfresh-mark.webp",
+      "fullSrc": "/api/proof-media/furfresh-mark-full.webp",
+      "smallSrc": "/api/proof-media/furfresh-mark-small.webp",
+      "width": 1600,
+      "height": 1600,
+      "alt": "Fur Fresh mobile grooming illustrated dog with brushes and blue bubbles.",
+      "caption": "Fur Fresh illustrated identity.",
+      "provenance": "Unverified",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Fur Fresh — Design & Artwork",
+      "description": "An expressive dog mascot, grooming tools and blue bubbles bring the service into the identity.",
+      "noIndex": true
+    },
+    "openingDevice": "plate",
+    "opening": {
+      "eyebrow": "Selected work",
+      "title": "Fur Fresh",
+      "intro": "An expressive dog mascot, grooming tools and blue bubbles bring the service into the identity."
+    },
+    "sections": [],
+    "close": {
+      "title": "Make something with character.",
+      "service": "logo-design"
+    },
+    "relatedProjects": [
+      "greenfield",
+      "puck-heads"
+    ]
+  },
+  {
+    "id": "project-puck-heads",
+    "type": "project",
+    "slug": "puck-heads",
+    "title": "Puck Heads",
+    "client": "Puck Heads",
+    "kind": "plate",
+    "summary": "A hockey mascot carries through the illustration and a coordinated jersey presentation.",
+    "role": "Graphic design",
+    "deliverables": [
+      "Mascot artwork",
+      "Jersey presentation"
+    ],
+    "status": "Selected artwork",
+    "services": [
+      "illustration",
+      "apparel-merchandise"
+    ],
+    "industry": "consumer-lifestyle",
+    "surface": "#d6d9db",
+    "hero": {
+      "src": "/api/proof-media/puckheads-jersey.webp",
+      "fullSrc": "/api/proof-media/puckheads-jersey-full.webp",
+      "smallSrc": "/api/proof-media/puckheads-jersey-small.webp",
+      "width": 1600,
+      "height": 1600,
+      "alt": "Puck Heads hockey jersey mockup in white, gray, red and black.",
+      "caption": "Hockey jersey presentation mockup.",
+      "provenance": "Adapted",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [
+      {
+        "src": "/api/proof-media/puckheads-mascot.webp",
+        "fullSrc": "/api/proof-media/puckheads-mascot-full.webp",
+        "smallSrc": "/api/proof-media/puckheads-mascot-small.webp",
+        "width": 1600,
+        "height": 1600,
+        "alt": "Puck Heads bulldog hockey mascot on a gray camouflage background.",
+        "caption": "Mascot presentation artwork.",
+        "provenance": "Original",
+        "approval": "review",
+        "fit": "contain"
+      }
+    ],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Puck Heads — Design & Artwork",
+      "description": "A hockey mascot carries through the illustration and a coordinated jersey presentation.",
+      "noIndex": true
+    },
+    "openingDevice": "plate",
+    "opening": {
+      "eyebrow": "Selected work",
+      "title": "Puck Heads",
+      "intro": "A hockey mascot carries through the illustration and a coordinated jersey presentation."
+    },
+    "sections": [],
+    "close": {
+      "title": "Make something with character.",
+      "service": "illustration"
+    },
+    "relatedProjects": [
+      "mnt",
+      "iron-squad"
+    ]
+  },
+  {
+    "id": "project-iron-squad",
+    "type": "project",
+    "slug": "iron-squad",
+    "title": "Iron Squad",
+    "client": "Iron Squad",
+    "kind": "plate",
+    "summary": "A circular identity brings a group silhouette and distinctive lettering together, with apparel applications shown in a coordinated presentation.",
+    "role": "Graphic design",
+    "deliverables": [
+      "Identity artwork",
+      "Apparel presentation"
+    ],
+    "status": "Selected artwork",
+    "services": [
+      "logo-design",
+      "apparel-merchandise"
+    ],
+    "industry": "consumer-lifestyle",
+    "surface": "#ede9dc",
+    "hero": {
+      "src": "/api/proof-media/iron-mark.webp",
+      "fullSrc": "/api/proof-media/iron-mark-full.webp",
+      "smallSrc": "/api/proof-media/iron-mark-small.webp",
+      "width": 1600,
+      "height": 1600,
+      "alt": "Circular Iron Squad mark with three figures and black lettering.",
+      "caption": "Iron Squad identity artwork.",
+      "provenance": "Original",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [
+      {
+        "src": "/api/proof-media/iron-apparel.webp",
+        "fullSrc": "/api/proof-media/iron-apparel-full.webp",
+        "smallSrc": "/api/proof-media/iron-apparel-small.webp",
+        "width": 900,
+        "height": 1600,
+        "alt": "Iron Squad hat and polo mockups arranged in rows.",
+        "caption": "Apparel presentation mockups.",
+        "provenance": "Adapted",
+        "approval": "review",
+        "fit": "contain"
+      }
+    ],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Iron Squad — Design & Artwork",
+      "description": "A circular identity brings a group silhouette and distinctive lettering together, with apparel applications shown in a coordinated presentation.",
+      "noIndex": true
+    },
+    "openingDevice": "plate",
+    "opening": {
+      "eyebrow": "Selected work",
+      "title": "Iron Squad",
+      "intro": "A circular identity brings a group silhouette and distinctive lettering together, with apparel applications shown in a coordinated presentation."
+    },
+    "sections": [],
+    "close": {
+      "title": "Make something with character.",
+      "service": "logo-design"
+    },
+    "relatedProjects": [
+      "puck-heads",
+      "hillbilly-flannel"
+    ]
+  },
+  {
+    "id": "project-westcose-illustration",
+    "type": "project",
+    "slug": "westcose-illustration",
+    "title": "WestCose Illustration",
+    "client": "WestCose / Studio work",
+    "kind": "plate",
+    "summary": "Automotive and coastal illustration from the studio’s own collection. Expressive lettering, detailed linework and a strong point of view.",
+    "role": "Graphic design",
+    "deliverables": [
+      "Studio illustrations"
+    ],
+    "status": "Selected artwork",
+    "services": [
+      "illustration",
+      "apparel-merchandise"
+    ],
+    "industry": "studio-work",
+    "surface": "#181817",
+    "hero": {
+      "src": "/experience/illustrations/illustration-01.webp",
+      "width": 1599,
+      "height": 2000,
+      "alt": "WestCose 1960s Chevrolet pickup illustration in olive green and warm cream.",
+      "caption": "60s Chevy. WestCose studio illustration.",
+      "provenance": "Original",
+      "approval": "review"
+    },
+    "gallery": [
+      {
+        "src": "/experience/illustrations/illustration-03.webp",
+        "width": 1600,
+        "height": 2000,
+        "alt": "Coastal WestCose collage with a woman, motel sign, waves and palm trees.",
+        "caption": "Low Tide High Risk. WestCose studio illustration.",
+        "provenance": "Original",
+        "approval": "review"
+      }
+    ],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "WestCose Illustration — Design & Artwork",
+      "description": "Automotive and coastal illustration from the studio’s own collection. Expressive lettering, detailed linework and a strong point of view.",
+      "noIndex": true
+    },
+    "openingDevice": "plate",
+    "opening": {
+      "eyebrow": "Selected work",
+      "title": "WestCose Illustration",
+      "intro": "Automotive and coastal illustration from the studio’s own collection. Expressive lettering, detailed linework and a strong point of view."
+    },
+    "sections": [
+      {
+        "type": "printStudy",
+        "id": "screen-study",
+        "title": "The image. The ink. The dots.",
+        "description": "A closer look at how a simulated dot pattern changes the reading of an illustration. The original stays one click away.",
+        "artwork": {
+          "src": "/experience/illustrations/illustration-02.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": "Skeleton riding a motorcycle between orange fire and blue water.",
+          "caption": "Fire Water. WestCose studio illustration.",
+          "provenance": "Original",
+          "approval": "review"
+        }
+      }
+    ],
+    "close": {
+      "title": "Make something with character.",
+      "service": "illustration"
+    },
+    "relatedProjects": [
+      "westcose-world",
+      "mnt"
+    ]
+  },
+  {
+    "id": "project-hog",
+    "type": "project",
+    "slug": "hog",
+    "title": "Line Hawg",
+    "client": "Line Hawg",
+    "kind": "plate",
+    "summary": "A lineman character, lettering and a compact patch mark give Line Hawg a distinct graphic vocabulary.",
+    "role": "Illustration and apparel graphics",
+    "deliverables": [
+      "Illustration",
+      "Apparel graphics"
+    ],
+    "status": "Selected design presentations",
+    "services": [
+      "illustration",
+      "apparel-merchandise"
+    ],
+    "industry": "industrial-trade",
+    "surface": "#ece8dc",
+    "hero": {
+      "src": "/api/proof-media/hog-selected-1.webp",
+      "fullSrc": "/api/proof-media/hog-selected-1-full.webp",
+      "smallSrc": "/api/proof-media/hog-selected-1-small.webp",
+      "width": 1600,
+      "height": 1600,
+      "alt": "Line Hawg — selected design presentation.",
+      "caption": "Line Hawg — selected design presentation.",
+      "provenance": "Unverified",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [
+      {
+        "src": "/api/proof-media/hog-selected-2.webp",
+        "fullSrc": "/api/proof-media/hog-selected-2-full.webp",
+        "smallSrc": "/api/proof-media/hog-selected-2-small.webp",
+        "width": 1600,
+        "height": 1600,
+        "alt": "Line Hawg — supporting artwork.",
+        "caption": "Line Hawg — supporting artwork.",
+        "provenance": "Unverified",
+        "approval": "review",
+        "fit": "contain"
+      }
+    ],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Line Hawg — Design & Artwork",
+      "description": "A lineman character, lettering and a compact patch mark give Line Hawg a distinct graphic vocabulary.",
+      "noIndex": true
+    },
+    "openingDevice": "plate",
+    "opening": {
+      "eyebrow": "Line Hawg / Selected work",
+      "title": "Line Hawg",
+      "intro": "A lineman character, lettering and a compact patch mark give Line Hawg a distinct graphic vocabulary."
+    },
+    "sections": [],
+    "relatedProjects": [
+      "yorba",
+      "conspiracy-cards"
+    ],
+    "close": {
+      "title": "Make your next project recognizable.",
+      "service": "illustration"
+    }
+  },
+  {
+    "id": "project-lobos",
+    "type": "project",
+    "slug": "lobos",
+    "title": "Lobos Construction",
+    "client": "Lobos Construction",
+    "kind": "plate",
+    "summary": "A wolf, crossed tools and a geometric frame anchor the Lobos Construction signature.",
+    "role": "Identity design",
+    "deliverables": [
+      "Logo artwork",
+      "Identity studies"
+    ],
+    "status": "Selected design presentations",
+    "services": [
+      "logo-design",
+      "brand-identity"
+    ],
+    "industry": "industrial-trade",
+    "surface": "#ece8dc",
+    "hero": {
+      "src": "/api/proof-media/lobos-selected-1.webp",
+      "fullSrc": "/api/proof-media/lobos-selected-1-full.webp",
+      "smallSrc": "/api/proof-media/lobos-selected-1-small.webp",
+      "width": 1600,
+      "height": 1600,
+      "alt": "Lobos Construction — selected design presentation.",
+      "caption": "Lobos Construction — selected design presentation.",
+      "provenance": "Unverified",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Lobos Construction — Design & Artwork",
+      "description": "A wolf, crossed tools and a geometric frame anchor the Lobos Construction signature.",
+      "noIndex": true
+    },
+    "openingDevice": "plate",
+    "opening": {
+      "eyebrow": "Lobos Construction / Selected work",
+      "title": "Lobos Construction",
+      "intro": "A wolf, crossed tools and a geometric frame anchor the Lobos Construction signature."
+    },
+    "sections": [],
+    "relatedProjects": [
+      "yorba",
+      "conspiracy-cards"
+    ],
+    "close": {
+      "title": "Make your next project recognizable.",
+      "service": "logo-design"
+    }
+  },
+  {
+    "id": "project-purple-riot",
+    "type": "project",
+    "slug": "purple-riot",
+    "title": "Purple Riot",
+    "client": "Purple Riot",
+    "kind": "plate",
+    "summary": "Distressed lettering and a purple illustrated scene come together in a large-format apparel composition.",
+    "role": "Apparel graphic development",
+    "deliverables": [
+      "Illustration",
+      "Apparel graphics"
+    ],
+    "status": "Selected design presentations",
+    "services": [
+      "illustration",
+      "apparel-merchandise"
+    ],
+    "industry": "consumer-lifestyle",
+    "surface": "#ece8dc",
+    "hero": {
+      "src": "/api/proof-media/purple-riot-selected-1.webp",
+      "fullSrc": "/api/proof-media/purple-riot-selected-1-full.webp",
+      "smallSrc": "/api/proof-media/purple-riot-selected-1-small.webp",
+      "width": 1280,
+      "height": 1600,
+      "alt": "Purple Riot — selected design presentation.",
+      "caption": "Purple Riot — selected design presentation.",
+      "provenance": "Unverified",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Purple Riot — Design & Artwork",
+      "description": "Distressed lettering and a purple illustrated scene come together in a large-format apparel composition.",
+      "noIndex": true
+    },
+    "openingDevice": "plate",
+    "opening": {
+      "eyebrow": "Purple Riot / Selected work",
+      "title": "Purple Riot",
+      "intro": "Distressed lettering and a purple illustrated scene come together in a large-format apparel composition."
+    },
+    "sections": [],
+    "relatedProjects": [
+      "yorba",
+      "conspiracy-cards"
+    ],
+    "close": {
+      "title": "Make your next project recognizable.",
+      "service": "illustration"
+    }
+  },
+  {
+    "id": "project-hydrex-co",
+    "type": "project",
+    "slug": "hydrex-co",
+    "title": "Hydrex Co.",
+    "client": "Hydrex Co.",
+    "kind": "plate",
+    "summary": "A blue water-and-flame symbol pairs with a wide wordmark for the pressure-washing identity.",
+    "role": "Identity design",
+    "deliverables": [
+      "Logo artwork",
+      "Identity studies"
+    ],
+    "status": "Selected design presentations",
+    "services": [
+      "logo-design",
+      "brand-identity"
+    ],
+    "industry": "industrial-trade",
+    "surface": "#ece8dc",
+    "hero": {
+      "src": "/api/proof-media/hydrex-co-selected-1.webp",
+      "fullSrc": "/api/proof-media/hydrex-co-selected-1-full.webp",
+      "smallSrc": "/api/proof-media/hydrex-co-selected-1-small.webp",
+      "width": 1600,
+      "height": 1600,
+      "alt": "Hydrex Co. — selected design presentation.",
+      "caption": "Hydrex Co. — selected design presentation.",
+      "provenance": "Unverified",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [
+      {
+        "src": "/api/proof-media/hydrex-co-selected-2.webp",
+        "fullSrc": "/api/proof-media/hydrex-co-selected-2-full.webp",
+        "smallSrc": "/api/proof-media/hydrex-co-selected-2-small.webp",
+        "width": 1600,
+        "height": 1600,
+        "alt": "Hydrex Co. — supporting artwork.",
+        "caption": "Hydrex Co. — supporting artwork.",
+        "provenance": "Unverified",
+        "approval": "review",
+        "fit": "contain"
+      }
+    ],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Hydrex Co. — Design & Artwork",
+      "description": "A blue water-and-flame symbol pairs with a wide wordmark for the pressure-washing identity.",
+      "noIndex": true
+    },
+    "openingDevice": "plate",
+    "opening": {
+      "eyebrow": "Hydrex Co. / Selected work",
+      "title": "Hydrex Co.",
+      "intro": "A blue water-and-flame symbol pairs with a wide wordmark for the pressure-washing identity."
+    },
+    "sections": [],
+    "relatedProjects": [
+      "yorba",
+      "conspiracy-cards"
+    ],
+    "close": {
+      "title": "Make your next project recognizable.",
+      "service": "logo-design"
+    }
+  },
+  {
+    "id": "project-yorba",
+    "type": "project",
+    "slug": "yorba",
+    "title": "Yorba",
+    "client": "Yorba",
+    "kind": "feature",
+    "summary": "Vegetation-management identity studies explore typography, terrain symbols and a restrained field-inspired palette.",
+    "role": "Identity concept development",
+    "deliverables": [
+      "Identity studies",
+      "Logo artwork"
+    ],
+    "status": "Concept presentation; final adoption unconfirmed",
+    "services": [
+      "brand-identity",
+      "logo-design"
+    ],
+    "industry": "industrial-trade",
+    "surface": "#ece8dc",
+    "hero": {
+      "src": "/api/proof-media/yorba-selected-1.webp",
+      "fullSrc": "/api/proof-media/yorba-selected-1-full.webp",
+      "smallSrc": "/api/proof-media/yorba-selected-1-small.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Identity concept 1 with palette, lettering studies and application mockups. Shown as a concept presentation, not installed work.",
+      "caption": "Identity concept 1 with palette, lettering studies and application mockups. Shown as a concept presentation, not installed work.",
+      "provenance": "Unverified",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Yorba — Design & Artwork",
+      "description": "Vegetation-management identity studies explore typography, terrain symbols and a restrained field-inspired palette.",
+      "noIndex": true
+    },
+    "openingDevice": "editorial",
+    "opening": {
+      "eyebrow": "Yorba / Selected work",
+      "title": "Yorba",
+      "intro": "Vegetation-management identity studies explore typography, terrain symbols and a restrained field-inspired palette."
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "design-direction",
+        "title": "A connected visual direction.",
+        "paragraphs": [
+          "Vegetation-management identity studies explore typography, terrain symbols and a restrained field-inspired palette.",
+          "The presentation compares different ways to express vegetation management: clean typographic treatments, terrain contours and field-inspired colors. Application mockups show how each direction might extend to vehicles, headwear and printed material."
+        ]
+      },
+      {
+        "type": "media",
+        "id": "selected-2",
+        "title": "Another direction.",
+        "artwork": {
+          "src": "/api/proof-media/yorba-selected-2.webp",
+          "fullSrc": "/api/proof-media/yorba-selected-2-full.webp",
+          "smallSrc": "/api/proof-media/yorba-selected-2-small.webp",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Identity concept 2 with palette, lettering studies and application mockups. Shown as a concept presentation, not installed work.",
+          "caption": "Identity concept 2 with palette, lettering studies and application mockups. Shown as a concept presentation, not installed work.",
+          "provenance": "Unverified",
+          "approval": "review",
+          "fit": "contain"
+        }
+      }
+    ],
+    "relatedProjects": [
+      "greenfield",
+      "hydrex-co"
+    ],
+    "close": {
+      "title": "Make your next project recognizable.",
+      "service": "brand-identity"
+    }
+  },
+  {
+    "id": "project-runnin-rowdy",
+    "type": "project",
+    "slug": "runnin-rowdy",
+    "title": "Runnin’ Rowdy",
+    "client": "Runnin’ Rowdy",
+    "kind": "plate",
+    "summary": "Sweeping script and a slanted frame give the Runnin’ Rowdy signature its forward movement.",
+    "role": "Lettering and identity design",
+    "deliverables": [
+      "Logo artwork",
+      "Apparel graphics"
+    ],
+    "status": "Selected design presentations",
+    "services": [
+      "logo-design",
+      "apparel-merchandise"
+    ],
+    "industry": "consumer-lifestyle",
+    "surface": "#ece8dc",
+    "hero": {
+      "src": "/api/proof-media/runnin-rowdy-selected-1.webp",
+      "fullSrc": "/api/proof-media/runnin-rowdy-selected-1-full.webp",
+      "smallSrc": "/api/proof-media/runnin-rowdy-selected-1-small.webp",
+      "width": 1600,
+      "height": 914,
+      "alt": "Runnin’ Rowdy — selected design presentation.",
+      "caption": "Runnin’ Rowdy — selected design presentation.",
+      "provenance": "Unverified",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Runnin’ Rowdy — Design & Artwork",
+      "description": "Sweeping script and a slanted frame give the Runnin’ Rowdy signature its forward movement.",
+      "noIndex": true
+    },
+    "openingDevice": "plate",
+    "opening": {
+      "eyebrow": "Runnin’ Rowdy / Selected work",
+      "title": "Runnin’ Rowdy",
+      "intro": "Sweeping script and a slanted frame give the Runnin’ Rowdy signature its forward movement."
+    },
+    "sections": [],
+    "relatedProjects": [
+      "yorba",
+      "conspiracy-cards"
+    ],
+    "close": {
+      "title": "Make your next project recognizable.",
+      "service": "logo-design"
+    }
+  },
+  {
+    "id": "project-conspiracy-cards",
+    "type": "project",
+    "slug": "conspiracy-cards",
+    "title": "Conspiracy Cards",
+    "client": "Conspiracy Cards",
+    "kind": "feature",
+    "summary": "An eye-and-pyramid emblem, textured lettering and themed packaging connect the Conspiracy Sports Cards collection.",
+    "role": "Identity and packaging design",
+    "deliverables": [
+      "Identity studies",
+      "Packaging graphics"
+    ],
+    "status": "Selected design presentations",
+    "services": [
+      "brand-identity",
+      "packaging-labels"
+    ],
+    "industry": "consumer-lifestyle",
+    "surface": "#172632",
+    "hero": {
+      "src": "/api/proof-media/conspiracy-cards-selected-1.webp",
+      "fullSrc": "/api/proof-media/conspiracy-cards-selected-1-full.webp",
+      "smallSrc": "/api/proof-media/conspiracy-cards-selected-1-small.webp",
+      "width": 1600,
+      "height": 1234,
+      "alt": "Conspiracy Cards — selected design presentation.",
+      "caption": "Conspiracy Cards — selected design presentation.",
+      "provenance": "Unverified",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Conspiracy Cards — Design & Artwork",
+      "description": "An eye-and-pyramid emblem, textured lettering and themed packaging connect the Conspiracy Sports Cards collection.",
+      "noIndex": true
+    },
+    "openingDevice": "editorial",
+    "opening": {
+      "eyebrow": "Conspiracy Cards / Selected work",
+      "title": "Conspiracy Cards",
+      "intro": "An eye-and-pyramid emblem, textured lettering and themed packaging connect the Conspiracy Sports Cards collection."
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "design-direction",
+        "title": "A connected visual direction.",
+        "paragraphs": [
+          "An eye-and-pyramid emblem, textured lettering and themed packaging connect the Conspiracy Sports Cards collection.",
+          "The primary signature combines an illustrated emblem with distinctive lettering. Packaging artwork and a display mockup extend that visual language into the collectible-card setting."
+        ]
+      },
+      {
+        "type": "media",
+        "id": "selected-2",
+        "title": "The display concept.",
+        "artwork": {
+          "src": "/api/proof-media/conspiracy-cards-selected-2.webp",
+          "fullSrc": "/api/proof-media/conspiracy-cards-selected-2-full.webp",
+          "smallSrc": "/api/proof-media/conspiracy-cards-selected-2-small.webp",
+          "width": 1122,
+          "height": 1402,
+          "alt": "Retail display mockup; not installation photography.",
+          "caption": "Retail display mockup; not installation photography.",
+          "provenance": "Unverified",
+          "approval": "review",
+          "fit": "contain"
+        }
+      },
+      {
+        "type": "media",
+        "id": "selected-3",
+        "title": "The packaging.",
+        "artwork": {
+          "src": "/api/proof-media/conspiracy-cards-selected-3.webp",
+          "fullSrc": "/api/proof-media/conspiracy-cards-selected-3-full.webp",
+          "smallSrc": "/api/proof-media/conspiracy-cards-selected-3-small.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": "Conspiracy Cards — supporting artwork.",
+          "caption": "Conspiracy Cards — supporting artwork.",
+          "provenance": "Unverified",
+          "approval": "review",
+          "fit": "contain"
+        }
+      }
+    ],
+    "relatedProjects": [
+      "lafferty-daniels",
+      "westcose-illustration"
+    ],
+    "close": {
+      "title": "Make your next project recognizable.",
+      "service": "brand-identity"
+    }
+  },
+  {
+    "id": "project-lamberts-mobile-mechanic",
+    "type": "project",
+    "slug": "lamberts-mobile-mechanic",
+    "title": "Lamberts Mobile Mechanic",
+    "client": "Lamberts Mobile Mechanic",
+    "kind": "plate",
+    "summary": "A red circular badge combines service tools, the business name and an interlocking monogram.",
+    "role": "Identity design",
+    "deliverables": [
+      "Logo artwork",
+      "Identity studies"
+    ],
+    "status": "Selected design presentations",
+    "services": [
+      "logo-design",
+      "brand-identity"
+    ],
+    "industry": "industrial-trade",
+    "surface": "#ece8dc",
+    "hero": {
+      "src": "/api/proof-media/lamberts-mobile-mechanic-selected-1.webp",
+      "fullSrc": "/api/proof-media/lamberts-mobile-mechanic-selected-1-full.webp",
+      "smallSrc": "/api/proof-media/lamberts-mobile-mechanic-selected-1-small.webp",
+      "width": 1600,
+      "height": 1600,
+      "alt": "Lamberts Mobile Mechanic — selected design presentation.",
+      "caption": "Lamberts Mobile Mechanic — selected design presentation.",
+      "provenance": "Unverified",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [
+      {
+        "src": "/api/proof-media/lamberts-mobile-mechanic-selected-2.webp",
+        "fullSrc": "/api/proof-media/lamberts-mobile-mechanic-selected-2-full.webp",
+        "smallSrc": "/api/proof-media/lamberts-mobile-mechanic-selected-2-small.webp",
+        "width": 1600,
+        "height": 1600,
+        "alt": "Lamberts Mobile Mechanic — supporting artwork.",
+        "caption": "Lamberts Mobile Mechanic — supporting artwork.",
+        "provenance": "Unverified",
+        "approval": "review",
+        "fit": "contain"
+      }
+    ],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Lamberts Mobile Mechanic — Design & Artwork",
+      "description": "A red circular badge combines service tools, the business name and an interlocking monogram.",
+      "noIndex": true
+    },
+    "openingDevice": "plate",
+    "opening": {
+      "eyebrow": "Lamberts Mobile Mechanic / Selected work",
+      "title": "Lamberts Mobile Mechanic",
+      "intro": "A red circular badge combines service tools, the business name and an interlocking monogram."
+    },
+    "sections": [],
+    "relatedProjects": [
+      "yorba",
+      "conspiracy-cards"
+    ],
+    "close": {
+      "title": "Make your next project recognizable.",
+      "service": "logo-design"
+    }
+  },
+  {
+    "id": "project-grape",
+    "type": "project",
+    "slug": "grape",
+    "title": "GRAPE",
+    "client": "GRAPE",
+    "kind": "plate",
+    "summary": "GRAPE Solar Project studies pair typographic explorations with an energetic illustrated campaign direction.",
+    "role": "Graphic and campaign development",
+    "deliverables": [
+      "Illustration",
+      "Campaign artwork"
+    ],
+    "status": "Selected design presentations",
+    "services": [
+      "illustration"
+    ],
+    "industry": "industrial-trade",
+    "surface": "#ece8dc",
+    "hero": {
+      "src": "/api/proof-media/grape-selected-1.webp",
+      "fullSrc": "/api/proof-media/grape-selected-1-full.webp",
+      "smallSrc": "/api/proof-media/grape-selected-1-small.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "GRAPE — selected design presentation.",
+      "caption": "GRAPE — selected design presentation.",
+      "provenance": "Unverified",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [
+      {
+        "src": "/api/proof-media/grape-selected-2.webp",
+        "fullSrc": "/api/proof-media/grape-selected-2-full.webp",
+        "smallSrc": "/api/proof-media/grape-selected-2-small.webp",
+        "width": 1056,
+        "height": 1600,
+        "alt": "GRAPE — supporting artwork.",
+        "caption": "GRAPE — supporting artwork.",
+        "provenance": "Unverified",
+        "approval": "review",
+        "fit": "contain"
+      }
+    ],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "GRAPE — Design & Artwork",
+      "description": "GRAPE Solar Project studies pair typographic explorations with an energetic illustrated campaign direction.",
+      "noIndex": true
+    },
+    "openingDevice": "plate",
+    "opening": {
+      "eyebrow": "GRAPE / Selected work",
+      "title": "GRAPE",
+      "intro": "GRAPE Solar Project studies pair typographic explorations with an energetic illustrated campaign direction."
+    },
+    "sections": [],
+    "relatedProjects": [
+      "yorba",
+      "conspiracy-cards"
+    ],
+    "close": {
+      "title": "Make your next project recognizable.",
+      "service": "illustration"
+    }
+  },
+  {
+    "id": "project-boss-plumbing",
+    "type": "project",
+    "slug": "boss-plumbing",
+    "title": "Boss Plumbing",
+    "client": "Boss Plumbing",
+    "kind": "plate",
+    "summary": "A compact BP symbol and a bold wordmark carry across the Boss Plumbing identity and vehicle-wrap presentation.",
+    "role": "Identity and vehicle graphics",
+    "deliverables": [
+      "Logo artwork",
+      "Vehicle graphics"
+    ],
+    "status": "Selected design presentations",
+    "services": [
+      "logo-design",
+      "print-design"
+    ],
+    "industry": "industrial-trade",
+    "surface": "#ece8dc",
+    "hero": {
+      "src": "/api/proof-media/boss-plumbing-selected-1.webp",
+      "fullSrc": "/api/proof-media/boss-plumbing-selected-1-full.webp",
+      "smallSrc": "/api/proof-media/boss-plumbing-selected-1-small.webp",
+      "width": 1600,
+      "height": 1600,
+      "alt": "Boss Plumbing — selected design presentation.",
+      "caption": "Boss Plumbing — selected design presentation.",
+      "provenance": "Unverified",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "gallery": [
+      {
+        "src": "/api/proof-media/boss-plumbing-selected-2.webp",
+        "fullSrc": "/api/proof-media/boss-plumbing-selected-2-full.webp",
+        "smallSrc": "/api/proof-media/boss-plumbing-selected-2-small.webp",
+        "width": 714,
+        "height": 1600,
+        "alt": "Vehicle-wrap presentation showing the identity across several views.",
+        "caption": "Vehicle-wrap presentation showing the identity across several views.",
+        "provenance": "Unverified",
+        "approval": "review",
+        "fit": "contain"
+      }
+    ],
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Boss Plumbing — Design & Artwork",
+      "description": "A compact BP symbol and a bold wordmark carry across the Boss Plumbing identity and vehicle-wrap presentation.",
+      "noIndex": true
+    },
+    "openingDevice": "plate",
+    "opening": {
+      "eyebrow": "Boss Plumbing / Selected work",
+      "title": "Boss Plumbing",
+      "intro": "A compact BP symbol and a bold wordmark carry across the Boss Plumbing identity and vehicle-wrap presentation."
+    },
+    "sections": [],
+    "relatedProjects": [
+      "yorba",
+      "conspiracy-cards"
+    ],
+    "close": {
+      "title": "Make your next project recognizable.",
+      "service": "logo-design"
+    }
+  }
+]

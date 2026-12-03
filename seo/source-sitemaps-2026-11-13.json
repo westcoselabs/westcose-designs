@@ -1,0 +1,159 @@
+{
+  "capturedAt": "2026-11-14T01:44:58.044Z",
+  "files": [
+    {
+      "url": "https://westcosedesigns.com/sitemap_index.xml",
+      "status": 200,
+      "locations": [
+        "https://westcosedesigns.com/page-sitemap.xml",
+        "https://westcosedesigns.com/product-sitemap.xml",
+        "https://westcosedesigns.com/category-sitemap.xml",
+        "https://westcosedesigns.com/layout_tag-sitemap.xml",
+        "https://westcosedesigns.com/product_cat-sitemap.xml",
+        "https://westcosedesigns.com/product_tag-sitemap.xml"
+      ]
+    },
+    {
+      "url": "https://westcosedesigns.com/page-sitemap.xml",
+      "status": 200,
+      "locations": [
+        "https://westcosedesigns.com/",
+        "https://westcosedesigns.com/my-account/",
+        "https://westcosedesigns.com/wishlist/",
+        "https://westcosedesigns.com/checkout/",
+        "https://westcosedesigns.com/cart/",
+        "https://westcosedesigns.com/graphic-design-articles/",
+        "https://westcosedesigns.com/return-policy/",
+        "https://westcosedesigns.com/privacy-policy/",
+        "https://westcosedesigns.com/logo-design/",
+        "https://westcosedesigns.com/website-design/",
+        "https://westcosedesigns.com/tees/",
+        "https://westcosedesigns.com/hats/",
+        "https://westcosedesigns.com/contact-us/",
+        "https://westcosedesigns.com/shop/",
+        "https://westcosedesigns.com/portfolio/",
+        "https://westcosedesigns.com/illustration-design/"
+      ]
+    },
+    {
+      "url": "https://westcosedesigns.com/product-sitemap.xml",
+      "status": 200,
+      "locations": [
+        "https://westcosedesigns.com/shop/",
+        "https://westcosedesigns.com/product/website-design/",
+        "https://westcosedesigns.com/product/black-and-gold-patch/",
+        "https://westcosedesigns.com/product/trippy-skull/",
+        "https://westcosedesigns.com/product/death-by-pizza/",
+        "https://westcosedesigns.com/product/mountains/",
+        "https://westcosedesigns.com/product/v-neck-tee/",
+        "https://westcosedesigns.com/product/hats/",
+        "https://westcosedesigns.com/product/snake-bite/",
+        "https://westcosedesigns.com/product/surf-bus/",
+        "https://westcosedesigns.com/product/black-roses/",
+        "https://westcosedesigns.com/product/blood-in-the-water/",
+        "https://westcosedesigns.com/product/navy-patch/",
+        "https://westcosedesigns.com/product/back-to-back/",
+        "https://westcosedesigns.com/product/maroon-patch/",
+        "https://westcosedesigns.com/product/dark-love/",
+        "https://westcosedesigns.com/product/pure-evil/",
+        "https://westcosedesigns.com/product/peace/",
+        "https://westcosedesigns.com/product/waves/",
+        "https://westcosedesigns.com/product/skull-palms/",
+        "https://westcosedesigns.com/product/on-the-rocks/",
+        "https://westcosedesigns.com/product/cannibus/",
+        "https://westcosedesigns.com/product/roadster/",
+        "https://westcosedesigns.com/product/bobber/",
+        "https://westcosedesigns.com/product/westcose-army-green-hoodie/",
+        "https://westcosedesigns.com/product/heathered-grey/",
+        "https://westcosedesigns.com/product/roses/",
+        "https://westcosedesigns.com/product/melting-smile/",
+        "https://westcosedesigns.com/product/beer-bottle/",
+        "https://westcosedesigns.com/product/whiskey-bottle/",
+        "https://westcosedesigns.com/product/skulls-twins/",
+        "https://westcosedesigns.com/product/new-english/",
+        "https://westcosedesigns.com/product/the-arrow/",
+        "https://westcosedesigns.com/product/the-patch/",
+        "https://westcosedesigns.com/product/off-white-arrow/",
+        "https://westcosedesigns.com/product/saddle-brown-patch/",
+        "https://westcosedesigns.com/product/sunshine-shadows/",
+        "https://westcosedesigns.com/product/surf-bus-ladies/",
+        "https://westcosedesigns.com/product/surf-n-turf/",
+        "https://westcosedesigns.com/product/never-nothing/",
+        "https://westcosedesigns.com/product/dead-coast-social-club/",
+        "https://westcosedesigns.com/product/vintage-sign/"
+      ]
+    },
+    {
+      "url": "https://westcosedesigns.com/category-sitemap.xml",
+      "status": 200,
+      "locations": [
+        "https://westcosedesigns.com/category/graphic-design/",
+        "https://westcosedesigns.com/category/illustrations/"
+      ]
+    },
+    {
+      "url": "https://westcosedesigns.com/layout_tag-sitemap.xml",
+      "status": 200,
+      "locations": [
+        "https://westcosedesigns.com/layout_tag/light/"
+      ]
+    },
+    {
+      "url": "https://westcosedesigns.com/product_cat-sitemap.xml",
+      "status": 200,
+      "locations": [
+        "https://westcosedesigns.com/product-category/t-shirts/2019-summer-collection/",
+        "https://westcosedesigns.com/product-category/t-shirts/2020-summer-collection/",
+        "https://westcosedesigns.com/product-category/t-shirts/2021-late-summer/",
+        "https://westcosedesigns.com/product-category/t-shirts/2022-spring-collection/",
+        "https://westcosedesigns.com/product-category/t-shirts/winter-2022-t-shirts/",
+        "https://westcosedesigns.com/product-category/t-shirts/2023-summer/",
+        "https://westcosedesigns.com/product-category/t-shirts/2023-winter/",
+        "https://westcosedesigns.com/product-category/t-shirts/2024-summer-collection/",
+        "https://westcosedesigns.com/product-category/t-shirts/2025-summer/",
+        "https://westcosedesigns.com/product-category/t-shirts/2026-summer/",
+        "https://westcosedesigns.com/product-category/t-shirts/custom-ride-collection/",
+        "https://westcosedesigns.com/product-category/digital-products/",
+        "https://westcosedesigns.com/product-category/hats/",
+        "https://westcosedesigns.com/product-category/hoodies/",
+        "https://westcosedesigns.com/product-category/in-stock/",
+        "https://westcosedesigns.com/product-category/t-shirts/original-series/",
+        "https://westcosedesigns.com/product-category/out-of-stock/",
+        "https://westcosedesigns.com/product-category/t-shirts/pure-evil-collection/",
+        "https://westcosedesigns.com/product-category/t-shirts/"
+      ]
+    },
+    {
+      "url": "https://westcosedesigns.com/product_tag-sitemap.xml",
+      "status": 200,
+      "locations": [
+        "https://westcosedesigns.com/product-tag/arrow/",
+        "https://westcosedesigns.com/product-tag/black-rose/",
+        "https://westcosedesigns.com/product-tag/black-tie-die/",
+        "https://westcosedesigns.com/product-tag/bleach-tie-die/",
+        "https://westcosedesigns.com/product-tag/blood/",
+        "https://westcosedesigns.com/product-tag/blood-water/",
+        "https://westcosedesigns.com/product-tag/bus/",
+        "https://westcosedesigns.com/product-tag/dark-love/",
+        "https://westcosedesigns.com/product-tag/fall-collection/",
+        "https://westcosedesigns.com/product-tag/hats/",
+        "https://westcosedesigns.com/product-tag/hoodie/",
+        "https://westcosedesigns.com/product-tag/hoodies/",
+        "https://westcosedesigns.com/product-tag/jaws/",
+        "https://westcosedesigns.com/product-tag/ladies/",
+        "https://westcosedesigns.com/product-tag/pure-evil/",
+        "https://westcosedesigns.com/product-tag/roses/",
+        "https://westcosedesigns.com/product-tag/snapback/",
+        "https://westcosedesigns.com/product-tag/spring-2022/",
+        "https://westcosedesigns.com/product-tag/summer-2020/",
+        "https://westcosedesigns.com/product-tag/summer-2021/",
+        "https://westcosedesigns.com/product-tag/surf/",
+        "https://westcosedesigns.com/product-tag/t-shirts/",
+        "https://westcosedesigns.com/product-tag/vw-bus/",
+        "https://westcosedesigns.com/product-tag/white/",
+        "https://westcosedesigns.com/product-tag/winter/",
+        "https://westcosedesigns.com/product-tag/womens/"
+      ]
+    }
+  ]
+}

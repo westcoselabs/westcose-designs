@@ -1,0 +1,707 @@
+{
+  "roots": {
+    "designs": {
+      "env": "DESIGNS_ARCHIVE",
+      "path": "C:/Users/citry/iCloudDrive/Desktop/Designs"
+    },
+    "site": {
+      "env": "DESIGNS_SITE",
+      "path": "."
+    },
+    "world": {
+      "env": "WESTCOSE_WORLD_ROOT",
+      "path": "D:/Projects/westcose-world"
+    },
+    "labs": {
+      "env": "WESTCOSE_LABS_ROOT",
+      "path": "D:/Projects/westcose-labs"
+    },
+    "game": {
+      "env": "FIGHT_CLUB_ROOT",
+      "path": "D:/Projects/CITRYN-FIGHT-CLUB"
+    },
+    "sprites": {
+      "env": "GAME_ART_ROOT",
+      "path": "D:/Projects/game-files"
+    },
+    "riley": {
+      "env": "RILEY_SITE_ROOT",
+      "path": "D:/Projects/simply-decorated"
+    }
+  },
+  "assets": [
+    {
+      "id": "gf-early-seal",
+      "brand": "greenfield",
+      "chapter": "design-rounds",
+      "concept": "District signature",
+      "stage": "First-round circular seal",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Greenfield/School District/Presentation.pdf",
+      "export": true,
+      "page": 3
+    },
+    {
+      "id": "gf-early-shield",
+      "brand": "greenfield",
+      "chapter": "design-rounds",
+      "concept": "District signature",
+      "stage": "First-round shield",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Greenfield/School District/Presentation.pdf",
+      "export": true,
+      "page": 4
+    },
+    {
+      "id": "gf-refinements",
+      "brand": "greenfield",
+      "chapter": "design-rounds",
+      "concept": "District signature",
+      "stage": "Revised tree and book seal",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Greenfield/School District/Presentation 2.pdf",
+      "export": true,
+      "page": 3
+    },
+    {
+      "id": "gf-type-color",
+      "brand": "greenfield",
+      "chapter": "design-rounds",
+      "concept": "District signature",
+      "stage": "Type and palette selection",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Greenfield/School District/Presentation 2.pdf",
+      "export": true,
+      "page": 4
+    },
+    {
+      "id": "gf-third",
+      "brand": "greenfield",
+      "chapter": "design-rounds",
+      "concept": "District signature",
+      "stage": "Third presentation",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Greenfield/School District/Presentation 3.pdf",
+      "export": true,
+      "page": 2
+    },
+    {
+      "id": "gf-fourth",
+      "brand": "greenfield",
+      "chapter": "design-rounds",
+      "concept": "District signature",
+      "stage": "Fourth presentation",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Greenfield/School District/Presentation 4.pdf",
+      "export": true,
+      "page": 2
+    },
+    {
+      "id": "mnt-linework",
+      "brand": "mnt",
+      "chapter": "golfing-bear",
+      "concept": "Golfing Bear",
+      "stage": "Isolated vector linework",
+      "use": "detail",
+      "root": "designs",
+      "file": "MNT/Golf/Golfing Bear.ai",
+      "export": true,
+      "page": 1,
+      "layers": [
+        {
+          "index": 17,
+          "name": "Vector layer"
+        },
+        {
+          "index": 12,
+          "name": "Layer 18"
+        }
+      ],
+      "crop": {
+        "left": 550,
+        "top": 150,
+        "width": 1450,
+        "height": 1940
+      }
+    },
+    {
+      "id": "mnt-character",
+      "brand": "mnt",
+      "chapter": "golfing-bear",
+      "concept": "Golfing Bear",
+      "stage": "Character color and shading",
+      "use": "detail",
+      "root": "designs",
+      "file": "MNT/Golf/Golfing Bear.ai",
+      "export": true,
+      "page": 1,
+      "layers": [
+        {
+          "index": 13,
+          "name": "Vector layer"
+        },
+        {
+          "index": 14,
+          "name": "Image layer Image"
+        },
+        {
+          "index": 12,
+          "name": "Layer 18"
+        }
+      ],
+      "crop": {
+        "left": 550,
+        "top": 150,
+        "width": 1450,
+        "height": 1940
+      }
+    },
+    {
+      "id": "mnt-hockey",
+      "brand": "mnt",
+      "chapter": "seasonal-illustrations",
+      "concept": "Hockey Bear",
+      "stage": "Final illustration",
+      "use": "application",
+      "root": "designs",
+      "file": "MNT/Hockey/Hockey Bear.png",
+      "export": true
+    },
+    {
+      "id": "mnt-pumpkin",
+      "brand": "mnt",
+      "chapter": "seasonal-illustrations",
+      "concept": "Pumpkin Head",
+      "stage": "Final illustration",
+      "use": "application",
+      "root": "designs",
+      "file": "MNT/Pumpkin/Pumpkin.png",
+      "export": true
+    },
+    {
+      "id": "mnt-horseman",
+      "brand": "mnt",
+      "chapter": "seasonal-illustrations",
+      "concept": "Headless Horseman",
+      "stage": "Final illustration",
+      "use": "application",
+      "root": "designs",
+      "file": "MNT/Pumpkin/Headless Horseman.jpg",
+      "export": true
+    },
+    {
+      "id": "mnt-tee",
+      "brand": "mnt",
+      "chapter": "golfing-bear",
+      "concept": "Golfing Bear",
+      "stage": "Apparel mockup",
+      "use": "mockup",
+      "root": "designs",
+      "file": "MNT/Golf/Mock ups.ai",
+      "export": true,
+      "page": 1
+    },
+    {
+      "id": "ld-emblem",
+      "brand": "lafferty-daniels",
+      "chapter": "brand-kit",
+      "concept": "Lafferty signatures",
+      "stage": "Application",
+      "use": "application",
+      "root": "designs",
+      "file": "Lafferty Daniels/Brand Kit/Logo Design/Circle Patch-01.png",
+      "export": true
+    },
+    {
+      "id": "ld-flag",
+      "brand": "lafferty-daniels",
+      "chapter": "brand-kit",
+      "concept": "Lafferty signatures",
+      "stage": "Application",
+      "use": "application",
+      "root": "designs",
+      "file": "Lafferty Daniels/Brand Kit/Logo Design/Flag.png",
+      "export": true
+    },
+    {
+      "id": "ld-white",
+      "brand": "lafferty-daniels",
+      "chapter": "brand-kit",
+      "concept": "Lafferty signatures",
+      "stage": "Application",
+      "use": "application",
+      "root": "designs",
+      "file": "Lafferty Daniels/Brand Kit/Logo Design/Script Logo White.png",
+      "export": true
+    },
+    {
+      "id": "ld-colorways",
+      "brand": "lafferty-daniels",
+      "chapter": "summer-collection",
+      "concept": "Summer polo collection",
+      "stage": "Application",
+      "use": "application",
+      "root": "designs",
+      "file": "Lafferty Daniels/Summer 2024/Summer Patterns mock ups-01.jpg",
+      "export": true
+    },
+    {
+      "id": "deck-flat",
+      "brand": "westcose-world",
+      "chapter": "deck-graphics",
+      "concept": "Dead Coast classic",
+      "stage": "Source graphic",
+      "use": "detail",
+      "root": "world",
+      "file": "public/textures/skateboards/previews/artwork/dead-coast-mascot-classic.webp",
+      "export": true
+    },
+    {
+      "id": "deck-map",
+      "brand": "westcose-world",
+      "chapter": "deck-graphics",
+      "concept": "Dead Coast classic",
+      "stage": "Runtime texture",
+      "use": "sheet",
+      "root": "world",
+      "file": "public/textures/skateboards/dead-coast-mascot-classic.webp",
+      "export": true
+    },
+    {
+      "id": "deck-preview",
+      "brand": "westcose-world",
+      "chapter": "deck-graphics",
+      "concept": "Dead Coast classic",
+      "stage": "Deck silhouette",
+      "use": "mockup",
+      "root": "world",
+      "file": "public/textures/skateboards/previews/dead-coast-mascot-classic-cutout.png",
+      "export": true
+    },
+    {
+      "id": "fighter-source",
+      "brand": "citryn-fight-club",
+      "chapter": "sprites",
+      "concept": "Tom run",
+      "stage": "Working sprite strip",
+      "use": "sheet",
+      "root": "sprites",
+      "file": "New sprites/tom run sprite.png",
+      "export": true
+    },
+    {
+      "id": "fighter-export",
+      "brand": "citryn-fight-club",
+      "chapter": "sprites",
+      "concept": "Tom run",
+      "stage": "Runtime sprite strip",
+      "use": "sheet",
+      "root": "game",
+      "file": "assets/Tom/tom-run.png",
+      "export": true
+    },
+    {
+      "id": "fighter-scene",
+      "brand": "citryn-fight-club",
+      "chapter": "sprites",
+      "concept": "Fight Club",
+      "stage": "Tom running in an arcade match",
+      "use": "application",
+      "root": "site",
+      "file": "design/game-art/tom-in-game.png",
+      "export": true,
+      "capture": "CITRYN-FIGHT-CLUB local game, Arcade, Tom vs Brandon, first stage, 1280 x 720 canvas."
+    },
+    {
+      "id": "riley-desktop",
+      "brand": "simply-decorated",
+      "chapter": "website",
+      "concept": "Responsive homepage",
+      "stage": "desktop capture",
+      "use": "application",
+      "root": "riley",
+      "file": "migration/screenshots/fullscreen-hero-desktop.png",
+      "export": true
+    },
+    {
+      "id": "riley-mobile",
+      "brand": "simply-decorated",
+      "chapter": "website",
+      "concept": "Responsive homepage",
+      "stage": "mobile capture",
+      "use": "application",
+      "root": "riley",
+      "file": "migration/screenshots/fullscreen-hero-mobile.png",
+      "export": true
+    },
+    {
+      "id": "shop-flat",
+      "brand": "westcose-illustration",
+      "chapter": "shop",
+      "concept": "Summer 2024",
+      "stage": "Product mockup",
+      "use": "application",
+      "root": "designs",
+      "file": "WestCoseDesigns/Website/Summer 2024/Off White Flat Lay Front back.webp",
+      "export": true
+    },
+    {
+      "id": "shop-hat",
+      "brand": "westcose-illustration",
+      "chapter": "shop",
+      "concept": "Summer 2024",
+      "stage": "Product mockup",
+      "use": "application",
+      "root": "designs",
+      "file": "WestCoseDesigns/Website/Summer 2024/SummerFall Hats 2024-01.webp",
+      "export": true
+    },
+    {
+      "id": "shop-campaign",
+      "brand": "westcose-illustration",
+      "chapter": "shop",
+      "concept": "Summer 2024",
+      "stage": "Seasonal creative",
+      "use": "application",
+      "root": "designs",
+      "file": "WestCoseDesigns/Website/Summer 2024/Summer 2024 web-02.webp",
+      "export": true
+    },
+    {
+      "id": "studio-headshot",
+      "brand": "studio",
+      "chapter": "resume",
+      "concept": "Brandon Francis",
+      "stage": "Portrait",
+      "use": "cover",
+      "root": "designs",
+      "file": "WestCoseDesigns/Headshot/2024/IMG_5770-3 No Shadow.jpg",
+      "export": true
+    },
+    {
+      "id": "print-label",
+      "brand": "studio",
+      "chapter": "print-production",
+      "concept": "label",
+      "stage": "Studio technical study",
+      "use": "sheet",
+      "root": "site",
+      "file": "design/print-studies/label.svg",
+      "export": true,
+      "provenance": "Original"
+    },
+    {
+      "id": "print-carton",
+      "brand": "studio",
+      "chapter": "print-production",
+      "concept": "carton",
+      "stage": "Studio technical study",
+      "use": "sheet",
+      "root": "site",
+      "file": "design/print-studies/carton.svg",
+      "export": true,
+      "provenance": "Original"
+    },
+    {
+      "id": "print-collateral",
+      "brand": "studio",
+      "chapter": "print-production",
+      "concept": "collateral",
+      "stage": "Studio technical study",
+      "use": "sheet",
+      "root": "site",
+      "file": "design/print-studies/collateral.svg",
+      "export": true,
+      "provenance": "Original"
+    },
+    {
+      "id": "vested-study",
+      "brand": "vested",
+      "chapter": "design-study",
+      "concept": "Barber collection",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Vested/Vested Barber Shirts.jpg",
+      "export": true
+    },
+    {
+      "id": "full-cycle-glass-study",
+      "brand": "full-cycle-glass",
+      "chapter": "design-study",
+      "concept": "Signature colorways",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Full Cycle Glass/Final/Full Cycle.png",
+      "export": true
+    },
+    {
+      "id": "hillbilly-flannel-study",
+      "brand": "hillbilly-flannel",
+      "chapter": "design-study",
+      "concept": "Textile patterns",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Hillbilly Flannel/Pattern 2-01.jpg",
+      "export": true
+    },
+    {
+      "id": "eightysixd-study",
+      "brand": "eightysixd",
+      "chapter": "design-study",
+      "concept": "Cap collection",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "86'D/86'd & CO hats official.jpg",
+      "export": true
+    },
+    {
+      "id": "nineteenth-hole-study",
+      "brand": "nineteenth-hole",
+      "chapter": "design-study",
+      "concept": "Golf patch",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "19th Hole/Patch Final/19th patch.jpg",
+      "export": true
+    },
+    {
+      "id": "off-label-study",
+      "brand": "off-label",
+      "chapter": "design-study",
+      "concept": "Product families",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Off Label/Groups/metabolic-family-new.webp",
+      "export": true
+    },
+    {
+      "id": "west-coast-construction-study",
+      "brand": "west-coast-construction",
+      "chapter": "design-study",
+      "concept": "Construction identity",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "West Coast Construction/WCC Ideas-01.jpg",
+      "export": true
+    },
+    {
+      "id": "proformance-study",
+      "brand": "proformance",
+      "chapter": "design-study",
+      "concept": "Diesel graphics",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Proformance/Designs/Performance Diesel-02.jpg",
+      "export": true
+    },
+    {
+      "id": "nutra-zone-study",
+      "brand": "nutra-zone",
+      "chapter": "design-study",
+      "concept": "Lettering studies",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Nutra Zone/Death Metal-01.jpg",
+      "export": true
+    },
+    {
+      "id": "cal-coast-study",
+      "brand": "cal-coast",
+      "chapter": "design-study",
+      "concept": "Anniversary illustration",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Cal Coast/60 years-02.jpg",
+      "export": true
+    },
+    {
+      "id": "strands-co-study",
+      "brand": "strands-co",
+      "chapter": "design-study",
+      "concept": "Headwear",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Strands Co/Hats-01.jpg",
+      "export": true
+    },
+    {
+      "id": "fur-fresh-study",
+      "brand": "fur-fresh",
+      "chapter": "design-study",
+      "concept": "Identity system",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Fur Fresh/Final/Fur Fresh icon-01.jpg",
+      "export": true
+    },
+    {
+      "id": "puck-heads-study",
+      "brand": "puck-heads",
+      "chapter": "design-study",
+      "concept": "Jersey applications",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Puck Heads/Puck Head Jersey 2-01.jpg",
+      "export": true
+    },
+    {
+      "id": "iron-squad-study",
+      "brand": "iron-squad",
+      "chapter": "design-study",
+      "concept": "Identity development",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Iron Squad/Ideas-01.jpg",
+      "export": true
+    },
+    {
+      "id": "hog-study",
+      "brand": "hog",
+      "chapter": "design-study",
+      "concept": "Line Hawg illustration",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Hog/Hog 2-02.jpg",
+      "export": true
+    },
+    {
+      "id": "lobos-study",
+      "brand": "lobos",
+      "chapter": "design-study",
+      "concept": "Wolf mark studies",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Lobos/Lobos Ideas-01.jpg",
+      "export": true
+    },
+    {
+      "id": "purple-riot-study",
+      "brand": "purple-riot",
+      "chapter": "design-study",
+      "concept": "Apparel studies",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Purple Riot/Purple riot-02.jpg",
+      "export": true
+    },
+    {
+      "id": "hydrex-co-study",
+      "brand": "hydrex-co",
+      "chapter": "design-study",
+      "concept": "Signature studies",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Hydrex Co/Hydrex-02.jpg",
+      "export": true
+    },
+    {
+      "id": "runnin-rowdy-study",
+      "brand": "runnin-rowdy",
+      "chapter": "design-study",
+      "concept": "Lettering variations",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Runnin' Rowdy/Final/Runnin Rowdy-04.png",
+      "export": true
+    },
+    {
+      "id": "lamberts-mobile-mechanic-study",
+      "brand": "lamberts-mobile-mechanic",
+      "chapter": "design-study",
+      "concept": "Identity development",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Lamberts Mobile Mechanic/Lamberts Mobile Mechanic 2-01.jpg",
+      "export": true
+    },
+    {
+      "id": "grape-study",
+      "brand": "grape",
+      "chapter": "design-study",
+      "concept": "Solar project lettering",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "GRAPE/Grape Text Solar.png",
+      "export": true
+    },
+    {
+      "id": "boss-plumbing-study",
+      "brand": "boss-plumbing",
+      "chapter": "design-study",
+      "concept": "Identity development",
+      "stage": "Archive design sheet",
+      "use": "sheet",
+      "root": "designs",
+      "file": "Boss Plumbing/Boss Plumbing-02.jpg",
+      "export": true
+    }
+  ],
+  "missing": [
+    {
+      "brand": "mnt",
+      "chapter": "golfing-bear",
+      "stage": "Original pencil or Procreate sketch",
+      "note": "Vector linework and character-color layers verified in Golfing Bear.ai. Its embedded golfer image is a pose reference. Confirm a dated original sketch with Brandon."
+    }
+  ],
+  "brands": {
+    "greenfield": "Greenfield",
+    "westcose-world": "WestCoseDesigns/Dead Coast",
+    "vested": "Vested",
+    "full-cycle-glass": "Full Cycle Glass",
+    "hillbilly-flannel": "Hillbilly Flannel",
+    "eightysixd": "86'D",
+    "nineteenth-hole": "19th Hole",
+    "kern-energy": "Kern Energy",
+    "lafferty-daniels": "Lafferty Daniels",
+    "off-label": "Off Label",
+    "west-coast-construction": "West Coast Construction",
+    "simply-decorated": "Simply Decorated",
+    "proformance": "Proformance",
+    "nutra-zone": "Nutra Zone",
+    "mnt": "MNT",
+    "cal-coast": "Cal Coast",
+    "strands-co": "Strands Co",
+    "fur-fresh": "Fur Fresh",
+    "puck-heads": "Puck Heads",
+    "iron-squad": "Iron Squad",
+    "westcose-illustration": "WestCoseDesigns",
+    "hog": "Hog",
+    "lobos": "Lobos",
+    "purple-riot": "Purple Riot",
+    "hydrex-co": "Hydrex Co",
+    "yorba": "Yorba",
+    "runnin-rowdy": "Runnin' Rowdy",
+    "conspiracy-cards": "Conspiracy Cards",
+    "lamberts-mobile-mechanic": "Lamberts Mobile Mechanic",
+    "grape": "GRAPE",
+    "boss-plumbing": "Boss Plumbing"
+  }
+}

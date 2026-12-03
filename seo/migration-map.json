@@ -1,0 +1,1106 @@
+{
+  "version": 1,
+  "origin": "https://westcosedesigns.com",
+  "entries": [
+    {
+      "old_url": "/",
+      "decision": "preserve",
+      "status": 200,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Preserved canonical URL in the owner-approved migration plan."
+    },
+    {
+      "old_url": "/author/admin/",
+      "decision": "not-found",
+      "status": 404,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Unused theme/author archive."
+    },
+    {
+      "old_url": "/cart/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Retired checkout/account utility or explicitly excluded Marlboro product."
+    },
+    {
+      "old_url": "/category-sitemap.xml",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/sitemap.xml",
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
+    },
+    {
+      "old_url": "/category/graphic-design/",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/insights/",
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
+    },
+    {
+      "old_url": "/category/illustrations/",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/insights/",
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
+    },
+    {
+      "old_url": "/checkout/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Retired checkout/account utility or explicitly excluded Marlboro product."
+    },
+    {
+      "old_url": "/contact-us/",
+      "decision": "preserve",
+      "status": 200,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Preserved canonical URL in the owner-approved migration plan."
+    },
+    {
+      "old_url": "/contact/",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/contact-us/",
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
+    },
+    {
+      "old_url": "/graphic-design-articles/",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/insights/",
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
+    },
+    {
+      "old_url": "/hats/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/illustration-design/",
+      "decision": "preserve",
+      "status": 200,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Preserved canonical URL in the owner-approved migration plan."
+    },
+    {
+      "old_url": "/layout_tag-sitemap.xml",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/sitemap.xml",
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
+    },
+    {
+      "old_url": "/layout_tag/light/",
+      "decision": "not-found",
+      "status": 404,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Unused theme/author archive."
+    },
+    {
+      "old_url": "/logo-design/",
+      "decision": "preserve",
+      "status": 200,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Preserved canonical URL in the owner-approved migration plan."
+    },
+    {
+      "old_url": "/my-account/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Retired checkout/account utility or explicitly excluded Marlboro product."
+    },
+    {
+      "old_url": "/page-sitemap.xml",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/sitemap.xml",
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
+    },
+    {
+      "old_url": "/portfolio/",
+      "decision": "preserve",
+      "status": 200,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Preserved canonical URL in the owner-approved migration plan."
+    },
+    {
+      "old_url": "/privacy-policy/",
+      "decision": "preserve",
+      "status": 200,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Preserved canonical URL in the owner-approved migration plan."
+    },
+    {
+      "old_url": "/product-category/digital-products/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-category/hats/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-category/hoodies/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-category/in-stock/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-category/out-of-stock/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-category/t-shirts/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-category/t-shirts/2019-summer-collection/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-category/t-shirts/2020-summer-collection/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-category/t-shirts/2021-late-summer/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-category/t-shirts/2022-spring-collection/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-category/t-shirts/2023-summer/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-category/t-shirts/2023-winter/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-category/t-shirts/2024-summer-collection/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-category/t-shirts/2025-summer/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-category/t-shirts/2026-summer/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-category/t-shirts/custom-ride-collection/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-category/t-shirts/original-series/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-category/t-shirts/pure-evil-collection/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-category/t-shirts/winter-2022-t-shirts/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-sitemap.xml",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/sitemap.xml",
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
+    },
+    {
+      "old_url": "/product-tag/arrow/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/black-rose/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/black-tie-die/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/bleach-tie-die/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/blood-water/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/blood/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/bus/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/dark-love/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/fall-collection/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/hats/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/hoodie/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/hoodies/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/jaws/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/ladies/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/pure-evil/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/roses/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/snapback/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/spring-2022/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/summer-2020/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/summer-2021/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/surf/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/t-shirts/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/vw-bus/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/white/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/winter/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product-tag/womens/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/back-to-back/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/beer-bottle/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/black-and-gold-patch/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/black-roses/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/blood-in-the-water/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/bobber/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/cannibus/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/dark-love/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/dead-coast-social-club/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/death-by-pizza/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/hats/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/heathered-grey/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/marlboro/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Retired checkout/account utility or explicitly excluded Marlboro product."
+    },
+    {
+      "old_url": "/product/maroon-patch/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/melting-smile/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/mountains/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/navy-patch/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/never-nothing/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/new-english/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/off-white-arrow/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/on-the-rocks/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/peace/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/pure-evil/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/roadster/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/roses/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/saddle-brown-patch/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/skull-palms/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/skulls-twins/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/snake-bite/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/sunshine-shadows/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/surf-bus-ladies/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/surf-bus/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/surf-n-turf/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/the-arrow/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/the-patch/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/trippy-skull/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/v-neck-tee/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/vintage-sign/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/waves/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/website-design/",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/website-design/",
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
+    },
+    {
+      "old_url": "/product/westcose-army-green-hoodie/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product/whiskey-bottle/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/product_cat-sitemap.xml",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/sitemap.xml",
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
+    },
+    {
+      "old_url": "/product_tag-sitemap.xml",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/sitemap.xml",
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
+    },
+    {
+      "old_url": "/return-policy/",
+      "decision": "hold",
+      "status": 200,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Preserve past-order support; no new return terms or policy promises.",
+      "title": "Help with an earlier order",
+      "description": "The store on this website has closed. For help with an earlier WestCose order, contact the studio with your order reference. The studio can check the details and the terms that applied to your purchase."
+    },
+    {
+      "old_url": "/services/illustration/",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/illustration-design/",
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
+    },
+    {
+      "old_url": "/services/logo-design/",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/logo-design/",
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
+    },
+    {
+      "old_url": "/services/web-interface/",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/website-design/",
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
+    },
+    {
+      "old_url": "/shop/",
+      "decision": "preserve",
+      "status": 200,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Preserved canonical URL in the owner-approved migration plan."
+    },
+    {
+      "old_url": "/sitemap_index.xml",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/sitemap.xml",
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
+    },
+    {
+      "old_url": "/tees/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/commerce-retirement-2026-11-13.md",
+      "verified_at": "2026-11-14T04:54:20.643Z",
+      "reason": "Owner confirmed that none of the old products or collections will return. Retire this legacy product, collection, department or associated browsing archive with 410; do not redirect to an unrelated new shop page."
+    },
+    {
+      "old_url": "/website-design/",
+      "decision": "preserve",
+      "status": 200,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Preserved canonical URL in the owner-approved migration plan."
+    },
+    {
+      "old_url": "/wishlist/",
+      "decision": "gone",
+      "status": 410,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Retired checkout/account utility or explicitly excluded Marlboro product."
+    },
+    {
+      "old_url": "/work/",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/portfolio/",
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
+    },
+    {
+      "old_url": "/wp-content/uploads/2024/09/Summer-2024-web-02.webp",
+      "decision": "preserve",
+      "status": 200,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/legacy-media-manifest.json; HTTP 200 image/webp source and SHA-256-verified copy",
+      "verified_at": "2026-11-14T05:01:34.104Z",
+      "reason": "Preserve the existing public image unchanged at its original URL. This is legacy media continuity, not a returning product listing."
+    },
+    {
+      "old_url": "/wp-content/uploads/2024/09/Summer-2024-web-05.webp",
+      "decision": "preserve",
+      "status": 200,
+      "destination": null,
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv; seo/legacy-media-manifest.json; HTTP 200 image/webp source and SHA-256-verified copy",
+      "verified_at": "2026-11-14T05:01:34.108Z",
+      "reason": "Preserve the existing public image unchanged at its original URL. This is legacy media continuity, not a returning product listing."
+    },
+    {
+      "old_url": "/wp-sitemap.xml",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/sitemap.xml",
+      "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
+      "verified_at": "2026-11-14T01:44:58.044Z",
+      "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
+    }
+  ]
+}

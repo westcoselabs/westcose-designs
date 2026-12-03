@@ -1,0 +1,20 @@
+{
+  "revision": "2026-11-14",
+  "publication": "review",
+  "file": "output/pdf/westcose-capabilities-review.pdf",
+  "bytes": 2909800,
+  "sha256": "a30327fac283e775e2938c0039bf19c0165314a79259027b21fed89b6843e677",
+  "sourceHashes": {
+    "content/capabilities.json": "402fd4a9085741ed111e2aaed32c353b216d18c0a4c7f50d9c761372cf8bcb45",
+    "content/editorial-fixtures.json": "a0f80d3a501a6cc06440040461d761ef282663b02e1fc87feaa37fb0b892770e",
+    "content/phase5-projects.json": "bd4614ca97323724d3219ab2a72f18097ff90be31b487d07d336cad1c1a2d81f",
+    "content/phase5-services.json": "316057a82bfd3fda2800bc2afe0ae65682cbb3297854371ba6c46b883a7ea618",
+    "components/interior/capabilities-deck.tsx": "721b864365d74118348c1942260673810c435f7642d2c024308a46bc307c49b5",
+    "styles/capabilities-print.css": "20066f73af47d31925ceb25d3e903403fe11475624ef0ceb95f263ed6d1017aa",
+    "app/fonts/oswald-latin.woff2": "571f3457dab507b6f2ce5394d593ca015251b69fea81ab7a546bd2368e9fc3ed",
+    "app/fonts/manrope-latin.woff2": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972",
+    "content/proof-media/greenfield-seal.webp": "9e80d6a7987d68dc5bc065ceede8b4edc7ce5cba5e39ec5f012edec5e07c97eb",
+    "content/proof-media/lafferty-hats.webp": "09683cb203b2336c26f41d6ae781e6a22d0725a8fb2007d6deb14d7b18f0288d",
+    "content/proof-media/conspiracy-cards-selected-1.webp": "e21eaac97d6f19a000779de2c8d28a9a7ba5621fe6898d797c00cf2d10656b25"
+  }
+}

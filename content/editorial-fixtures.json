@@ -1,0 +1,1041 @@
+{
+  "projects": [
+    {
+      "slug": "greenfield",
+      "title": "Greenfield",
+      "client": "Greenfield Union School District",
+      "kind": "feature",
+      "summary": "A district identity with room for every school to be itself.",
+      "role": "Visual identity and school marks",
+      "deliverables": [
+        "District seal",
+        "Signature variations",
+        "School identities"
+      ],
+      "status": "Identity artwork",
+      "services": [
+        "brand-identity",
+        "logo-design",
+        "illustration"
+      ],
+      "industry": "education",
+      "hero": {
+        "src": "/api/proof-media/greenfield-seal.webp",
+        "fullSrc": "/api/proof-media/greenfield-seal-full.webp",
+        "smallSrc": "/api/proof-media/greenfield-seal-small.webp",
+        "alt": "Greenfield Union School District seal in green, gold and cream",
+        "caption": "The district seal: a tree, an open book and the commitment “Dedicated to children.”",
+        "width": 1600,
+        "height": 1600,
+        "provenance": "Original",
+        "approval": "review"
+      },
+      "gallery": [],
+      "publication": "review",
+      "surface": "#d7d6c1",
+      "id": "project-greenfield",
+      "type": "project",
+      "draft": false,
+      "seo": {
+        "noIndex": false
+      },
+      "openingDevice": "district",
+      "relatedProjects": [],
+      "opening": {
+        "eyebrow": "Greenfield Union School District",
+        "title": "One district.\nMany identities",
+        "intro": "A shared foundation. A distinct character for every school.",
+        "action": {
+          "label": "Explore the identity family ↓",
+          "href": "#identity-family"
+        }
+      },
+      "sections": [
+        {
+          "id": "section-1",
+          "title": "A district is a family.\nNot a uniform.",
+          "type": "story",
+          "paragraphs": [
+            "The district needs a recognizable identity of its own. Its schools need room for their mascots, histories and communities.",
+            "The work shown here brings those two scales together: a formal district seal and signature, alongside individual school identities with their own color and character."
+          ]
+        },
+        {
+          "id": "district-signature",
+          "title": "The shared signature.",
+          "description": "A clear hierarchy from the seal to the full district name.",
+          "type": "steps",
+          "label": "District signature variations",
+          "steps": [
+            {
+              "label": "Signature",
+              "title": "The full name, held together.",
+              "description": "The seal and district name form one stacked signature. The mark retains its detailed center while the wordmark establishes a clear reading order.",
+              "artwork": {
+                "src": "/api/proof-media/greenfield-lockup.webp",
+                "fullSrc": "/api/proof-media/greenfield-lockup-full.webp",
+                "smallSrc": "/api/proof-media/greenfield-lockup-small.webp",
+                "alt": "Greenfield Union School District stacked signature",
+                "caption": "The district signature pairs the seal with the full organization name.",
+                "width": 1600,
+                "height": 769,
+                "provenance": "Original",
+                "approval": "review"
+              }
+            },
+            {
+              "label": "Seal",
+              "title": "Meaning inside the mark.",
+              "description": "The tree and open book sit at the center. The district name and “Dedicated to children” remain part of the identity, rather than explanatory text around it.",
+              "artwork": {
+                "src": "/api/proof-media/greenfield-seal.webp",
+                "fullSrc": "/api/proof-media/greenfield-seal-full.webp",
+                "smallSrc": "/api/proof-media/greenfield-seal-small.webp",
+                "alt": "Greenfield Union School District seal in green, gold and cream",
+                "caption": "The district seal: a tree, an open book and the commitment “Dedicated to children.”",
+                "width": 1600,
+                "height": 1600,
+                "provenance": "Original",
+                "approval": "review"
+              }
+            },
+            {
+              "label": "One color",
+              "title": "Recognition without color.",
+              "description": "A separate one-color artwork version keeps the same structure when a full-color seal is not appropriate.",
+              "artwork": {
+                "src": "/api/proof-media/greenfield-mono.webp",
+                "fullSrc": "/api/proof-media/greenfield-mono-full.webp",
+                "smallSrc": "/api/proof-media/greenfield-mono-small.webp",
+                "alt": "Single-color Greenfield Union School District seal",
+                "caption": "A one-color version preserves the same lettering and central symbols.",
+                "width": 1600,
+                "height": 1600,
+                "provenance": "Original",
+                "approval": "review"
+              }
+            }
+          ],
+          "notes": [
+            {
+              "title": "The center carries the idea",
+              "text": "The tree and open book are visible in the source seal. They give the district mark a shared focal point."
+            },
+            {
+              "title": "The name has its own hierarchy",
+              "text": "The stacked signature separates “Greenfield Union” from “School District” while retaining the relationship to the seal."
+            },
+            {
+              "title": "A version for a simpler reproduction",
+              "text": "The one-color file is separate artwork from the archive, not an automatic filter applied to the color seal."
+            }
+          ]
+        },
+        {
+          "id": "identity-family",
+          "title": "Different schools.\nDistinct voices.",
+          "description": "A selection of six school identities. Each mark is shown complete, with its original proportions.",
+          "type": "gallery",
+          "items": [
+            {
+              "title": "Greenfield Community School",
+              "artwork": {
+                "src": "/api/proof-media/community.webp",
+                "fullSrc": "/api/proof-media/community-full.webp",
+                "smallSrc": "/api/proof-media/community-small.webp",
+                "alt": "Greenfield Community School school identity",
+                "caption": "Greenfield Community School. A distinct school mark within the district portfolio.",
+                "width": 1600,
+                "height": 1600,
+                "provenance": "Original",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Crescent Elementary",
+              "artwork": {
+                "src": "/api/proof-media/crescent.webp",
+                "fullSrc": "/api/proof-media/crescent-full.webp",
+                "smallSrc": "/api/proof-media/crescent-small.webp",
+                "alt": "Crescent Elementary school identity",
+                "caption": "Crescent Elementary. A distinct school mark within the district portfolio.",
+                "width": 1600,
+                "height": 1083,
+                "provenance": "Original",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Fairview Elementary",
+              "artwork": {
+                "src": "/api/proof-media/fairview.webp",
+                "fullSrc": "/api/proof-media/fairview-full.webp",
+                "smallSrc": "/api/proof-media/fairview-small.webp",
+                "alt": "Fairview Elementary school identity",
+                "caption": "Fairview Elementary. A distinct school mark within the district portfolio.",
+                "width": 1600,
+                "height": 1600,
+                "provenance": "Original",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Granite Pointe Elementary",
+              "artwork": {
+                "src": "/api/proof-media/granite.webp",
+                "fullSrc": "/api/proof-media/granite-full.webp",
+                "smallSrc": "/api/proof-media/granite-small.webp",
+                "alt": "Granite Pointe Elementary school identity",
+                "caption": "Granite Pointe Elementary. A distinct school mark within the district portfolio.",
+                "width": 1600,
+                "height": 1600,
+                "provenance": "Original",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Horizon Elementary",
+              "artwork": {
+                "src": "/api/proof-media/horizon.webp",
+                "fullSrc": "/api/proof-media/horizon-full.webp",
+                "smallSrc": "/api/proof-media/horizon-small.webp",
+                "alt": "Horizon Elementary school identity",
+                "caption": "Horizon Elementary. A distinct school mark within the district portfolio.",
+                "width": 1600,
+                "height": 1600,
+                "provenance": "Original",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Planz Elementary",
+              "artwork": {
+                "src": "/api/proof-media/planz.webp",
+                "fullSrc": "/api/proof-media/planz-full.webp",
+                "smallSrc": "/api/proof-media/planz-small.webp",
+                "alt": "Planz Elementary school identity",
+                "caption": "Planz Elementary. A distinct school mark within the district portfolio.",
+                "width": 1600,
+                "height": 885,
+                "provenance": "Original",
+                "approval": "review"
+              }
+            }
+          ]
+        },
+        {
+          "id": "section-4",
+          "title": "The work behind\nthe collection.",
+          "type": "story",
+          "paragraphs": [
+            "District seal and signature artwork, school-specific marks, and separate color and one-color files. The collection shows the identity work itself; it makes no claim about enrollment, recognition or other unmeasured results."
+          ],
+          "credit": "Identity artwork: WestCose Designs. Client: Greenfield Union School District.",
+          "action": {
+            "label": "Brand identity services",
+            "href": "/services/brand-identity/"
+          },
+          "share": true
+        }
+      ],
+      "close": {
+        "title": "Build a family of your own.",
+        "service": "brand-identity"
+      }
+    },
+    {
+      "slug": "westcose-world",
+      "title": "WestCose World",
+      "client": "WestCose studio project",
+      "kind": "feature",
+      "summary": "Illustration, signage and interface artwork become a place you can explore.",
+      "role": "Art direction, original graphics and asset preparation",
+      "deliverables": [
+        "Environmental graphics",
+        "Apparel artwork",
+        "Interface art",
+        "Pier sign asset"
+      ],
+      "status": "Active development",
+      "services": [
+        "game-artwork",
+        "illustration",
+        "apparel-merchandise"
+      ],
+      "industry": "consumer-lifestyle",
+      "hero": {
+        "src": "/api/proof-media/coast-key-art-v3.webp",
+        "fullSrc": "/api/proof-media/coast-key-art-v3-full.webp",
+        "smallSrc": "/api/proof-media/coast-key-art-v3-small.webp",
+        "alt": "AI-assisted promotional artwork of the spherical WestCose World coast",
+        "caption": "AI-assisted promotional artwork based on the game’s world and landmarks. This is not a gameplay capture.",
+        "width": 1600,
+        "height": 900,
+        "provenance": "Generated",
+        "approval": "review"
+      },
+      "gallery": [],
+      "publication": "review",
+      "surface": "#102f32",
+      "id": "project-westcose-world",
+      "type": "project",
+      "draft": false,
+      "seo": {
+        "noIndex": false
+      },
+      "openingDevice": "world",
+      "relatedProjects": [],
+      "opening": {
+        "eyebrow": "A WestCose studio project",
+        "title": "Artwork.\nWith a world around it",
+        "intro": "WestCose World brings original illustration, fictional brands and interface art into one playable place.",
+        "action": {
+          "label": "Play WestCose World",
+          "href": "https://world.westcose.com"
+        },
+        "note": "A separate site, in active development."
+      },
+      "sections": [
+        {
+          "id": "section-1",
+          "title": "A short walk through.",
+          "type": "reel",
+          "poster": {
+            "src": "/api/proof-media/shop-front.webp",
+            "fullSrc": "/api/proof-media/shop-front-full.webp",
+            "smallSrc": "/api/proof-media/shop-front-small.webp",
+            "alt": "WestCose Shop exterior with its sign and window graphics in the game",
+            "caption": "Actual game capture. WestCose signage and apparel graphics give the storefront its identity.",
+            "width": 1600,
+            "height": 1000,
+            "provenance": "Adapted",
+            "approval": "review"
+          },
+          "motion": {
+            "src": "/api/proof-motion/world-reel.mp4",
+            "approval": "review",
+            "credit": "A silent edit of actual game captures: town graphics, the pier entrance and the globe view. No spoken audio."
+          },
+          "chapters": [
+            {
+              "time": 0,
+              "label": "Town graphics"
+            },
+            {
+              "time": 3.5,
+              "label": "Pier landmark"
+            },
+            {
+              "time": 7.5,
+              "label": "The whole world"
+            }
+          ]
+        },
+        {
+          "id": "world-graphics",
+          "title": "Start with the artwork.",
+          "description": "A graphic should still be worth looking at when you take it out of the game.",
+          "type": "graphics",
+          "artwork": {
+            "src": "/api/proof-media/shirt-art.webp",
+            "fullSrc": "/api/proof-media/shirt-art-full.webp",
+            "smallSrc": "/api/proof-media/shirt-art-small.webp",
+            "alt": "Original WestCose coastal illustration with a woman, motel sign and beach details",
+            "caption": "Original WestCose apparel artwork, carried into the game’s clothing collection.",
+            "width": 791,
+            "height": 1024,
+            "provenance": "Original",
+            "approval": "review"
+          },
+          "noteTitle": "A print becomes part of the place.",
+          "paragraphs": [
+            "Coastal illustration carries through the studio’s apparel graphics and into the game. The original composition stays recognizable as it moves from a flat image to a prepared garment texture.",
+            "The work is in the placement, proportions and preparation: keeping the illustration readable on the surface that carries it."
+          ],
+          "detail": {
+            "src": "/api/proof-media/shirt-atlas.webp",
+            "fullSrc": "/api/proof-media/shirt-atlas-full.webp",
+            "smallSrc": "/api/proof-media/shirt-atlas-small.webp",
+            "alt": "Prepared shirt texture atlas showing the artwork across garment panels",
+            "caption": "The prepared texture atlas positions the graphic across the garment’s surface.",
+            "width": 1600,
+            "height": 1600,
+            "provenance": "Original",
+            "approval": "review"
+          },
+          "wide": {
+            "src": "/api/proof-media/shop-front.webp",
+            "fullSrc": "/api/proof-media/shop-front-full.webp",
+            "smallSrc": "/api/proof-media/shop-front-small.webp",
+            "alt": "WestCose Shop exterior with its sign and window graphics in the game",
+            "caption": "Actual game capture. WestCose signage and apparel graphics give the storefront its identity.",
+            "width": 1600,
+            "height": 1000,
+            "provenance": "Adapted",
+            "approval": "review"
+          }
+        },
+        {
+          "id": "world-sign",
+          "title": "A sign you can walk under.",
+          "description": "The Dead Coast Pier landmark combines a generated sign top with authored structure and a painted finish.",
+          "type": "steps",
+          "label": "Pier sign production stages",
+          "steps": [
+            {
+              "label": "Artwork",
+              "title": "A graphic with a place in mind.",
+              "description": "The original Dead Coast Pier entrance sign artwork supplies the lettering and silhouette that carry through into the dimensional asset.",
+              "artwork": {
+                "src": "/api/proof-media/pier-artwork.webp",
+                "fullSrc": "/api/proof-media/pier-artwork-full.webp",
+                "smallSrc": "/api/proof-media/pier-artwork-small.webp",
+                "alt": "Original Dead Coast Pier entrance sign artwork",
+                "caption": "Original WestCose sign artwork used as the reference for the generated sign top.",
+                "width": 1600,
+                "height": 533,
+                "provenance": "Original",
+                "approval": "review"
+              }
+            },
+            {
+              "label": "Generated top",
+              "title": "From WestCose artwork to a dimensional sign.",
+              "description": "The sign top was generated from original WestCose artwork through Higgsfield / Tripo H3.1. This capture shows that generated starting point.",
+              "artwork": {
+                "src": "/api/proof-media/pier-raw.webp",
+                "fullSrc": "/api/proof-media/pier-raw-full.webp",
+                "smallSrc": "/api/proof-media/pier-raw-small.webp",
+                "alt": "Generated three-dimensional Dead Coast Pier sign top before assembly",
+                "caption": "Generated sign top derived from WestCose artwork using Higgsfield / Tripo H3.1.",
+                "width": 768,
+                "height": 576,
+                "provenance": "Generated",
+                "approval": "review"
+              }
+            },
+            {
+              "label": "Structure",
+              "title": "Give the sign a structure.",
+              "description": "Supporting posts, braces, fittings and bases were authored in Blender, turning the sign top into an entrance.",
+              "artwork": {
+                "src": "/api/proof-media/pier-assembled.webp",
+                "fullSrc": "/api/proof-media/pier-assembled-full.webp",
+                "smallSrc": "/api/proof-media/pier-assembled-small.webp",
+                "alt": "Dead Coast Pier sign with its posts, diagonal braces and fittings",
+                "caption": "Posts, braces, bases and fittings authored in Blender around the generated sign top.",
+                "width": 1024,
+                "height": 768,
+                "provenance": "Adapted",
+                "approval": "review"
+              }
+            },
+            {
+              "label": "In the world",
+              "title": "Make it belong on the coast.",
+              "description": "Sea-green enamel, cream lettering, painted wear and two lamps complete the landmark. The painted asset has 32,249 triangles and two materials.",
+              "artwork": {
+                "src": "/api/proof-media/pier-game.webp",
+                "fullSrc": "/api/proof-media/pier-game-full.webp",
+                "smallSrc": "/api/proof-media/pier-game-small.webp",
+                "alt": "Painted sea-green Dead Coast Pier sign at the entrance to the pier",
+                "caption": "Actual game capture. Sea-green enamel, cream lettering and two lamps complete the entrance sign.",
+                "width": 1440,
+                "height": 900,
+                "provenance": "Adapted",
+                "approval": "review"
+              }
+            }
+          ],
+          "viewer": {
+            "poster": {
+              "src": "/api/proof-media/pier-game.webp",
+              "fullSrc": "/api/proof-media/pier-game-full.webp",
+              "smallSrc": "/api/proof-media/pier-game-small.webp",
+              "alt": "Painted sea-green Dead Coast Pier sign at the entrance to the pier",
+              "caption": "Actual game capture. Sea-green enamel, cream lettering and two lamps complete the entrance sign.",
+              "width": 1440,
+              "height": 900,
+              "provenance": "Adapted",
+              "approval": "review"
+            },
+            "motion": {
+              "src": "/api/proof-motion/pier-sign.glb",
+              "approval": "review",
+              "credit": "WestCose artwork. Generated sign top: Higgsfield / Tripo H3.1. Structure, fittings and painted finish: Blender."
+            }
+          },
+          "comparison": {
+            "first": {
+              "label": "Artwork",
+              "artwork": {
+                "src": "/api/proof-media/pier-artwork.webp",
+                "fullSrc": "/api/proof-media/pier-artwork-full.webp",
+                "smallSrc": "/api/proof-media/pier-artwork-small.webp",
+                "alt": "Original Dead Coast Pier entrance sign artwork",
+                "caption": "Original WestCose sign artwork used as the reference for the generated sign top.",
+                "width": 1600,
+                "height": 533,
+                "provenance": "Original",
+                "approval": "review"
+              }
+            },
+            "second": {
+              "label": "In the world",
+              "artwork": {
+                "src": "/api/proof-media/pier-game.webp",
+                "fullSrc": "/api/proof-media/pier-game-full.webp",
+                "smallSrc": "/api/proof-media/pier-game-small.webp",
+                "alt": "Painted sea-green Dead Coast Pier sign at the entrance to the pier",
+                "caption": "Actual game capture. Sea-green enamel, cream lettering and two lamps complete the entrance sign.",
+                "width": 1440,
+                "height": 900,
+                "provenance": "Adapted",
+                "approval": "review"
+              }
+            },
+            "description": "The flat graphic and an actual game capture, shown as separate viewpoints. The finished sign combines original artwork, a generated top and adapted structure."
+          }
+        },
+        {
+          "id": "world-interface",
+          "title": "The world begins\nbefore you enter.",
+          "description": "The title screen combines the planet, graphic collage and familiar menu actions. The interface is part of the art direction.",
+          "type": "media",
+          "artwork": {
+            "src": "/api/proof-media/start.webp",
+            "fullSrc": "/api/proof-media/start-full.webp",
+            "smallSrc": "/api/proof-media/start-small.webp",
+            "alt": "WestCose World title screen with a planet, graphic collage and menu actions",
+            "caption": "Actual interface capture. A graphic collage frames the live world and menu.",
+            "width": 1440,
+            "height": 900,
+            "provenance": "Original",
+            "approval": "review"
+          }
+        },
+        {
+          "id": "world-practice",
+          "title": "Custom artwork.\nPrepared for a real surface.",
+          "type": "story",
+          "paragraphs": [
+            "This project demonstrates game artwork and asset preparation: signs, apparel graphics, interface imagery and a dimensional landmark. Software implementation and the technical build story belong to WestCose Labs."
+          ],
+          "action": {
+            "label": "About WestCose Labs",
+            "href": "/westcose-labs/"
+          }
+        },
+        {
+          "id": "world-credits",
+          "title": "Clear credits.\nReal work.",
+          "type": "credits",
+          "items": [
+            {
+              "title": "Original",
+              "text": "WestCose illustration, apparel graphics, signage and interface composition.",
+              "links": []
+            },
+            {
+              "title": "Generated",
+              "text": "Opening promotional image: AI-assisted artwork based on the game. Pier sign top: Higgsfield / Tripo H3.1 from WestCose artwork.",
+              "links": []
+            },
+            {
+              "title": "Adapted",
+              "text": "Pier sign assembly, material work and runtime preparation in Blender. Shop composition incorporates adapted PSX Building Kit Free by heyheythere ( CC BY 4.0 ), with changes to scale, pivots, materials and atlases.",
+              "links": [
+                {
+                  "label": "PSX Building Kit Free by heyheythere",
+                  "href": "https://heyheythere.itch.io/psx-building-kit-free"
+                },
+                {
+                  "label": "CC BY 4.0",
+                  "href": "https://creativecommons.org/licenses/by/4.0/"
+                }
+              ]
+            },
+            {
+              "title": "Sourced",
+              "text": "Shop environment assets include CC0 work by valsekamerplant , Elegant Crow and Screaming Brain Studios . The skater in contextual captures derives from Tony Hawk’s Underground 2 (Neversoft / Activision); its model is not included in this portfolio. No endorsement is implied.",
+              "links": [
+                {
+                  "label": "valsekamerplant",
+                  "href": "https://valsekamerplant.itch.io/psx-style-urban-stacked-pack"
+                },
+                {
+                  "label": "Elegant Crow",
+                  "href": "https://elegantcrow.itch.io/retro-psx-nature-pack"
+                },
+                {
+                  "label": "Screaming Brain Studios",
+                  "href": "https://screamingbrainstudios.itch.io/photorealistic-texture-pack"
+                }
+              ]
+            },
+            {
+              "title": "Evidence",
+              "text": "Actual interface, model-development and gameplay captures are labeled separately from promotional artwork.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "close": {
+        "title": "Give your world a visual identity.",
+        "service": "game-artwork"
+      }
+    },
+    {
+      "slug": "vested",
+      "title": "Vested Clothing Co.",
+      "client": "Vested Clothing Co.",
+      "kind": "plate",
+      "summary": "A family of marks and lockups for a clothing identity.",
+      "role": "Logo and visual identity design",
+      "deliverables": [
+        "Primary mark",
+        "Supporting identity artwork"
+      ],
+      "status": "Identity artwork",
+      "services": [
+        "brand-identity",
+        "logo-design"
+      ],
+      "industry": "consumer-lifestyle",
+      "hero": {
+        "src": "/experience/brand-development/vested-lockups.webp",
+        "fullSrc": "/experience/brand-development/vested-lockups.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": "Vested Clothing Company mark and lockup explorations in red, black, and gray.",
+        "caption": "Vested Clothing Co.. Primary marks and lockups establish the recognizable core.",
+        "provenance": "Original",
+        "approval": "review"
+      },
+      "gallery": [],
+      "publication": "review",
+      "surface": "#e5e0d4",
+      "id": "project-vested",
+      "type": "project",
+      "draft": false,
+      "seo": {
+        "noIndex": false
+      },
+      "openingDevice": "plate",
+      "relatedProjects": [],
+      "opening": {
+        "eyebrow": "Selected identity",
+        "title": "Vested Clothing Co.",
+        "intro": "A family of marks and lockups for a clothing identity."
+      },
+      "sections": [
+        {
+          "type": "story",
+          "id": "identity",
+          "title": "The identity",
+          "paragraphs": [
+            "Vested Clothing Co.. Primary marks and lockups establish the recognizable core. This presentation brings the supplied identity artwork together so the relationship between the primary mark and supporting expressions can be inspected."
+          ],
+          "share": true
+        }
+      ],
+      "close": {
+        "title": "Let’s make it unmistakable.",
+        "service": "brand-identity"
+      }
+    },
+    {
+      "slug": "full-cycle-glass",
+      "title": "Full Cycle Glass Gallery",
+      "client": "Full Cycle Glass Gallery",
+      "kind": "plate",
+      "summary": "A wordmark explored through a controlled set of colorways.",
+      "role": "Logo and visual identity design",
+      "deliverables": [
+        "Primary mark",
+        "Supporting identity artwork"
+      ],
+      "status": "Identity artwork",
+      "services": [
+        "brand-identity",
+        "logo-design"
+      ],
+      "industry": "consumer-lifestyle",
+      "hero": {
+        "src": "/experience/brand-development/full-cycle-colorways.webp",
+        "fullSrc": "/experience/brand-development/full-cycle-colorways.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": "Full Cycle Glass Gallery wordmarks shown across green, orange, purple, and blue colorways.",
+        "caption": "Full Cycle Glass Gallery. Controlled colorways create range without losing the identity.",
+        "provenance": "Original",
+        "approval": "review"
+      },
+      "gallery": [],
+      "publication": "review",
+      "surface": "#e5e0d4",
+      "id": "project-full-cycle-glass",
+      "type": "project",
+      "draft": false,
+      "seo": {
+        "noIndex": false
+      },
+      "openingDevice": "plate",
+      "relatedProjects": [],
+      "opening": {
+        "eyebrow": "Selected identity",
+        "title": "Full Cycle Glass Gallery",
+        "intro": "A wordmark explored through a controlled set of colorways."
+      },
+      "sections": [
+        {
+          "type": "story",
+          "id": "identity",
+          "title": "The identity",
+          "paragraphs": [
+            "Full Cycle Glass Gallery. Controlled colorways create range without losing the identity. This presentation brings the supplied identity artwork together so the relationship between the primary mark and supporting expressions can be inspected."
+          ],
+          "share": true
+        }
+      ],
+      "close": {
+        "title": "Let’s make it unmistakable.",
+        "service": "brand-identity"
+      }
+    },
+    {
+      "slug": "hillbilly-flannel",
+      "title": "Hillbilly Flannel Co.",
+      "client": "Hillbilly Flannel Co.",
+      "kind": "plate",
+      "summary": "Badges, characters and signatures with a shared visual voice.",
+      "role": "Logo and visual identity design",
+      "deliverables": [
+        "Primary mark",
+        "Supporting identity artwork"
+      ],
+      "status": "Identity artwork",
+      "services": [
+        "brand-identity",
+        "logo-design"
+      ],
+      "industry": "consumer-lifestyle",
+      "hero": {
+        "src": "/experience/brand-development/hillbilly-architecture.webp",
+        "fullSrc": "/experience/brand-development/hillbilly-architecture.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": "Hillbilly Flannel Company identity family with badges, mascots, and lockups.",
+        "caption": "Hillbilly Flannel Co.. Badges, mascots, and lockups scale from one shared visual language.",
+        "provenance": "Original",
+        "approval": "review"
+      },
+      "gallery": [],
+      "publication": "review",
+      "surface": "#e5e0d4",
+      "id": "project-hillbilly-flannel",
+      "type": "project",
+      "draft": false,
+      "seo": {
+        "noIndex": false
+      },
+      "openingDevice": "plate",
+      "relatedProjects": [],
+      "opening": {
+        "eyebrow": "Selected identity",
+        "title": "Hillbilly Flannel Co.",
+        "intro": "Badges, characters and signatures with a shared visual voice."
+      },
+      "sections": [
+        {
+          "type": "story",
+          "id": "identity",
+          "title": "The identity",
+          "paragraphs": [
+            "Hillbilly Flannel Co.. Badges, mascots, and lockups scale from one shared visual language. This presentation brings the supplied identity artwork together so the relationship between the primary mark and supporting expressions can be inspected."
+          ],
+          "share": true
+        }
+      ],
+      "close": {
+        "title": "Let’s make it unmistakable.",
+        "service": "brand-identity"
+      }
+    },
+    {
+      "slug": "eightysixd",
+      "title": "86’D",
+      "client": "86’D",
+      "kind": "plate",
+      "summary": "A graphic identity carried from alternate marks into headwear.",
+      "role": "Logo and visual identity design",
+      "deliverables": [
+        "Primary mark",
+        "Supporting identity artwork"
+      ],
+      "status": "Identity artwork",
+      "services": [
+        "brand-identity",
+        "logo-design"
+      ],
+      "industry": "consumer-lifestyle",
+      "hero": {
+        "src": "/experience/brand-development/eightysixd-applications.webp",
+        "fullSrc": "/experience/brand-development/eightysixd-applications.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": "Eighty Six'd identity exploration with marks, lockups, and hat applications.",
+        "caption": "Eighty Six'd. The identity carries through alternates, apparel, and production use.",
+        "provenance": "Original",
+        "approval": "review"
+      },
+      "gallery": [],
+      "publication": "review",
+      "surface": "#e5e0d4",
+      "id": "project-eightysixd",
+      "type": "project",
+      "draft": false,
+      "seo": {
+        "noIndex": false
+      },
+      "openingDevice": "plate",
+      "relatedProjects": [],
+      "opening": {
+        "eyebrow": "Selected identity",
+        "title": "86’D",
+        "intro": "A graphic identity carried from alternate marks into headwear."
+      },
+      "sections": [
+        {
+          "type": "story",
+          "id": "identity",
+          "title": "The identity",
+          "paragraphs": [
+            "Eighty Six'd. The identity carries through alternates, apparel, and production use. This presentation brings the supplied identity artwork together so the relationship between the primary mark and supporting expressions can be inspected."
+          ],
+          "share": true
+        }
+      ],
+      "close": {
+        "title": "Let’s make it unmistakable.",
+        "service": "brand-identity"
+      }
+    },
+    {
+      "slug": "nineteenth-hole",
+      "title": "19th Hole",
+      "client": "19th Hole",
+      "kind": "plate",
+      "summary": "A golf identity developed across its primary and supporting marks.",
+      "role": "Logo and visual identity design",
+      "deliverables": [
+        "Primary mark",
+        "Supporting identity artwork"
+      ],
+      "status": "Identity artwork",
+      "services": [
+        "brand-identity",
+        "logo-design"
+      ],
+      "industry": "consumer-lifestyle",
+      "hero": {
+        "src": "/experience/brand-development/nineteenth-hole-system.webp",
+        "fullSrc": "/experience/brand-development/nineteenth-hole-system.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": "19th Hole Bar and Grill logo family with multiple lockup configurations.",
+        "caption": "19th Hole Bar & Grill. A flexible family resolves into one confident, production-ready system.",
+        "provenance": "Original",
+        "approval": "review"
+      },
+      "gallery": [],
+      "publication": "review",
+      "surface": "#e5e0d4",
+      "id": "project-nineteenth-hole",
+      "type": "project",
+      "draft": false,
+      "seo": {
+        "noIndex": false
+      },
+      "openingDevice": "plate",
+      "relatedProjects": [],
+      "opening": {
+        "eyebrow": "Selected identity",
+        "title": "19th Hole",
+        "intro": "A golf identity developed across its primary and supporting marks."
+      },
+      "sections": [
+        {
+          "type": "story",
+          "id": "identity",
+          "title": "The identity",
+          "paragraphs": [
+            "19th Hole Bar & Grill. A flexible family resolves into one confident, production-ready system. This presentation brings the supplied identity artwork together so the relationship between the primary mark and supporting expressions can be inspected."
+          ],
+          "share": true
+        }
+      ],
+      "close": {
+        "title": "Let’s make it unmistakable.",
+        "service": "brand-identity"
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "service-brand-identity",
+      "type": "service",
+      "slug": "brand-identity",
+      "title": "Brand Identity",
+      "summary": "Extend your logo into a complete visual system with one optional brand-kit add-on.",
+      "hero": {
+        "src": "/api/proof-media/ld-emblem.webp",
+        "smallSrc": "/api/proof-media/ld-emblem-small.webp",
+        "fullSrc": "/api/proof-media/ld-emblem-full.webp",
+        "width": 1600,
+        "height": 1600,
+        "alt": "Lafferty Daniels’ round patch brings the wordmark and emblem into a compact signature.",
+        "caption": "Lafferty Daniels’ round patch brings the wordmark and emblem into a compact signature.",
+        "provenance": "Unverified",
+        "approval": "review",
+        "fit": "contain"
+      },
+      "publication": "review",
+      "draft": true,
+      "seo": {
+        "title": "Brand Identity",
+        "description": "Extend your logo into a complete visual system with one optional brand-kit add-on.",
+        "noIndex": true
+      },
+      "composition": "sheet",
+      "opening": {
+        "eyebrow": "Services",
+        "title": "Brand Identity",
+        "intro": "Extend your logo into a complete visual system with one optional brand-kit add-on."
+      },
+      "sections": [
+        {
+          "type": "story",
+          "id": "brief",
+          "title": "What to bring",
+          "paragraphs": [
+            "Bring the approved logo files and a list of the products, formats, and backgrounds where the identity will appear. A new logo engagement can lead directly into this kit."
+          ]
+        },
+        {
+          "type": "process",
+          "id": "process",
+          "title": "How I work",
+          "items": [
+            {
+              "title": "Build the family",
+              "description": "Set the main, horizontal and vertical lockups, compact emblem and reversed versions."
+            },
+            {
+              "title": "Set the system",
+              "description": "Pair the mark with type, complementary palettes, patterns and clear spacing rules."
+            },
+            {
+              "title": "Prove the kit",
+              "description": "Review applications on light and dark grounds before packaging the source and export files."
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "workshop",
+          "title": "Inside the process",
+          "items": [
+            {
+              "title": "Wordmark",
+              "artwork": {
+                "src": "/api/proof-media/lafferty-script.webp",
+                "smallSrc": "/api/proof-media/lafferty-script-small.webp",
+                "fullSrc": "/api/proof-media/lafferty-script-full.webp",
+                "width": 1600,
+                "height": 261,
+                "alt": "The Lafferty Daniels script signature.",
+                "caption": "The Lafferty Daniels script signature.",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Compact emblem",
+              "artwork": {
+                "src": "/api/proof-media/ld-flag.webp",
+                "smallSrc": "/api/proof-media/ld-flag-small.webp",
+                "fullSrc": "/api/proof-media/ld-flag-full.webp",
+                "width": 1504,
+                "height": 1600,
+                "alt": "The LD monogram doubles as a golf flag.",
+                "caption": "The LD monogram doubles as a golf flag.",
+                "provenance": "Unverified",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Reversed lettering",
+              "artwork": {
+                "src": "/api/proof-media/ld-white.webp",
+                "smallSrc": "/api/proof-media/ld-white-small.webp",
+                "fullSrc": "/api/proof-media/ld-white-full.webp",
+                "width": 1600,
+                "height": 261,
+                "alt": "White script lettering prepared for a dark background.",
+                "caption": "White script lettering prepared for a dark background.",
+                "provenance": "Unverified",
+                "approval": "review",
+                "fit": "contain"
+              }
+            },
+            {
+              "title": "Repeat and application",
+              "artwork": {
+                "src": "/api/proof-media/lafferty-polo.webp",
+                "smallSrc": "/api/proof-media/lafferty-polo-small.webp",
+                "fullSrc": "/api/proof-media/lafferty-polo-full.webp",
+                "width": 1600,
+                "height": 1600,
+                "alt": "The Waterbury repeat, polo and cap presented together.",
+                "caption": "The Waterbury repeat, polo and cap presented together.",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "deliverables",
+          "id": "handoff",
+          "title": "What you receive",
+          "items": [
+            {
+              "title": "One brand-kit add-on",
+              "description": "Horizontal and vertical signatures, emblems, black, white and reversed artwork, color options and type specifications."
+            },
+            {
+              "title": "Ready-to-use assets",
+              "description": "Pattern files, application mockups, usage notes and organized editable, print and screen exports. Pricing is quoted with the inquiry."
+            }
+          ]
+        }
+      ],
+      "close": {
+        "title": "Request a brand kit",
+        "service": "brand-identity"
+      },
+      "relatedServices": [
+        "logo-design",
+        "apparel-merchandise"
+      ]
+    }
+  ]
+}

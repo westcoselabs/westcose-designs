@@ -1,0 +1,1013 @@
+[
+  {
+    "id": "service-logo-design",
+    "type": "service",
+    "slug": "logo-design",
+    "title": "Logo Design",
+    "summary": "Develop one distinctive logo, from the first sheet of ideas to the final files.",
+    "hero": {
+      "src": "/api/proof-media/gf-early-seal.webp",
+      "smallSrc": "/api/proof-media/gf-early-seal-small.webp",
+      "fullSrc": "/api/proof-media/gf-early-seal-full.webp",
+      "width": 1237,
+      "height": 1600,
+      "alt": "Greenfield’s first presentation compares a circular seal and smaller mark variations.",
+      "caption": "Greenfield’s first presentation compares a circular seal and smaller mark variations.",
+      "provenance": "Unverified",
+      "approval": "review",
+      "fit": "contain",
+      "inspectDetail": true
+    },
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Logo Design",
+      "description": "Develop one distinctive logo, from the first sheet of ideas to the final files.",
+      "noIndex": true
+    },
+    "composition": "sheet",
+    "opening": {
+      "eyebrow": "Services",
+      "title": "Logo Design",
+      "intro": "Develop one distinctive logo, from the first sheet of ideas to the final files."
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "brief",
+        "title": "What to bring",
+        "paragraphs": [
+          "Share the exact name, audience, places the mark will appear, and any existing identity you need to carry forward."
+        ]
+      },
+      {
+        "type": "process",
+        "id": "process",
+        "title": "How I work",
+        "items": [
+          {
+            "title": "Explore several directions",
+            "description": "I draw multiple concepts together so you can compare silhouettes, lettering and how well each reads at a small size."
+          },
+          {
+            "title": "Combine and refine",
+            "description": "Your feedback can keep the enclosure of one concept and the lettering of another. The next sheet narrows the choices."
+          },
+          {
+            "title": "Resolve one mark",
+            "description": "We test type, color and one-color reproduction, select the final combination, and check its first intended applications."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "id": "workshop",
+        "title": "Inside the process",
+        "items": [
+          {
+            "title": "First-round alternatives",
+            "artwork": {
+              "src": "/api/proof-media/gf-early-shield.webp",
+              "smallSrc": "/api/proof-media/gf-early-shield-small.webp",
+              "fullSrc": "/api/proof-media/gf-early-shield-full.webp",
+              "width": 1237,
+              "height": 1600,
+              "alt": "A shield and banner from the first Greenfield presentation offer an alternative to the circular seal.",
+              "caption": "A shield and banner from the first Greenfield presentation offer an alternative to the circular seal.",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Feedback and revision",
+            "artwork": {
+              "src": "/api/proof-media/gf-refinements.webp",
+              "smallSrc": "/api/proof-media/gf-refinements-small.webp",
+              "fullSrc": "/api/proof-media/gf-refinements-full.webp",
+              "width": 1237,
+              "height": 1600,
+              "alt": "Red annotations identify refinements to the district’s book and tree seal.",
+              "caption": "Red annotations identify refinements to the district’s book and tree seal.",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Type and color",
+            "artwork": {
+              "src": "/api/proof-media/gf-type-color.webp",
+              "smallSrc": "/api/proof-media/gf-type-color-small.webp",
+              "fullSrc": "/api/proof-media/gf-type-color-full.webp",
+              "width": 1237,
+              "height": 1600,
+              "alt": "The second presentation collects the shortlisted type and district palette.",
+              "caption": "The second presentation collects the shortlisted type and district palette.",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Narrowing the mark",
+            "artwork": {
+              "src": "/api/proof-media/gf-fourth.webp",
+              "smallSrc": "/api/proof-media/gf-fourth-small.webp",
+              "fullSrc": "/api/proof-media/gf-fourth-full.webp",
+              "width": 1237,
+              "height": 1600,
+              "alt": "The fourth presentation compares close variations of the selected seal.",
+              "caption": "The fourth presentation compares close variations of the selected seal.",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Final signature",
+            "artwork": {
+              "src": "/api/proof-media/greenfield-seal.webp",
+              "smallSrc": "/api/proof-media/greenfield-seal-small.webp",
+              "fullSrc": "/api/proof-media/greenfield-seal-full.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "The district seal assembled around the book and tree.",
+              "caption": "The district seal assembled around the book and tree.",
+              "provenance": "Original",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "deliverables",
+        "id": "handoff",
+        "title": "What you receive",
+        "items": [
+          {
+            "title": "Final logo",
+            "description": "One agreed primary design with its color and one-color exports."
+          },
+          {
+            "title": "File package",
+            "description": "Editable vector artwork, a print PDF and transparent digital exports. Add the brand kit for an extended system."
+          }
+        ]
+      }
+    ],
+    "close": {
+      "title": "Start your logo design",
+      "service": "logo-design"
+    },
+    "relatedServices": [
+      "brand-identity"
+    ]
+  },
+  {
+    "id": "service-illustration",
+    "type": "service",
+    "slug": "illustration",
+    "title": "Illustration",
+    "summary": "Commission one intricate hand-drawn composition for an apparel back, large poster, or art print.",
+    "hero": {
+      "src": "/api/proof-media/mnt-golf.webp",
+      "smallSrc": "/api/proof-media/mnt-golf-small.webp",
+      "fullSrc": "/api/proof-media/mnt-golf-full.webp",
+      "width": 1252,
+      "height": 1600,
+      "alt": "MNT’s finished Golfing Bear illustration combines a swinging figure and an illustrated landscape.",
+      "caption": "MNT’s finished Golfing Bear illustration combines a swinging figure and an illustrated landscape.",
+      "provenance": "Unverified",
+      "approval": "review",
+      "fit": "contain",
+      "inspectDetail": true
+    },
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Illustration",
+      "description": "Commission one intricate hand-drawn composition for an apparel back, large poster, or art print.",
+      "noIndex": true
+    },
+    "composition": "sheet",
+    "opening": {
+      "eyebrow": "Services",
+      "title": "Illustration",
+      "intro": "Commission one intricate hand-drawn composition for an apparel back, large poster, or art print."
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "brief",
+        "title": "What to bring",
+        "paragraphs": [
+          "Bring the elements you want to combine, the story behind them, placement, and the final print dimensions."
+        ]
+      },
+      {
+        "type": "process",
+        "id": "process",
+        "title": "How I work",
+        "items": [
+          {
+            "title": "Sketch the composition",
+            "description": "I work with you on the pose, focal point, supporting details and silhouette before committing to a drawing."
+          },
+          {
+            "title": "Build the drawing",
+            "description": "I develop linework, color and smaller details in layers so the subject still reads across a shirt back."
+          },
+          {
+            "title": "Review at output size",
+            "description": "We check the large composition and close details at production size, then place it on a garment or poster proof."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "id": "workshop",
+        "title": "Inside the process",
+        "items": [
+          {
+            "title": "Vector linework",
+            "artwork": {
+              "src": "/api/proof-media/mnt-linework.webp",
+              "smallSrc": "/api/proof-media/mnt-linework-small.webp",
+              "fullSrc": "/api/proof-media/mnt-linework-full.webp",
+              "width": 1196,
+              "height": 1600,
+              "alt": "Isolated vector outlines for the golfer’s body and club from the original Illustrator file.",
+              "caption": "Isolated vector outlines for the golfer’s body and club from the original Illustrator file.",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Character color",
+            "artwork": {
+              "src": "/api/proof-media/mnt-character.webp",
+              "smallSrc": "/api/proof-media/mnt-character-small.webp",
+              "fullSrc": "/api/proof-media/mnt-character-full.webp",
+              "width": 1196,
+              "height": 1600,
+              "alt": "Isolated character layers bring the bear head, clothing and club together.",
+              "caption": "Isolated character layers bring the bear head, clothing and club together.",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "On a shirt",
+            "artwork": {
+              "src": "/api/proof-media/mnt-tee.webp",
+              "smallSrc": "/api/proof-media/mnt-tee-small.webp",
+              "fullSrc": "/api/proof-media/mnt-tee-full.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "The MNT presentation places the back graphic on contrasting shirt colors.",
+              "caption": "The MNT presentation places the back graphic on contrasting shirt colors.",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "deliverables",
+        "id": "handoff",
+        "title": "What you receive",
+        "items": [
+          {
+            "title": "Finished artwork",
+            "description": "One approved composition with clean vector or high-resolution production artwork suited to the print method."
+          },
+          {
+            "title": "Application proof",
+            "description": "A scaled shirt-back or poster layout plus a digital preview."
+          }
+        ]
+      }
+    ],
+    "close": {
+      "title": "Commission an illustration",
+      "service": "illustration"
+    },
+    "relatedServices": [
+      "apparel-merchandise"
+    ]
+  },
+  {
+    "id": "service-web-interface",
+    "type": "service",
+    "slug": "web-interface",
+    "title": "Web Design",
+    "summary": "WestCose Labs is my web design and development practice for business websites and custom interfaces.",
+    "hero": {
+      "src": "/api/proof-media/riley-desktop.webp",
+      "smallSrc": "/api/proof-media/riley-desktop-small.webp",
+      "fullSrc": "/api/proof-media/riley-desktop-full.webp",
+      "width": 1294,
+      "height": 1159,
+      "alt": "Simply Decorated by Riley’s desktop homepage combines the studio’s photography and service links.",
+      "caption": "Simply Decorated by Riley’s desktop homepage combines the studio’s photography and service links.",
+      "provenance": "Unverified",
+      "approval": "review",
+      "fit": "contain",
+      "inspectDetail": true
+    },
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Web Design",
+      "description": "WestCose Labs is my web design and development practice for business websites and custom interfaces.",
+      "noIndex": true
+    },
+    "composition": "sheet",
+    "opening": {
+      "eyebrow": "Services",
+      "title": "Web Design",
+      "intro": "WestCose Labs is my web design and development practice for business websites and custom interfaces."
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "brief",
+        "title": "What to bring",
+        "paragraphs": [
+          "Bring your site goals, audience, existing content and the actions visitors need to take."
+        ]
+      },
+      {
+        "type": "process",
+        "id": "process",
+        "title": "How I work",
+        "items": [
+          {
+            "title": "Organize the site",
+            "description": "Map each visitor journey to a page, a useful piece of content and a next action."
+          },
+          {
+            "title": "Design across screens",
+            "description": "Compose desktop and phone layouts around the same copy, imagery and priorities."
+          },
+          {
+            "title": "Build and hand off",
+            "description": "Review the responsive site, its navigation and content workflow through WestCose Labs."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "id": "workshop",
+        "title": "Inside the process",
+        "items": [
+          {
+            "title": "Desktop homepage",
+            "artwork": {
+              "src": "/api/proof-media/riley-desktop.webp",
+              "smallSrc": "/api/proof-media/riley-desktop-small.webp",
+              "fullSrc": "/api/proof-media/riley-desktop-full.webp",
+              "width": 1294,
+              "height": 1159,
+              "alt": "Desktop homepage capture from the Simply Decorated project.",
+              "caption": "Desktop homepage capture from the Simply Decorated project.",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Phone layout",
+            "artwork": {
+              "src": "/api/proof-media/riley-mobile.webp",
+              "smallSrc": "/api/proof-media/riley-mobile-small.webp",
+              "fullSrc": "/api/proof-media/riley-mobile-full.webp",
+              "width": 736,
+              "height": 1600,
+              "alt": "The same Simply Decorated homepage at phone width.",
+              "caption": "The same Simply Decorated homepage at phone width.",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "deliverables",
+        "id": "handoff",
+        "title": "What you receive",
+        "items": [
+          {
+            "title": "Website design and build",
+            "description": "A scoped set of responsive pages, implementation and a practical content handoff."
+          },
+          {
+            "title": "Project examples",
+            "description": "The Labs portfolio contains more builds, their technical details and the studio’s GitHub profile."
+          }
+        ]
+      },
+      {
+        "type": "story",
+        "id": "labs",
+        "title": "Explore WestCose Labs",
+        "paragraphs": [
+          "See website projects, development notes and my GitHub profile through the Labs portfolio."
+        ],
+        "action": {
+          "label": "View website projects",
+          "href": "https://westcoselabs.com/projects"
+        }
+      }
+    ],
+    "close": {
+      "title": "Discuss your website",
+      "service": "web-interface"
+    },
+    "relatedServices": []
+  },
+  {
+    "id": "service-game-artwork",
+    "type": "service",
+    "slug": "game-artwork",
+    "title": "Game Artwork",
+    "summary": "Build an identity through character movement, clothing, boards and objects players see in the world.",
+    "hero": {
+      "src": "/api/proof-media/shirt-game.webp",
+      "smallSrc": "/api/proof-media/shirt-game-small.webp",
+      "fullSrc": "/api/proof-media/shirt-game-full.webp",
+      "width": 480,
+      "height": 560,
+      "alt": "The shirt graphic rendered on a character in WestCose World.",
+      "caption": "The shirt graphic rendered on a character in WestCose World.",
+      "provenance": "Adapted",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Game Artwork",
+      "description": "Build an identity through character movement, clothing, boards and objects players see in the world.",
+      "noIndex": true
+    },
+    "composition": "sheet",
+    "opening": {
+      "eyebrow": "Services",
+      "title": "Game Artwork",
+      "intro": "Build an identity through character movement, clothing, boards and objects players see in the world."
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "brief",
+        "title": "What to bring",
+        "paragraphs": [
+          "Bring the engine or game, target sprite sizes or UV templates, sample meshes, and the actions or environments the artwork needs to support."
+        ]
+      },
+      {
+        "type": "process",
+        "id": "process",
+        "title": "How I work",
+        "items": [
+          {
+            "title": "Prepare character frames",
+            "description": "Align the pose and baseline across a sprite strip, leave consistent frame spacing, and preview the loop at game scale."
+          },
+          {
+            "title": "Fit the mesh",
+            "description": "Lay out art in the texture coordinates used by the garment, deck or prop. Check front, back, orientation and edge alignment."
+          },
+          {
+            "title": "Verify in game",
+            "description": "Compare the texture sheet with the model in its actual scene and make the final scale or placement corrections."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "id": "workshop",
+        "title": "Inside the process",
+        "items": [
+          {
+            "title": "Working sprite strip",
+            "artwork": {
+              "src": "/api/proof-media/fighter-source.webp",
+              "smallSrc": "/api/proof-media/fighter-source-small.webp",
+              "fullSrc": "/api/proof-media/fighter-source-full.webp",
+              "width": 1600,
+              "height": 200,
+              "alt": "Tom’s working run strip from the Fight Club source art.",
+              "caption": "Tom’s working run strip from the Fight Club source art.",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Runtime frames",
+            "artwork": {
+              "src": "/api/proof-media/fighter-export.webp",
+              "smallSrc": "/api/proof-media/fighter-export-small.webp",
+              "fullSrc": "/api/proof-media/fighter-export-full.webp",
+              "width": 1600,
+              "height": 200,
+              "alt": "The Tom run sequence exported for the Fight Club runtime.",
+              "caption": "The Tom run sequence exported for the Fight Club runtime.",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Side-view scene",
+            "artwork": {
+              "src": "/api/proof-media/fighter-scene.webp",
+              "smallSrc": "/api/proof-media/fighter-scene-small.webp",
+              "fullSrc": "/api/proof-media/fighter-scene-full.webp",
+              "width": 1280,
+              "height": 720,
+              "alt": "CITRYN Fight Club’s side-view game scene.",
+              "caption": "CITRYN Fight Club’s side-view game scene.",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain"
+            }
+          },
+          {
+            "title": "Flat shirt graphic",
+            "artwork": {
+              "src": "/api/proof-media/shirt-art.webp",
+              "smallSrc": "/api/proof-media/shirt-art-small.webp",
+              "fullSrc": "/api/proof-media/shirt-art-full.webp",
+              "width": 791,
+              "height": 1024,
+              "alt": "The shirt graphic before placement onto the game texture.",
+              "caption": "The shirt graphic before placement onto the game texture.",
+              "provenance": "Original",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "UV texture",
+            "artwork": {
+              "src": "/api/proof-media/shirt-atlas.webp",
+              "smallSrc": "/api/proof-media/shirt-atlas-small.webp",
+              "fullSrc": "/api/proof-media/shirt-atlas-full.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "The graphic arranged on the shirt’s UV texture sheet.",
+              "caption": "The graphic arranged on the shirt’s UV texture sheet.",
+              "provenance": "Original",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Skateboard texture",
+            "artwork": {
+              "src": "/api/proof-media/deck-map.webp",
+              "smallSrc": "/api/proof-media/deck-map-small.webp",
+              "fullSrc": "/api/proof-media/deck-map-full.webp",
+              "width": 512,
+              "height": 1024,
+              "alt": "Dead Coast’s classic skateboard graphic exported to the deck’s texture layout.",
+              "caption": "Dead Coast’s classic skateboard graphic exported to the deck’s texture layout.",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "deliverables",
+        "id": "handoff",
+        "title": "What you receive",
+        "items": [
+          {
+            "title": "2D assets",
+            "description": "Aligned character frames and sprite sheets with dimensions and animation timing for the game."
+          },
+          {
+            "title": "3D artwork",
+            "description": "Mesh-specific texture outputs, placement proofs and screenshots from an in-game check."
+          }
+        ]
+      },
+      {
+        "type": "story",
+        "id": "play",
+        "title": "See the world in motion",
+        "paragraphs": [
+          "Explore the clothing, signs and board graphics in the playable environment."
+        ],
+        "action": {
+          "label": "Visit WestCose World",
+          "href": "https://world.westcose.com"
+        }
+      }
+    ],
+    "close": {
+      "title": "Plan game artwork",
+      "service": "game-artwork"
+    },
+    "relatedServices": [
+      "illustration"
+    ]
+  },
+  {
+    "id": "service-apparel-merchandise",
+    "type": "service",
+    "slug": "apparel-merchandise",
+    "title": "Apparel & Merch",
+    "summary": "Take a logo, illustration or pattern from flat art to a garment and its product imagery.",
+    "hero": {
+      "src": "/api/proof-media/lafferty-polo.webp",
+      "smallSrc": "/api/proof-media/lafferty-polo-small.webp",
+      "fullSrc": "/api/proof-media/lafferty-polo-full.webp",
+      "width": 1600,
+      "height": 1600,
+      "alt": "The Waterbury polo and hat study uses a repeat pattern and a compact headwear mark.",
+      "caption": "The Waterbury polo and hat study uses a repeat pattern and a compact headwear mark.",
+      "provenance": "Original",
+      "approval": "review",
+      "fit": "contain"
+    },
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Apparel & Merch",
+      "description": "Take a logo, illustration or pattern from flat art to a garment and its product imagery.",
+      "noIndex": true
+    },
+    "composition": "sheet",
+    "opening": {
+      "eyebrow": "Services",
+      "title": "Apparel & Merch",
+      "intro": "Take a logo, illustration or pattern from flat art to a garment and its product imagery."
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "brief",
+        "title": "What to bring",
+        "paragraphs": [
+          "Share garment styles, fabrics, available colors, placement, quantities and any existing artwork."
+        ]
+      },
+      {
+        "type": "process",
+        "id": "process",
+        "title": "How I work",
+        "items": [
+          {
+            "title": "Choose material and placement",
+            "description": "Source blanks and decide how the mark should read at chest, cap, back or full-garment scale."
+          },
+          {
+            "title": "Test scale and color",
+            "description": "Repeat the pattern at garment scale, check seams and contrast, and adjust line weight on light and dark fabric."
+          },
+          {
+            "title": "Prepare production and photography",
+            "description": "I prepare print artwork and digital mockups. The studio handles small in-house direct-to-film runs and can source bulk tees."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "id": "workshop",
+        "title": "Inside the process",
+        "items": [
+          {
+            "title": "Repeat tile",
+            "artwork": {
+              "src": "/api/proof-media/lafferty-pattern.webp",
+              "smallSrc": "/api/proof-media/lafferty-pattern-small.webp",
+              "fullSrc": "/api/proof-media/lafferty-pattern-full.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "The Waterbury flag repeat before application to a polo.",
+              "caption": "The Waterbury flag repeat before application to a polo.",
+              "provenance": "Original",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Collection colorways",
+            "artwork": {
+              "src": "/api/proof-media/ld-colorways.webp",
+              "smallSrc": "/api/proof-media/ld-colorways-small.webp",
+              "fullSrc": "/api/proof-media/ld-colorways-full.webp",
+              "width": 888,
+              "height": 1600,
+              "alt": "A seasonal polo mockup sheet compares pattern scale and garment colors.",
+              "caption": "A seasonal polo mockup sheet compares pattern scale and garment colors.",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Flat lay",
+            "artwork": {
+              "src": "/api/proof-media/shop-flat.webp",
+              "smallSrc": "/api/proof-media/shop-flat-small.webp",
+              "fullSrc": "/api/proof-media/shop-flat-full.webp",
+              "width": 1062,
+              "height": 1600,
+              "alt": "WestCose Shop’s front and back flat-lay product presentation.",
+              "caption": "WestCose Shop’s front and back flat-lay product presentation.",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain"
+            }
+          },
+          {
+            "title": "Hat mockup",
+            "artwork": {
+              "src": "/api/proof-media/shop-hat.webp",
+              "smallSrc": "/api/proof-media/shop-hat-small.webp",
+              "fullSrc": "/api/proof-media/shop-hat-full.webp",
+              "width": 1080,
+              "height": 1080,
+              "alt": "A studio cap mockup shows placement on the front panel.",
+              "caption": "A studio cap mockup shows placement on the front panel.",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain"
+            }
+          },
+          {
+            "title": "Campaign image",
+            "artwork": {
+              "src": "/api/proof-media/shop-campaign.webp",
+              "smallSrc": "/api/proof-media/shop-campaign-small.webp",
+              "fullSrc": "/api/proof-media/shop-campaign-full.webp",
+              "width": 1081,
+              "height": 1080,
+              "alt": "A WestCose seasonal graphic prepared for product and promotional use.",
+              "caption": "A WestCose seasonal graphic prepared for product and promotional use.",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain"
+            }
+          }
+        ]
+      },
+      {
+        "type": "deliverables",
+        "id": "handoff",
+        "title": "What you receive",
+        "items": [
+          {
+            "title": "Production",
+            "description": "Scaled artwork and garment placement proofs for the selected print process."
+          },
+          {
+            "title": "Product and marketing images",
+            "description": "Tee and hat mockups, flat lays, store images and graphics for social or advertising placements."
+          }
+        ]
+      },
+      {
+        "type": "story",
+        "id": "shop",
+        "title": "From the studio shop",
+        "paragraphs": [
+          "See how the studio presents its own apparel and product imagery."
+        ],
+        "action": {
+          "label": "Visit WestCose Shop",
+          "href": "https://shop.westcose.com"
+        }
+      }
+    ],
+    "close": {
+      "title": "Design an apparel collection",
+      "service": "apparel-merchandise"
+    },
+    "relatedServices": [
+      "illustration",
+      "brand-identity"
+    ]
+  },
+  {
+    "id": "service-packaging-labels",
+    "type": "service",
+    "slug": "packaging-labels",
+    "title": "Packaging & Labels",
+    "summary": "Set up a label or carton to the printer’s specifications, with the proof and production file checked together.",
+    "hero": {
+      "src": "/api/proof-media/print-carton.webp",
+      "smallSrc": "/api/proof-media/print-carton-small.webp",
+      "fullSrc": "/api/proof-media/print-carton-full.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Blank carton study showing cut edges, folding panels and score lines.",
+      "caption": "Blank carton study showing cut edges, folding panels and score lines.",
+      "provenance": "Original",
+      "approval": "review",
+      "fit": "contain",
+      "inspectDetail": true
+    },
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Packaging & Labels",
+      "description": "Set up a label or carton to the printer’s specifications, with the proof and production file checked together.",
+      "noIndex": true
+    },
+    "composition": "sheet",
+    "opening": {
+      "eyebrow": "Services",
+      "title": "Packaging & Labels",
+      "intro": "Set up a label or carton to the printer’s specifications, with the proof and production file checked together."
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "brief",
+        "title": "What to bring",
+        "paragraphs": [
+          "Send the supplier’s dieline, finished dimensions, stock, print method and any required copy."
+        ]
+      },
+      {
+        "type": "process",
+        "id": "process",
+        "title": "How I work",
+        "items": [
+          {
+            "title": "Set dimensions",
+            "description": "Work from the printer’s template. Identify trim, cut, fold, glue, bleed and the safe space for text."
+          },
+          {
+            "title": "Specify color",
+            "description": "Record RGB and HEX for screens. Choose the printer’s CMYK profile or agreed Pantone spot inks and check the proof on the intended stock."
+          },
+          {
+            "title": "Preflight the handoff",
+            "description": "Check scale, linked images, fonts, overprint, separations and the supplier’s PDF preset. Keep technical lines on the specified plates."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "id": "workshop",
+        "title": "Inside the process",
+        "items": [
+          {
+            "title": "Label cross-check",
+            "artwork": {
+              "src": "/api/proof-media/print-label.webp",
+              "smallSrc": "/api/proof-media/print-label-small.webp",
+              "fullSrc": "/api/proof-media/print-label-full.webp",
+              "width": 1200,
+              "height": 800,
+              "alt": "Blank label demonstrating the relationship between bleed, trim and safe area.",
+              "caption": "Blank label demonstrating the relationship between bleed, trim and safe area.",
+              "provenance": "Original",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "deliverables",
+        "id": "handoff",
+        "title": "What you receive",
+        "items": [
+          {
+            "title": "Annotated proof",
+            "description": "A dimensioned approval view with trim and folds identified."
+          },
+          {
+            "title": "Printer files",
+            "description": "Checked production PDF and agreed source files with the correct bleed, technical plates and color specifications."
+          }
+        ]
+      }
+    ],
+    "close": {
+      "title": "Need help setting up your print and packaging files?",
+      "service": "packaging-labels"
+    },
+    "relatedServices": [
+      "print-design"
+    ]
+  },
+  {
+    "id": "service-print-design",
+    "type": "service",
+    "slug": "print-design",
+    "title": "Business Cards, Flyers & Signs",
+    "summary": "Design a coordinated set of printed pieces, with each layout sized for the way people actually read it.",
+    "hero": {
+      "src": "/api/proof-media/print-collateral.webp",
+      "smallSrc": "/api/proof-media/print-collateral-small.webp",
+      "fullSrc": "/api/proof-media/print-collateral-full.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Studio study showing a business card, flyer and large sign for one open-studio event.",
+      "caption": "Studio study showing a business card, flyer and large sign for one open-studio event.",
+      "provenance": "Original",
+      "approval": "review",
+      "fit": "contain",
+      "inspectDetail": true
+    },
+    "publication": "review",
+    "draft": true,
+    "seo": {
+      "title": "Business Cards, Flyers & Signs",
+      "description": "Design a coordinated set of printed pieces, with each layout sized for the way people actually read it.",
+      "noIndex": true
+    },
+    "composition": "sheet",
+    "opening": {
+      "eyebrow": "Services",
+      "title": "Business Cards, Flyers & Signs",
+      "intro": "Design a coordinated set of printed pieces, with each layout sized for the way people actually read it."
+    },
+    "sections": [
+      {
+        "type": "story",
+        "id": "brief",
+        "title": "What to bring",
+        "paragraphs": [
+          "Bring your logo, final copy, printer specifications, finished sizes, quantities and the sign’s approximate viewing distance."
+        ]
+      },
+      {
+        "type": "process",
+        "id": "process",
+        "title": "How I work",
+        "items": [
+          {
+            "title": "Design the message",
+            "description": "Build the hierarchy, type and layout around one clear action."
+          },
+          {
+            "title": "Adapt the scale",
+            "description": "Keep contact information legible on a card, give a flyer a reading order, and simplify the sign for distance."
+          },
+          {
+            "title": "Proof for the vendor",
+            "description": "Check front and back, trim, bleed, margins, stock and final size before supplying files."
+          }
+        ]
+      },
+      {
+        "type": "deliverables",
+        "id": "handoff",
+        "title": "What you receive",
+        "items": [
+          {
+            "title": "Design proof",
+            "description": "A complete original layout and scaled proof for each agreed piece."
+          },
+          {
+            "title": "Print-ready handoff",
+            "description": "Vendor-ready PDFs with bleed, color, and any finishing instructions."
+          }
+        ]
+      }
+    ],
+    "close": {
+      "title": "Prepare your printed materials",
+      "service": "print-design"
+    },
+    "relatedServices": [
+      "packaging-labels"
+    ]
+  }
+]

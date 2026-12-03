@@ -1,14 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { absoluteUrl, siteConfig } from "@/lib/seo/site";
-
-function isIndexableEnvironment() {
-  if (process.env.VERCEL_ENV) {
-    return process.env.VERCEL_ENV === "production";
-  }
-
-  return process.env.NODE_ENV === "production";
-}
+import { isIndexableEnvironment } from "@/lib/interior/release";
 
 export default function robots(): MetadataRoute.Robots {
   const indexable = isIndexableEnvironment();

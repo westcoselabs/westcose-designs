@@ -93,10 +93,7 @@ function hashRateLimitValue(value: string) {
 }
 
 function readTrustedClientIp(request: Request) {
-  return request.headers
-    .get("x-vercel-forwarded-for")
-    ?.split(",")[0]
-    ?.trim();
+  return request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim();
 }
 
 function consumeRateLimit(key: string, limit: number, now: number) {
@@ -183,15 +180,17 @@ function buildInternalText(inquiry: ProjectInquiry) {
 }
 
 function buildInternalHtml(inquiry: ProjectInquiry) {
-  const rows = ([
-    ["Submission ID", inquiry.submissionId],
-    ["Project type", inquiry.projectType],
-    ["Name", inquiry.name],
-    ["Company", inquiry.company],
-    ["Email", inquiry.email],
-    ["Budget", inquiry.budget],
-    ["Timeline", inquiry.timeline],
-  ] satisfies [string, string | undefined][])
+  const rows = (
+    [
+      ["Submission ID", inquiry.submissionId],
+      ["Project type", inquiry.projectType],
+      ["Name", inquiry.name],
+      ["Company", inquiry.company],
+      ["Email", inquiry.email],
+      ["Budget", inquiry.budget],
+      ["Timeline", inquiry.timeline],
+    ] satisfies [string, string | undefined][]
+  )
     .map(
       ([label, value]) =>
         `<tr><th align="left" style="padding:8px 16px 8px 0;vertical-align:top">${escapeHtml(label)}</th><td style="padding:8px 0">${htmlValue(value)}</td></tr>`,
@@ -228,6 +227,13 @@ function readEmailEnvironment() {
 }
 
 export async function POST(request: Request) {
+  const origin = request.headers.get("origin");
+  if (
+    (origin && origin !== new URL(request.url).origin) ||
+    request.headers.get("sec-fetch-site") === "cross-site"
+  ) {
+    return errorResponse(403, "Submit the brief from the WestCose website.");
+  }
   const contentType = request.headers.get("content-type") ?? "";
 
   if (!contentType.toLowerCase().includes("application/json")) {
