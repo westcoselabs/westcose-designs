@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Logo Design — Concept F · Design Rounds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css">
+<style>
+/* ===== ROUND 1 ===== */
+.r1-pin{height:100vh;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(20px,3vw,50px);align-items:center;padding:96px var(--gut) 30px;overflow:hidden;background:radial-gradient(70% 60% at 70% 50%,#1a1f1d,var(--bg))}
+.r1-copy{display:flex;flex-direction:column;gap:18px}
+.r1-copy .h2{font-size:clamp(40px,5vw,84px)}
+.r1-stage{position:relative;height:100%;min-height:420px}
+.pg{position:absolute;left:50%;top:50%;height:min(76vh,780px);aspect-ratio:1237/1600;margin-left:calc(min(76vh,780px) * -.3866);margin-top:calc(min(76vh,780px) * -.5);background:#f7f5ef;border-radius:3px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.06);will-change:transform}
+.pg.blank::before{content:attr(data-n);position:absolute;right:8%;bottom:4%;font-family:var(--display);font-weight:700;font-size:14px;color:#b9b4a6}
+.pg img{width:100%;height:100%;object-fit:cover;border-radius:3px}
+.route{position:absolute;padding:9px 13px;border-radius:12px;opacity:0;z-index:20;display:flex;flex-direction:column;gap:2px}
+.route b{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--warm);text-transform:uppercase}
+.route span{font-family:var(--display);font-size:20px;font-weight:600;text-transform:uppercase;line-height:1}
+.r1-count{position:absolute;right:0;bottom:0;color:var(--muted)}
+.legend{list-style:none;display:grid}
+.legend li{display:grid;grid-template-columns:34px 1fr;padding:13px 0;border-top:1px solid var(--line);color:#a9a597;font-size:15px}
+.legend li b{font-family:var(--mono);font-size:11px;color:var(--warm);padding-top:3px}
+.legend li strong{color:var(--bone);font-weight:600}
+.yourjob{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:rgba(225,132,83,.1);border:1px solid rgba(225,132,83,.3);color:#e8d9cc;font-size:15px}
+.yourjob b{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--warm);white-space:nowrap;padding-top:3px}
+.hintl{color:var(--muted)}
+
+/* ===== ROUND 2 — picks → refined ===== */
+.picks-pin{height:100vh;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(20px,3.4vw,56px);align-items:center;padding:96px var(--gut) 30px;overflow:hidden;background:var(--bg)}
+.picks-copy{display:flex;flex-direction:column;gap:18px}
+.picks-copy .h2{font-size:clamp(40px,5vw,84px)}
+.psteps{list-style:none;display:grid}
+.psteps li{display:grid;grid-template-columns:34px 1fr;padding:13px 0;border-top:1px solid var(--line);color:#7d7a71;transition:color .3s}
+.psteps li .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:600;background:rgba(236,232,220,.08);transition:background .3s,color .3s}
+.psteps li b{display:block;font-family:var(--display);font-weight:600;font-size:20px;text-transform:uppercase;color:#a9a597;transition:color .3s}
+.psteps li span{font-size:14.5px}
+.psteps li.on{color:#d6d1c3}
+.psteps li.on b{color:var(--bone)}
+.psteps li.on .n{background:var(--warm);color:var(--bg)}
+.picks-stage{display:grid;grid-template-columns:auto minmax(220px,270px);gap:26px;align-items:center;justify-content:center;height:100%}
+.psheet{position:relative;height:min(70vh,640px);aspect-ratio:1237/1600;background:#fbfaf7;border-radius:4px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.psheet img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.hl{position:absolute;border:3px solid var(--warm);border-radius:10px;box-shadow:0 0 0 4px rgba(225,132,83,.22),0 0 30px rgba(225,132,83,.35);opacity:0;pointer-events:none}
+.hl i{position:absolute;left:-3px;top:-30px;padding:4px 9px;border-radius:999px;background:var(--warm);color:var(--bg);font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-style:normal;white-space:nowrap}
+.hl.below i{top:auto;bottom:-30px}
+.tray{position:relative;display:flex;flex-direction:column;gap:12px;align-self:center}
+.tray-title{color:var(--muted);display:flex;justify-content:space-between}
+.pick{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:16px;opacity:0}
+.pick .crop{width:100%;border-radius:10px;background-repeat:no-repeat;background-color:#fbfaf7}
+.pick .lab{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+.pick .lab svg{width:16px;height:16px;flex:none;color:var(--warm)}
+.result{position:absolute;left:-6px;right:-6px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;opacity:0;pointer-events:none}
+.result .crop{width:100%;aspect-ratio:1;border-radius:14px;background-repeat:no-repeat;background-color:#fbfaf7;box-shadow:0 0 0 3px var(--warm),0 30px 60px rgba(0,0,0,.5);pointer-events:auto}
+.result b{font-family:var(--display);font-size:24px;font-weight:700;text-transform:uppercase;line-height:1}
+.result .notes{display:flex;flex-wrap:wrap;gap:6px}
+.result .notes span{padding:5px 9px;border-radius:999px;border:1px solid rgba(229,51,42,.5);color:#f0b3ab;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+
+/* ===== FINALIZE & PREPARE ===== */
+.screen .ink{background-image:url("../../content/proof-media/greenfield-seal.webp")}
+.v.dark{background:radial-gradient(circle at 50% 40%,#1b2a25,#0e1110)}
+
+/* ===== FINAL SEAL ===== */
+.final-pin{height:100vh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(60% 60% at 50% 45%,#16241f,var(--bg) 70%)}
+.final-stage{position:relative;width:min(66vh,620px,86vw);aspect-ratio:1;perspective:1200px}
+.seal3d{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.seal-zoom{position:absolute;inset:0;transform-origin:50% 33%;will-change:transform}
+.seal-zoom img{position:relative;width:100%;height:100%;object-fit:contain}
+.seal-zoom::before{content:"";position:absolute;inset:6% 4% -4%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);transform:translateY(5%)}
+.foil{animation-play-state:paused;visibility:hidden;position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--mask) center/contain no-repeat;mask:var(--mask) center/contain no-repeat;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,244,200,0) 42%,rgba(255,246,210,.55) 50%,rgba(255,244,200,0) 58%,transparent 65%) 0 0/300% 100% no-repeat;animation:sweep 4.8s var(--ease) infinite}
+@keyframes sweep{0%{background-position:130% 0}55%,100%{background-position:-30% 0}}
+.leafcount{position:absolute;left:var(--gut);top:110px;display:flex;align-items:baseline;gap:14px;color:var(--muted)}
+.leafcount b{font-family:var(--display);font-size:clamp(70px,9vw,150px);line-height:.8;color:var(--gold);font-weight:700}
+.final-copy{position:absolute;left:var(--gut);bottom:clamp(30px,6vh,70px);max-width:520px;display:flex;flex-direction:column;gap:16px}
+.final-meta{position:absolute;right:var(--gut);bottom:clamp(30px,6vh,70px);text-align:right;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
+.final-meta a{color:var(--bone);border-bottom:1px solid var(--line2);padding-bottom:2px;align-self:flex-end}
+.vis.color{background:radial-gradient(circle at 50% 40%,#1b2a25,#0e1110)}
+
+@media (max-width:980px){
+  .r1-pin,.picks-pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:6px;padding-top:86px}
+  .r1-copy .lede,.r1-copy .legend,.r1-copy .hintl,.picks-copy .lede{display:none}
+  .r1-copy .h2,.picks-copy .h2{font-size:clamp(32px,9vw,52px)}
+  .yourjob{font-size:13px;padding:10px 12px}
+  .pg{height:min(46vh,480px);margin-left:calc(min(46vh,480px) * -.3866);margin-top:calc(min(46vh,480px) * -.5)}
+  .psteps li{padding:6px 0}.psteps li:not(.on){display:none}
+  .picks-stage{grid-template-columns:auto minmax(110px,140px);gap:12px}
+  .psheet{height:min(44vh,80vw)}
+  .hl i{font-size:8px;padding:3px 6px;top:-22px}
+  .pick{padding:6px;gap:4px}.pick .lab{font-size:9px}
+  .result b{font-size:16px}.result .notes{display:none}
+  .leafcount{top:90px}
+  .final-meta{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hd glass" id="hd">
+  <a class="brand" href="#top"><img src="../images/logo-service/patch-logo.webp" alt="" width="40" height="40"><span>WestCose<br>Designs</span></a>
+  <nav class="mono" aria-label="Page"><a href="#process">Process</a><a href="#rounds">A real project</a><a href="#handoff">What you get</a><a href="#work">Work</a></nav>
+  <a class="btn btn-solid" data-inquiry href="/start-a-project/?service=logo-design">Start a logo project</a>
+</header>
+
+<main>
+<!-- ===== 01 HERO — liquid-glass loupe over the studio's wall of marks ===== -->
+<section class="hero" id="top" aria-label="Logo design">
+  <canvas id="wall" aria-hidden="true"></canvas>
+  <div class="hero-scrim"></div>
+  <div class="lens-tag glass" id="lensTag" aria-hidden="true"><b id="lensZoom">×2.2</b><span id="lensName">—</span></div>
+  <div class="hero-copy">
+    <p class="eyebrow mono">WestCose / Logo Design</p>
+    <h1 class="h1" aria-label="A good logo survives the close look.">
+      <span class="ln"><span>A good logo</span></span>
+      <span class="ln"><span>survives the</span></span>
+      <span class="ln"><span><em>close</em> look.</span></span>
+    </h1>
+    <p class="lede">Custom logo design that starts with several distinct directions, narrows with your feedback and finishes as one signature — in color, in one color and in every file you need.</p>
+    <div class="cta-row">
+      <a class="btn btn-solid" data-inquiry href="/start-a-project/?service=logo-design">Start a logo project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn glass" href="#rounds">See a real project</a>
+    </div>
+  </div>
+  <p class="hero-hint mono"><b>Move</b> to inspect<br><b>Hold</b> to zoom</p>
+</section>
+
+<!-- ===== 02 PROCESS — pulled into focus ===== -->
+<section class="focus" id="process">
+  <div class="focus-head"><div><p class="eyebrow mono">The process</p><h2 class="h2" style="margin-top:18px">Pulled into<br><em>focus.</em></h2></div><p class="lede">Four stages. Each one narrows the field until a single mark is sharp.</p></div>
+  <article class="fstep"><span class="ap">f/1.4</span><h3>Tell us what<br>it’s for</h3><div class="txt"><p>Wide open. Before anything is drawn, we learn what the mark has to do.</p><ul><li>Brand name</li><li>Who it’s for</li><li>Where it’ll be used</li><li>Existing artwork</li><li>What it must keep</li></ul></div></article>
+  <article class="fstep"><span class="ap">f/2.8</span><h3>React to several<br>directions</h3><div class="txt"><p>Your first presentation lays out distinct directions side by side, each with notes on what it’s for. You react to real options — not one take-it-or-leave-it logo.</p></div></article>
+  <article class="fstep"><span class="ap">f/5.6</span><h3>Pick, combine,<br>refine</h3><div class="txt"><p>Tell us what’s working. Favorite parts can come from different directions — we combine them, refine, and repeat until one direction stands out.</p></div></article>
+  <article class="fstep"><span class="ap">f/11</span><h3>Finalize the<br>files</h3><div class="txt"><p>Lettering, spacing, color and small-size reproduction get locked. Then the logo is prepared in every version you’ll use.</p></div></article>
+</section>
+
+<!-- ===== 03 ROUND 1 — a real project ===== -->
+<section class="r1" id="rounds">
+  <div class="r1-pin">
+    <div class="r1-copy">
+      <p class="eyebrow mono">A real project · Greenfield Union School District</p>
+      <h2 class="h2">Round one:<br>real <em>options.</em></h2>
+      <p class="lede">Greenfield’s first presentation laid two main routes side by side, each with notes on what it’s for — plus a few extra ideas worth a look.</p>
+      <ul class="legend">
+        <li><b>A</b><span><strong>Circular seal.</strong> Leans into tradition, with easy color swaps for letterhead and seals.</span></li>
+        <li><b>B</b><span><strong>Shield.</strong> Built as the primary mark for official documents, board materials and building signage.</span></li>
+      </ul>
+      <p class="yourjob"><b>Your move</b><span>Tell us what you like — a shape from one route, a symbol from another, a color.</span></p>
+      <p class="hintl mono">Hover a sheet to read the notes</p>
+    </div>
+    <div class="r1-stage" id="r1Stage">
+      <div class="pg blank" data-n="1"></div>
+      <div class="pg blank" data-n="2"></div>
+      <div class="pg" id="pgA"><img src="../../content/proof-media/gf-early-seal.webp" alt="Greenfield round one, circular seal concept sheet with notes" data-loupe="../../content/proof-media/gf-early-seal-full.webp"></div>
+      <div class="pg" id="pgB"><img src="../../content/proof-media/gf-early-shield.webp" alt="Greenfield round one, shield concept sheet with notes" data-loupe="../../content/proof-media/gf-early-shield-full.webp"></div>
+      <div class="pg blank" data-n="5"></div>
+      <div class="pg blank" data-n="6"></div>
+      <div class="pg blank" data-n="7"></div>
+      <div class="route glass" id="routeA"><b>Route A</b><span>Circular seal</span></div>
+      <div class="route glass" id="routeB"><b>Route B</b><span>Shield</span></div>
+      <span class="r1-count mono">First presentation · 7 pages</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 ROUND 2 — you pick, we refine ===== -->
+<section class="picks" id="picks">
+  <div class="picks-pin">
+    <div class="picks-copy">
+      <p class="eyebrow mono">Round two · Greenfield</p>
+      <h2 class="h2">You pick.<br>We <em>refine.</em></h2>
+      <p class="lede">Feedback doesn’t have to choose a whole logo. Round two kept the pieces that were working and combined them into one seal.</p>
+      <ol class="psteps" id="psteps">
+        <li><span class="n">1</span><div><b>Pick what’s working</b><span>The circular seal, the book-and-tree symbol, the emerald and gold.</span></div></li>
+        <li><span class="n">2</span><div><b>We combine the picks</b><span>The favorites come together in one refined seal.</span></div></li>
+        <li><span class="n">3</span><div><b>Notes, then the next round</b><span>Notes go straight onto the sheet — and the next round answers them.</span></div></li>
+      </ol>
+    </div>
+    <div class="picks-stage">
+      <div class="psheet" id="psheet">
+        <img src="../../content/proof-media/gf-early-seal.webp" alt="Greenfield round-one circular seal sheet" data-loupe="../../content/proof-media/gf-early-seal-full.webp">
+        <div class="hl" style="left:45%;top:22%;width:43%;height:33.5%"><i>♥ Picked · the seal</i></div>
+        <div class="hl below" style="left:16%;top:56%;width:34%;height:9%"><i>♥ Picked · the symbol</i></div>
+        <div class="hl" style="left:14.5%;top:43.6%;width:31.5%;height:12%"><i>♥ Picked · the colors</i></div>
+      </div>
+      <div class="tray" id="tray">
+        <p class="tray-title mono"><span>Your picks</span><span id="pickN">0 / 3</span></p>
+        <div class="pick glass"><div class="crop" id="kSeal" style="aspect-ratio:1.15"></div><span class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12.5l5 5L20 6"/></svg>Circular seal</span></div>
+        <div class="pick glass"><div class="crop" id="kIcon" style="aspect-ratio:3.1"></div><span class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12.5l5 5L20 6"/></svg>Book with tree</span></div>
+        <div class="pick glass"><div class="crop" id="kPal" style="aspect-ratio:2.1"></div><span class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12.5l5 5L20 6"/></svg>Emerald + gold</span></div>
+        <div class="result" id="result">
+          <p class="mono" style="color:var(--warm)">Round two · combined</p>
+          <div class="crop" id="kResult" data-loupe="../../content/proof-media/gf-refinements-full.webp" data-crop="599,271,520,520" role="img" aria-label="Round two seal: circular seal with the book and tree in emerald and gold, with hand-written notes"></div>
+          <b>One seal, refined</b>
+          <div class="notes"><span>“Bold font”</span><span>“Add 3 stars”</span><span>“4 versions”</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 FINALIZE & PREPARE ===== -->
+<section class="sep" id="finalize">
+  <div class="sep-pin">
+    <div class="sep-copy">
+      <p class="eyebrow mono">Finalize and prepare</p>
+      <h2 class="h2">Lock it in.<br><em>Pack it up.</em></h2>
+      <p class="lede">Once a direction wins, every detail gets locked — then the finished logo is prepared in each version you’ll use.</p>
+      <ol class="steps" id="steps">
+        <li><span class="n">01</span><div><b>Color</b><p>Regal Emerald and Rich Gold, carried through as a refined gold gradient.</p></div></li>
+        <li><span class="n">02</span><div><b>Details</b><p>Fourteen leaves on the tree — one for each school in the district.</p></div></li>
+        <li><span class="n">03</span><div><b>Lettering &amp; spacing</b><p>Bolder serif lettering, three stars under the tagline, type balanced around a strong edge.</p></div></li>
+        <li><span class="n">04</span><div><b>The files</b><p>Full color, one color, reversed and a small-size check — exported for print and screen.</p></div></li>
+      </ol>
+    </div>
+    <div class="sep-stage" id="sepStage">
+      <div class="sep-stack" id="sepStack">
+        <div class="screen" style="--i:0"><div class="ink" id="ink0"></div><span class="tag mono">Layer 01 · Emerald</span></div>
+        <div class="screen" style="--i:1"><div class="ink" id="ink1"></div><span class="tag mono">Layer 02 · Gold</span></div>
+        <div class="screen" style="--i:2"><div class="ink" id="ink2"></div><span class="tag mono">Layer 03 · Lettering</span></div>
+        <div class="screen" style="--i:3"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.3"/><circle cx="50" cy="50" r="41"/><circle cx="50" cy="50" r="31.5" class="f"/><line x1="-6" y1="63.5" x2="106" y2="63.5"/><line x1="-6" y1="72" x2="106" y2="72"/><line x1="50" y1="-6" x2="50" y2="106" class="f"/><line x1="-6" y1="50" x2="106" y2="50" class="f"/><circle cx="50" cy="50" r="1.6"/></svg><span class="tag mono">Layer 04 · Spacing</span></div>
+        <div class="composite" id="composite"><img src="../../content/proof-media/greenfield-seal.webp" alt="The finished Greenfield seal"></div>
+      </div>
+      <div class="vcards" id="vcards">
+        <div class="vcard glass"><div class="v dark"><img src="../../content/proof-media/greenfield-seal.webp" alt=""></div><b>Full color</b><small>AI · EPS · PDF</small></div>
+        <div class="vcard glass"><div class="v bone"><img src="../../content/proof-media/greenfield-mono.webp" alt=""></div><b>One color</b><small>Embroidery · stamps</small></div>
+        <div class="vcard glass"><div class="v ink"><img src="../../content/proof-media/greenfield-mono.webp" alt=""></div><b>Reversed</b><small>Dark backgrounds</small></div>
+        <div class="vcard glass"><div class="v px"><canvas id="pxCv" width="400" height="400" aria-hidden="true"></canvas></div><b>Small size</b><small>Checked at 40 px</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 06 THE SIGNATURE ===== -->
+<section class="final" id="final">
+  <div class="final-pin">
+    <div class="leafcount mono"><b id="leafN">0</b><span>leaves<br>14 schools</span></div>
+    <div class="final-stage">
+      <div class="seal3d" id="seal3d"><div class="seal-zoom" id="sealZoom"><img src="../../content/proof-media/greenfield-seal-full.webp" alt="Greenfield Union School District final seal: tree with fourteen leaves over an open book, emerald and gold"><div class="foil" id="foil"></div></div></div>
+    </div>
+    <div class="final-copy" id="finalCopy">
+      <p class="eyebrow mono">The signature</p>
+      <h2 class="h2">One seal.<br><em>Fourteen</em><br>schools.</h2>
+    </div>
+    <div class="final-meta mono" id="finalMeta"><span>Greenfield Union School District</span><span>District seal · final</span><a href="/portfolio/greenfield/">See the full Greenfield story →</a></div>
+  </div>
+</section>
+
+<!-- ===== 07 HANDOFF ===== -->
+<section class="kit" id="handoff">
+  <div class="kit-head"><div><p class="eyebrow mono">What you take home</p><h2 class="h2" style="margin-top:18px">One logo.<br><em>Every</em> file.</h2></div><p class="lede">The handoff for a logo project. Pricing, timing and revision rounds are set in your quote.</p></div>
+  <div class="kit-grid">
+    <div class="k glass w3"><div class="vis color"><img src="../../content/proof-media/greenfield-seal.webp" alt="Final logo in agreed color"></div><b>Final logo · agreed color</b><p>The approved signature in its finished palette.</p></div>
+    <div class="k glass w3"><div class="vis mono"><div><img src="../../content/proof-media/greenfield-mono.webp" alt="One-color version, dark on light"></div><div><img src="../../content/proof-media/greenfield-mono.webp" alt="One-color version reversed"></div></div><b>One-color versions</b><p>Dark on light and reversed, for embroidery, stamps and single-ink print.</p></div>
+    <div class="k glass w2"><div class="vis vec"><svg viewBox="0 0 200 120" aria-hidden="true" class="vec-anim"><path d="M20 90 C 40 20, 90 10, 100 60 S 160 110, 180 30" fill="none" stroke="#ece8dc" stroke-width="2"/><g stroke="#e18453" stroke-width="1"><line x1="20" y1="90" x2="40" y2="20"/><line x1="100" y1="60" x2="90" y2="10"/><line x1="100" y1="60" x2="110" y2="110"/><line x1="180" y1="30" x2="160" y2="110"/></g><g fill="#0b0c0c" stroke="#e18453" stroke-width="1.5"><rect x="16" y="86" width="8" height="8"/><rect x="96" y="56" width="8" height="8"/><rect x="176" y="26" width="8" height="8"/></g><g fill="#e18453"><circle cx="40" cy="20" r="3"/><circle cx="90" cy="10" r="3"/><circle cx="110" cy="110" r="3"/><circle cx="160" cy="110" r="3"/></g></svg></div><b>Editable vector</b><p>Source artwork that scales to any size.</p><div class="fmt"><span>AI</span><span>EPS</span><span>SVG</span></div></div>
+    <div class="k glass w2"><div class="vis pdf"><svg viewBox="0 0 120 120" width="62%" aria-hidden="true"><g stroke="#0c0c0b" stroke-width="1"><path d="M22 14v8M14 22h8M98 14v8M98 22h8M22 98v8M14 98h8M98 98v8M98 98h8"/></g><rect x="26" y="26" width="68" height="68" fill="#fbfaf7" stroke="#0c0c0b" stroke-width="1"/><image href="../../content/proof-media/greenfield-seal-small.webp" x="36" y="36" width="48" height="48"/><text x="60" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#0c0c0b">PRINT · CMYK</text></svg></div><b>Print PDF</b><p>Ready for the printer, the sign shop and the embroiderer.</p><div class="fmt"><span>PDF</span></div></div>
+    <div class="k glass w2"><div class="vis png"><img src="../../content/proof-media/greenfield-seal.webp" alt="Transparent digital export"></div><b>Transparent exports</b><p>Clean edges on any background — web, social, slides.</p><div class="fmt"><span>PNG</span><span>SVG</span></div></div>
+    <div class="k glass xlink w6"><div class="xl"><div class="vis"><img src="../../content/proof-media/greenfield-lockup.webp" alt="Greenfield Union horizontal lockup"></div><div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><b>Need the whole system?</b><p>Horizontal and vertical lockups, palettes, type, patterns and applications are a brand kit — that’s Brand Identity.</p><a class="btn glass" href="/services/brand-identity/" style="height:46px">Explore Brand Identity <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div></div>
+  </div>
+</section>
+
+<!-- ===== 08 UNDER THE GLASS ===== -->
+<section class="case" id="work">
+  <div class="case-head">
+    <div><p class="eyebrow mono">Under the glass</p><h2 class="h2" style="margin-top:18px">More marks,<br>more <em>rounds.</em></h2></div>
+    <p class="lede">Every identity ships with the alternates around it. Open a family sheet and run the loupe over it.</p>
+  </div>
+  <div class="case-grid" id="caseGrid"></div>
+  <div class="case-foot"><a class="btn glass" href="/portfolio/">See all work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+</section>
+
+<!-- ===== 09 FAQ ===== -->
+<section class="faq">
+  <div><p class="eyebrow mono">Questions</p><h2 class="h2" style="margin-top:18px">Looked at<br><em>closely.</em></h2></div>
+  <div>
+    <details><summary>What should I bring?<i></i></summary><p>Your brand name, who it’s for, where the logo will be used, any existing artwork, and anything the new mark needs to keep — a color, a symbol, a founding year.</p></details>
+    <details><summary>How many directions and rounds?<i></i></summary><p>The first presentation gives you several distinct directions to discuss. Greenfield’s project ran four presentations; your scope, timing and number of revision rounds are set in your quote.</p></details>
+    <details><summary>Do I need a logo or a full brand kit?<i></i></summary><p>A logo project finishes one signature with its color and one-color versions. If you need lockups, palettes, type, patterns and applications, look at <a href="/services/brand-identity/">Brand Identity</a>.</p></details>
+    <details><summary>Can you refine a logo I already have?<i></i></summary><p>Yes. Share the editable artwork and tell us what needs to stay — the brief can focus on improving what you already have.</p></details>
+  </div>
+</section>
+
+<!-- ===== 10 CTA ===== -->
+<section class="cta" id="start">
+  <canvas id="aurora" aria-hidden="true"></canvas>
+  <div class="cta-in">
+    <p class="eyebrow mono">Now booking — Winter ’27</p>
+    <h2 class="cta-h" id="ctaH"><span class="blur">Bring it</span><span class="blur">into focus.</span></h2>
+    <p>Tell us the name, who it’s for and where it has to live. Your first round arrives as a set of distinct directions.</p>
+    <div class="btns">
+      <a class="btn btn-solid" data-inquiry href="/start-a-project/?service=logo-design">Start a logo project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn glass" href="/services/brand-identity/">Need a full brand kit?</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft mono"><span>© 2026 WestCose Designs</span><span>Logo design — Concept F · Design Rounds</span></footer>
+<dialog class="lb" id="lb" aria-label="Family sheet">
+  <div class="lb-view"><img id="lbImg" alt=""></div>
+  <div class="lb-meta"><div><b id="lbTitle"></b><p class="mono" id="lbSub" style="color:var(--muted);margin-top:4px">Hover to inspect</p></div><button class="lb-close mono" id="lbClose">Close</button></div>
+</dialog>
+<div class="loupe" id="loupe" aria-hidden="true"></div>
+
+<script src="assets/logos.js"></script>
+<script src="assets/greenfield.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script>window.gsap||document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"><\/script>')</script>
+<script src="../../node_modules/gsap/dist/ScrollTrigger.min.js"></script>
+<script>window.ScrollTrigger||document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"><\/script>')</script>
+<script src="../../node_modules/lenis/dist/lenis.min.js"></script>
+<script>window.Lenis||document.write('<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"><\/script>')</script>
+<script src="assets/shared.js"></script>
+<script>
+(() => {
+"use strict";
+const { $, $$, clamp, reduce, PM, loadSrc, setMask, setCrop } = WC;
+const GF = window.WC_GF || {};
+
+WC.wallHero({ canvas: $("#wall"), tag: $("#lensTag"), name: $("#lensName"), zoom: $("#lensZoom") });
+WC.focusSteps($$(".fstep"), ".focus");
+WC.loupe();
+
+/* ===== ROUND 1 — the presentation fans out, two routes pull free ===== */
+(function round1() {
+  const pages = $$(".r1-stage .pg"), A = $("#pgA"), B = $("#pgB"), blanks = pages.filter(p => p.classList.contains("blank")), stage = $("#r1Stage");
+  const W = () => A.offsetWidth, H = () => A.offsetHeight;
+  const fit = () => Math.min(.96, (stage.clientWidth - 30) / (2 * W() + 24));
+  const half = () => W() * fit() / 2 + 12;
+  pages.forEach((p, i) => gsap.set(p, { x: (i - 3) * 3, y: (3 - i) * 3, rotate: (i - 3) * .8, zIndex: 10 - Math.abs(i - 3) + (p.classList.contains("blank") ? 0 : 5) }));
+  const placeTags = () => {
+    const st = stage.getBoundingClientRect();
+    [[A, "#routeA"], [B, "#routeB"]].forEach(([p, t]) => { const r = p.getBoundingClientRect(); const el = $(t); el.style.left = (r.left - st.left + 14) + "px"; el.style.top = (r.bottom - st.top - 70) + "px"; });
+  };
+  const tl = gsap.timeline({ defaults: { ease: "power2.inOut" }, onUpdate: placeTags })
+    .to(pages, { rotate: i => (i - 3) * 8, x: i => (i - 3) * 22, y: i => Math.abs(i - 3) * 14, duration: 1 })
+    .to(blanks, { y: () => H() * .5, x: i => stage.clientWidth / 2 - W() * .2 + i * 6, rotate: i => 6 + i * 3, scale: .26, opacity: .85, duration: 1.2 }, 1.2)
+    .to(A, { x: () => -half(), y: 0, rotate: -1.5, scale: fit, duration: 1.2 }, 1.2)
+    .to(B, { x: () => half(), y: 0, rotate: 1.5, scale: fit, duration: 1.2 }, 1.2)
+    .fromTo("#routeA", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .4 }, 2.3)
+    .fromTo("#routeB", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .4 }, 2.45)
+    .to({}, { duration: .8 });
+  ScrollTrigger.create({ trigger: ".r1", start: "top top", end: "+=200%", pin: ".r1-pin", scrub: reduce ? true : .7, animation: tl, invalidateOnRefresh: true, onRefresh: placeTags });
+})();
+
+/* ===== ROUND 2 — highlight the picks on the sheet, collect them, show the refined seal ===== */
+(function picks() {
+  const SW = 1237, SH = 1600;
+  setCrop($("#kSeal"), PM + "gf-early-seal.webp", SW, SH, 556, 352, 532, 463);
+  setCrop($("#kIcon"), PM + "gf-early-seal.webp", SW, SH, 198, 896, 421, 136);
+  setCrop($("#kPal"), PM + "gf-early-seal.webp", SW, SH, 179, 698, 390, 186);
+  setCrop($("#kResult"), PM + "gf-refinements.webp", SW, SH, 599, 271, 520, 520);
+  const hls = $$("#psheet .hl"), picks = $$("#tray .pick"), steps = $$("#psteps li"), n = $("#pickN");
+  let cur = -1;
+  const setStep = i => { if (i === cur) return; cur = i; steps.forEach((s, j) => s.classList.toggle("on", j === i)); };
+  const tl = gsap.timeline({ defaults: { ease: "power2.out" } }).to({}, { duration: .4 });
+  hls.forEach((h, i) => {
+    tl.fromTo(h, { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, .4 + i * .9)
+      .fromTo(picks[i], { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: .5 }, .7 + i * .9);
+  });
+  tl.to(picks, { opacity: 0, y: i => [70, 0, -70][i], scale: .92, duration: .5, ease: "power2.in" }, 3.4)
+    .to(hls, { opacity: .3, duration: .4 }, 3.4)
+    .fromTo("#result", { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: .6, ease: "back.out(1.6)" }, 3.8)
+    .fromTo("#result .notes span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, stagger: .15, duration: .3 }, 4.6)
+    .to({}, { duration: .8 });
+  tl.eventCallback("onUpdate", () => { // follows the scrubbed playhead
+    const t = tl.time();
+    n.textContent = `${clamp(Math.floor((t - .55) / .9) + 1, 0, 3)} / 3`;
+    setStep(t < 3.4 ? 0 : t < 4.5 ? 1 : 2);
+  });
+  ScrollTrigger.create({ trigger: ".picks", start: "top top", end: "+=220%", pin: ".picks-pin", scrub: reduce ? true : .6, animation: tl });
+})();
+
+/* ===== FINALIZE & PREPARE — seal layers by hue, lock them, then fan out the versions ===== */
+const sealMasks = WC.hueMasks(GF.seal, [
+  (h, s, v) => (h > 95 && h < 210 ? 1 : 0) * clamp((s - .15) / .2) * (v < .7 ? 1 : 0),            // emerald
+  (h, s, v) => clamp((s - .25) / .2) * clamp((v - .3) / .2) * (h > 18 && h < 70 ? 1 : 0),          // gold
+  (h, s, v) => clamp((.3 - s) / .15) * clamp((v - .55) / .15)                                         // cream lettering
+]);
+sealMasks.then(m => m.forEach((u, i) => setMask($("#ink" + i), u)));
+WC.pixelCheck($("#pxCv"), GF.seal, 40, "#ece8dc");
+WC.finalizeStack({ section: ".sep", pin: ".sep-pin", stack: $("#sepStack"), stage: $("#sepStage"), steps: $$("#steps li"), cards: $$("#vcards .vcard"), composite: "#composite", pairLast: true });
+
+/* ===== THE SIGNATURE — start in the tree, pull back to the seal ===== */
+(function finalSeal() {
+  sealMasks.then(m => setMask($("#foil"), m[1]));
+  const leafN = $("#leafN"), cnt = { n: 0 };
+  const foilOn = on => { on = on && !reduce; const f = $("#foil"); f.style.visibility = on ? "visible" : "hidden"; f.style.animationPlayState = on ? "running" : "paused"; };
+  const tl = gsap.timeline({ defaults: { ease: "none" } })
+    .fromTo("#sealZoom", { scale: 4.4 }, { scale: 1, duration: 3, ease: "power2.inOut" })
+    .to(cnt, { n: 14, duration: 1.4, ease: "power1.out", onUpdate: () => leafN.textContent = Math.round(cnt.n) }, .1)
+    .from("#finalCopy", { y: 40, autoAlpha: 0, duration: .8 }, 2.3)
+    .from("#finalMeta", { y: 20, autoAlpha: 0, duration: .6 }, 2.6)
+    .to({}, { duration: .6 });
+  ScrollTrigger.create({ trigger: ".final", start: "top top", end: "+=180%", pin: ".final-pin", scrub: reduce ? true : .8, animation: tl,
+    onUpdate: s => foilOn(s.progress > .72), onToggle: s => { if (!s.isActive) foilOn(false); } });
+  const s3 = $("#seal3d"), rx = gsap.quickTo(s3, "rotationY", { duration: .8, ease: "power3" }), ry = gsap.quickTo(s3, "rotationX", { duration: .8, ease: "power3" });
+  $(".final-pin").addEventListener("pointermove", e => { if (reduce) return; const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; rx(x * 18); ry(-y * 14); });
+})();
+
+WC.kitIntro();
+WC.gallery($("#caseGrid"));
+WC.aurora($("#aurora"));
+WC.blurHeadline($$("#ctaH .blur"), ".cta");
+addEventListener("load", () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+/* Shared behaviours for concepts F and G (WestCose Designs logo-design prototypes).
+   Requires gsap, ScrollTrigger, Lenis and assets/logos.js to be loaded first. */
+(() => {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const desktop = matchMedia("(min-width: 981px)");
+const L = window.WC_LOGOS || {};
+const PM = "../../content/proof-media/";
+const IMG = "../images/logo-service/";
+gsap.registerPlugin(ScrollTrigger);
+
+/* inquiry links: real route on the site, email when opened from disk */
+const MAIL = "mailto:hello@westcosedesigns.com?subject=" + encodeURIComponent("Logo project — WestCose Designs");
+if (location.protocol === "file:") $$("[data-inquiry]").forEach(a => a.href = MAIL);
+
+/* smooth scroll */
+let lenis = null;
+if (!reduce && window.Lenis) {
+  lenis = new Lenis({ lerp: 0.1 });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+    const t = $(a.getAttribute("href")); if (!t) return;
+    e.preventDefault(); lenis.scrollTo(t, { duration: 1.4 });
+  }));
+}
+
+const imgs = {};
+const loadSrc = src => imgs[src] || (imgs[src] = new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; }));
+const loadLogo = n => loadSrc(L[n].src);
+const setMask = (el, url) => el.style.setProperty("--mask", `url("${url}")`);
+/* show a region (source pixels) of an image as an element's background */
+function setCrop(el, url, W, H, x, y, w, h) {
+  el.style.backgroundImage = `url("${url}")`;
+  el.style.backgroundSize = `${W / w * 100}% ${H / h * 100}%`;
+  el.style.backgroundPosition = `${x / (W - w) * 100}% ${y / (H - h) * 100}%`;
+}
+
+function makeGL(canvas, frag) {
+  const gl = canvas.getContext("webgl", { antialias: false, alpha: false, premultipliedAlpha: false });
+  if (!gl) return null;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(o)); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, frag)); gl.linkProgram(pr); gl.useProgram(pr);
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const u = {}; const n = gl.getProgramParameter(pr, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < n; i++) { const info = gl.getActiveUniform(pr, i); u[info.name.replace(/\[0\]$/, "")] = gl.getUniformLocation(pr, info.name); }
+  return { gl, u };
+}
+/* full-screen shader that only runs while its canvas is on screen */
+function shaderLoop(canvas, frag, { scale = .5, setUniforms } = {}) {
+  const G = makeGL(canvas, frag); if (!G) return;
+  const { gl, u } = G; let vis = false, raf = 0; const t0 = performance.now();
+  const size = () => { const s = Math.min(devicePixelRatio, 1.5) * scale; canvas.width = Math.round(canvas.clientWidth * s); canvas.height = Math.round(canvas.clientHeight * s); gl.viewport(0, 0, canvas.width, canvas.height); };
+  size(); addEventListener("resize", size);
+  const frame = () => {
+    gl.uniform2f(u.u_resolution, canvas.width, canvas.height); gl.uniform1f(u.u_time, reduce ? 6 : (performance.now() - t0) / 1000);
+    setUniforms && setUniforms(gl, u);
+    gl.drawArrays(gl.TRIANGLES, 0, 3); if (vis && !reduce) raf = requestAnimationFrame(frame);
+  };
+  new IntersectionObserver(([en]) => { vis = en.isIntersecting; cancelAnimationFrame(raf); if (vis) frame(); }).observe(canvas);
+}
+
+/* ===== HERO — liquid-glass loupe over a drifting wall of marks (optics from design/glass-lens.glsl) ===== */
+const POOL = {
+  "ryde-round": "Ryde — Roundel", "ur-circle": "Undr Ridn — Brush mark", "vested-hex": "Vested — Hex badge", "proformance-circle": "Proformance — Roundel",
+  "eightysixd-heritage": "Eighty Sixd — Heritage seal", "klean": "Klean — Wordmark", "eg-collective": "EG Collective — Lockup", "smoke-bomb": "Smoke Bomb — Mascot",
+  "eightysixd-head": "Eighty Sixd — Icon", "full-cycle-orange": "Full Cycle — Script", "remedies": "Remedies — Wordmark", "ryde-box": "Ryde — Box mark",
+  "vested-shield": "Vested — Shield", "proformance-badge": "Proformance — Badge", "eightysixd-axes": "Eighty Sixd — Axes crest", "ur-box": "Undr Ridn — Box mark",
+  "active-lifestyle": "Active Lifestyle — Badge", "patch-logo": "WestCose — Seal", "visionary-script": "Visionary — Script", "nineteenth-hole": "19th Hole — Lockup",
+  "full-cycle-sky": "Full Cycle — Sky", "vested-badge": "Vested — Badge", "eightysixd-85d": "Eighty Sixd — Monogram"
+};
+const INVERT = new Set(["visionary-script", "nineteenth-hole"]);
+const WALL_FRAG = `precision highp float;
+uniform sampler2D u_atlas; uniform vec2 u_res; uniform float u_dpr; uniform vec2 u_atlasSize; uniform float u_scale;
+uniform float u_tile; uniform float u_stripW; uniform float u_rows; uniform float u_off[8];
+uniform vec2 u_lens; uniform float u_R; uniform float u_zoom; uniform vec2 u_vel; uniform float u_time; uniform float u_show;
+float rowOff(float r){float o=0.;for(int i=0;i<8;i++){if(float(i)==r)o=u_off[i];}return o;}
+vec4 wall(vec2 p){float r=floor(p.y/u_tile);float rr=mod(r,u_rows);float x=mod(p.x+rowOff(rr),u_stripW);
+  return texture2D(u_atlas,vec2(x,rr*u_tile+mod(p.y,u_tile))*u_scale/u_atlasSize);}
+vec3 field(vec2 uv,float t){float v=sin(uv.x*3.+t)+sin(uv.y*3.7-t*.8)+sin((uv.x+uv.y)*2.3+t*.6)+sin(length(uv-.5)*6.-t);v*=.25;
+  vec3 c=mix(vec3(.040,.044,.044),vec3(.062,.098,.082),smoothstep(-.6,.9,v));
+  return mix(c,vec3(.15,.075,.045),smoothstep(.35,1.,sin(uv.x*2.1-t*.7+v*2.))*.45);}
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float surfaceHeight(float t){float s=1.-t;float s4=s*s*s*s;return pow(1.-s4,.25);}
+float refractDisp(float sinI,float slope,float n){float sinR=clamp(sinI/n,-.9999,.9999);return sinR*inversesqrt(1.-sinR*sinR)-slope;}
+void main(){
+  vec2 css=u_res/u_dpr; vec2 p=vec2(gl_FragCoord.x,u_res.y-gl_FragCoord.y)/u_dpr;
+  vec2 uv=p/css; float t=u_time*.12;
+  vec3 base=field(uv*vec2(1.6,1.),t);
+  vec4 w=wall(p); float lum=dot(w.rgb,vec3(.299,.587,.114));
+  vec3 outC=mix(base,mix(vec3(lum),w.rgb,.12)*.40,w.a*.9);
+  vec2 q=p-u_lens; float sp=length(u_vel); vec2 vd=sp>.001?u_vel/sp:vec2(1.,0.);
+  float st=clamp(sp*.010,0.,.24);
+  vec2 ql=vec2(dot(q,vd)/(1.+st),dot(q,vec2(-vd.y,vd.x))*(1.+st*.45));
+  float dist=length(ql); float R=u_R*u_show; float d=R-dist;
+  outC*=1.-(1.-smoothstep(0.,46.,-d))*step(d,0.)*.38;
+  vec3 col=outC;
+  if(d>-1.5&&R>1.){
+    float edgeW=R*.42; float tt=clamp(d/edgeW,0.,1.);
+    float slope=min((surfaceHeight(clamp(tt+.002,0.,1.))-surfaceHeight(clamp(tt-.002,0.,1.)))/.004,14.);
+    float sinI=slope*inversesqrt(1.+slope*slope);
+    vec2 outward=dist>.001?q/length(q):vec2(0.); float k=9.;
+    float dR=-refractDisp(sinI,slope,1.30)*k, dG=-refractDisp(sinI,slope,1.34)*k, dB=-refractDisp(sinI,slope,1.38)*k;
+    vec2 c=u_lens+q/u_zoom;
+    vec4 sR=wall(c+outward*dR), sG=wall(c+outward*dG), sB=wall(c+outward*dB);
+    vec3 lb=field((c/css)*vec2(1.6,1.),t)*1.35+vec3(.03,.032,.03);
+    vec3 inC=vec3(mix(lb.r,sR.r,sR.a),mix(lb.g,sG.g,sG.a),mix(lb.b,sB.b,sB.a));
+    vec3 N=normalize(vec3(outward*slope*.55,1.)); vec3 Rf=reflect(-normalize(vec3(-.55,-.65,.75)),N);
+    inC+=vec3(pow(max(Rf.z,0.),36.)*.55+pow(1.-N.z,2.2)*.22);
+    inC+=vec3(1.)*exp(-pow(d*.9,2.))*.32;
+    col=mix(outC,inC,smoothstep(-1.,1.,d));
+  }
+  col+=(hash(gl_FragCoord.xy+fract(u_time)*91.7)-.5)*.035;
+  gl_FragColor=vec4(col,1.);
+}`;
+function wallHero({ canvas, tag, name, zoom }) {
+  const G = makeGL(canvas, WALL_FRAG); if (!G) return;
+  const { gl, u } = G, hero = canvas.closest("section");
+  const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  const maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE), names = Object.keys(POOL), N = 8;
+  let tile = 200, rows = 5, scale = 2, layout = [], atlasW = 1, atlasH = 1; const off = new Float32Array(8);
+  async function build() {
+    const ims = await Promise.all(names.map(loadLogo));
+    tile = Math.round(clamp(innerWidth * .15, 150, 236)); rows = Math.min(8, Math.ceil(canvas.clientHeight / tile) + 1);
+    scale = Math.min(2, maxTex / (N * tile)); atlasW = Math.round(N * tile * scale); atlasH = Math.round(rows * tile * scale);
+    const c = document.createElement("canvas"); c.width = atlasW; c.height = atlasH;
+    const x = c.getContext("2d"); x.scale(scale, scale); layout = []; let k = 0;
+    for (let r = 0; r < rows; r++) {
+      const row = [];
+      for (let i = 0; i < N; i++) {
+        const idx = (k++ * 7 + r * 3) % names.length, n = names[idx]; row.push(n);
+        const ox = i * tile, oy = r * tile;
+        x.strokeStyle = "rgba(236,232,220,.07)"; x.strokeRect(ox + .5, oy + .5, tile - 1, tile - 1);
+        x.fillStyle = "rgba(236,232,220,.35)";
+        [[6, 6], [tile - 6, 6], [6, tile - 6], [tile - 6, tile - 6]].forEach(([a, b]) => { x.fillRect(ox + a - 4, oy + b, 8, 1); x.fillRect(ox + a, oy + b - 4, 1, 8); });
+        x.font = `500 ${Math.round(tile * .045)}px "JetBrains Mono", monospace`;
+        x.fillStyle = "rgba(236,232,220,.42)"; x.textBaseline = "top"; x.fillText(`${String.fromCharCode(65 + r)}-${String(i + 1).padStart(2, "0")}`, ox + 14, oy + 14);
+        x.fillStyle = "rgba(236,232,220,.62)"; x.textBaseline = "bottom"; x.fillText(POOL[n].toUpperCase().slice(0, 26), ox + 14, oy + tile - 12);
+        const im = ims[idx], box = tile * .58, s = Math.min(box / im.naturalWidth, box / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+        x.filter = INVERT.has(n) ? "invert(.9)" : "none"; x.drawImage(im, ox + (tile - w) / 2, oy + (tile - h) / 2 - tile * .03, w, h); x.filter = "none";
+      }
+      layout.push(row);
+    }
+    gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    for (let r = 0; r < 8; r++) off[r] = (r * 137) % (N * tile);
+  }
+  let dpr = 1;
+  const size = () => { dpr = Math.min(devicePixelRatio || 1, 1.75); canvas.width = Math.round(canvas.clientWidth * dpr); canvas.height = Math.round(canvas.clientHeight * dpr); gl.viewport(0, 0, canvas.width, canvas.height); };
+  const lens = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, R: 160, tR: 160, zoom: 2.2, tZoom: 2.2, show: 0, idle: true };
+  const baseR = () => clamp(innerWidth * .12, 96, 190);
+  let lastMove = 0;
+  size(); lens.x = lens.tx = canvas.clientWidth * .68; lens.y = lens.ty = canvas.clientHeight * .45; lens.R = lens.tR = baseR();
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { size(); lens.tR = baseR(); build(); }, 150); });
+  hero.addEventListener("pointermove", e => { const r = canvas.getBoundingClientRect(); lens.tx = e.clientX - r.left; lens.ty = e.clientY - r.top; lens.idle = false; lastMove = performance.now(); });
+  hero.addEventListener("pointerdown", e => { if (e.target.closest("a")) return; lens.tR = baseR() * 1.32; lens.tZoom = 3.1; });
+  addEventListener("pointerup", () => { lens.tR = baseR(); lens.tZoom = 2.2; });
+  hero.addEventListener("pointerleave", () => { lens.idle = true; });
+  let vis = true, raf = 0, last = performance.now(); const t0 = last;
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, 1 / 20); last = now; const t = (now - t0) / 1000;
+    if (lens.idle || now - lastMove > 4000) { const W = canvas.clientWidth, H = canvas.clientHeight; lens.tx = W * (.66 + .16 * Math.sin(t * .31)); lens.ty = H * (.44 + .2 * Math.sin(t * .47 + 1.2)); }
+    const k = 120, c = 2 * Math.sqrt(k) * .78;
+    lens.vx += ((lens.tx - lens.x) * k - lens.vx * c) * dt; lens.vy += ((lens.ty - lens.y) * k - lens.vy * c) * dt;
+    lens.x += lens.vx * dt; lens.y += lens.vy * dt;
+    lens.R = lerp(lens.R, lens.tR, 1 - Math.exp(-dt * 10)); lens.zoom = lerp(lens.zoom, lens.tZoom, 1 - Math.exp(-dt * 8)); lens.show = lerp(lens.show, 1, 1 - Math.exp(-dt * 3));
+    if (!reduce) for (let r = 0; r < 8; r++) off[r] += (r % 2 ? -1 : 1) * (12 + r * 3.5) * dt;
+    gl.uniform1i(u.u_atlas, 0); gl.uniform2f(u.u_res, canvas.width, canvas.height); gl.uniform1f(u.u_dpr, dpr);
+    gl.uniform2f(u.u_atlasSize, atlasW, atlasH); gl.uniform1f(u.u_scale, scale); gl.uniform1f(u.u_tile, tile); gl.uniform1f(u.u_stripW, N * tile); gl.uniform1f(u.u_rows, rows);
+    gl.uniform1fv(u.u_off, off); gl.uniform2f(u.u_lens, lens.x, lens.y); gl.uniform1f(u.u_R, lens.R); gl.uniform1f(u.u_zoom, lens.zoom);
+    gl.uniform2f(u.u_vel, lens.vx * .016, lens.vy * .016); gl.uniform1f(u.u_time, t); gl.uniform1f(u.u_show, lens.show);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (layout.length && tag) {
+      const r = Math.floor(lens.y / tile), rr = ((r % rows) + rows) % rows, sw = N * tile, xx = (((lens.x + off[rr]) % sw) + sw) % sw;
+      const n = layout[rr][Math.floor(xx / tile)];
+      if (name.textContent !== POOL[n]) name.textContent = POOL[n];
+      zoom.textContent = "×" + lens.zoom.toFixed(1) + " · " + String.fromCharCode(65 + rr) + "-" + String(Math.floor(xx / tile) + 1).padStart(2, "0");
+      const tx = Math.min(lens.x + lens.R * .62, canvas.clientWidth - tag.offsetWidth - 16), ty = Math.min(lens.y + lens.R * .62, canvas.clientHeight - tag.offsetHeight - 16);
+      tag.style.transform = `translate(${tx}px,${ty}px)`; tag.style.opacity = lens.show;
+    }
+    if (vis) raf = requestAnimationFrame(frame);
+  }
+  build().then(() => new IntersectionObserver(([en]) => { vis = en.isIntersecting; cancelAnimationFrame(raf); if (vis) { last = performance.now(); raf = requestAnimationFrame(frame); } }).observe(canvas));
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    if (reduce) return;
+    gsap.from($$(".h1 .ln>span", hero), { yPercent: 110, duration: 1.3, stagger: .1, ease: "expo.out", delay: .2 });
+    gsap.from($$(".hero-copy .eyebrow, .hero-copy .lede, .hero-copy .cta-row, .hero-hint", hero), { y: 20, autoAlpha: 0, duration: 1, stagger: .08, ease: "power3.out", delay: .55 });
+  });
+}
+
+/* ===== depth of field follows the scroll (concept D) ===== */
+function focusSteps(steps, trigger) {
+  if (reduce) return;
+  const upd = () => {
+    const vh = innerHeight;
+    steps.forEach(s => {
+      const r = s.getBoundingClientRect(), a = Math.abs((r.top + r.height / 2 - vh / 2) / vh);
+      s.style.filter = `blur(${Math.min(12, Math.max(0, a - .08) * 30).toFixed(2)}px)`;
+      s.style.opacity = (1 - Math.min(.75, a * 1.4)).toFixed(3);
+    });
+  };
+  ScrollTrigger.create({ trigger, start: "top bottom", end: "bottom top", onUpdate: upd, onToggle: upd }); upd();
+}
+
+/* ===== loupe: hover any [data-loupe] element to read it up close ===== */
+function loupe() {
+  const lp = $("#loupe"); if (!lp) return; let on = null; const Z = 2.6, D = 250;
+  document.addEventListener("pointermove", e => {
+    const el = e.target.closest && e.target.closest("[data-loupe]");
+    if (!el || e.pointerType === "touch") { if (on) { lp.classList.remove("on"); on = null; } return; }
+    if (on !== el) { on = el; lp.style.backgroundImage = `url("${el.dataset.loupe}")`; lp.classList.add("on"); }
+    const r = el.getBoundingClientRect();
+    let x = e.clientX - r.left, y = e.clientY - r.top, bw = r.width, bh = r.height, ox = 0, oy = 0;
+    if (el.dataset.crop) { // element shows a crop of a larger sheet: data-crop="x,y,w,h[,sheetW,sheetH]"
+      const [cx, cy, cw, ch, SW = 1237, SH = 1600] = el.dataset.crop.split(",").map(Number), sx = r.width / cw, sy = r.height / ch;
+      bw = SW * sx; bh = SH * sy; ox = cx * sx; oy = cy * sy;
+    }
+    lp.style.left = e.clientX + "px"; lp.style.top = e.clientY + "px";
+    lp.style.backgroundSize = `${bw * Z}px ${bh * Z}px`;
+    lp.style.backgroundPosition = `${-((x + ox) * Z - D / 2)}px ${-((y + oy) * Z - D / 2)}px`;
+  }, { passive: true });
+  addEventListener("scroll", () => { if (on) { lp.classList.remove("on"); on = null; } }, { passive: true });
+}
+
+/* ===== split a mark into layer masks by hue/saturation/value ===== */
+function hueMasks(src, fns, S = 800) {
+  return loadSrc(src).then(im => {
+    const k = S / Math.max(im.naturalWidth, im.naturalHeight), W = Math.round(im.naturalWidth * k), H = Math.round(im.naturalHeight * k);
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0, W, H);
+    const src = x.getImageData(0, 0, W, H).data, outs = fns.map(() => new ImageData(W, H));
+    for (let i = 0; i < src.length; i += 4) {
+      const r = src[i] / 255, g = src[i + 1] / 255, b = src[i + 2] / 255, a = src[i + 3] / 255;
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, s = mx ? d / mx : 0;
+      let h = 0; if (d) { h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; }
+      fns.forEach((fn, j) => { const o = outs[j].data; o[i] = o[i + 1] = o[i + 2] = 255; o[i + 3] = Math.round(a * fn(h, s, mx) * 255); });
+    }
+    return outs.map(d => { x.clearRect(0, 0, W, H); x.putImageData(d, 0, 0); return c.toDataURL("image/png"); });
+  });
+}
+/* draw a mark at n px and blow it up with its pixel grid */
+function pixelCheck(cv, src, n, bg) {
+  loadSrc(src).then(im => {
+    const x = cv.getContext("2d"), S = cv.width, o = document.createElement("canvas"); o.width = o.height = n;
+    const ox = o.getContext("2d"), k = Math.min(n / im.naturalWidth, n / im.naturalHeight) * .92, w = im.naturalWidth * k, h = im.naturalHeight * k;
+    ox.fillStyle = bg; ox.fillRect(0, 0, n, n); ox.imageSmoothingQuality = "high"; ox.drawImage(im, (n - w) / 2, (n - h) / 2, w, h);
+    x.imageSmoothingEnabled = false; x.drawImage(o, 0, 0, S, S);
+    x.strokeStyle = "rgba(12,12,11,.12)"; x.beginPath(); for (let i = 0; i <= n; i++) { const p = Math.round(i * S / n) + .5; x.moveTo(p, 0); x.lineTo(p, S); x.moveTo(0, p); x.lineTo(S, p); } x.stroke();
+  });
+}
+
+/* ===== finalize & prepare: explode four layers, lock them one by one, collapse, fan out the files ===== */
+function finalizeStack({ section, pin, stack, stage, steps, cards, composite, pairLast = true, end = "+=210%" }) {
+  const screens = $$(".screen", stack);
+  // the lift/shrink lives on a wrapper so it never overwrites the stack's 3D tilt
+  const lift = document.createElement("div"); lift.className = "sep-lift"; stack.before(lift); lift.appendChild(stack);
+  const cw = () => Math.min(stack.offsetWidth * .34, (stage.clientWidth - 30) / 4.5);
+  const sizeCards = () => cards[0].parentElement.style.setProperty("--cw", cw() + "px");
+  sizeCards(); addEventListener("resize", sizeCards);
+  let cur = -2;
+  const setStep = i => {
+    if (i === cur) return; cur = i;
+    steps.forEach((s, j) => s.classList.toggle("on", j === i));
+    screens.forEach((s, j) => s.classList.toggle("dim", i >= 0 && i < 3 && !(j === i || (pairLast && i === 2 && j === 3))));
+  };
+  const tl = gsap.timeline({ defaults: { ease: "none" } })
+    .to(stack, { "--rx": 58, "--rz": -36, "--frame": 1, duration: 1, ease: "power2.inOut" })
+    .to(stack, { "--gap": () => desktop.matches ? 90 : 56, duration: 1, ease: "power2.inOut" }, .5)
+    .to({}, { duration: 2.1 })
+    .to(stack, { "--gap": 0, duration: .7, ease: "power2.inOut" })
+    .to(stack, { "--rx": 0, "--rz": 0, "--frame": 0, duration: .7, ease: "power2.inOut" }, "<.15")
+    .to(composite, { autoAlpha: 1, duration: .3 }, "-=.25")
+    .set(screens, { autoAlpha: 0 })
+    .to(lift, { scale: .6, y: () => -stack.offsetHeight * .22, duration: .8, ease: "power3.inOut" }, "+=.15")
+    .fromTo(cards, { autoAlpha: 0, x: 0, y: () => -stack.offsetHeight * .1, rotate: 0, scale: .5 },
+      { autoAlpha: 1, x: i => (i - 1.5) * cw() * 1.1, y: () => stack.offsetHeight * .32, rotate: i => (i - 1.5) * 5, scale: 1, duration: .9, stagger: .08, ease: "back.out(1.4)" }, "<.3")
+    .to({}, { duration: .5 });
+  tl.eventCallback("onUpdate", () => { const t = tl.time(); setStep(t < 1.5 ? -1 : t < 2.2 ? 0 : t < 2.9 ? 1 : t < 3.6 ? 2 : t < 4.9 ? -1 : 3); });
+  ScrollTrigger.create({ trigger: section, start: "top top", end, pin, scrub: reduce ? true : .7, animation: tl, invalidateOnRefresh: true });
+}
+
+/* ===== handoff kit intro ===== */
+function kitIntro() {
+  gsap.from(".kit .k", { y: 50, autoAlpha: 0, duration: .9, stagger: .07, ease: "power3.out", scrollTrigger: { trigger: ".kit-grid", start: "top 80%" } });
+  $$(".vec-anim path").forEach(p => { const l = p.getTotalLength(); gsap.fromTo(p, { strokeDasharray: l, strokeDashoffset: l }, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut", scrollTrigger: { trigger: p.closest("svg"), start: "top 85%" } }); });
+}
+
+/* ===== lightbox ===== */
+function openSheet(src, full, title, sub) {
+  const lb = $("#lb"), img = $("#lbImg"); if (!lb) return;
+  img.src = src; img.alt = title; img.dataset.loupe = full;
+  $("#lbTitle").textContent = title; $("#lbSub").textContent = sub || "Hover to inspect";
+  lb.showModal(); lenis && lenis.stop();
+  const lp = $("#loupe"); if (lp) lb.appendChild(lp); // the dialog sits in the top layer
+  gsap.fromTo(lb, { scale: .94, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .45, ease: "power3.out", clearProps: "transform" });
+}
+(() => {
+  const lb = $("#lb"); if (!lb) return;
+  lb.addEventListener("close", () => { lenis && lenis.start(); const lp = $("#loupe"); if (lp) { lp.classList.remove("on"); document.body.appendChild(lp); } });
+  $("#lbClose").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+})();
+
+/* ===== under the glass gallery (concept D) ===== */
+const CASE = [
+  ["ur-circle", "Undr Ridn", "Brush monogram set", "sheet-02", "#0c0c0b"],
+  ["eightysixd-axes", "Eighty Sixd", "Heritage seals, icons and caps", "sheet-03", "#ece8dc"],
+  ["visionary-script", "Visionary", "Script, monogram and colorways", "sheet-01", "#ece8dc"],
+  ["ryde-box", "Ryde", "Twelve lockups, one attitude", "sheet-13", "#0c0c0b"],
+  ["active-lifestyle", "Active Lifestyle", "Palm badge and script system", "sheet-05", "#b7b3a7"],
+  ["smoke-bomb", "Smoke Bomb", "Mascot mark explorations", "sheet-08", "#0c0c0b"],
+  ["eg-collective", "EG Collective", "Graffiti lockups and stamps", "sheet-09", "#0c0c0b"],
+  ["remedies", "Klean · Remedies", "Wordmarks with full-color badges", "sheet-12", "#0c0c0b"]
+];
+function gallery(grid, items = CASE) {
+  grid.innerHTML = items.map(([f, t, sub, sheet, bg], i) => `
+    <button class="tile glass" data-i="${i}" aria-label="Open ${t} family sheet">
+      <span class="sheen"></span>
+      <span class="top mono"><span>${String(i + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}</span><span class="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg></span></span>
+      <span class="art" style="--tb:${bg}"><img src="${IMG}${f}.webp" alt="" loading="lazy"></span>
+      <span class="bot"><b>${t}</b></span>
+      <span class="mono" style="color:var(--muted);font-size:10px">${sub}</span>
+    </button>`).join("");
+  $$(".tile", grid).forEach(tile => {
+    const rx = gsap.quickTo(tile, "rotationY", { duration: .5, ease: "power3" }), ry = gsap.quickTo(tile, "rotationX", { duration: .5, ease: "power3" });
+    tile.addEventListener("pointermove", e => {
+      const r = tile.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      tile.style.setProperty("--mx", x * 100 + "%"); tile.style.setProperty("--my", y * 100 + "%");
+      if (!reduce) { rx((x - .5) * 14); ry((.5 - y) * 12); }
+    });
+    tile.addEventListener("pointerleave", () => { rx(0); ry(0); });
+    tile.addEventListener("click", () => { const [, t, sub, sheet] = items[+tile.dataset.i]; openSheet(`${IMG}${sheet}.webp`, `${IMG}${sheet}.webp`, t, sub); });
+  });
+  gsap.from($$(".tile", grid), { y: 60, autoAlpha: 0, duration: 1, stagger: .07, ease: "power3.out", scrollTrigger: { trigger: grid, start: "top 85%" } });
+}
+
+/* ===== CTA aurora (design/aurora.glsl) + blurred headline pulled into focus ===== */
+const AURORA = `precision highp float;
+uniform vec2 u_resolution; uniform float u_time; uniform vec2 u_mouse;
+const vec3 C1=vec3(.043,.047,.047); const vec3 C2=vec3(.11,.22,.18); const vec3 C3=vec3(.55,.24,.12); const vec3 C4=vec3(.17,.20,.25);
+float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float octave(vec2 p,float t){float v=sin(p.x*3.+t);v+=sin(p.y*3.7-t*.8);v+=sin((p.x+p.y)*2.3+t*.6);v+=sin(length(p-.5)*6.-t);return v*.25;}
+float fbm(vec2 p,float t){float v=0.,a=.65;for(int i=0;i<3;i++){v+=octave(p,t)*a;p*=2.;t*=1.2;a*=.5;}return v;}
+float flowField(vec2 p,float t,out float warp){vec2 q=vec2(fbm(p,t),fbm(p+vec2(5.2,1.3),t));vec2 r=vec2(fbm(p+1.8*q+vec2(1.7,9.2),t*.6),fbm(p+1.8*q+vec2(8.3,2.8),t*.6));warp=length(r);return fbm(p+2.*r,t);}
+float ease(float x){return x*x*x*(x*(x*6.-15.)+10.);}
+vec3 pal(float t){float s=fract(t)*4.;float f=ease(fract(s));if(s<1.)return mix(C1,C2,f);if(s<2.)return mix(C2,C3,f);if(s<3.)return mix(C3,C4,f);return mix(C4,C1,f);}
+void main(){
+  vec2 uv=gl_FragCoord.xy/u_resolution;
+  float ang=radians(35.+u_mouse.x*40.); vec2 dir=vec2(cos(ang),sin(ang));
+  float g=dot(uv-.5,dir)+.5; float t=u_time*.16; float warp;
+  float flow=flowField(uv*vec2(u_resolution.x/u_resolution.y,1.)*.55+dir*.5*t,t,warp)*.7;
+  vec3 col=pal(g*.3+t+flow);
+  col+=smoothstep(.5,1.4,warp)*.12*vec3(.95,.9,.85);
+  col*=.72+.2*smoothstep(1.3,0.,warp);
+  float vig=smoothstep(1.2,.25,length((uv-.5)*vec2(u_resolution.x/u_resolution.y,1.)));
+  col*=mix(.4,.88,vig);
+  col+=(hash(gl_FragCoord.xy+fract(u_time))-.5)*.04;
+  gl_FragColor=vec4(col,1.);
+}`;
+function aurora(canvas) {
+  let mx = .5, tmx = .5;
+  canvas.parentElement.addEventListener("pointermove", e => { tmx = e.clientX / innerWidth; });
+  shaderLoop(canvas, AURORA, { setUniforms: (gl, u) => { mx += (tmx - mx) * .03; gl.uniform2f(u.u_mouse, mx, .5); } });
+}
+function blurHeadline(els, trigger) {
+  gsap.fromTo(els, { "--b": "16px", "--o": .35 }, { "--b": "0px", "--o": 1, stagger: .15, ease: "none", scrollTrigger: { trigger, start: "top 80%", end: "center 55%", scrub: true } });
+}
+
+window.WC = { $, $$, clamp, lerp, reduce, desktop, L, PM, IMG, lenis, loadSrc, loadLogo, setMask, setCrop, makeGL, shaderLoop, wallHero, focusSteps, loupe, hueMasks, pixelCheck, finalizeStack, kitIntro, openSheet, gallery, aurora, blurHeadline };
+})();

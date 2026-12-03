@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Illustration — Concept 02 · Layer Stack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/ill.css">
+<style>
+/* ===== HERO — the layers, exploded ===== */
+.hero{height:100svh;min-height:680px;overflow:hidden;background:radial-gradient(60% 70% at 70% 50%,#1b1f1d,var(--bg) 70%)}
+.hero-copy{position:absolute;left:var(--gut);bottom:clamp(28px,7vh,80px);max-width:min(700px,calc(100% - 2*var(--gut)));display:flex;flex-direction:column;gap:22px;z-index:3}
+.hero .h1{font-size:clamp(50px,6.2vw,112px)}
+.scene{position:absolute;right:max(var(--gut),3vw);top:0;width:min(50vw,800px);height:100%;padding-top:150px;display:grid;place-items:center;perspective:1700px;z-index:1}
+.stack{position:relative;height:min(48vh,470px);aspect-ratio:1252/1600;transform-style:preserve-3d;--rx:0;--rz:0;--gap:0;--frame:0;transform:rotateX(calc(var(--rx) * 1deg)) rotateZ(calc(var(--rz) * 1deg))}
+.plane{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--gap) * var(--i) * 1px + var(--lift,0) * 1px));transition:opacity .35s,--lift .3s}
+.plane::before{content:"";position:absolute;inset:-4%;border-radius:10px;border:1px solid rgba(236,232,220,calc(var(--frame) * .32));background:rgba(236,232,220,calc(var(--frame) * .035));box-shadow:0 30px 60px rgba(0,0,0,calc(var(--frame) * .35))}
+.plane .art{position:absolute;inset:0}
+.plane img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.plane .reg img{inset:0}
+.plane svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ptag{position:absolute;left:-4%;top:-4%;transform:translateY(calc(-100% - 8px));display:flex;align-items:center;gap:8px;white-space:nowrap;opacity:var(--frame);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.ptag b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--warm);color:var(--bg);font-size:10px}
+.ptag span{color:var(--soft)}
+.stack.hovering .plane{opacity:.28}
+.stack.hovering .plane.hot{opacity:1;--lift:46}
+.hero-cap{position:absolute;right:var(--gut);bottom:clamp(20px,4vh,40px);z-index:3;pointer-events:none}
+.hero-hint{position:absolute;right:var(--gut);bottom:calc(clamp(20px,4vh,40px) + 28px);color:var(--muted);text-align:right;line-height:1.9;z-index:3;pointer-events:none}
+.hero-hint b{color:var(--bone);font-weight:600}
+
+/* guides (shared by hero + file) */
+.guides .g{fill:none;stroke:#e18453;stroke-width:4;stroke-linecap:round}
+.guides .f{fill:none;stroke:rgba(80,140,220,.6);stroke-width:2.4;stroke-dasharray:10 12}
+.guides text{font-family:"JetBrains Mono",monospace;font-size:26px;letter-spacing:.08em;fill:#e18453;text-transform:uppercase}
+
+/* ===== JOB TICKET ===== */
+.tk{padding:clamp(90px,11vw,170px) var(--gut);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:start;background:linear-gradient(var(--bg),var(--bg2))}
+.tk-copy{position:sticky;top:120px;display:flex;flex-direction:column;gap:22px}
+.printer{position:relative;max-width:620px;justify-self:center;width:100%}
+.slotbar{height:30px;border-radius:14px;background:linear-gradient(#2a2d2b,#121413);box-shadow:inset 0 2px 0 rgba(255,255,255,.08),inset 0 -8px 14px rgba(0,0,0,.6),0 12px 30px rgba(0,0,0,.4);position:relative;z-index:2}
+.slotbar::after{content:"";position:absolute;left:5%;right:5%;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:#050505}
+.tk-clip{overflow:hidden;margin:-14px 5% 0;padding:14px 18px 40px;position:relative;z-index:1}
+.ticket{position:relative;background:#f5f1e6;color:#161614;border-radius:0 0 6px 6px;padding:26px 26px 30px;font-family:var(--mono);font-size:12px;letter-spacing:.03em;box-shadow:0 30px 60px rgba(0,0,0,.5);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.018) 0 1px,transparent 1px 3px)}
+.ticket::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 8px 0,transparent 7px,#f5f1e6 7.5px) 0 0/16px 10px repeat-x}
+.ticket h3{font-family:var(--display);font-size:26px;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+.ticket .row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed rgba(0,0,0,.25)}
+.ticket .row>b{font-weight:600;color:#8a3b17;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding-top:2px}
+.ticket .el{display:flex;align-items:center;gap:8px;padding:3px 6px;margin:0 -6px;border-radius:6px;cursor:default;transition:background .2s}
+.ticket .el:hover,.ticket .el.on{background:rgba(225,132,83,.2)}
+.box{width:13px;height:13px;border:1.4px solid #161614;border-radius:3px;display:inline-grid;place-items:center;flex:none}
+.box.x::after{content:"";width:7px;height:7px;background:#161614;border-radius:1px}
+.opts{display:flex;flex-wrap:wrap;gap:4px 14px}
+.opts span{display:inline-flex;align-items:center;gap:6px}
+.blank{display:inline-block;min-width:48px;border-bottom:1.4px solid #161614;text-align:center}
+.tk-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.tk-thumb{position:relative;width:118px;flex:none;aspect-ratio:1252/1600;border-radius:6px;background:#111;overflow:hidden}
+.tk-thumb img{width:100%;height:100%;object-fit:contain}
+.tk-thumb i{position:absolute;inset:0;background:radial-gradient(ellipse var(--rx,200%) var(--ry,200%) at var(--cx,50%) var(--cy,50%),transparent 98%,rgba(17,17,17,.78) 100%);transition:all .45s var(--ease)}
+.stamp{position:absolute;right:20px;bottom:30px;transform:rotate(-8deg);padding:8px 12px;border:2px solid #b0272a;color:#b0272a;border-radius:8px;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.85;mix-blend-mode:multiply}
+.bars{height:30px;margin-top:16px;background:repeating-linear-gradient(90deg,#161614 0 2px,transparent 2px 4px,#161614 4px 5px,transparent 5px 9px,#161614 9px 12px,transparent 12px 14px);width:60%;opacity:.85}
+
+/* ===== THE FILE — layers panel ===== */
+.file{padding:clamp(90px,10vw,150px) var(--gut);background:var(--bg2)}
+.file-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(28px,4vw,50px)}
+.file-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(16px,2.4vw,36px);align-items:start}
+.win{border-radius:18px;overflow:hidden;background:#1a1c1b}
+.win-bar{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;background:#232625;color:var(--soft);border-bottom:1px solid var(--line)}
+.win-bar i{width:11px;height:11px;border-radius:50%;background:#3a3d3b}
+.win-bar i:first-child{background:#e5534b}.win-bar i:nth-child(2){background:#e0a33a}.win-bar i:nth-child(3){background:#4cae4f}
+.win-bar span{margin-left:10px;font-size:10.5px;text-transform:none;letter-spacing:.03em}
+.win-bar .zl{margin-left:auto;color:var(--muted)}
+.boardwrap{display:grid;place-items:center;padding:clamp(18px,3vw,40px);background:#2b2e2c;background-image:linear-gradient(45deg,#2f3230 25%,transparent 25%,transparent 75%,#2f3230 75%),linear-gradient(45deg,#2f3230 25%,transparent 25%,transparent 75%,#2f3230 75%);background-size:24px 24px;background-position:0 0,12px 12px}
+.board{position:relative;height:min(64vh,640px);aspect-ratio:1252/1600;background:#fbfaf7;box-shadow:0 18px 40px rgba(0,0,0,.45);overflow:hidden}
+.ly{position:absolute;inset:0;transition:opacity .55s var(--ease),clip-path .9s var(--ease)}
+.ly img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ly.mul{mix-blend-mode:multiply}
+.ly[data-ly="line"]{clip-path:inset(0 0 0 0)}
+.ly[data-ly="line"].off{clip-path:inset(0 0 100% 0)}
+.ly[data-ly="color"]{clip-path:circle(150% at 45% 25%)}
+.ly[data-ly="color"].off{clip-path:circle(0% at 45% 25%)}
+.ly[data-ly="scene"]{clip-path:inset(0 0 0 0)}
+.ly[data-ly="scene"].off{clip-path:inset(0 0 100% 0)}
+.ly.off{opacity:0}
+.ly[data-ly="guides"].dim{opacity:.3}
+.ly[data-ly="proof"]{background-repeat:no-repeat}
+.win-foot{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;color:var(--muted);border-top:1px solid var(--line);font-size:10px}
+.side{display:flex;flex-direction:column;gap:16px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:rgba(236,232,220,.05);border:1px solid var(--line)}
+.tabs button{padding:10px 4px;border-radius:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:3px;transition:background .25s,color .25s;position:relative;overflow:hidden}
+.tabs button b{font-family:var(--display);font-size:18px;color:var(--muted);font-weight:600}
+.tabs button.on{background:var(--bone);color:var(--bg)}
+.tabs button.on b{color:var(--warm)}
+.tabs button .prog{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--warm)}
+.stage-copy{min-height:128px;display:flex;flex-direction:column;gap:8px}
+.stage-copy h3{font-family:var(--display);font-size:clamp(26px,2.4vw,34px);font-weight:600;text-transform:uppercase;line-height:1}
+.stage-copy p{color:var(--soft)}
+.layers{border-radius:16px;overflow:hidden;background:#1c1e1d}
+.lp-head{display:flex;justify-content:space-between;padding:10px 14px;background:#232625;color:var(--soft);border-bottom:1px solid var(--line)}
+.lrow{display:grid;grid-template-columns:34px 48px minmax(0,1fr) 22px;gap:10px;align-items:center;padding:8px 12px 8px 8px;border-bottom:1px solid var(--line);transition:background .25s}
+.lrow:last-child{border-bottom:0}
+.lrow.sel{background:rgba(225,132,83,.12);box-shadow:inset 3px 0 0 var(--warm)}
+.eye{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--bone);border:1px solid var(--line2)}
+.eye svg{width:16px;height:16px}
+.eye[aria-pressed="false"]{color:#5a5c58}
+.eye[aria-pressed="false"] .open{display:none}
+.eye[aria-pressed="true"] .shut{display:none}
+.eye:disabled{opacity:.6;cursor:not-allowed}
+.thumb{width:48px;aspect-ratio:1252/1600;border-radius:4px;background:#fbfaf7 center/contain no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.thumb.ref{background:repeating-linear-gradient(45deg,#2a2c2b 0 5px,#202221 5px 10px)}
+.lname b{display:block;font-weight:600;font-size:14.5px;line-height:1.25}
+.lname small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--muted);text-transform:none;line-height:1.4;margin-top:2px}
+.lock{color:var(--muted)}
+.lock svg{width:15px;height:15px}
+.lrow.refrow{opacity:.85}
+.lrow.refrow small{color:#c8a58f}
+
+/* ===== SEPARATIONS (pinned) ===== */
+.sep{background:var(--bg3)}
+.sep-pin{height:100vh;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(20px,3vw,50px);padding:92px var(--gut) 24px;overflow:hidden}
+.sep-copy{display:flex;flex-direction:column;gap:16px;max-width:520px}
+.sep-copy .h2{font-size:clamp(40px,5vw,84px)}
+.steps{list-style:none;display:grid}
+.steps li{display:grid;grid-template-columns:30px 1fr;gap:8px;padding:10px 0;border-top:1px solid var(--line);color:#7d7a71;transition:color .3s}
+.steps li b{font-family:var(--display);font-weight:600;font-size:19px;text-transform:uppercase;color:#a9a597;display:block;transition:color .3s}
+.steps li .n{font-family:var(--mono);font-size:11px;padding-top:4px}
+.steps li p{max-height:0;overflow:hidden;opacity:0;transition:max-height .45s var(--ease),opacity .35s;font-size:14.5px}
+.steps li.on{color:#d6d1c3}.steps li.on b{color:var(--bone)}.steps li.on .n{color:var(--warm)}.steps li.on p{max-height:90px;opacity:1}
+.method{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px}
+.method .chips{display:flex;flex-wrap:wrap;gap:6px}
+.method p{font-size:14px;color:var(--soft);min-height:42px}
+.sep-stage{position:relative;height:100%;min-height:380px;overflow:hidden;border-radius:26px;background:radial-gradient(70% 60% at 50% 45%,#202421,#141615)}
+.cam{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.tee{position:absolute;inset:0;opacity:0;border-radius:18px}
+.slot{position:absolute;perspective:1100px}
+.pstack{position:absolute;inset:0;transform-style:preserve-3d;--rx:0;--rz:0;--gap:0;--frame:0;transform:rotateX(calc(var(--rx) * 1deg)) rotateZ(calc(var(--rz) * 1deg))}
+.plate{position:absolute;inset:0;transform:translateZ(calc(var(--gap) * var(--i) * 1px));transition:opacity .35s}
+.plate::before{content:"";position:absolute;inset:-7%;border:6px solid rgba(86,88,82,calc(var(--frame) * .95));border-radius:2px;
+  background:linear-gradient(rgba(236,232,220,calc(var(--frame) * .06)) 1px,transparent 1px) 0 0/4px 4px,linear-gradient(90deg,rgba(236,232,220,calc(var(--frame) * .06)) 1px,transparent 1px) 0 0/4px 4px,rgba(196,200,190,calc(var(--frame) * .13));box-shadow:0 14px 30px rgba(0,0,0,calc(var(--frame) * .4))}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.plate .tag{position:absolute;left:-7%;top:-7%;transform:translateY(calc(-100% - 4px));display:flex;align-items:center;gap:5px;white-space:nowrap;opacity:var(--frame);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--bone)}
+.plate .tag i{width:9px;height:9px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+.plate .tag em{font-style:normal;color:var(--warm)}
+.plate.dim img{opacity:.12}
+.plate.under img{filter:drop-shadow(0 0 0 #fff)}
+.comp{position:absolute;inset:0;opacity:0;transform:translateZ(1px)}
+.comp img{width:100%;height:100%;object-fit:contain}
+.sep-note{position:absolute;left:16px;bottom:14px;right:16px;pointer-events:none}
+
+/* ===== MEASURE ===== */
+.meas{padding:clamp(90px,10vw,150px) var(--gut);background:var(--bg)}
+.meas-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(28px,4vw,50px)}
+.meas-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(16px,2.4vw,36px);align-items:start}
+.viewer{position:relative;aspect-ratio:16/11;border-radius:18px;overflow:hidden;background:#141615;box-shadow:0 0 0 1px var(--line);cursor:grab;touch-action:none}
+.viewer.pan{cursor:grabbing}
+.vworld{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.vworld img{display:block;width:1879px;height:2400px;max-width:none;user-select:none;-webkit-user-drag:none;image-rendering:auto}
+.vworld svg{position:absolute;left:0;top:0;width:1879px;height:2400px;overflow:visible}
+.ruler line{stroke:#e18453;stroke-linecap:round}
+.ruler .h{fill:var(--bone);stroke:#e18453;cursor:move}
+.vhud{position:absolute;left:12px;top:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.vhud span{padding:7px 11px;border-radius:999px;background:rgba(11,12,12,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.vctrl{position:absolute;right:12px;bottom:12px;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(11,12,12,.78)}
+.vctrl button{height:34px;min-width:44px;padding:0 10px;border-radius:999px;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--soft)}
+.vctrl button.on{background:var(--bone);color:var(--bg)}
+.mside{display:flex;flex-direction:column;gap:16px}
+.mread{border-radius:18px;padding:18px}
+.mread .big{font-family:var(--display);font-size:clamp(54px,6vw,92px);line-height:.9;font-weight:700}
+.mread .big small{font-size:.32em;color:var(--muted);margin-left:6px;font-family:var(--mono);letter-spacing:.06em}
+.mtable{width:100%;border-collapse:collapse;margin-top:14px}
+.mtable td{padding:10px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px}
+.mtable td:last-child{text-align:right;color:var(--bone);font-weight:600}
+.mtable td span{display:block;font-size:10px;color:var(--muted);letter-spacing:.05em}
+
+/* ===== HANDOFF visuals ===== */
+.vis.fin{background:radial-gradient(circle at 50% 42%,#262421,#0e0f0f)}
+.vis.fin img{height:88%;width:auto}
+.vis.plates{background:#1a1c1b}
+.vis.plates .fan{position:relative;width:60%;aspect-ratio:1252/1600}
+.vis.plates .fan img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:4px;background:rgba(236,232,220,.04);box-shadow:0 0 0 1px rgba(236,232,220,.14)}
+.vis.tee2{background-color:#f4f3f1}
+
+/* ===== CTA ===== */
+.cta-h{text-shadow:0 6px 40px rgba(0,0,0,.45)}
+
+@media (max-width:980px){
+  .scene{left:0;right:0;width:100%;top:0;height:48%;padding-top:96px;transform:none}
+  .stack{height:min(30vh,280px)}
+  .hero-cap{display:none}
+  .hero-hint{display:none}
+  .hero-copy{background:linear-gradient(transparent,rgba(11,12,12,.9) 20%);padding-top:30px}
+  .tk{grid-template-columns:1fr}.tk-copy{position:static}
+  .file-grid,.meas-grid{grid-template-columns:1fr}
+  .board{height:min(56vh,520px)}
+  .file-head,.meas-head{flex-direction:column;align-items:flex-start}
+  .sep-pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:8px;padding-top:84px}
+  .sep-copy .h2{font-size:clamp(30px,8vw,48px)}
+  .sep-copy .lede,.method{display:none}
+  .steps li{padding:6px 0}.steps li:not(.on){display:none}
+}
+@media (max-width:560px){.tabs button{font-size:0}.tabs button b{font-size:16px}.ticket{padding:20px 16px 26px}.ticket .row{grid-template-columns:1fr;gap:4px}.tk-thumb{width:86px}}
+</style>
+</head>
+<body>
+
+<header class="hd glass" id="hd">
+  <a class="brand" href="#top"><img src="../images/logo-service/patch-logo.webp" alt="" width="40" height="40"><span>WestCose<br>Designs</span></a>
+  <nav class="mono" aria-label="Page"><a href="#commission">The brief</a><a href="#file">The layers</a><a href="#press">For the printer</a><a href="#measure">Line weight</a><a href="#handoff">What you get</a></nav>
+  <a class="btn btn-solid" data-inquiry href="/start-a-project/?service=illustration">Commission an illustration</a>
+</header>
+
+<main>
+<!-- ===== 01 HERO ===== -->
+<section class="hero" id="top" aria-label="Illustration">
+  <div class="scene" id="scene">
+    <div class="stack" id="stack" role="img" aria-label="The Golfing Bear separated into its layers: finished scene, character color, linework and composition guides">
+      <div class="plane" style="--i:0" data-name="Finished scene"><div class="art"><img src="../../content/proof-media/mnt-golf.webp" alt=""></div><span class="ptag"><b>1</b>Scene <span>· Final.png</span></span></div>
+      <div class="plane" style="--i:1" data-name="Character color"><div class="art"><div class="reg"><img id="charCut" alt=""></div></div><span class="ptag"><b>2</b>Color <span>· Vector + Image layer</span></span></div>
+      <div class="plane" style="--i:2" data-name="Linework"><div class="art"><div class="reg"><img id="lineCut" alt=""></div></div><span class="ptag"><b>3</b>Linework <span>· Vector layer + Layer 18</span></span></div>
+      <div class="plane" style="--i:3" data-name="Composition guides"><div class="art"><svg class="guides" viewBox="0 0 1252 1600" aria-hidden="true">
+        <circle class="g" cx="443" cy="533" r="357"/><path class="g" d="M955 12 L1238 985 L792 985 Z"/><ellipse class="g" cx="593" cy="1000" rx="580" ry="250"/><path class="g" d="M150 112 C 420 28 760 48 772 210 C 784 520 642 820 520 1110" style="stroke:#5a8fe0;stroke-width:6"/><path class="g" d="M60 1335 C 300 1360 900 1360 1190 1335"/>
+      </svg></div><span class="ptag"><b>4</b>Guides <span>· added for this page</span></span></div>
+    </div>
+  </div>
+  <div class="hero-copy">
+    <p class="eyebrow mono" data-intro>WestCose / Illustration</p>
+    <h1 class="h1" aria-label="Drawn in layers. Printed as one.">
+      <span class="ln"><span>Drawn in</span></span>
+      <span class="ln"><span><em>layers.</em></span></span>
+      <span class="ln"><span>Printed as one.</span></span>
+    </h1>
+    <p class="lede" data-intro>Custom illustration for shirts, posters and merch. Your idea is composed, inked, colored and finished in layers — then prepared for the way your printer prints.</p>
+    <div class="cta-row" data-intro>
+      <a class="btn btn-solid" data-inquiry href="/start-a-project/?service=illustration">Commission an illustration <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn glass" href="#file">Open the file</a>
+    </div>
+  </div>
+  <p class="hero-hint mono"><b>Move</b> to turn the stack<br><b>Hover</b> a layer to lift it</p>
+  <p class="hero-cap src">MNT · Golf/Golfing Bear.ai + Final.png</p>
+</section>
+
+<!-- ===== 02 THE BRIEF — a job ticket ===== -->
+<section class="tk" id="commission">
+  <div class="tk-copy">
+    <p class="eyebrow mono">The commission</p>
+    <h2 class="h2">Four answers<br>start the <em>job.</em></h2>
+    <p class="lede">The idea. The elements you want combined. Where it’s going. How big it has to be. Here’s the ticket for MNT’s Golfing Bear — hover an element to find it in the drawing.</p>
+    <a class="btn glass" href="#file" style="align-self:flex-start">See how it was built <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="printer" id="printer">
+    <div class="slotbar"></div>
+    <div class="tk-clip"><div class="ticket" id="ticket">
+      <div class="tk-top">
+        <div><p style="color:#8a3b17;font-size:10px;letter-spacing:.12em">WESTCOSE DESIGNS · ILLUSTRATION</p><h3 style="margin-top:8px">Job · MNT<br>Golfing Bear</h3></div>
+        <div class="tk-thumb" id="tkThumb"><img src="../../content/proof-media/mnt-golf-small.webp" alt="Golfing Bear thumbnail"><i></i></div>
+      </div>
+      <div class="row"><b>Idea</b><span>MNT’s bear mascot, playing golf.</span></div>
+      <div class="row"><b>Elements</b><div id="tkEls"></div></div>
+      <div class="row"><b>Going on</b><div class="opts"><span><i class="box x"></i>Shirt back</span><span><i class="box"></i>Poster</span><span><i class="box"></i>Chest</span><span><i class="box"></i>Sticker</span></div></div>
+      <div class="row"><b>Final size</b><span><span class="blank">&nbsp;</span> × <span class="blank">&nbsp;</span> in · the agreed print area</span></div>
+      <div class="row"><b>Printer</b><span>Their spec confirms size, method and color.</span></div>
+      <div class="bars" aria-hidden="true"></div>
+      <span class="stamp">Commission</span>
+    </div></div>
+  </div>
+</section>
+
+<!-- ===== 03 THE FILE — layers panel ===== -->
+<section class="file" id="file">
+  <div class="file-head">
+    <div><p class="eyebrow mono">How it’s drawn · inside the file</p><h2 class="h2" style="margin-top:18px">Open the file.<br><em>Flip the layers.</em></h2></div>
+    <p class="lede">The Golfing Bear keeps each stage on its own layer. Step through the build — or switch layers on and off yourself.</p>
+  </div>
+  <div class="file-grid">
+    <div class="win glass flat">
+      <div class="win-bar mono"><i></i><i></i><i></i><span id="winTitle">Golfing Bear.ai @ 33% (RGB/Preview)</span><span class="zl" id="winZ">Artboard 1</span></div>
+      <div class="boardwrap"><div class="board" id="board">
+        <div class="ly off" data-ly="scene"><img src="../../content/proof-media/mnt-golf.webp" alt="Finished scene"></div>
+        <div class="ly mul off" data-ly="color"><div class="reg"><img src="../../content/proof-media/mnt-character.webp" alt="Character color layers"></div></div>
+        <div class="ly mul off" data-ly="line"><div class="reg"><img src="../../content/proof-media/mnt-linework.webp" alt="Linework layer"></div></div>
+        <div class="ly" data-ly="guides"><svg class="guides" viewBox="0 0 1252 1600" aria-hidden="true">
+          <line class="f" x1="417" y1="0" x2="417" y2="1600"/><line class="f" x1="835" y1="0" x2="835" y2="1600"/><line class="f" x1="0" y1="533" x2="1252" y2="533"/><line class="f" x1="0" y1="1067" x2="1252" y2="1067"/>
+          <circle class="g" cx="443" cy="533" r="357"/><path class="g" d="M955 12 L1238 985 L792 985 Z"/><path class="g" d="M905 132 L1012 930 L800 930"/><ellipse class="g" cx="593" cy="1000" rx="580" ry="250"/><path class="g" d="M152 762 Q 380 640 640 700"/>
+          <path class="g" d="M150 112 C 420 28 760 48 772 210 C 784 520 642 820 520 1110" style="stroke:#3c6ebe;stroke-width:6"/><path class="g" d="M60 1335 C 300 1360 900 1360 1190 1335"/>
+          <text x="120" y="250">Sun disc</text><text x="1000" y="1030">Pines</text><text x="180" y="1300">Floating island</text><text x="790" y="380" style="fill:#3c6ebe">Line of the swing</text>
+        </svg></div>
+        <div class="ly off" data-ly="proof" id="proofLy" role="img" aria-label="Shirt-back mockup"></div>
+      </div></div>
+      <div class="win-foot mono"><span id="winFoot">1 layer visible</span><span id="winSrc">Guides · added for this page</span></div>
+    </div>
+    <div class="side">
+      <div class="tabs" role="tablist" id="tabs">
+        <button role="tab" data-s="0"><b>1</b>Compose<i class="prog"></i></button><button role="tab" data-s="1"><b>2</b>Ink<i class="prog"></i></button><button role="tab" data-s="2"><b>3</b>Color<i class="prog"></i></button><button role="tab" data-s="3"><b>4</b>Scene<i class="prog"></i></button><button role="tab" data-s="4"><b>5</b>Proof<i class="prog"></i></button>
+      </div>
+      <div class="stage-copy" id="stageCopy" aria-live="polite"></div>
+      <div class="layers glass flat">
+        <div class="lp-head mono"><span>Layers</span><span>Golfing Bear.ai</span></div>
+        <div id="lrows"></div>
+      </div>
+      <button class="btn glass" id="play" style="align-self:flex-start;height:46px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>Play the build</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 FOR THE PRINTER — separations (pinned) ===== -->
+<section class="sep" id="press">
+  <div class="sep-pin">
+    <div class="sep-copy">
+      <p class="eyebrow mono">Production artwork</p>
+      <h2 class="h2">Ready for<br>the <em>press.</em></h2>
+      <ol class="steps" id="sepSteps">
+        <li><span class="n">01</span><div><b>Split by ink</b><p>Every color family gets its own plate — the stack rebuilds the drawing exactly.</p></div></li>
+        <li><span class="n">02</span><div><b>White underbase</b><p>On a dark shirt, white goes down first so the colors stay bright. The black can be the shirt.</p></div></li>
+        <li><span class="n">03</span><div><b>Register &amp; print</b><p>The plates land on top of each other, in order, on the garment.</p></div></li>
+        <li><span class="n">04</span><div><b>Placement proof</b><p>The finished print at its real place on the shirt back, approved before anything runs.</p></div></li>
+      </ol>
+      <div class="method glass flat">
+        <p class="mono" style="color:var(--muted)">Your printer prints by…</p>
+        <div class="chips" id="methods"><button class="chip on" data-m="0">Screen print</button><button class="chip" data-m="1">Direct to film</button><button class="chip" data-m="2">Poster / large format</button></div>
+        <p id="methodTxt" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="sep-stage" id="sepStage">
+      <div class="cam" id="sepCam">
+        <div class="tee" id="sepTee" role="img" aria-label="Shirt-back mockup with the Golfing Bear"></div>
+        <div class="slot" id="sepSlot"><div class="pstack" id="pstack"><div class="comp" id="comp"><img src="../../content/proof-media/mnt-golf.webp" alt=""></div></div></div>
+      </div>
+      <div class="vhud mono"><span id="sepHud">6 plates · split by color</span><span id="sepPct" style="color:var(--warm)"></span></div>
+      <p class="sep-note src derived">plates split by color from Final.png for this page — the real production file follows your printer</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 LINE WEIGHT — measure ===== -->
+<section class="meas" id="measure">
+  <div class="meas-head">
+    <div><p class="eyebrow mono">Up close</p><h2 class="h2" style="margin-top:18px">Measure<br>the <em>line.</em></h2></div>
+    <p class="lede">The complete drawing at full resolution. Zoom in, drag the ruler across any stroke, and see how thick it prints at each size.</p>
+  </div>
+  <div class="meas-grid">
+    <div class="viewer" id="viewer" data-lenis-prevent>
+      <div class="vworld" id="vworld"><img src="../../content/proof-media/mnt-golf-full.webp" alt="Golfing Bear at full resolution" draggable="false">
+        <svg viewBox="0 0 1879 2400" aria-hidden="true"><g class="ruler" id="ruler"><line id="rl"/><circle class="h" id="h1" r="5"/><circle class="h" id="h2" r="5"/></g></svg>
+      </div>
+      <div class="vhud mono"><span id="vZoom">Fit</span><span id="vTip">Drag to pan · drag the dots to measure</span></div>
+      <div class="vctrl glass" id="vctrl"><button data-z="1" class="on">Fit</button><button data-z="3">×3</button><button data-z="8">×8</button><button data-z="16">×16</button></div>
+    </div>
+    <div class="mside">
+      <div class="presets" id="mpre" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+      <div class="mread glass flat">
+        <p class="mono" style="color:var(--muted)">Ruler · <span id="mWhat">Outer contour</span></p>
+        <p class="big"><span id="mPx">13</span><small>px of 2400</small></p>
+        <table class="mtable"><tbody id="mRows"></tbody></table>
+      </div>
+      <p class="mono" style="color:var(--soft);line-height:1.7;text-transform:none;letter-spacing:.02em;font-size:12px">The contour around the whole composition is about twice the weight of the head’s outline, and four times the folds inside the sweater.</p>
+      <p class="src">MNT · Golf/Final.png · 1879 × 2400 export</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 06 HANDOFF ===== -->
+<section class="kit" id="handoff">
+  <div class="kit-head"><div><p class="eyebrow mono">What you take home</p><h2 class="h2" style="margin-top:18px">Every layer.<br><em>One</em> print.</h2></div><p class="lede">The handoff for an illustration commission. Pricing, timing and revision rounds are set in your quote.</p></div>
+  <div class="kit-grid" data-rise="kids">
+    <div class="k glass"><div class="vis fin"><img src="../../content/proof-media/mnt-golf.webp" alt="The completed illustration"></div><b>The finished illustration</b><p>Completed and sized for the agreed application, with the layered source kept intact.</p><div class="fmt"><span>Layered source</span><span>Print-size export</span></div></div>
+    <div class="k glass"><div class="vis plates"><div class="fan" id="fan"></div></div><b>Production artwork</b><p>Matched to your printer — separated for screens, full-color for film, or flattened at size for paper.</p><div class="fmt"><span>Printer’s spec</span></div></div>
+    <div class="k glass"><div class="vis tee2" id="teeCard" role="img" aria-label="Placement proof on a black tee"></div><b>Placement proof</b><p>The art at its real placement on your garment or poster, approved before anything prints.</p><div class="fmt"><span>Approval proof</span></div></div>
+  </div>
+  <a class="more glass" href="/portfolio/mnt/">
+    <div class="row"><div class="thumbs"><img src="../../content/proof-media/mnt-surf-small.webp" alt=""><img src="../../content/proof-media/mnt-hockey-small.webp" alt=""><img src="../../content/proof-media/mnt-pumpkin-small.webp" alt=""><img src="../../content/proof-media/mnt-horseman-small.webp" alt=""></div><div><b>More from MNT</b><p>Surf, hockey, Pumpkin Head and the Headless Horseman live together in the MNT story.</p></div></div>
+    <span class="btn glass" style="height:46px">See the MNT story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+  </a>
+</section>
+
+<!-- ===== 07 FAQ ===== -->
+<section class="faq">
+  <div><p class="eyebrow mono">Questions</p><h2 class="h2" style="margin-top:18px">Before you<br><em>commission.</em></h2></div>
+  <div>
+    <details><summary>What should I bring?<i></i></summary><p>The idea, the elements you want combined, where it’s going and the final dimensions. Sketches, photos and references help — and if you know your printer, bring their spec.</p></details>
+    <details><summary>Do I get the layered file?<i></i></summary><p>The handoff includes the completed illustration and the production artwork for your printer. Exactly which source files are included is set in your quote.</p></details>
+    <details><summary>Can it go on a shirt and a poster?<i></i></summary><p>Yes. Name every application up front; the artwork is sized for each one and the production files are matched to each printer.</p></details>
+    <details><summary>Can you print the shirts too?<i></i></summary><p>Apparel is its own service — garment sourcing, bulk tees and a small in-house direct-to-film setup. See <a href="/services/apparel-merchandise/">Apparel &amp; Merch</a>.</p></details>
+    <details><summary>Can I send references?<i></i></summary><p>Please do. References guide composition and pose, and they stay references — like the pose reference kept locked inside the Golfing Bear file.</p></details>
+  </div>
+</section>
+
+<!-- ===== 08 CTA ===== -->
+<section class="cta" id="start">
+  <canvas id="aura" aria-hidden="true"></canvas>
+  <div class="cta-in">
+    <p class="eyebrow mono">Illustration commissions</p>
+    <h2 class="cta-h"><span>Bring the idea.</span><span><em style="font-style:normal;color:var(--mnt-gold)">We’ll layer</em></span><span>it up.</span></h2>
+    <p>Tell us the idea, the elements, where it’s going and how big. You’ll see the composition before a single line is inked.</p>
+    <div class="btns">
+      <a class="btn btn-solid" data-inquiry href="/start-a-project/?service=illustration">Commission an illustration <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn glass" href="/services/apparel-merchandise/">Printing shirts? Apparel &amp; Merch</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft mono"><span>© 2026 WestCose Designs</span><span>Illustration — Concept 02 · Layer Stack</span></footer>
+
+<script src="assets/mnt.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script>window.gsap||document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"><\/script>')</script>
+<script src="../../node_modules/gsap/dist/ScrollTrigger.min.js"></script>
+<script>window.ScrollTrigger||document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"><\/script>')</script>
+<script src="../../node_modules/lenis/dist/lenis.min.js"></script>
+<script>window.Lenis||document.write('<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"><\/script>')</script>
+<script src="assets/ill.js"></script>
+<script>
+(() => {
+"use strict";
+const { $, $$, clamp, lerp, reduce, desktop, PM, FW, FH, TEE, PARTS, setCrop, placeReg } = WC;
+WC.heroIntro($(".hero")); WC.magnets(); WC.rise();
+$$(".reg").forEach(placeReg);
+
+/* =========================================================
+   HERO — the finished piece first, then it comes apart into its layers
+   ========================================================= */
+(function hero() {
+  const stack = $("#stack"), planes = $$(".plane", stack), scene = $("#scene");
+  WC.cutWhite("char", 1200).then(r => $("#charCut").src = r.url);
+  WC.inkOnly("line", 1600, [236, 232, 220]).then(u => $("#lineCut").src = u);
+  const S = { rx: 0, rz: 0, gap: 0, frame: 0, ox: 0, oy: 0 }, upper = planes.slice(1);
+  const apply = () => { stack.style.setProperty("--rx", S.rx + S.oy); stack.style.setProperty("--rz", S.rz + S.ox); stack.style.setProperty("--gap", S.gap); stack.style.setProperty("--frame", S.frame); };
+  const G = () => desktop.matches ? clamp(innerHeight * .1, 60, 105) : 44;
+  gsap.set(upper, { opacity: 0 }); apply();
+  const intro = gsap.timeline({ delay: reduce ? 0 : 1.1, onUpdate: apply })
+    .to(S, { rx: 56, rz: -34, gap: G, frame: 1, duration: reduce ? 0 : 1.8, ease: "power3.inOut" })
+    .to(upper, { opacity: 1, duration: reduce ? 0 : .9, stagger: .15 }, reduce ? 0 : .35);
+  /* pointer turns the stack; hovering a layer lifts it */
+  const ox = gsap.quickTo(S, "ox", { duration: .9, ease: "power3", onUpdate: apply }), oy = gsap.quickTo(S, "oy", { duration: .9, ease: "power3", onUpdate: apply });
+  $(".hero").addEventListener("pointermove", e => { if (reduce) return; ox((e.clientX / innerWidth - .5) * 16); oy((e.clientY / innerHeight - .5) * -10); });
+  planes.forEach(p => {
+    p.addEventListener("pointerenter", () => { if (S.frame < .9) return; stack.classList.add("hovering"); planes.forEach(q => q.classList.toggle("hot", q === p)); });
+    p.addEventListener("pointerleave", () => { stack.classList.remove("hovering"); p.classList.remove("hot"); });
+  });
+  /* scrolling away flattens it back into one print */
+  gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: reduce ? true : .6 } })
+    .to(scene, { yPercent: -12, scale: .92, ease: "none" }, 0);
+})();
+
+/* =========================================================
+   THE BRIEF — the ticket prints as you scroll; elements find themselves on the thumbnail
+   ========================================================= */
+(function ticket() {
+  const els = $("#tkEls"), th = $("#tkThumb i");
+  els.innerHTML = PARTS.map(p => `<div class="el" data-id="${p.id}"><i class="box x"></i><span>${p.name}</span></div>`).join("");
+  const spot = p => {
+    if (!p) { th.style.cssText = ""; return; }
+    const [cx, cy, rx, ry] = p.e;
+    th.style.setProperty("--cx", cx / FW * 100 + "%"); th.style.setProperty("--cy", cy / FH * 100 + "%");
+    th.style.setProperty("--rx", rx / FW * 100 * 1.05 + "%"); th.style.setProperty("--ry", ry / FH * 100 * 1.05 + "%");
+  };
+  let touched = false, auto = 0, i = 0;
+  $$(".el", els).forEach(el => {
+    const p = PARTS.find(q => q.id === el.dataset.id);
+    el.addEventListener("pointerenter", () => { touched = true; $$(".el", els).forEach(x => x.classList.toggle("on", x === el)); spot(p); });
+    el.addEventListener("pointerleave", () => { el.classList.remove("on"); spot(null); });
+  });
+  if (!reduce) gsap.fromTo("#ticket", { yPercent: -100 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: "#printer", start: "top 85%", end: "top 25%", scrub: .6 } });
+  ScrollTrigger.create({ trigger: "#printer", start: "top 40%", end: "bottom 20%", onToggle: s => {
+    clearInterval(auto); if (!s.isActive || touched || reduce) return;
+    const step = () => { if (touched) return clearInterval(auto); const p = PARTS[i++ % PARTS.length]; $$(".el", els).forEach(x => x.classList.toggle("on", x.dataset.id === p.id)); spot(p); };
+    step(); auto = setInterval(step, 1800);
+  } });
+})();
+
+/* =========================================================
+   THE FILE — a layers panel over the real exports
+   ========================================================= */
+(function file() {
+  const board = $("#board"), L = id => $(`.ly[data-ly="${id}"]`, board);
+  setCrop($("#proofLy"), PM + "mnt-tee.webp", TEE.W, TEE.H, TEE.art.x - 92, TEE.art.y - 70, TEE.art.w + 184, (TEE.art.w + 184) * FH / FW);
+  const eye = `<svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="shut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.6 9.6 0 0 0 4.4-1"/></svg>`;
+  const lock = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
+  const ROWS = [
+    { id: "guides", name: "Guides", meta: "Composition · added for this page", thumb: "" },
+    { id: "line", name: "Linework", meta: "Vector layer (17) · Layer 18 (12)", thumb: PM + "mnt-linework-small.webp" },
+    { id: "color", name: "Character color", meta: "Vector layer (13) · Image layer Image (14) · Layer 18 (12)", thumb: PM + "mnt-character-small.webp" },
+    { id: "scene", name: "Landscape & finish", meta: "Final.png — the flattened finish", thumb: PM + "mnt-golf-small.webp" },
+    { id: "ref", name: "Pose reference", meta: "Embedded in the file · reference only, never part of the art", ref: true }
+  ];
+  $("#lrows").innerHTML = ROWS.map(r => `<div class="lrow${r.ref ? " refrow" : ""}" data-id="${r.id}">
+      <button class="eye" aria-pressed="false" aria-label="Show ${r.name}" ${r.ref ? "disabled" : ""}>${eye}</button>
+      <span class="thumb${r.ref ? " ref" : ""}" ${r.thumb ? `style="background-image:url('${r.thumb}')"` : ""}>${r.id === "guides" ? `<svg viewBox="0 0 1252 1600" style="width:100%;height:100%"><circle cx="443" cy="533" r="357" fill="none" stroke="#e18453" stroke-width="40"/><path d="M955 12 L1238 985 L792 985 Z" fill="none" stroke="#e18453" stroke-width="40"/></svg>` : ""}</span>
+      <span class="lname"><b>${r.name}</b><small>${r.meta}</small></span>
+      <span class="lock">${r.ref ? lock : ""}</span></div>`).join("");
+  const vis = { guides: true, line: false, color: false, scene: false, proof: false };
+  const STAGES = [
+    { h: "Composition", p: "Big shapes first — the sun disc, the floating island, the pines and the line of the swing.", note: "The original pencil sketch is being confirmed with Brandon. These guides are drawn for this page.", v: { guides: 1, line: 0, color: 0, scene: 0, proof: 0 }, sel: "guides", title: "Golfing Bear.ai @ 33% (RGB/Preview)", src: "Guides · added for this page" },
+    { h: "Linework", p: "The golfer’s body and club, inked as clean vector line. The bear head lives on the color layers.", v: { guides: .5, line: 1, color: 0, scene: 0, proof: 0 }, sel: "line", title: "Golfing Bear.ai @ 33% (RGB/Preview)", src: "Golfing Bear.ai · groups 17 + 12" },
+    { h: "Shapes & color", p: "Closed shapes take their color and shading — the bear head, the sweater, the trousers, the club.", v: { guides: 0, line: 1, color: 1, scene: 0, proof: 0 }, sel: "color", title: "Golfing Bear.ai @ 33% (RGB/Preview)", src: "Golfing Bear.ai · groups 13, 14 + 12" },
+    { h: "Landscape & finish", p: "The sun, pines, floating green and drips complete the scene. Final.png is the flattened finish.", v: { guides: 0, line: 0, color: 0, scene: 1, proof: 0 }, sel: "scene", title: "Final.png @ 33%", src: "MNT · Golf/Final.png" },
+    { h: "Shirt-back proof", p: "The finished art proofed at its placement on the shirt back.", v: { guides: 0, line: 0, color: 0, scene: 0, proof: 1 }, sel: null, title: "Mock ups.ai @ 50% · page 1", src: "MNT · Golf/Mock ups.ai, page 1" }
+  ];
+  const sync = () => {
+    ["guides", "line", "color", "scene", "proof"].forEach(id => { const v = vis[id], el = L(id); el.classList.toggle("off", !v); el.classList.toggle("dim", v === .5); });
+    $$(".lrow", $("#lrows")).forEach(r => { const b = $(".eye", r), id = r.dataset.id; if (id !== "ref") b.setAttribute("aria-pressed", !!vis[id]); });
+    const n = ["guides", "line", "color", "scene"].filter(k => vis[k]).length;
+    $("#winFoot").textContent = vis.proof ? "Mockup artboard" : `${n} layer${n === 1 ? "" : "s"} visible · reference hidden`;
+  };
+  let cur = -1;
+  const go = i => {
+    cur = i; const s = STAGES[i]; Object.assign(vis, s.v); sync();
+    $$("#tabs button").forEach((b, j) => { b.classList.toggle("on", j === i); b.setAttribute("aria-selected", j === i); });
+    $$(".lrow", $("#lrows")).forEach(r => r.classList.toggle("sel", r.dataset.id === s.sel));
+    $("#stageCopy").innerHTML = `<p class="mono" style="color:var(--warm)">Stage 0${i + 1} / 05</p><h3>${s.h}</h3><p>${s.p}</p>${s.note ? `<p class="pending" style="margin-top:4px"><b>Open item</b><span>${s.note}</span></p>` : ""}`;
+    $("#winTitle").textContent = s.title; $("#winSrc").textContent = s.src;
+  };
+  /* auto play: each tab fills, then moves on — any click takes over */
+  let playing = false, ptw = null;
+  const stop = () => { playing = false; ptw && ptw.kill(); $$("#tabs .prog").forEach(p => p.style.width = 0); $("#play").innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>Play the build`; };
+  const play = (from = 0) => {
+    stop(); playing = true; $("#play").innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>Pause`;
+    const step = i => { if (!playing) return; go(i); const pr = $$("#tabs .prog")[i]; $$("#tabs .prog").forEach(p => p.style.width = 0);
+      ptw = gsap.fromTo(pr, { width: "0%" }, { width: "100%", duration: reduce ? .01 : 2.8, ease: "none", onComplete: () => i < 4 ? step(i + 1) : stop() }); };
+    step(from);
+  };
+  $$("#tabs button").forEach(b => b.addEventListener("click", () => { stop(); go(+b.dataset.s); }));
+  $("#play").addEventListener("click", () => playing ? stop() : play(cur >= 4 ? 0 : Math.max(0, cur)));
+  $$(".lrow", $("#lrows")).forEach(r => {
+    const id = r.dataset.id, b = $(".eye", r);
+    if (id === "ref") { r.title = "Kept as a pose reference — it never appears in the artwork."; return; }
+    b.addEventListener("click", () => { stop(); vis[id] = vis[id] ? 0 : 1; if (vis[id]) vis.proof = 0; sync(); $$(".lrow").forEach(x => x.classList.toggle("sel", x === r)); });
+  });
+  go(0);
+  ScrollTrigger.create({ trigger: ".file-grid", start: "top 60%", once: true, onEnter: () => { if (!reduce) play(0); } });
+})();
+
+/* =========================================================
+   FOR THE PRINTER — colour plates explode, gain an underbase, register, land on the shirt
+   ========================================================= */
+(function separations() {
+  const stage = $("#sepStage"), cam = $("#sepCam"), slot = $("#sepSlot"), ps = $("#pstack"), tee = $("#sepTee"), comp = $("#comp");
+  setCrop(tee, PM + "mnt-tee.webp", TEE.W, TEE.H, TEE.back.x, TEE.back.y, TEE.back.w, TEE.back.h);
+  const SL = { x: TEE.art.x - TEE.back.x, y: TEE.art.y - TEE.back.y, w: TEE.art.w, h: TEE.art.h }, WD = { w: TEE.back.w, h: TEE.back.h };
+  Object.assign(cam.style, { width: WD.w + "px", height: WD.h + "px" }); Object.assign(slot.style, { left: SL.x + "px", top: SL.y + "px", width: SL.w + "px", height: SL.h + "px" });
+  const S = { rx: 0, rz: 0, gap: 0, frame: 0, z: 0 }; let kZ = 1, plates = [], under = null;
+  const METHODS = [
+    "Spot-color separations — one screen per ink, a white underbase for dark garments, every plate registered to the others.",
+    "One full-color file with a transparent background, sized to the print. Direct to film is the method the studio runs in-house.",
+    "A flattened, high-resolution file at final size, with bleed, in the color profile your printer asks for."
+  ];
+  $("#methodTxt").textContent = METHODS[0];
+  $$("#methods .chip").forEach(c => c.addEventListener("click", () => { $$("#methods .chip").forEach(x => x.classList.toggle("on", x === c)); $("#methodTxt").textContent = METHODS[+c.dataset.m]; }));
+  const camera = () => {
+    const sw = stage.clientWidth, sh = stage.clientHeight; kZ = Math.min(sw / SL.w, sh / SL.h) * (desktop.matches ? .58 : .62);
+    const kE = Math.min(sw / WD.w, sh / WD.h) * .97, z = S.z, k = Math.exp(lerp(Math.log(kZ), Math.log(kE), z));
+    const ex = (sw - WD.w * kE) / 2 + (SL.x + SL.w / 2) * kE, ey = (sh - WD.h * kE) / 2 + (SL.y + SL.h / 2) * kE;
+    const sx = lerp(sw / 2, ex, z), sy = lerp(sh / 2 + 30, ey, z);
+    cam.style.transform = `translate(${sx - (SL.x + SL.w / 2) * k}px,${sy - (SL.y + SL.h / 2) * k}px) scale(${k})`;
+  };
+  const apply = () => { ps.style.setProperty("--rx", S.rx); ps.style.setProperty("--rz", S.rz); ps.style.setProperty("--gap", S.gap); ps.style.setProperty("--frame", S.frame); camera(); };
+  addEventListener("resize", apply); apply();
+  /* order on press: underbase first, key black last */
+  const ORDER = ["neutral", "earth", "green", "gold", "red", "key"];
+  WC.splitPlates(1000).then(r => {
+    const html = [`<div class="plate under" style="--i:0;opacity:0" data-u><img src="${r.underbase}" alt=""><span class="tag"><i style="background:#fff"></i>Underbase · white</span></div>`];
+    ORDER.forEach((id, k) => { const j = WC.PLATES.findIndex(p => p.id === id), p = WC.PLATES[j];
+      html.push(`<div class="plate" style="--i:${k + 1}" data-p="${id}"><img src="${r.urls[j]}" alt=""><span class="tag"><i style="background:${p.ink}"></i>${p.name} <em>${Math.round(r.share[j] * 100)}%</em></span></div>`); });
+    ps.insertAdjacentHTML("afterbegin", html.join(""));
+    plates = $$(".plate[data-p]", ps); under = $(".plate[data-u]", ps);
+    $("#fan").innerHTML = ORDER.slice().reverse().map((id, k) => `<img src="${r.urls[WC.PLATES.findIndex(p => p.id === id)]}" alt="" style="transform:translate(${(k - 2.5) * 9}%,${(k - 2.5) * -5}%) rotate(${(k - 2.5) * 3}deg)">`).join("");
+    build();
+  });
+  function build() {
+    const steps = $$("#sepSteps li"), hud = $("#sepHud"), pct = $("#sepPct");
+    let cur = -2;
+    const setStep = i => { if (i === cur) return; cur = i; steps.forEach((s, j) => s.classList.toggle("on", j === i)); };
+    const tl = gsap.timeline({ defaults: { ease: "none" }, onUpdate: apply })
+      .to(S, { rx: 58, rz: -34, gap: 46, frame: 1, duration: 1, ease: "power2.inOut" })
+      .to({}, { duration: .2 });
+    tl.to(under, { opacity: 1, duration: .5 }, 2.7)
+      .fromTo(under, { y: 60 }, { y: 0, duration: .6, ease: "power2.out" }, 2.7)
+      .to({}, { duration: .5 })
+      .to(S, { gap: 0, duration: .7, ease: "power2.inOut" }, 3.8)
+      .to(S, { rx: 0, rz: 0, frame: 0, duration: .7, ease: "power2.inOut" }, 3.95)
+      .to(comp, { opacity: 1, duration: .3 }, 4.5)
+      .to(S, { z: 1, duration: 1.2, ease: "power2.inOut" }, 4.9)
+      .to(tee, { opacity: 1, duration: .7 }, 5.0)
+      .to(slot, { opacity: 0, duration: .3 }, 6.0)
+      .to(".sep-note", { opacity: 0, duration: .3 }, 5.0)
+      .to({}, { duration: .5 });
+    tl.eventCallback("onUpdate", () => {
+      apply(); const t = tl.time();
+      setStep(t < 1 ? -1 : t < 2.7 ? 0 : t < 3.8 ? 1 : t < 4.9 ? 2 : 3);
+      /* during “split by ink” each plate takes a turn in front */
+      const hi = t > 1.1 && t < 2.6 ? Math.min(plates.length - 1, Math.floor((t - 1.1) / (1.5 / plates.length))) : -1;
+      plates.forEach((p, j) => p.classList.toggle("dim", hi >= 0 && plates.length - 1 - j !== hi));
+      const show = hi >= 0 ? plates[plates.length - 1 - hi] : null;
+      hud.textContent = t < 1 ? "One drawing" : show ? $(".tag", show).textContent.replace(/\s+\d+%$/, "") : t < 3.8 ? "Underbase for dark garments" : t < 4.9 ? "Registered" : "Shirt-back proof";
+      pct.textContent = show ? $(".tag em", show).textContent + " of the art" : t < 4.9 ? "7 plates" : "Mock ups.ai · p.1";
+    });
+    ScrollTrigger.create({ trigger: ".sep", start: "top top", end: "+=380%", pin: ".sep-pin", scrub: reduce ? true : .7, animation: tl, invalidateOnRefresh: true });
+    WC.navSpy(); ScrollTrigger.refresh();
+  }
+})();
+
+/* =========================================================
+   MEASURE — zoom, pan, ruler; thickness at print size
+   ========================================================= */
+(function measure() {
+  const vw = $("#viewer"), world = $("#vworld"), rl = $("#rl"), h1 = $("#h1"), h2 = $("#h2");
+  const IW = 1879, IH = 2400;
+  /* stroke crossings measured on the export: outer contour ≈ 13 px, head contour ≈ 6 px, sweater fold ≈ 3 px */
+  const PRE = [
+    { name: "Outer contour", c: [600, 2040], a: [600, 2034], b: [600, 2047], z: 14 },
+    { name: "Head contour", c: [715, 357], a: [715, 354], b: [715, 360], z: 16 },
+    { name: "Sweater fold", c: [880, 950], a: [878, 950], b: [881, 950], z: 20 }
+  ];
+  const SIZES = [["Chest print", "4 in tall", 4], ["Shirt back", "12 in tall", 12], ["Poster", "24 in tall", 24]];
+  const V = { z: 1, cx: IW / 2, cy: IH / 2 }, R = { a: [...PRE[0].a], b: [...PRE[0].b] };
+  let fit = 1;
+  const layout = () => {
+    fit = Math.min(vw.clientWidth / IW, vw.clientHeight / IH);
+    const k = fit * V.z, w = vw.clientWidth, h = vw.clientHeight;
+    V.cx = clamp(V.cx, Math.min(IW / 2, w / 2 / k), Math.max(IW / 2, IW - w / 2 / k)); V.cy = clamp(V.cy, Math.min(IH / 2, h / 2 / k), Math.max(IH / 2, IH - h / 2 / k));
+    world.style.transform = `translate(${w / 2 - V.cx * k}px,${h / 2 - V.cy * k}px) scale(${k})`;
+    const sw = 2.2 / k; rl.setAttribute("stroke-width", sw); [h1, h2].forEach(h => { h.setAttribute("r", 6 / k); h.setAttribute("stroke-width", 1.6 / k); });
+    $("#vZoom").textContent = V.z === 1 ? "Fit" : `×${V.z} · ${Math.round(k * 100)}% of actual pixels`;
+    $$("#vctrl button").forEach(b => b.classList.toggle("on", +b.dataset.z === V.z));
+  };
+  const ruler = () => {
+    rl.setAttribute("x1", R.a[0]); rl.setAttribute("y1", R.a[1]); rl.setAttribute("x2", R.b[0]); rl.setAttribute("y2", R.b[1]);
+    h1.setAttribute("cx", R.a[0]); h1.setAttribute("cy", R.a[1]); h2.setAttribute("cx", R.b[0]); h2.setAttribute("cy", R.b[1]);
+    const px = Math.hypot(R.b[0] - R.a[0], R.b[1] - R.a[1]);
+    $("#mPx").textContent = px < 10 ? px.toFixed(1) : Math.round(px);
+    $("#mRows").innerHTML = SIZES.map(([n, s, inch]) => `<tr><td>${n}<span>Art printed ${s}</span></td><td>${(px / IH * inch * 25.4).toFixed(2)} mm</td></tr>`).join("");
+  };
+  const zoomTo = (z, c, anim = true) => {
+    const from = { z: V.z, cx: V.cx, cy: V.cy }, to = { z, cx: c ? c[0] : V.cx, cy: c ? c[1] : V.cy };
+    if (!anim || reduce) { Object.assign(V, to); return layout(); }
+    const o = { t: 0 }; gsap.to(o, { t: 1, duration: .8, ease: "power3.inOut", onUpdate: () => { V.z = Math.exp(lerp(Math.log(from.z), Math.log(to.z), o.t)); V.cx = lerp(from.cx, to.cx, o.t); V.cy = lerp(from.cy, to.cy, o.t); layout(); }, onComplete: () => { V.z = to.z; layout(); } });
+  };
+  $("#mpre").innerHTML = PRE.map((p, i) => `<button class="chip${i ? "" : " on"}" data-i="${i}">${p.name}</button>`).join("");
+  $$("#mpre .chip").forEach(c => c.addEventListener("click", () => {
+    const p = PRE[+c.dataset.i]; $$("#mpre .chip").forEach(x => x.classList.toggle("on", x === c)); $("#mWhat").textContent = p.name;
+    R.a = [...p.a]; R.b = [...p.b]; ruler(); zoomTo(p.z, p.c);
+  }));
+  $$("#vctrl button").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); zoomTo(+b.dataset.z, (R.a[0] + R.b[0]) / 2 ? [(R.a[0] + R.b[0]) / 2, (R.a[1] + R.b[1]) / 2] : null); }));
+  /* pan + handle drag */
+  let drag = null;
+  const toImg = e => { const r = vw.getBoundingClientRect(), k = fit * V.z; return [V.cx + (e.clientX - r.left - r.width / 2) / k, V.cy + (e.clientY - r.top - r.height / 2) / k]; };
+  vw.addEventListener("pointerdown", e => {
+    if (e.target.closest("#vctrl")) return;
+    vw.setPointerCapture(e.pointerId);
+    if (e.target === h1 || e.target === h2) drag = { h: e.target === h1 ? "a" : "b" };
+    else { drag = { pan: true, x: e.clientX, y: e.clientY, cx: V.cx, cy: V.cy }; vw.classList.add("pan"); }
+  });
+  vw.addEventListener("pointermove", e => {
+    if (!drag) return;
+    if (drag.h) { const p = toImg(e); R[drag.h] = [clamp(p[0], 0, IW), clamp(p[1], 0, IH)]; $("#mWhat").textContent = "Your measurement"; $$("#mpre .chip").forEach(x => x.classList.remove("on")); ruler(); }
+    else { const k = fit * V.z; V.cx = drag.cx - (e.clientX - drag.x) / k; V.cy = drag.cy - (e.clientY - drag.y) / k; layout(); }
+  });
+  const up = () => { drag = null; vw.classList.remove("pan"); };
+  vw.addEventListener("pointerup", up); vw.addEventListener("pointercancel", up);
+  vw.addEventListener("wheel", e => { e.preventDefault(); const p = toImg(e), nz = clamp(V.z * (e.deltaY < 0 ? 1.15 : 1 / 1.15), 1, 24), k0 = fit * V.z, k1 = fit * nz; V.cx = p[0] - (p[0] - V.cx) * k0 / k1; V.cy = p[1] - (p[1] - V.cy) * k0 / k1; V.z = Math.round(nz * 100) / 100; layout(); }, { passive: false });
+  addEventListener("resize", layout);
+  ruler(); layout();
+  ScrollTrigger.create({ trigger: vw, start: "top 70%", once: true, onEnter: () => zoomTo(PRE[0].z, PRE[0].c) });
+})();
+
+/* =========================================================
+   HANDOFF + CTA (design/aurora-shape.glsl inside the art's silhouette)
+   ========================================================= */
+setCrop($("#teeCard"), PM + "mnt-tee.webp", TEE.W, TEE.H, 860, 40, 520, 390);
+(function cta() {
+  const cv = $("#aura"); let mx = .5, tmx = .5, fill = { v: reduce ? 1 : 0 };
+  cv.parentElement.addEventListener("pointermove", e => { tmx = e.clientX / innerWidth; });
+  let sdfInfo = null;
+  WC.shaderLoop(cv, WC.AURA_FRAG, { scale: .6,
+    init: (gl, u) => WC.silhouetteSDF(512, .06, 28).then(s => { sdfInfo = s; WC.tex(gl, 0, s.px, { w: s.S, h: s.S }); gl.uniform1i(u.u_sdf, 0); gl.uniform1f(u.u_range, s.range); gl.uniform1f(u.u_texN, s.S);
+      [["u_c1", "#101312"], ["u_c2", "#21481d"], ["u_c3", "#b8613a"], ["u_c4", "#4e1619"]].forEach(([k, h]) => gl.uniform3fv(u[k], WC.hex(h))); gl.uniform3fv(u.u_bg, WC.hex("#0b0c0c")); }),
+    setUniforms: (gl, u, c) => { mx += (tmx - mx) * .03; gl.uniform2f(u.u_mouse, mx, .5); const s = Math.min(c.width * .95, c.height * 1.12); gl.uniform3f(u.u_box, c.width / 2, c.height * .47, s); gl.uniform1f(u.u_fill, fill.v); } });
+  if (!reduce) gsap.to(fill, { v: 1, duration: 1.6, ease: "power2.out", scrollTrigger: { trigger: ".cta", start: "top 60%" } });
+})();
+addEventListener("load", () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

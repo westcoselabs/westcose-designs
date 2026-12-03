@@ -1,0 +1,45 @@
+/* Shared additions for the Brand Identity concepts 04–06. The pages wear WestCose's own kit:
+   gold #D5A75A (W monogram, gold) and #CE8D2B (the patch's outer ring) replace the site orange as the accent. */
+:root{--gold:#d5a75a;--ring:#ce8d2b;--wink:#231f20;--warm:#d5a75a;--ok:#86c99c;--weak:#e9b95f;--bad:#ef6b55;--bronze:#9a6b1f}
+::selection{background:var(--gold);color:#111}
+.hd .brand img{background:#fff;border-radius:50%;padding:1px}
+.btn-solid:hover{background:var(--gold);color:#111}
+.h2 em{color:var(--gold)}
+
+/* an open item for Brandon to confirm */
+.open-note{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px dashed rgba(213,167,90,.45);background:rgba(213,167,90,.06);font-size:13.5px;line-height:1.5;color:var(--soft)}
+.open-note b{flex:none;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding-top:2px}
+
+/* legibility verdicts */
+.verdict{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid currentColor;white-space:nowrap}
+.verdict.ok{color:var(--ok)}.verdict.weak{color:var(--weak)}.verdict.bad{color:var(--bad)}
+
+/* segmented control */
+.seg{display:inline-flex;flex-wrap:wrap;padding:4px;border-radius:999px;gap:4px;background:rgba(236,232,220,.06);border:1px solid var(--line)}
+.seg button{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);transition:background .3s,color .3s}
+.seg button i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.seg button[aria-pressed="true"]{background:var(--bone);color:#111}
+
+/* handoff folder tree (each concept restyles the frame) */
+.ftree{font-family:var(--mono);font-size:12.5px;line-height:1.5;display:grid;gap:6px}
+.ftree .fd{display:grid;gap:1px}
+.ftree .dn{font-weight:600;color:var(--bone);padding:3px 0}
+.ftree .ff{display:flex;justify-content:space-between;gap:12px;padding:4px 10px 4px 20px;border-radius:8px;color:#8f8b80;transition:color .35s,background .35s,transform .45s var(--ease)}
+.ftree .ff b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ftree .ff i{font-style:normal;flex:none;font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.ftree .ff.open{opacity:.6;font-style:italic}
+.ftree .ff.hit{color:#111;background:var(--gold);transform:translateX(6px)}
+
+/* destination buttons */
+.dests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dests button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border-radius:14px;text-align:left;border:1px solid var(--line2);transition:background .3s,border-color .3s,color .3s}
+.dests button b{font-family:var(--display);font-weight:600;font-size:18px;text-transform:uppercase;line-height:1}
+.dests button span{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.dests button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#111}
+.dests button[aria-pressed="true"] span{color:#3b2c12}
+
+/* round-2 index tag */
+.r2{display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border-radius:999px;background:rgba(213,167,90,.14);color:var(--gold);font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+
+/* the header stays legible over light sections (cloth, tissue, proofs) */
+.hd.glass{background:linear-gradient(180deg,rgba(18,18,17,.78),rgba(18,18,17,.62))}

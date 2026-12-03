@@ -1,3 +1,5 @@
+> Current decision, 13 November 2026: Sanity setup is superseded. Phase 5 uses versioned local content; a custom editor backed by Neon Postgres is Phase 9, after launch/stabilization. CMS integration is no longer a prerequisite for content expansion or launch. See [doc 15](15-westcose-designs-phase5-and-neon.md). The older CMS details below are historical reference.
+
 # WestCose Designs — Technical Architecture, App Stack, MCPs & Dependencies
 
 **Document Type:** Technical Architecture / Engineering Foundation  

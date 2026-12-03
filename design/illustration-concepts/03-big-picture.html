@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Illustration — Concept 03 · Big Picture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/ill.css">
+<style>
+/* ===== HERO — powers of ten ===== */
+.hero-pin{position:relative;height:100vh;overflow:hidden;background:radial-gradient(55% 65% at 68% 48%,#1c1f1d,var(--bg) 75%)}
+.vp{position:absolute;inset:0;overflow:hidden}
+.world{position:absolute;left:0;top:0;width:1600px;height:1600px;transform-origin:0 0}
+.sheet{position:absolute;inset:0;width:1600px;height:1600px;max-width:none;opacity:0}
+.art{position:absolute;left:963px;top:111px;width:300px;height:384px;max-width:none}
+.hero-copy{position:absolute;left:var(--gut);bottom:clamp(28px,7vh,80px);max-width:min(640px,calc(100% - 2*var(--gut)));display:flex;flex-direction:column;gap:22px;z-index:3}
+.hero-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,12,12,.85),rgba(11,12,12,.35) 38%,transparent 56%);z-index:2}
+.ladder{position:absolute;right:var(--gut);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:0;z-index:3;padding:10px 16px 10px 20px;border-radius:20px;background:rgba(11,12,12,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 0 0 1px var(--line)}
+.ladder li{list-style:none;display:flex;align-items:center;justify-content:flex-end;gap:12px;height:56px;color:var(--muted);transition:color .3s}
+.ladder li i{width:28px;height:1px;background:var(--line2);transition:width .4s var(--ease),background .3s}
+.ladder li b{font-family:var(--display);font-size:20px;font-weight:600;text-transform:uppercase;transition:color .3s}
+.ladder li small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-align:right}
+.ladder li.on{color:var(--bone)}
+.ladder li.on i{width:56px;background:var(--warm)}
+.ladder li.on b{color:var(--bone)}
+.cap{position:absolute;left:50%;bottom:clamp(20px,4vh,36px);transform:translateX(-50%);z-index:3;padding:9px 14px;border-radius:999px;white-space:nowrap;opacity:0;background:rgba(11,12,12,.78)}
+.cap b{color:var(--warm);font-weight:600}
+.scrollcue{position:absolute;right:var(--gut);bottom:clamp(20px,4vh,36px);z-index:3;color:var(--muted)}
+
+/* ===== THE IDEA — sticker table ===== */
+.idea{padding:clamp(90px,10vw,150px) var(--gut);background:var(--bg2)}
+.idea-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(24px,3vw,40px)}
+.table{position:relative;height:min(80vh,780px);min-height:520px;border-radius:26px;overflow:hidden;background:#1d3a2a;
+  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);
+  background-size:24px 24px,24px 24px,120px 120px,120px 120px;box-shadow:inset 0 0 120px rgba(0,0,0,.45);touch-action:pan-y}
+.frame{position:absolute;border:2px dashed rgba(244,241,234,.45);border-radius:6px}
+.frame span{position:absolute;left:0;top:-28px;color:rgba(244,241,234,.75)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+.st{position:absolute;left:0;top:0;cursor:grab;touch-action:none;user-select:none;will-change:transform;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4))}
+.st.drag{cursor:grabbing;filter:drop-shadow(0 22px 26px rgba(0,0,0,.45))}
+.st img{width:100%;height:100%;display:block;pointer-events:none}
+.st span{position:absolute;left:50%;bottom:-8px;transform:translate(-50%,0) rotate(-2deg);padding:4px 9px;border-radius:999px;background:#0c0c0b;color:var(--bone);font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.tbar{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:50;pointer-events:none}
+.tbar>*{pointer-events:auto}
+.tbar .hint{color:rgba(244,241,234,.7)}
+.idea-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.qcard{border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.qcard b{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--warm)}
+.qcard strong{font-family:var(--display);font-size:22px;font-weight:600;text-transform:uppercase;line-height:1.05}
+.qcard p{color:var(--soft);font-size:14.5px}
+
+/* ===== SIZE STUDIO ===== */
+.size{padding:clamp(90px,10vw,150px) var(--gut);background:var(--bg)}
+.size-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(16px,2.4vw,36px);align-items:stretch}
+.studio{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(#1a1d1b,#121413);box-shadow:0 0 0 1px var(--line)}
+.studio svg{display:block;width:100%;height:auto}
+.studio .wall{fill:#191c1a}.studio .floor{stroke:rgba(236,232,220,.25);stroke-width:1.5}
+.person{fill:#2c302d}
+.tee-o{fill:#0e0e0e;stroke:rgba(236,232,220,.4);stroke-width:1.4}
+.poster-o{fill:#0e0e0e;stroke:#ece8dc;stroke-width:3}
+.rul line{stroke:#e18453;stroke-width:1.4}.rul text{font-family:"JetBrains Mono",monospace;font-size:13px;fill:#e18453;letter-spacing:.04em}
+.lab text{font-family:"JetBrains Mono",monospace;font-size:12px;fill:rgba(236,232,220,.6);letter-spacing:.06em;text-transform:uppercase}
+.sside{display:flex;flex-direction:column;gap:16px}
+.apps{display:flex;flex-wrap:wrap;gap:6px}
+.sread{border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.sread .big{font-family:var(--display);font-size:clamp(50px,5vw,80px);line-height:.9;font-weight:700}
+.sread .big small{font-size:.34em;color:var(--muted);font-family:var(--mono);letter-spacing:.06em;margin-left:6px}
+.sread dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-family:var(--mono);font-size:12px}
+.sread dt{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;padding-top:2px}
+.sread dd{color:var(--bone);text-align:right}
+
+/* ===== CONTACT SHEET (horizontal) ===== */
+.strip{background:#0d0e0e}
+.strip-pin{height:100vh;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.4vh,26px);overflow:hidden;padding-top:70px}
+.strip-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:0 var(--gut)}
+.strip-head .h2{font-size:clamp(40px,5vw,84px)}
+.film{position:relative;padding:30px 0;background:#141414;border-top:1px solid #222;border-bottom:1px solid #222}
+.film::before,.film::after{content:"";position:absolute;left:0;right:0;height:14px;background:radial-gradient(circle at 50% 50%,#050505 4.5px,transparent 5px) 0 0/26px 14px repeat-x}
+.film::before{top:8px}.film::after{bottom:8px}
+.track{display:flex;gap:clamp(14px,1.6vw,24px);padding:0 var(--gut);width:max-content;will-change:transform}
+.fr{position:relative;flex:none;width:calc(min(54vh,520px) * 1252 / 1600 + 300px);display:grid;grid-template-columns:auto 1fr;gap:18px;padding:14px;border-radius:6px;background:#1b1c1c}
+.fr .ph{position:relative;height:min(54vh,520px);aspect-ratio:1252/1600;border-radius:3px;overflow:hidden;background:#f4f1ea}
+.fr .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.fr .ph.dark{background:radial-gradient(circle at 50% 42%,#262421,#0e0f0f)}
+.fr .ph.tee{background-repeat:no-repeat}
+.fr .ph svg{position:absolute;inset:0;width:100%;height:100%}
+.fr .txt{display:flex;flex-direction:column;gap:10px;padding:6px 4px;min-width:0}
+.fr .no{font-family:var(--mono);font-size:11px;color:#c96a3c;letter-spacing:.1em}
+.fr h3{font-family:var(--display);font-size:clamp(26px,2.4vw,36px);font-weight:600;text-transform:uppercase;line-height:1}
+.fr p{color:var(--soft);font-size:14.5px}
+.fr .pending{font-size:13px}
+.wipe .top{clip-path:inset(0 0 0 var(--w,50%))}
+.wipe .bar{position:absolute;top:0;bottom:0;left:var(--w,50%);width:0;border-left:2px solid var(--warm);cursor:ew-resize;touch-action:none}
+.wipe .bar i{position:absolute;top:50%;left:-17px;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:var(--warm);display:grid;place-items:center;color:var(--bg);font-style:normal;font-family:var(--mono);font-size:12px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.wipe .tg{position:absolute;top:10px;padding:4px 8px;border-radius:999px;background:rgba(11,12,12,.8);color:var(--bone);font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase}
+.guides .g{fill:none;stroke:#e18453;stroke-width:4;stroke-linecap:round}
+.guides .f{fill:none;stroke:rgba(60,110,190,.55);stroke-width:2.4;stroke-dasharray:10 12}
+.guides text{font-family:"JetBrains Mono",monospace;font-size:26px;letter-spacing:.08em;fill:#c4561f;text-transform:uppercase}
+.strip-prog{display:flex;gap:6px;padding:0 var(--gut)}
+.strip-prog i{flex:1;height:2px;background:var(--line2);position:relative;overflow:hidden}
+.strip-prog i b{position:absolute;inset:0;background:var(--warm);transform-origin:0 50%;transform:scaleX(0)}
+
+/* ===== HANDOFF ===== */
+.vis.fin{background:radial-gradient(circle at 50% 42%,#262421,#0e0f0f)}
+.vis.fin img{height:88%;width:auto}
+.vis.spec{background:#e9e5da}
+.vis.spec svg{width:92%;height:auto}
+.vis.tee2{background-color:#f4f3f1}
+
+/* ===== CTA — film leak poster ===== */
+.cta{place-items:center start;text-align:left}
+.cta-in{align-items:flex-start;max-width:min(720px,52vw)}
+.cta .cta-h{font-size:clamp(54px,7.2vw,130px)}
+.cta .cta-h span{white-space:nowrap}
+.cta-in .eyebrow{justify-content:flex-start}
+.cta .btns{justify-content:flex-start}
+.cta-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,8,.88),rgba(8,8,8,.5) 45%,transparent 70%);pointer-events:none}
+
+@media (max-width:980px){
+  .ladder{display:none}
+  .hero-scrim{background:linear-gradient(0deg,rgba(11,12,12,.95) 10%,rgba(11,12,12,.4) 45%,transparent 65%)}
+  .cap{bottom:auto;top:84px;left:var(--gut);right:var(--gut);transform:none;white-space:normal;border-radius:14px;line-height:1.5}
+  .scrollcue{display:none}
+  .idea-head{flex-direction:column;align-items:flex-start}
+  .idea-foot,.size-grid{grid-template-columns:1fr}
+  .fr{width:min(86vw,560px);grid-template-columns:1fr}
+  .fr .ph{height:min(42vh,380px);justify-self:center}
+  .cta-in{max-width:100%}
+  .cta-scrim{background:linear-gradient(0deg,rgba(8,8,8,.92) 30%,rgba(8,8,8,.4) 70%)}
+  .cta{place-items:end start}
+}
+</style>
+</head>
+<body>
+
+<header class="hd glass" id="hd">
+  <a class="brand" href="#top"><img src="../images/logo-service/patch-logo.webp" alt="" width="40" height="40"><span>WestCose<br>Designs</span></a>
+  <nav class="mono" aria-label="Page"><a href="#idea">The idea</a><a href="#size">The size</a><a href="#process">The process</a><a href="#handoff">What you get</a></nav>
+  <a class="btn btn-solid" data-inquiry href="/start-a-project/?service=illustration">Commission an illustration</a>
+</header>
+
+<main>
+<!-- ===== 01 HERO — one finished piece, from a close crop to the whole collection ===== -->
+<section class="hero" id="top" aria-label="Illustration">
+  <div class="hero-pin">
+    <div class="vp"><div class="world" id="world">
+      <img class="sheet" id="sheet" src="../../content/proof-media/mnt-tee.webp" alt="MNT apparel mockup sheet: the Golfing Bear printed on the back of a black tee, with front and polo placements">
+      <img class="art" id="art" src="../../content/proof-media/mnt-golf-full.webp" alt="MNT Golfing Bear: a bear mascot mid-swing on a floating green, a red setting sun and pines behind, the island melting into drips">
+    </div></div>
+    <div class="hero-scrim" id="scrim"></div>
+    <div class="hero-copy" id="heroCopy">
+      <p class="eyebrow mono" data-intro>WestCose / Illustration</p>
+      <h1 class="h1" aria-label="Every detail holds up.">
+        <span class="ln"><span>Every</span></span>
+        <span class="ln"><span><em>detail</em></span></span>
+        <span class="ln"><span>holds up.</span></span>
+      </h1>
+      <p class="lede" data-intro>Custom illustration for shirts, posters and merch — composed to read from across the room and drawn to survive the close look.</p>
+      <div class="cta-row" data-intro>
+        <a class="btn btn-solid" data-inquiry href="/start-a-project/?service=illustration">Commission an illustration <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="btn glass" href="#idea">Start with an idea</a>
+      </div>
+    </div>
+    <ol class="ladder mono" id="ladder" aria-hidden="true">
+      <li><span><b>The drawing</b><small>Complete · Final.png</small></span><i></i></li>
+      <li><span><b>Up close</b><small>Bear head · full res</small></span><i></i></li>
+      <li><span><b>Shirt back</b><small>Placement proof</small></span><i></i></li>
+      <li><span><b>The collection</b><small>Mock ups.ai · p.1</small></span><i></i></li>
+    </ol>
+    <p class="cap glass mono" id="cap"></p>
+    <p class="scrollcue mono" id="cue">Scroll to zoom ↓</p>
+  </div>
+</section>
+
+<!-- ===== 02 THE IDEA — elements you want combined ===== -->
+<section class="idea" id="idea">
+  <div class="idea-head">
+    <div><p class="eyebrow mono">The commission</p><h2 class="h2" style="margin-top:18px">Six ideas.<br>One <em>picture.</em></h2></div>
+    <p class="lede">Start with the idea and the pieces you want in it. Golfing Bear combines six — throw them around, then put them together.</p>
+  </div>
+  <div class="table" id="table">
+    <div class="frame" id="cframe"><span class="mono">The composition</span><img src="../../content/proof-media/mnt-golf.webp" alt="The six elements combined into the Golfing Bear"></div>
+    <div class="tbar"><span class="hint mono">Drag · throw · click the mat to drop another</span><button class="btn btn-solid" id="assemble" style="height:46px">Put them together</button></div>
+  </div>
+  <div class="idea-foot" data-rise="kids">
+    <div class="qcard glass flat"><b>01 · The idea</b><strong>MNT’s bear mascot, playing golf</strong><p>One line is enough to start — the elements fill it in.</p></div>
+    <div class="qcard glass flat"><b>02 · Garment or poster</b><strong>Shirt back</strong><p>Tell us every place it needs to work — chest, back, poster, sticker.</p></div>
+    <div class="qcard glass flat"><b>03 · Final size</b><strong>The agreed print area</strong><p>Your dimensions, confirmed by your printer’s spec. Try a few below.</p></div>
+  </div>
+</section>
+
+<!-- ===== 03 SIZE STUDIO ===== -->
+<section class="size" id="size">
+  <div class="idea-head">
+    <div><p class="eyebrow mono">Final size</p><h2 class="h2" style="margin-top:18px">How big<br>is it <em>going?</em></h2></div>
+    <p class="lede">The same drawing at chest size, on a shirt back or framed on a wall. Pick an application to see it to scale next to a person.</p>
+  </div>
+  <div class="size-grid">
+    <div class="studio"><svg id="studio" viewBox="0 0 1000 600" role="img" aria-label="The illustration shown to scale on an application next to a person"></svg></div>
+    <div class="sside">
+      <div class="apps" id="apps"></div>
+      <div class="sread glass flat">
+        <p class="mono" style="color:var(--muted)" id="sName">Shirt back</p>
+        <p class="big"><span id="sH">12</span><small>in tall</small></p>
+        <dl><dt>Width</dt><dd id="sW"></dd><dt>Export at 300 ppi</dt><dd id="sPx"></dd><dt>Placement</dt><dd id="sPl"></dd></dl>
+      </div>
+      <p class="mono" style="color:var(--soft);text-transform:none;letter-spacing:.02em;font-size:12px;line-height:1.7">Typical sizes, for comparison. Your garment and your printer’s spec decide the final dimensions — the art is exported at the size and resolution they ask for.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 THE PROCESS — contact sheet ===== -->
+<section class="strip" id="process">
+  <div class="strip-pin">
+    <div class="strip-head"><div><p class="eyebrow mono">The process · MNT Golfing Bear</p><h2 class="h2" style="margin-top:14px">Five frames.<br><em>One</em> drawing.</h2></div><p class="lede" style="max-width:36ch">From the first big shapes to the print on the shirt — hover a frame to read it up close.</p></div>
+    <div class="film"><div class="track" id="track">
+      <article class="fr"><div class="ph"><img src="../../content/proof-media/mnt-golf.webp" alt="" style="opacity:.08"><svg class="guides" viewBox="0 0 1252 1600" aria-hidden="true">
+        <line class="f" x1="417" y1="0" x2="417" y2="1600"/><line class="f" x1="835" y1="0" x2="835" y2="1600"/><line class="f" x1="0" y1="533" x2="1252" y2="533"/><line class="f" x1="0" y1="1067" x2="1252" y2="1067"/>
+        <circle class="g" cx="443" cy="533" r="357"/><path class="g" d="M955 12 L1238 985 L792 985 Z"/><ellipse class="g" cx="593" cy="1000" rx="580" ry="250"/><path class="g" d="M150 112 C 420 28 760 48 772 210 C 784 520 642 820 520 1110" style="stroke:#3c6ebe;stroke-width:6"/><path class="g" d="M60 1335 C 300 1360 900 1360 1190 1335"/>
+        <text x="120" y="250">Sun disc</text><text x="1000" y="1030">Pines</text><text x="180" y="1300">Floating island</text><text x="790" y="380" style="fill:#3c6ebe">Line of the swing</text>
+      </svg></div><div class="txt"><span class="no">01A</span><h3>Composition<br>sketch</h3><p>The big shapes come first: the sun disc, the island, the pines and the line of the swing.</p><p class="pending"><b>Open item</b><span>The original pencil sketch is being confirmed with Brandon. These guides are drawn for this page.</span></p></div></article>
+      <article class="fr"><div class="ph"><img src="../../content/proof-media/mnt-linework.webp" alt="Golfing Bear linework: the golfer's body and club in black outline" data-loupe="../../content/proof-media/mnt-linework-full.webp" data-loupe-label="Linework"></div><div class="txt"><span class="no">02A</span><h3>Linework</h3><p>The golfer’s body and club, drawn as clean vector outline. The bear head arrives with the color layers.</p><span class="src">Golfing Bear.ai · Vector layer + Layer 18</span></div></article>
+      <article class="fr"><div class="ph wipe" id="wipe"><img src="../../content/proof-media/mnt-linework.webp" alt="Linework"><img class="top" src="../../content/proof-media/mnt-character.webp" alt="Character color"><span class="tg" style="left:10px">Line</span><span class="tg" style="right:10px">Shapes &amp; color</span><span class="bar" id="wbar" role="slider" tabindex="0" aria-label="Compare linework and color" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i>↔</i></span></div><div class="txt"><span class="no">03A</span><h3>Vector shapes<br>&amp; color</h3><p>Closed lines become shapes; the shapes take color and shading. Drag to compare — both exports share one crop of the artboard.</p><span class="src">Golfing Bear.ai · Vector layer, Image layer + Layer 18</span></div></article>
+      <article class="fr"><div class="ph dark"><img src="../../content/proof-media/mnt-golf.webp" alt="The finished Golfing Bear scene" data-loupe="../../content/proof-media/mnt-golf-full.webp" data-loupe-bg="#151615" data-loupe-label="Final"></div><div class="txt"><span class="no">04A</span><h3>The scene</h3><p>The sun, the pines, the floating green and the drips finish the composition around the golfer.</p><span class="src">MNT · Golf/Final.png</span></div></article>
+      <article class="fr"><div class="ph tee" id="teeFr" role="img" aria-label="Shirt-back proof: the Golfing Bear across the upper back of a black tee"></div><div class="txt"><span class="no">05A</span><h3>Shirt-back<br>proof</h3><p>The art at its placement on the shirt, approved before anything prints. Posters get a full-size proof instead.</p><span class="src">MNT · Golf/Mock ups.ai, page 1</span></div></article>
+    </div></div>
+    <div class="strip-prog" id="sprog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  </div>
+</section>
+
+<!-- ===== 05 HANDOFF ===== -->
+<section class="kit" id="handoff">
+  <div class="kit-head"><div><p class="eyebrow mono">What you take home</p><h2 class="h2" style="margin-top:18px">Sized,<br><em>matched,</em> proofed.</h2></div><p class="lede">The handoff for an illustration commission. Pricing, timing and revision rounds are set in your quote.</p></div>
+  <div class="kit-grid" data-rise="kids">
+    <div class="k glass"><div class="vis fin"><img src="../../content/proof-media/mnt-golf.webp" alt="The completed illustration"></div><b>The finished illustration</b><p>Completed and sized for the agreed application — chest, back, poster or large format.</p><div class="fmt"><span>Layered source</span><span>Print-size export</span></div></div>
+    <div class="k glass"><div class="vis spec"><svg viewBox="0 0 240 180" aria-hidden="true"><g stroke="#0c0c0b" stroke-width=".8"><path d="M40 16v10M30 26h10M200 16v10M200 26h10M40 154v10M30 154h10M200 154v10M200 154h10"/></g><rect x="44" y="30" width="152" height="120" fill="#fbfaf7" stroke="#0c0c0b" stroke-width=".7" stroke-dasharray="3 3"/><image href="../../content/proof-media/mnt-golf-small.webp" x="74" y="34" width="91" height="112"/><g font-family="JetBrains Mono, monospace" font-size="6.4" fill="#0c0c0b"><text x="44" y="12">FINAL SIZE · AGREED</text><text x="200" y="176" text-anchor="end">METHOD · COLOR · PER PRINTER</text></g></svg></div><b>Production artwork</b><p>Matched to your printer — exported at their size, resolution, method and color spec.</p><div class="fmt"><span>Printer’s spec</span></div></div>
+    <div class="k glass"><div class="vis tee2" id="teeCard" role="img" aria-label="Placement proof on a black tee"></div><b>Placement proof</b><p>The art at its real placement on your garment, or full size for a poster, before anything prints.</p><div class="fmt"><span>Approval proof</span></div></div>
+  </div>
+  <a class="more glass" href="/portfolio/mnt/">
+    <div class="row"><div class="thumbs"><img src="../../content/proof-media/mnt-surf-small.webp" alt=""><img src="../../content/proof-media/mnt-hockey-small.webp" alt=""><img src="../../content/proof-media/mnt-pumpkin-small.webp" alt=""><img src="../../content/proof-media/mnt-horseman-small.webp" alt=""></div><div><b>More from MNT</b><p>Surf, hockey, Pumpkin Head and the Headless Horseman live together in the MNT story.</p></div></div>
+    <span class="btn glass" style="height:46px">See the MNT story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+  </a>
+</section>
+
+<!-- ===== 06 FAQ ===== -->
+<section class="faq">
+  <div><p class="eyebrow mono">Questions</p><h2 class="h2" style="margin-top:18px">The big<br><em>questions.</em></h2></div>
+  <div>
+    <details><summary>What should I bring?<i></i></summary><p>The idea, the elements you want combined, where it’s going and the final dimensions. Sketches, photos and references all help.</p></details>
+    <details><summary>Can the same drawing go big and small?<i></i></summary><p>Yes — name every application up front. The artwork is sized and exported for each one, and the production files are matched to each printer.</p></details>
+    <details><summary>How long does it take, and how many changes?<i></i></summary><p>Pricing, timing and the number of revision rounds are set in your individual quote.</p></details>
+    <details><summary>Can you print it too?<i></i></summary><p>Shirts and merch are their own service — garment sourcing, bulk tees and a small in-house direct-to-film setup. See <a href="/services/apparel-merchandise/">Apparel &amp; Merch</a>. For flyers and signs, see <a href="/services/print-design/">Business Cards, Flyers &amp; Signs</a>.</p></details>
+  </div>
+</section>
+
+<!-- ===== 07 CTA ===== -->
+<section class="cta" id="start">
+  <canvas id="film" aria-hidden="true"></canvas>
+  <div class="cta-scrim"></div>
+  <div class="cta-in">
+    <p class="eyebrow mono">Illustration commissions</p>
+    <h2 class="cta-h"><span>Picture it.</span><span style="color:var(--mnt-gold)">We’ll draw</span><span>the rest.</span></h2>
+    <p>Tell us the idea, the pieces you want in it, where it’s going and how big. The first thing you’ll react to is the composition.</p>
+    <div class="btns">
+      <a class="btn btn-solid" data-inquiry href="/start-a-project/?service=illustration">Commission an illustration <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn glass" href="/portfolio/mnt/">See the MNT story</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft mono"><span>© 2026 WestCose Designs</span><span>Illustration — Concept 03 · Big Picture</span></footer>
+<div class="loupe" id="loupe" aria-hidden="true"><b></b></div>
+
+<script src="assets/mnt.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script>window.gsap||document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"><\/script>')</script>
+<script src="../../node_modules/gsap/dist/ScrollTrigger.min.js"></script>
+<script>window.ScrollTrigger||document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"><\/script>')</script>
+<script src="../../node_modules/lenis/dist/lenis.min.js"></script>
+<script>window.Lenis||document.write('<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"><\/script>')</script>
+<script src="assets/ill.js"></script>
+<script>
+(() => {
+"use strict";
+const { $, $$, clamp, lerp, reduce, desktop, PM, FW, FH, TEE, PARTS, setCrop, load } = WC;
+WC.heroIntro($(".hero")); WC.magnets(); WC.loupe(); WC.rise();
+
+/* =========================================================
+   HERO — one camera move: the drawing → its halftone → the shirt → the mockup sheet
+   every segment zooms about its own fixed point, so the motion reads as one continuous lens
+   ========================================================= */
+(function powers() {
+  const pin = $(".hero-pin"), world = $("#world"), sheet = $("#sheet"), cap = $("#cap"), lad = $$("#ladder li"), copy = $("#heroCopy");
+  const A = TEE.art, s = A.w / FW; // final units → mockup units
+  const inArt = (x, y, w, h) => [A.x + x * s, A.y + y * s, w * s, h * s];
+  const K = [
+    { r: [A.x - 14, A.y - 14, A.w + 28, A.h + 28], cap: "" },
+    { r: inArt(322, 178, 330, 300), cap: "<b>Up close</b> · bear head at full resolution — halftone shading, tapered brow strokes" },
+    { r: [TEE.back.x + 20, TEE.back.y + 10, TEE.back.w - 40, TEE.back.h - 20], cap: "<b>Shirt back</b> · the placement proof from the mockup file" },
+    { r: [0, 0, 1600, 1600], cap: "<b>The collection</b> · Mock ups.ai, page 1 — back print with chest and polo placements" }
+  ];
+  const box = () => { const W = pin.clientWidth, H = pin.clientHeight;
+    return desktop.matches ? [W * .4, 84, W * .6 - Math.max(290, W * .2), H - 110] : [16, 70, W - 32, H * .4]; };
+  const fit = r => { const [bx, by, bw, bh] = box(), k = Math.min(bw / r[2], bh / r[3]); return { k, tx: bx + bw / 2 - (r[0] + r[2] / 2) * k, ty: by + bh / 2 - (r[1] + r[3] / 2) * k }; };
+  /* zoom from T0 to T1 about the world point that stays put on screen */
+  const between = (T0, T1, e) => {
+    const k = Math.exp(lerp(Math.log(T0.k), Math.log(T1.k), e));
+    if (Math.abs(T0.k - T1.k) < 1e-6) return { k, tx: lerp(T0.tx, T1.tx, e), ty: lerp(T0.ty, T1.ty, e) };
+    const fx = (T1.tx - T0.tx) / (T0.k - T1.k), fy = (T1.ty - T0.ty) / (T0.k - T1.k), Fx = T0.k * fx + T0.tx, Fy = T0.k * fy + T0.ty;
+    return { k, tx: Fx - k * fx, ty: Fy - k * fy };
+  };
+  const P = { p: 0 }; let curK = -1;
+  const SEG = [[0, .12, 0, 0], [.12, .36, 0, 1], [.36, .46, 1, 1], [.46, .7, 1, 2], [.7, .8, 2, 2], [.8, .94, 2, 3], [.94, 1, 3, 3]];
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function render() {
+    const p = P.p, seg = SEG.find(g => p <= g[1]) || SEG[SEG.length - 1], e = ease(clamp((p - seg[0]) / (seg[1] - seg[0] || 1)));
+    const T = between(fit(K[seg[2]].r), fit(K[seg[3]].r), e);
+    world.style.transform = `translate(${T.tx}px,${T.ty}px) scale(${T.k})`;
+    sheet.style.opacity = clamp((p - .5) / .14);
+    const k = seg[2] === seg[3] ? seg[2] : e < .5 ? seg[2] : seg[3];
+    if (k !== curK) { curK = k; lad.forEach((l, i) => l.classList.toggle("on", i === k)); cap.innerHTML = K[k].cap; gsap.to(cap, { autoAlpha: K[k].cap ? 1 : 0, duration: .3 }); }
+    copy.style.opacity = 1 - clamp((p - .08) / .1); copy.style.pointerEvents = p > .15 ? "none" : "";
+    $("#scrim").style.opacity = 1 - clamp((p - .08) / .14) * .7; $("#cue").style.opacity = 1 - clamp(p / .06);
+  }
+  render(); addEventListener("resize", render);
+  gsap.to(P, { p: 1, ease: "none", onUpdate: render, scrollTrigger: { trigger: ".hero", start: "top top", end: "+=420%", pin: ".hero-pin", scrub: reduce ? true : .8, invalidateOnRefresh: true } });
+})();
+
+/* =========================================================
+   THE IDEA — six die-cut stickers cut from the drawing; drag, throw, then assemble
+   (circle colliders and drag/throw from logo concept E)
+   ========================================================= */
+(function stickers() {
+  const table = $("#table"), frame = $("#cframe"), btn = $("#assemble");
+  const bodies = []; let W = 0, H = 0, z = 10, running = false, assembled = false, img = null, fr = { x: 0, y: 0, w: 0, h: 0 };
+  const layout = () => {
+    W = table.clientWidth; H = table.clientHeight;
+    const fh = Math.min(H * .82, W * (desktop.matches ? .5 : .8) / (FW / FH)), fw = fh * FW / FH;
+    fr = { x: desktop.matches ? W - fw - W * .06 : (W - fw) / 2, y: (H - fh) / 2 - 10, w: fw, h: fh };
+    Object.assign(frame.style, { left: fr.x + "px", top: fr.y + "px", width: fr.w + "px", height: fr.h + "px" });
+    if (assembled) bodies.forEach(place);
+  };
+  const base = () => clamp(innerWidth * .1, 92, 170);
+  function cut(p, size) { // die-cut sticker: the crop with a white rounded border
+    const [x, y, w, h] = p.crop, ar = w / h, S = size * Math.sqrt(ar), T = size / Math.sqrt(ar), dpr = Math.min(devicePixelRatio || 1, 2), b = 7;
+    const c = document.createElement("canvas"); c.width = Math.round((S + b * 2) * dpr); c.height = Math.round((T + b * 2) * dpr);
+    const g = c.getContext("2d"); g.scale(dpr, dpr);
+    const rr = (X, Y, w2, h2, r) => { g.beginPath(); g.moveTo(X + r, Y); g.arcTo(X + w2, Y, X + w2, Y + h2, r); g.arcTo(X + w2, Y + h2, X, Y + h2, r); g.arcTo(X, Y + h2, X, Y, r); g.arcTo(X, Y, X + w2, Y, r); g.closePath(); };
+    g.fillStyle = "#fbfaf7"; rr(0, 0, S + b * 2, T + b * 2, 16); g.fill();
+    g.save(); rr(b, b, S, T, 10); g.clip(); g.fillStyle = "#151615"; g.fillRect(b, b, S, T);
+    const k = img.naturalWidth / FW; g.drawImage(img, x * k, y * k, w * k, h * k, b, b, S, T); g.restore();
+    const gl = g.createLinearGradient(0, 0, S, T); gl.addColorStop(0, "rgba(255,255,255,.18)"); gl.addColorStop(.4, "rgba(255,255,255,0)"); g.fillStyle = gl; rr(0, 0, S + b * 2, T + b * 2, 16); g.fill();
+    return { url: c.toDataURL("image/png"), w: S + b * 2, h: T + b * 2, b };
+  }
+  function spawn(p, x, y, o = {}) {
+    const cu = cut(p, base() * (o.scale || 1)), el = document.createElement("div"); el.className = "st";
+    el.style.width = cu.w + "px"; el.style.height = cu.h + "px"; el.style.zIndex = ++z;
+    el.innerHTML = `<img src="${cu.url}" alt="${p.name} sticker" draggable="false"><span>${p.name}</span>`;
+    table.appendChild(el);
+    const b = { p, el, x, y, vx: o.vx || (Math.random() - .5) * 200, vy: o.vy || 0, a: (Math.random() - .5) * .8, va: (Math.random() - .5) * 4, w: cu.w, h: cu.h, bd: cu.b, r: Math.min(cu.w, cu.h) * .46, drag: false, sc: 1 };
+    bodies.push(b); bind(b); render(b); start(); return b;
+  }
+  function render(b) { b.el.style.transform = `translate3d(${(b.x - b.w / 2).toFixed(1)}px,${(b.y - b.h / 2).toFixed(1)}px,0) rotate(${b.a.toFixed(3)}rad) scale(${b.sc.toFixed(3)})`; }
+  function step(dt) {
+    const G = 2600, e = .22;
+    for (const b of bodies) { if (b.drag || assembled) continue; b.vy += G * dt; b.vx *= .999; b.va *= .992; b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.va * dt; }
+    if (assembled) return;
+    for (let it = 0; it < 3; it++) {
+      for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++) {
+        const p = bodies[i], q = bodies[j], dx = q.x - p.x, dy = q.y - p.y, rs = p.r + q.r, d2 = dx * dx + dy * dy;
+        if (d2 >= rs * rs || d2 === 0) continue;
+        const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, ov = rs - d, mp = p.drag ? 0 : 1, mq = q.drag ? 0 : 1, tot = mp + mq; if (!tot) continue;
+        p.x -= nx * ov * mp / tot; p.y -= ny * ov * mp / tot; q.x += nx * ov * mq / tot; q.y += ny * ov * mq / tot;
+        const rvx = q.vx - p.vx, rvy = q.vy - p.vy, vn = rvx * nx + rvy * ny;
+        if (vn < 0) { const jn = -(1 + e) * vn / tot; p.vx -= jn * nx * mp; p.vy -= jn * ny * mp; q.vx += jn * nx * mq; q.vy += jn * ny * mq; const vt = rvx * -ny + rvy * nx; p.va -= vt / p.r * .08 * mp; q.va += vt / q.r * .08 * mq; }
+      }
+      for (const b of bodies) {
+        if (b.drag) continue;
+        if (b.x - b.r < 0) { b.x = b.r; b.vx = Math.abs(b.vx) * .35; }
+        if (b.x + b.r > W) { b.x = W - b.r; b.vx = -Math.abs(b.vx) * .35; }
+        if (b.y + b.r > H - 70) { b.y = H - 70 - b.r; if (b.vy > 0) b.vy = -b.vy * e; b.vx *= .94; b.va = b.va * .7 + (b.vx / b.r) * .3; if (Math.abs(b.vy) < 30) b.vy = 0; }
+      }
+    }
+  }
+  let last = 0, raf = 0, vis = false;
+  function loop(now) { const dt = Math.min((now - last) / 1000, 1 / 30); last = now; for (let s = 0; s < 4; s++) step(dt / 4); bodies.forEach(render); if (running && vis) raf = requestAnimationFrame(loop); }
+  function start() { if (!running && !reduce) { running = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); } }
+  new IntersectionObserver(([en]) => { vis = en.isIntersecting; if (vis && running) { cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(loop); } }).observe(table);
+  function bind(b) {
+    let ox = 0, oy = 0, lt = 0, lx = 0, ly = 0;
+    b.el.addEventListener("pointerdown", e => {
+      if (assembled) return; e.preventDefault(); e.stopPropagation(); b.el.setPointerCapture(e.pointerId);
+      const r = table.getBoundingClientRect(); ox = e.clientX - r.left - b.x; oy = e.clientY - r.top - b.y; lt = performance.now(); lx = b.x; ly = b.y;
+      b.drag = true; b.vx = b.vy = 0; b.el.classList.add("drag"); b.el.style.zIndex = ++z; start();
+    });
+    b.el.addEventListener("pointermove", e => {
+      if (!b.drag) return; const r = table.getBoundingClientRect(), now = performance.now(), dt = Math.max((now - lt) / 1000, 1 / 240);
+      const nx = clamp(e.clientX - r.left - ox, b.r, W - b.r), ny = clamp(e.clientY - r.top - oy, -H, H - 70 - b.r);
+      b.vx = b.vx * .5 + (nx - lx) / dt * .5; b.vy = b.vy * .5 + (ny - ly) / dt * .5; b.va = b.vx / 900;
+      b.x = nx; b.y = ny; lx = nx; ly = ny; lt = now; if (reduce) render(b);
+    });
+    const up = () => { if (!b.drag) return; b.drag = false; b.el.classList.remove("drag"); b.vx = clamp(b.vx, -3200, 3200); b.vy = clamp(b.vy, -3200, 3200); };
+    b.el.addEventListener("pointerup", up); b.el.addEventListener("pointercancel", up);
+  }
+  /* where each sticker's crop sits in the composition */
+  function place(b, dur = 0) {
+    const [x, y, w, h] = b.p.crop, k = fr.w / FW, cx = fr.x + (x + w / 2) * k, cy = fr.y + (y + h / 2) * k, sc = (w * k) / (b.w - b.bd * 2);
+    if (!dur) { Object.assign(b, { x: cx, y: cy, a: 0, sc }); render(b); return; }
+    return gsap.to(b, { x: cx, y: cy, a: 0, sc, duration: dur, ease: "power3.inOut", onUpdate: () => render(b) });
+  }
+  function assemble() {
+    if (assembled || !bodies.length) return; assembled = true; btn.textContent = "Shuffle them";
+    $$(".st span", table).forEach(s => s.style.opacity = 0);
+    bodies.forEach((b, i) => { b.drag = false; gsap.delayedCall(reduce ? 0 : i * .08, () => place(b, reduce ? 0 : .9)); });
+    gsap.to($("img", frame), { opacity: 1, duration: reduce ? 0 : .6, delay: reduce ? 0 : 1.1 });
+    gsap.to(bodies.map(b => b.el), { opacity: 0, duration: reduce ? 0 : .5, delay: reduce ? 0 : 1.5 });
+    gsap.to(frame, { borderColor: "rgba(244,241,234,0)", duration: .4, delay: 1.2 });
+  }
+  function shuffle() {
+    assembled = false; btn.textContent = "Put them together";
+    gsap.to($("img", frame), { opacity: 0, duration: .3 }); gsap.to(frame, { borderColor: "rgba(244,241,234,.45)", duration: .3 });
+    bodies.forEach(b => { gsap.killTweensOf(b); b.el.style.opacity = 1; $("span", b.el).style.opacity = 1; b.sc = 1; b.vx = (Math.random() - .5) * 1400; b.vy = -900 - Math.random() * 700; b.va = (Math.random() - .5) * 8; });
+    start();
+  }
+  btn.addEventListener("click", () => assembled ? shuffle() : assemble());
+  table.addEventListener("click", e => { if (e.target !== table || assembled || !img) return; const r = table.getBoundingClientRect(); spawn(PARTS[bodies.length % PARTS.length], e.clientX - r.left, e.clientY - r.top, { vy: -500, scale: .8 + Math.random() * .3 }); if (bodies.length > 18) { const o = bodies.shift(); o.el.remove(); } });
+  layout(); addEventListener("resize", layout);
+  load("golf").then(im => { img = im;
+    ScrollTrigger.create({ trigger: table, start: "top 75%", once: true, onEnter: () => {
+      PARTS.forEach((p, i) => setTimeout(() => spawn(p, W * (.08 + .5 * ((i * .618) % 1)), -140 - i * 40, { vy: 300 + Math.random() * 300 }), reduce ? 0 : i * 160));
+      if (reduce) setTimeout(() => { for (let k = 0; k < 900; k++) { assembled = false; step(1 / 240); } bodies.forEach(render); }, 200);
+    } });
+    ScrollTrigger.create({ trigger: table, start: "bottom 70%", once: true, onEnter: () => setTimeout(assemble, 400) });
+  });
+})();
+
+/* =========================================================
+   SIZE STUDIO — the art to scale next to a 5 ft 9 in figure
+   ========================================================= */
+(function studio() {
+  const svg = $("#studio"), PX = 6.4, FL = 560; // px per inch, floor y
+  const AR = FW / FH;
+  const APPS = [
+    { id: "chest", name: "Left chest", h: 4, obj: "tee", side: "Front · wearer’s left" },
+    { id: "back", name: "Shirt back", h: 12, obj: "tee", side: "Back · centered below the collar" },
+    { id: "poster", name: "Poster", h: 24, obj: "poster", pw: 18, ph: 24, side: "18 × 24 in sheet" },
+    { id: "large", name: "Large format", h: 36, obj: "poster", pw: 24, ph: 36, side: "24 × 36 in sheet" }
+  ];
+  const teePath = "M12 0 Q15.5 3.2 19 0 L26 1.5 L31 8 L27.5 11 L26 9.5 L26 29 L5 29 L5 9.5 L3.5 11 L0 8 L5 1.5 Z";
+  const person = `<g class="person" transform="translate(150 ${FL - 69 * PX}) scale(${PX})"><circle cx="9" cy="4.6" r="4.4"/><path d="M1.5 13.5 Q1.5 10 5 10 L13 10 Q16.5 10 16.5 13.5 L16.5 34 L14.6 34 L14.6 69 L10 69 L10 38 L8 38 L8 69 L3.4 69 L3.4 34 L1.5 34 Z"/></g>
+    <g class="rul"><line x1="128" y1="${FL}" x2="128" y2="${FL - 69 * PX}"/><line x1="122" y1="${FL - 69 * PX}" x2="134" y2="${FL - 69 * PX}"/><text x="118" y="${FL - 69 * PX - 10}" text-anchor="start">5 ft 9 in</text></g>`;
+  svg.innerHTML = `<rect class="wall" width="1000" height="${FL}"/><line class="floor" x1="0" y1="${FL}" x2="1000" y2="${FL}"/>${person}<g id="obj"></g>`;
+  const obj = $("#obj", svg);
+  const ruler = (x1, y1, x2, y2, label, vertical) => `<g class="rul"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>${vertical
+      ? `<line x1="${x1 - 5}" y1="${y1}" x2="${x1 + 5}" y2="${y1}"/><line x1="${x1 - 5}" y1="${y2}" x2="${x1 + 5}" y2="${y2}"/><text x="${x1 + 9}" y="${(y1 + y2) / 2 + 4}">${label}</text>`
+      : `<line x1="${x1}" y1="${y1 - 5}" x2="${x1}" y2="${y1 + 5}"/><line x1="${x2}" y1="${y1 - 5}" x2="${x2}" y2="${y1 + 5}"/><text x="${(x1 + x2) / 2}" y="${y1 + 18}" text-anchor="middle">${label}</text>`}</g>`;
+  const f1 = n => (Math.round(n * 10) / 10).toString();
+  function draw(a) {
+    const ah = a.h * PX, aw = ah * AR; let html = "";
+    if (a.obj === "tee") {
+      const ox = 430, oy = FL - 60 * PX, S = PX; // tee hung at shoulder height
+      const ax = a.id === "chest" ? ox + 18.6 * S : ox + 15.5 * S - aw / 2, ay = a.id === "chest" ? oy + 5 * S : oy + 3.6 * S;
+      html = `<path class="tee-o" d="${teePath}" transform="translate(${ox} ${oy}) scale(${S})" vector-effect="non-scaling-stroke"/>
+        <image href="${PM}mnt-golf-small.webp" x="${ax}" y="${ay}" width="${aw}" height="${ah}" preserveAspectRatio="none"/>
+        ${ruler(ax + aw + 14, ay, ax + aw + 14, ay + ah, a.h + " in", true)}${ruler(ax, ay + ah + 12, ax + aw, ay + ah + 12, f1(a.h * AR) + " in", false)}
+        <g class="lab"><text x="${ox}" y="${oy - 16}">${a.id === "chest" ? "Tee · front" : "Tee · back"}</text></g>`;
+    } else {
+      const pw = a.pw * PX, ph = a.ph * PX, cx = 600, cy = FL - 58 * PX, px = cx - pw / 2, py = cy - ph / 2, ax = cx - aw / 2, ay = cy - ah / 2;
+      html = `<rect class="poster-o" x="${px - 6}" y="${py - 6}" width="${pw + 12}" height="${ph + 12}" rx="2"/><rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="#121312"/>
+        <image href="${PM}mnt-golf-small.webp" x="${ax}" y="${ay}" width="${aw}" height="${ah}" preserveAspectRatio="none"/>
+        ${ruler(px + pw + 22, py, px + pw + 22, py + ph, a.ph + " in", true)}${ruler(px, py + ph + 18, px + pw, py + ph + 18, a.pw + " in", false)}
+        <g class="lab"><text x="${px}" y="${py - 18}">Framed · ${a.pw} × ${a.ph} in</text></g>`;
+    }
+    obj.innerHTML = html;
+    if (!reduce) { gsap.fromTo($$("image", obj), { opacity: 0, scale: .85, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .6, ease: "back.out(1.6)" }); gsap.fromTo($$(".rul line", obj), { opacity: 0 }, { opacity: 1, duration: .5, stagger: .05, delay: .2 }); }
+    $("#sName").textContent = a.name; $("#sH").textContent = a.h; $("#sW").textContent = f1(a.h * AR) + " in";
+    $("#sPx").textContent = `${Math.round(a.h * AR * 300).toLocaleString()} × ${Math.round(a.h * 300).toLocaleString()} px`; $("#sPl").textContent = a.side;
+    $$("#apps .chip").forEach(c => c.classList.toggle("on", c.dataset.id === a.id));
+  }
+  $("#apps").innerHTML = APPS.map(a => `<button class="chip" data-id="${a.id}">${a.name}</button>`).join("");
+  $$("#apps .chip").forEach(c => c.addEventListener("click", () => draw(APPS.find(a => a.id === c.dataset.id))));
+  draw(APPS[1]);
+})();
+
+/* =========================================================
+   THE PROCESS — a contact sheet that runs sideways
+   ========================================================= */
+(function strip() {
+  setCrop($("#teeFr"), PM + "mnt-tee.webp", TEE.W, TEE.H, TEE.art.x - 80, TEE.art.y - 60, TEE.art.w + 160, (TEE.art.w + 160) * FH / FW);
+  const track = $("#track"), bars = $$("#sprog b");
+  const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+  const tw = gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: ".strip", start: "top top", end: () => "+=" + dist(), pin: ".strip-pin", scrub: reduce ? true : .6, invalidateOnRefresh: true,
+    onUpdate: s => bars.forEach((b, i) => b.style.transform = `scaleX(${clamp(s.progress * 5 - i)})`) } });
+  /* line ↔ colour wipe */
+  const wipe = $("#wipe"), bar = $("#wbar"); let dragging = false;
+  const set = f => { f = clamp(f, 0, 1); wipe.style.setProperty("--w", f * 100 + "%"); bar.setAttribute("aria-valuenow", Math.round(f * 100)); };
+  const at = e => { const r = wipe.getBoundingClientRect(); set((e.clientX - r.left) / r.width); };
+  bar.addEventListener("pointerdown", e => { dragging = true; bar.setPointerCapture(e.pointerId); e.stopPropagation(); });
+  bar.addEventListener("pointermove", e => dragging && at(e)); bar.addEventListener("pointerup", () => dragging = false);
+  wipe.addEventListener("pointermove", e => { if (!dragging && e.pointerType === "mouse" && !e.target.closest(".bar")) at(e); });
+  bar.addEventListener("keydown", e => { const v = +bar.getAttribute("aria-valuenow"); if (e.key === "ArrowLeft") set((v - 5) / 100); if (e.key === "ArrowRight") set((v + 5) / 100); });
+  set(.5);
+  /* the composition guides draw in when frame one comes into view */
+  const g = $(".fr .guides"); WC.drawStrokes(g, { sel: ".g", duration: 1.4, stagger: .1, scrollTrigger: { trigger: ".strip", start: "top 60%" } });
+})();
+
+/* =========================================================
+   HANDOFF + CTA — film-leak.glsl over the finished poster
+   ========================================================= */
+setCrop($("#teeCard"), PM + "mnt-tee.webp", TEE.W, TEE.H, 860, 40, 520, 390);
+(function cta() {
+  const cv = $("#film"); let mx = .5, my = .5, tmx = .5, tmy = .5;
+  cv.parentElement.addEventListener("pointermove", e => { tmx = e.clientX / innerWidth; tmy = 1 - e.clientY / innerHeight; });
+  WC.shaderLoop(cv, WC.FILM_FRAG, { scale: .6,
+    init: (gl, u) => load("golf").then(im => { WC.tex(gl, 0, im); gl.uniform1i(u.u_image, 0); gl.uniform2f(u.u_texSize, im.naturalWidth, im.naturalHeight);
+      gl.uniform3fv(u.u_leakColor1, WC.hex("#ff3b1e")); gl.uniform3fv(u.u_leakColor2, WC.hex("#ffb838")); gl.uniform3fv(u.u_bg, WC.hex("#0b0b0a")); gl.uniform1f(u.u_seed, 7); }),
+    setUniforms: (gl, u) => { mx += (tmx - mx) * .03; my += (tmy - my) * .03; gl.uniform2f(u.u_mouse, mx, my);
+      gl.uniform1f(u.u_leakIntensity, .55 + mx * .45); gl.uniform1f(u.u_fit, desktop.matches ? .86 : .62); gl.uniform1f(u.u_shift, desktop.matches ? .2 : 0); } });
+  if (!reduce) gsap.from(".cta-h span", { yPercent: 40, autoAlpha: 0, stagger: .12, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".cta", start: "top 65%" } });
+})();
+WC.navSpy();
+addEventListener("load", () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

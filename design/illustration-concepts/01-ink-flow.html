@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Illustration — Concept 01 · Ink Flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/ill.css">
+<style>
+/* ===== HERO — the finished piece, with an ink lens ===== */
+.hero{height:100svh;min-height:660px;overflow:hidden;background:var(--bg);cursor:none}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,12,12,.9) 0%,rgba(11,12,12,.5) 32%,transparent 55%),linear-gradient(0deg,rgba(11,12,12,.85),transparent 30%)}
+.hero-copy{position:absolute;left:var(--gut);bottom:clamp(28px,7vh,80px);max-width:min(720px,calc(100% - 2*var(--gut)));display:flex;flex-direction:column;gap:22px;pointer-events:none}
+.hero-copy a,.hero-copy button{pointer-events:auto;cursor:pointer}
+.lensmode{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.lensmode .chip{height:30px;padding:0 12px;font-size:10px}
+.lens-tag{position:absolute;left:0;top:0;pointer-events:none;display:flex;flex-direction:column;gap:3px;padding:8px 12px;border-radius:12px;white-space:nowrap;will-change:transform;opacity:0}
+.lens-tag b{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--warm)}
+.lens-tag span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.lensmode .hint{margin-left:10px;font-size:10px}
+.lensmode .hint b{color:var(--bone);font-weight:600}
+@media (hover:none),(max-width:980px){.lensmode .hint{display:none}}
+@media (max-width:560px){.lensmode,.hero-cap{display:none}.hero-copy{gap:16px}}
+.hero-cap{position:absolute;right:var(--gut);bottom:clamp(20px,4vh,40px);pointer-events:none}
+
+/* ===== THE COMMISSION ===== */
+.com{padding:clamp(90px,11vw,170px) var(--gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(30px,5vw,90px);align-items:center;background:linear-gradient(var(--bg),var(--bg2))}
+.com-copy{display:flex;flex-direction:column;gap:22px}
+.com .chips{display:flex;flex-wrap:wrap;gap:6px}
+.spot{position:relative;justify-self:center;height:min(84vh,860px);aspect-ratio:1252/1600;max-width:100%}
+.spot img{width:100%;height:100%;object-fit:contain}
+.spot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.spot-lab{position:absolute;left:0;top:0;padding:10px 14px;border-radius:14px;max-width:250px;display:flex;flex-direction:column;gap:3px;opacity:0;pointer-events:none;will-change:transform}
+.spot-lab b{font-family:var(--display);font-size:20px;font-weight:600;text-transform:uppercase;line-height:1}
+.spot-lab span{font-size:13px;color:var(--soft);line-height:1.35}
+.spot .src{position:absolute;left:0;bottom:-26px}
+
+/* ===== HOW IT'S DRAWN — pinned ink stage ===== */
+.drawn{background:var(--bg2)}
+.drawn-pin{height:100vh;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(20px,3vw,56px);align-items:center;padding:92px var(--gut) 24px;overflow:hidden}
+.drawn-copy{display:flex;flex-direction:column;gap:18px;max-width:520px}
+.drawn-copy .h2{font-size:clamp(40px,5vw,84px)}
+.drawn-copy .pending{margin-top:8px}
+.dstage{position:relative;height:100%;min-height:380px;overflow:hidden;border-radius:26px;background:radial-gradient(70% 60% at 50% 45%,#1d201e,#121413)}
+.cam{position:absolute;left:0;top:0;width:640px;height:800px;transform-origin:0 0;will-change:transform}
+.tee{position:absolute;inset:0;opacity:0;border-radius:18px}
+.slot{position:absolute;left:163px;top:111px;width:300px;height:384px}
+.slot::before{content:"";position:absolute;inset:0;box-shadow:0 18px 40px rgba(0,0,0,.5);opacity:var(--paper,1);border-radius:1px}
+.slot canvas{position:absolute;inset:0;width:100%;height:100%}
+.guides{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.guides .g{fill:none;stroke:#e18453;stroke-width:3.2;stroke-linecap:round}
+.guides .f{fill:none;stroke:rgba(60,110,190,.55);stroke-width:2.2;stroke-dasharray:10 12}
+.guides text{font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:.08em;fill:#c4561f;text-transform:uppercase}
+.hud{position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
+.hud span{padding:7px 11px;border-radius:999px;background:rgba(11,12,12,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hud #hudPct{color:var(--warm)}
+.proofcap{position:absolute;left:16px;bottom:14px;opacity:0;pointer-events:none}
+
+/* ===== UP CLOSE ===== */
+.close{padding:clamp(90px,10vw,150px) var(--gut);background:var(--bg)}
+.close-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(30px,4vw,54px)}
+.close-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+.whole{position:relative;height:min(78vh,760px);aspect-ratio:1252/1600;overflow:hidden;border-radius:18px;background:radial-gradient(circle at 50% 40%,#1c1f1d,#0e0f0f);touch-action:none;cursor:crosshair}
+.whole img{width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.frame{position:absolute;left:0;top:0;border-radius:8px;border:2px solid var(--bone);box-shadow:0 0 0 9999px rgba(11,12,12,.58),0 0 0 1px rgba(0,0,0,.4) inset;cursor:grab;touch-action:none}
+.frame:active{cursor:grabbing}
+.frame i{position:absolute;right:-1px;bottom:-1px;transform:translate(50%,50%);width:12px;height:12px;border-radius:50%;background:var(--warm)}
+.frame span{position:absolute;left:-2px;top:-26px;white-space:nowrap;padding:3px 8px;border-radius:999px;background:var(--bone);color:var(--bg)}
+.dwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:clamp(16px,2vw,28px);align-items:start}
+.detail{position:relative;width:100%;max-width:min(78vh,760px);aspect-ratio:1;border-radius:18px;overflow:hidden;background-color:#141615;box-shadow:0 0 0 1px var(--line)}
+.pins i{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;display:grid;place-items:center;background:var(--warm);color:var(--bg);font-family:var(--mono);font-style:normal;font-size:12px;font-weight:700;box-shadow:0 0 0 4px rgba(225,132,83,.3),0 6px 16px rgba(0,0,0,.45);transition:transform .3s var(--ease),opacity .3s}
+.pins i.hot{transform:scale(1.25)}
+.pins.off i{opacity:0;transform:scale(.4)}
+.dside{display:flex;flex-direction:column;gap:16px}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.notes{list-style:none;display:grid}
+.notes li{display:grid;grid-template-columns:30px 1fr;gap:6px;padding:12px 0;border-top:1px solid var(--line);color:var(--soft);font-size:15px;transition:color .25s,opacity .3s}
+.notes li b{font-family:var(--mono);font-size:11px;color:var(--warm);padding-top:3px}
+.notes li:hover{color:var(--bone)}
+.notes.off li{opacity:.35}
+.readout{color:var(--muted);line-height:1.8}
+.readout b{color:var(--bone);font-weight:600}
+
+/* ===== HANDOFF ===== */
+.vis.fin{background:radial-gradient(circle at 50% 42%,#262421,#0e0f0f)}
+.vis.fin img{height:88%;width:auto}
+.vis.spec{background:#e9e5da}
+.vis.spec svg{width:92%;height:auto}
+.vis.tee2{background-color:#f4f3f1}
+
+@media (max-width:980px){
+  .hero{cursor:auto}.hero-hint{display:none}
+  .hero-scrim{background:linear-gradient(0deg,rgba(11,12,12,.95) 8%,rgba(11,12,12,.5) 45%,transparent 70%)}
+  .com{grid-template-columns:1fr}
+  .spot{height:min(70vh,560px)}
+  .drawn-pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:10px;padding-top:84px}
+  .drawn-copy .h2{font-size:clamp(30px,8vw,48px)}
+  .drawn-copy .lede,.drawn-copy .pending{display:none}
+  .stages li{padding:6px 0}.stages li:not(.on){display:none}
+  .stages li p{font-size:13px}
+  .close-grid,.dwrap{grid-template-columns:1fr}
+  .whole{height:auto;width:min(100%,420px);justify-self:center}
+  .close-head{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header class="hd glass" id="hd">
+  <a class="brand" href="#top"><img src="../images/logo-service/patch-logo.webp" alt="" width="40" height="40"><span>WestCose<br>Designs</span></a>
+  <nav class="mono" aria-label="Page"><a href="#commission">The commission</a><a href="#drawn">How it’s drawn</a><a href="#closeup">Up close</a><a href="#handoff">What you get</a></nav>
+  <a class="btn btn-solid" data-inquiry href="/start-a-project/?service=illustration">Commission an illustration</a>
+</header>
+
+<main>
+<!-- ===== 01 HERO ===== -->
+<section class="hero" id="top" aria-label="Illustration">
+  <canvas id="heroCv" aria-hidden="true"></canvas>
+  <img class="sr" src="../../content/proof-media/mnt-golf.webp" alt="MNT Golfing Bear: a bear mascot in an olive sweater mid-swing on a floating green, a red setting sun and two pines behind, the island melting into paint drips">
+  <div class="hero-scrim"></div>
+  <div class="lens-tag glass" id="lensTag" aria-hidden="true"><b id="lensMode">Ink only · ×2.2</b><span id="lensName">—</span></div>
+  <div class="hero-copy">
+    <p class="eyebrow mono" data-intro>WestCose / Illustration</p>
+    <h1 class="h1" aria-label="Your idea, drawn line by line.">
+      <span class="ln"><span>Your idea,</span></span>
+      <span class="ln"><span>drawn <em>line</em></span></span>
+      <span class="ln"><span>by line.</span></span>
+    </h1>
+    <p class="lede" data-intro>Custom illustration for shirts, posters and merch. Bring the idea and the pieces you want in it — we compose it, ink it, color it and size it for the print.</p>
+    <div class="cta-row" data-intro>
+      <a class="btn btn-solid" data-inquiry href="/start-a-project/?service=illustration">Commission an illustration <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn glass" href="#drawn">Watch one get drawn</a>
+    </div>
+    <div class="lensmode mono" data-intro role="group" aria-label="Lens view"><span>Lens</span><button class="chip on" data-mode="0" aria-pressed="true">Ink only</button><button class="chip" data-mode="1" aria-pressed="false">Full color</button><span class="hint"><b>Move</b> to look under the color · <b>Hold</b> to zoom</span></div>
+  </div>
+  <p class="hero-cap src">MNT · Golf/Final.png</p>
+</section>
+
+<!-- ===== 02 THE COMMISSION ===== -->
+<section class="com" id="commission">
+  <div class="com-copy">
+    <p class="eyebrow mono">The commission</p>
+    <h2 class="h2">Start with<br>the <em>idea.</em></h2>
+    <p class="lede">Describe it the way you picture it: the idea, the pieces you want combined, where it’s going and how big it has to be. Here’s how that reads for MNT’s Golfing Bear.</p>
+    <ul class="brief-list">
+      <li><b>The idea</b><span><strong>MNT’s bear mascot, playing golf.</strong></span></li>
+      <li><b>Elements</b><span><span class="chips" id="partChips"></span></span></li>
+      <li><b>Garment or poster</b><span><strong>Shirt back.</strong> Tell us if it also needs to work as a poster, a chest print or a sticker.</span></li>
+      <li><b>Final size</b><span><strong>Sized to the agreed print area.</strong> You give us the dimensions; your printer’s spec confirms them.</span></li>
+    </ul>
+  </div>
+  <figure class="spot" id="spot">
+    <img src="../../content/proof-media/mnt-golf.webp" alt="MNT Golfing Bear final illustration">
+    <svg viewBox="0 0 1252 1600" aria-hidden="true">
+      <defs><mask id="hole" maskUnits="userSpaceOnUse" x="0" y="0" width="1252" height="1600"><rect width="1252" height="1600" fill="#fff"/><ellipse id="holeE" cx="626" cy="800" rx="1400" ry="1600" fill="#000"/></mask></defs>
+      <rect width="1252" height="1600" fill="rgba(11,12,12,.74)" mask="url(#hole)"/>
+      <ellipse id="ringE" cx="626" cy="800" rx="1400" ry="1600" fill="none" stroke="#e18453" stroke-width="4" stroke-dasharray="14 10" opacity="0"/>
+    </svg>
+    <div class="spot-lab glass" id="spotLab"><b id="spotName"></b><span id="spotNote"></span></div>
+    <figcaption class="src">MNT · Golf/Final.png</figcaption>
+  </figure>
+</section>
+
+<!-- ===== 03 HOW IT'S DRAWN ===== -->
+<section class="drawn" id="drawn">
+  <div class="drawn-pin">
+    <div class="drawn-copy">
+      <p class="eyebrow mono">How it’s drawn · MNT Golfing Bear</p>
+      <h2 class="h2">Ink first.<br>Then <em>color.</em></h2>
+      <ol class="stages" id="stages">
+        <li><span class="n">1</span><div><b>Composition</b><p>Big shapes first: the sun disc, the floating island, the pines and the line of the swing.</p></div></li>
+        <li><span class="n">2</span><div><b>Linework</b><p>The golfer’s body and club, inked as clean vector line. The bear head lives on the color layers.<span class="src">Golfing Bear.ai · Vector layer + Layer 18 · reveal animated for this page</span></p></div></li>
+        <li><span class="n">3</span><div><b>Vector shapes</b><p>Closed lines become flat shapes — one fill per area, ready for color.<span class="src derived">flat fills sampled from the character-color layer</span></p></div></li>
+        <li><span class="n">4</span><div><b>Color</b><p>The bear head, clothing and club take their color and shading.<span class="src">Golfing Bear.ai · Vector layer, Image layer + Layer 18</span></p></div></li>
+        <li><span class="n">5</span><div><b>Scene &amp; shirt-back proof</b><p>The landscape finishes the composition. Then the art is proofed at its placement on the shirt back.<span class="src">Final.png · Mock ups.ai, page 1</span></p></div></li>
+      </ol>
+      <p class="pending"><b>Open item</b><span>The original pencil sketch is being confirmed with Brandon. The composition guides on this stage are drawn for this page.</span></p>
+    </div>
+    <div class="dstage" id="dStage">
+      <div class="cam" id="cam">
+        <div class="tee" id="tee" role="img" aria-label="Shirt-back mockup with the Golfing Bear printed across the upper back"></div>
+        <div class="slot" id="slot">
+          <canvas id="inkCv" aria-label="The Golfing Bear building up from composition to linework, flat shapes, color and scene"></canvas>
+          <svg class="guides" id="guides" viewBox="0 0 1252 1600" aria-hidden="true">
+            <line class="f" x1="417" y1="0" x2="417" y2="1600"/><line class="f" x1="835" y1="0" x2="835" y2="1600"/>
+            <line class="f" x1="0" y1="533" x2="1252" y2="533"/><line class="f" x1="0" y1="1067" x2="1252" y2="1067"/>
+            <circle class="g" cx="443" cy="533" r="357"/>
+            <path class="g" d="M955 12 L1238 985 L792 985 Z"/>
+            <path class="g" d="M905 132 L1012 930 L800 930"/>
+            <ellipse class="g" cx="593" cy="1000" rx="580" ry="250"/>
+            <path class="g" d="M152 762 Q 380 640 640 700"/>
+            <path class="g" d="M150 112 C 420 28 760 48 772 210 C 784 520 642 820 520 1110" style="stroke:#3c6ebe;stroke-width:5"/>
+            <path class="g" d="M60 1335 C 300 1360 900 1360 1190 1335"/>
+            <text x="120" y="250">Sun disc</text><text x="1000" y="1030">Pines</text><text x="180" y="1300">Floating island</text><text x="790" y="380" style="fill:#3c6ebe">Line of the swing</text><text x="80" y="1400">Drip line</text>
+          </svg>
+        </div>
+      </div>
+      <div class="hud mono"><span id="hudStage">01 / 05 · Composition</span><span id="hudPct">Guides</span></div>
+      <p class="proofcap src">MNT · Golf/Mock ups.ai, page 1 · shirt back</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 UP CLOSE ===== -->
+<section class="close" id="closeup">
+  <div class="close-head">
+    <div><p class="eyebrow mono">Up close</p><h2 class="h2" style="margin-top:18px">Read the<br><em>line weight.</em></h2></div>
+    <p class="lede">The complete drawing next to the same drawing at full resolution. Drag the frame anywhere — or jump to a detail.</p>
+  </div>
+  <div class="close-grid">
+    <div class="whole" id="whole"><img src="../../content/proof-media/mnt-golf.webp" alt="The complete Golfing Bear drawing" draggable="false"><div class="frame" id="frame" tabindex="0" role="slider" aria-label="Detail frame — use arrow keys to move"><span class="mono" id="frameLab">Bear head</span><i></i></div></div>
+    <div class="dwrap">
+      <div class="detail" id="detail" role="img" aria-label="Close crop of the Golfing Bear at full resolution"><div class="pins" id="pins"></div></div>
+      <div class="dside">
+        <div class="presets" id="presets"></div>
+        <ol class="notes" id="notes"></ol>
+        <p class="readout mono" id="readout"></p>
+        <p class="src">MNT · Golf/Final.png · 1879 × 2400 export</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 HANDOFF ===== -->
+<section class="kit" id="handoff">
+  <div class="kit-head"><div><p class="eyebrow mono">What you take home</p><h2 class="h2" style="margin-top:18px">Drawn once.<br><em>Ready</em> to print.</h2></div><p class="lede">The handoff for an illustration commission. Pricing, timing and revision rounds are set in your quote.</p></div>
+  <div class="kit-grid" data-rise="kids">
+    <div class="k glass"><div class="vis fin"><img src="../../content/proof-media/mnt-golf.webp" alt="The completed illustration"></div><b>The finished illustration</b><p>Completed and sized for the agreed application — the shirt back, the poster, wherever it’s going.</p><div class="fmt"><span>Layered source</span><span>Print-size export</span></div></div>
+    <div class="k glass"><div class="vis spec"><svg viewBox="0 0 240 180" aria-hidden="true"><g stroke="#0c0c0b" stroke-width=".8"><path d="M40 16v10M30 26h10M200 16v10M200 26h10M40 154v10M30 154h10M200 154v10M200 154h10"/></g><rect x="44" y="30" width="152" height="120" fill="#fbfaf7" stroke="#0c0c0b" stroke-width=".7" stroke-dasharray="3 3"/><image href="../../content/proof-media/mnt-golf-small.webp" x="74" y="34" width="91" height="112"/><g font-family="JetBrains Mono, monospace" font-size="6.4" fill="#0c0c0b"><text x="44" y="12">PRINT AREA · AGREED</text><text x="200" y="176" text-anchor="end">METHOD · COLOR · PER PRINTER</text></g><g fill="#e71d26"><rect x="12" y="40" width="10" height="10"/></g><rect x="12" y="54" width="10" height="10" fill="#ffb838"/><rect x="12" y="68" width="10" height="10" fill="#578d22"/><rect x="12" y="82" width="10" height="10" fill="#6b734e"/><rect x="12" y="96" width="10" height="10" fill="#0c0c0b"/></svg></div><b>Production artwork</b><p>Matched to your printer — flattened, separated or exported to the method and color spec they give us.</p><div class="fmt"><span>Printer’s spec</span></div></div>
+    <div class="k glass"><div class="vis tee2" id="teeCard" role="img" aria-label="Placement proof: the illustration on the back of a black tee"></div><b>Placement proof</b><p>The art on your garment or poster at its real placement, approved before anything prints.</p><div class="fmt"><span>Approval proof</span></div></div>
+  </div>
+  <a class="more glass" href="/portfolio/mnt/">
+    <div class="row"><div class="thumbs"><img src="../../content/proof-media/mnt-surf-small.webp" alt=""><img src="../../content/proof-media/mnt-hockey-small.webp" alt=""><img src="../../content/proof-media/mnt-pumpkin-small.webp" alt=""><img src="../../content/proof-media/mnt-horseman-small.webp" alt=""></div><div><b>More from MNT</b><p>Surf, hockey, Pumpkin Head and the Headless Horseman live together in the MNT story.</p></div></div>
+    <span class="btn glass" style="height:46px">See the MNT story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+  </a>
+</section>
+
+<!-- ===== 06 FAQ ===== -->
+<section class="faq">
+  <div><p class="eyebrow mono">Questions</p><h2 class="h2" style="margin-top:18px">Before you<br><em>commission.</em></h2></div>
+  <div>
+    <details><summary>What should I bring?<i></i></summary><p>The idea, the elements you want combined, where it’s going — a shirt back, a poster, a chest print — and the final dimensions. Sketches, photos and references all help.</p></details>
+    <details><summary>Can one drawing go on a shirt and a poster?<i></i></summary><p>Yes. Tell us every place it needs to work. The artwork is sized for each agreed application, and production files are matched to each printer.</p></details>
+    <details><summary>How long does it take, and how many changes?<i></i></summary><p>Pricing, timing and the number of revision rounds are set in your individual quote.</p></details>
+    <details><summary>Can you print the shirts too?<i></i></summary><p>Apparel is its own service — garment sourcing, bulk tees and a small in-house direct-to-film setup. See <a href="/services/apparel-merchandise/">Apparel &amp; Merch</a>.</p></details>
+    <details><summary>Can I send references?<i></i></summary><p>Please do. References guide the composition and pose, and anything we use as reference is labeled that way.</p></details>
+  </div>
+</section>
+
+<!-- ===== 07 CTA ===== -->
+<section class="cta" id="start">
+  <canvas id="liquid" aria-hidden="true"></canvas>
+  <div class="cta-in">
+    <p class="eyebrow mono">Illustration commissions</p>
+    <h2 class="cta-h"><span>Got an idea?</span><span style="color:var(--mnt-gold)">Let’s ink it.</span></h2>
+    <p>Tell us the idea, the pieces you want in it, where it’s going and how big. The first thing you’ll see is a composition you can react to.</p>
+    <div class="btns">
+      <a class="btn btn-solid" data-inquiry href="/start-a-project/?service=illustration">Commission an illustration <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn glass" href="/portfolio/mnt/">See the MNT story</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft mono"><span>© 2026 WestCose Designs</span><span>Illustration — Concept 01 · Ink Flow</span></footer>
+<div class="loupe" id="loupe" aria-hidden="true"><b></b></div>
+
+<script src="assets/mnt.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script>window.gsap||document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"><\/script>')</script>
+<script src="../../node_modules/gsap/dist/ScrollTrigger.min.js"></script>
+<script>window.ScrollTrigger||document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"><\/script>')</script>
+<script src="../../node_modules/lenis/dist/lenis.min.js"></script>
+<script>window.Lenis||document.write('<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"><\/script>')</script>
+<script src="assets/ill.js"></script>
+<script>
+(() => {
+"use strict";
+const { $, $$, clamp, lerp, reduce, desktop, M, PM, FW, FH, REG, TEE, PARTS, DETAILS, setCrop, finalCrop, load, pixels, makeGL, tex } = WC;
+WC.heroIntro($(".hero")); WC.magnets(); WC.loupe(); WC.rise();
+
+/* which element sits under a point (final units) — the smallest ellipse that contains it */
+const partAt = (x, y) => { let best = null, area = 1e12; PARTS.forEach(p => { const [cx, cy, rx, ry] = p.e; if (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1 && rx * ry < area) { best = p; area = rx * ry; } }); return best; };
+
+/* =========================================================
+   HERO — glass lens (design/glass-lens.glsl optics) that lifts the color off the finished art
+   ========================================================= */
+const HERO_FRAG = `precision highp float;
+uniform sampler2D u_art; uniform vec2 u_res; uniform float u_dpr; uniform vec4 u_box;
+uniform vec2 u_lens; uniform float u_R; uniform float u_zoom; uniform vec2 u_vel; uniform float u_time; uniform float u_show; uniform float u_mode;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+vec4 art(vec2 p){vec2 uv=(p-u_box.xy)/u_box.zw;if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)return vec4(0.);return texture2D(u_art,uv);}
+vec3 room(vec2 p,vec2 css){vec2 c=u_box.xy+u_box.zw*vec2(.5,.45);float g=exp(-pow(length((p-c)/css.y)*1.7,2.));
+  return mix(vec3(.040,.044,.044),vec3(.115,.092,.074),g);}
+vec2 fu(vec2 p){return (p-u_box.xy)/u_box.zw*vec2(1252.,1600.);}
+vec3 paper(vec2 f){vec2 g=abs(fract(f/40.)-.5);float l=1.-smoothstep(.0,.035,min(g.x,g.y));return mix(vec3(.958,.944,.905),vec3(.62,.78,.92),l*.42);}
+float inkK(vec4 a){float l=dot(a.rgb,vec3(.299,.587,.114));return a.a*(1.-smoothstep(.12,.30,l));}
+float surfaceHeight(float t){float s=1.-t;float s4=s*s*s*s;return pow(1.-s4,.25);}
+float refractDisp(float sinI,float slope,float n){float sinR=clamp(sinI/n,-.9999,.9999);return sinR*inversesqrt(1.-sinR*sinR)-slope;}
+void main(){
+  vec2 css=u_res/u_dpr;vec2 p=vec2(gl_FragCoord.x,u_res.y-gl_FragCoord.y)/u_dpr;
+  vec4 a=art(p);vec3 outC=mix(room(p,css),a.rgb,a.a);
+  vec2 q=p-u_lens;float sp=length(u_vel);vec2 vd=sp>.001?u_vel/sp:vec2(1.,0.);
+  float st=clamp(sp*.010,0.,.24);
+  vec2 ql=vec2(dot(q,vd)/(1.+st),dot(q,vec2(-vd.y,vd.x))*(1.+st*.45));
+  float dist=length(ql);float R=u_R*u_show;float d=R-dist;
+  outC*=1.-(1.-smoothstep(0.,46.,-d))*step(d,0.)*.42;
+  vec3 col=outC;
+  if(d>-1.5&&R>1.){
+    float edgeW=R*.42;float tt=clamp(d/edgeW,0.,1.);
+    float slope=min((surfaceHeight(clamp(tt+.002,0.,1.))-surfaceHeight(clamp(tt-.002,0.,1.)))/.004,14.);
+    float sinI=slope*inversesqrt(1.+slope*slope);
+    vec2 outward=dist>.001?q/length(q):vec2(0.);float k=9.;
+    float dR=-refractDisp(sinI,slope,1.30)*k,dG=-refractDisp(sinI,slope,1.34)*k,dB=-refractDisp(sinI,slope,1.38)*k;
+    vec2 c=u_lens+q/u_zoom;
+    vec4 sR=art(c+outward*dR),sG=art(c+outward*dG),sB=art(c+outward*dB);
+    vec3 pp=paper(fu(c));vec3 ink=vec3(.05,.05,.046);
+    vec3 inkC=vec3(mix(pp.r,ink.r,inkK(sR)),mix(pp.g,ink.g,inkK(sG)),mix(pp.b,ink.b,inkK(sB)));
+    vec3 lb=room(c,css)*1.25;
+    vec3 colC=vec3(mix(lb.r,sR.r,sR.a),mix(lb.g,sG.g,sG.a),mix(lb.b,sB.b,sB.a));
+    vec3 inC=mix(inkC,colC,u_mode);
+    vec3 N=normalize(vec3(outward*slope*.55,1.));vec3 Rf=reflect(-normalize(vec3(-.55,-.65,.75)),N);
+    inC+=vec3(pow(max(Rf.z,0.),36.)*.55+pow(1.-N.z,2.2)*.22);
+    inC+=vec3(1.)*exp(-pow(d*.9,2.))*.32;
+    col=mix(outC,inC,smoothstep(-1.,1.,d));
+  }
+  col+=(hash(gl_FragCoord.xy+fract(u_time)*91.7)-.5)*.03;
+  gl_FragColor=vec4(col,1.);
+}`;
+(function hero() {
+  const canvas = $("#heroCv"), hero = canvas.closest("section"), tag = $("#lensTag"), nameEl = $("#lensName"), modeEl = $("#lensMode");
+  const G = makeGL(canvas, HERO_FRAG); if (!G) return;
+  const { gl, u } = G; let dpr = 1, box = [0, 0, 1, 1], ready = false;
+  load("golf").then(im => { tex(gl, 0, im); gl.uniform1i(u.u_art, 0); ready = true; });
+  const layout = () => {
+    dpr = Math.min(devicePixelRatio || 1, 1.75); canvas.width = Math.round(canvas.clientWidth * dpr); canvas.height = Math.round(canvas.clientHeight * dpr); gl.viewport(0, 0, canvas.width, canvas.height);
+    const W = canvas.clientWidth, H = canvas.clientHeight, ar = FW / FH;
+    if (desktop.matches) { const h = Math.min(H * .95, W * .56 / ar), w = h * ar; box = [W - w - W * .035, (H - h) / 2 + 22, w, h]; }
+    else { const h = Math.min(H * .44, W * .92 / ar), w = h * ar; box = [(W - w) / 2, 66, w, h]; }
+  };
+  const baseR = () => clamp(innerWidth * .115, 64, 180);
+  const lens = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, R: 150, tR: 150, zoom: 2.2, tZoom: 2.2, show: 0, idle: true, mode: 0, tMode: 0 };
+  layout(); lens.x = lens.tx = box[0] + box[2] * .45; lens.y = lens.ty = box[1] + box[3] * .3; lens.R = lens.tR = baseR();
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { layout(); lens.tR = baseR(); }, 120); });
+  let lastMove = 0;
+  hero.addEventListener("pointermove", e => { if (e.pointerType === "touch") return; const r = canvas.getBoundingClientRect(); lens.tx = e.clientX - r.left; lens.ty = e.clientY - r.top; lens.idle = false; lastMove = performance.now(); });
+  hero.addEventListener("pointerdown", e => { if (e.target.closest("a,button")) return; lens.tR = baseR() * 1.3; lens.tZoom = 3.6; });
+  addEventListener("pointerup", () => { lens.tR = baseR(); lens.tZoom = 2.2; });
+  hero.addEventListener("pointerleave", () => { lens.idle = true; });
+  $$(".lensmode .chip").forEach(b => b.addEventListener("click", () => {
+    lens.tMode = +b.dataset.mode; $$(".lensmode .chip").forEach(c => { const on = c === b; c.classList.toggle("on", on); c.setAttribute("aria-pressed", on); });
+  }));
+  let vis = true, raf = 0, last = performance.now(); const t0 = last;
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, 1 / 20); last = now; const t = (now - t0) / 1000;
+    if (lens.idle || now - lastMove > 4000) { lens.tx = box[0] + box[2] * (.5 + .3 * Math.sin(t * .29)); lens.ty = box[1] + box[3] * (.42 + .3 * Math.sin(t * .43 + 1.2)); }
+    const k = 120, c = 2 * Math.sqrt(k) * .78;
+    lens.vx += ((lens.tx - lens.x) * k - lens.vx * c) * dt; lens.vy += ((lens.ty - lens.y) * k - lens.vy * c) * dt;
+    lens.x += lens.vx * dt; lens.y += lens.vy * dt;
+    const e = x => 1 - Math.exp(-dt * x);
+    lens.R = lerp(lens.R, lens.tR, e(10)); lens.zoom = lerp(lens.zoom, lens.tZoom, e(8)); lens.show = lerp(lens.show, ready ? 1 : 0, e(3)); lens.mode = lerp(lens.mode, lens.tMode, e(7));
+    gl.uniform2f(u.u_res, canvas.width, canvas.height); gl.uniform1f(u.u_dpr, dpr); gl.uniform4f(u.u_box, box[0], box[1], box[2], box[3]);
+    gl.uniform2f(u.u_lens, lens.x, lens.y); gl.uniform1f(u.u_R, lens.R); gl.uniform1f(u.u_zoom, lens.zoom);
+    gl.uniform2f(u.u_vel, lens.vx * .016, lens.vy * .016); gl.uniform1f(u.u_time, t); gl.uniform1f(u.u_show, lens.show); gl.uniform1f(u.u_mode, lens.mode);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    const fx = (lens.x - box[0]) / box[2] * FW, fy = (lens.y - box[1]) / box[3] * FH, p = partAt(fx, fy);
+    const nm = p ? p.name : (fx > 0 && fy > 0 && fx < FW && fy < FH ? "Keyline & background" : "Off the artwork");
+    if (nameEl.textContent !== nm) nameEl.textContent = nm;
+    const md = (lens.tMode ? "Full color" : "Ink only") + " · ×" + lens.zoom.toFixed(1);
+    if (modeEl.textContent !== md) modeEl.textContent = md;
+    const tx = Math.min(lens.x + lens.R * .66, canvas.clientWidth - tag.offsetWidth - 16), ty = Math.min(lens.y + lens.R * .66, canvas.clientHeight - tag.offsetHeight - 16);
+    tag.style.transform = `translate(${tx}px,${ty}px)`; tag.style.opacity = lens.show;
+    if (vis) raf = requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(([en]) => { vis = en.isIntersecting; cancelAnimationFrame(raf); if (vis) { last = performance.now(); raf = requestAnimationFrame(frame); } }).observe(canvas);
+})();
+
+/* =========================================================
+   THE COMMISSION — each element spotlit on the finished piece
+   ========================================================= */
+(function commission() {
+  const chips = $("#partChips"), holeE = $("#holeE"), ringE = $("#ringE"), lab = $("#spotLab"), spot = $("#spot");
+  chips.innerHTML = PARTS.map(p => `<button class="chip" data-id="${p.id}" aria-pressed="false">${p.name}</button>`).join("");
+  let pinned = null, auto = 0, touched = false;
+  const show = p => {
+    const d = reduce ? 0 : .7, ease = "power3.inOut";
+    if (!p) { gsap.to(holeE, { attr: { cx: 626, cy: 800, rx: 1400, ry: 1600 }, duration: d, ease }); gsap.to(ringE, { attr: { cx: 626, cy: 800, rx: 1400, ry: 1600 }, opacity: 0, duration: d, ease }); gsap.to(lab, { autoAlpha: 0, duration: .25 }); return; }
+    const [cx, cy, rx, ry] = p.e;
+    gsap.to(holeE, { attr: { cx, cy, rx: rx * 1.04, ry: ry * 1.04 }, duration: d, ease });
+    gsap.to(ringE, { attr: { cx, cy, rx: rx * 1.04, ry: ry * 1.04 }, opacity: 1, duration: d, ease });
+    $("#spotName").textContent = p.name; $("#spotNote").textContent = p.note;
+    const r = spot.getBoundingClientRect(), k = r.width / FW;
+    let lx = (cx + rx * .62) * k, ly = (cy - ry * .78) * k;
+    lx = clamp(lx, -20, r.width - 200); ly = clamp(ly, -10, r.height - 90);
+    gsap.to(lab, { x: lx, y: ly, autoAlpha: 1, duration: d, ease });
+    $$(".chip", chips).forEach(c => { const on = c.dataset.id === p.id; c.classList.toggle("on", on); c.setAttribute("aria-pressed", on && pinned === p); });
+  };
+  $$(".chip", chips).forEach(c => {
+    const p = PARTS.find(q => q.id === c.dataset.id);
+    c.addEventListener("pointerenter", () => { touched = true; show(p); });
+    c.addEventListener("focus", () => { touched = true; show(p); });
+    c.addEventListener("pointerleave", () => show(pinned));
+    c.addEventListener("click", () => { touched = true; pinned = pinned === p ? null : p; show(pinned || p); if (!pinned) $$(".chip", chips).forEach(x => x.setAttribute("aria-pressed", false)); });
+  });
+  let i = 0;
+  ScrollTrigger.create({ trigger: spot, start: "top 70%", end: "bottom 30%", onToggle: s => {
+    clearInterval(auto);
+    if (s.isActive && !touched && !reduce) { show(PARTS[i++ % PARTS.length]); auto = setInterval(() => { if (touched) return clearInterval(auto); show(PARTS[i++ % PARTS.length]); }, 2200); }
+  } });
+})();
+
+/* =========================================================
+   HOW IT'S DRAWN — the real layers, built up on one stage
+   linework arrival = geodesic distance along each connected stroke
+   flat shapes = regions closed by the lines, flood-filled from their centres with the colour layer's average
+   ========================================================= */
+const INK_FRAG = `precision highp float;
+uniform vec2 u_res; uniform sampler2D u_line; uniform sampler2D u_char; uniform sampler2D u_final; uniform sampler2D u_t1; uniform sampler2D u_t2;
+uniform vec2 u_cs; uniform vec2 u_s; uniform vec2 u_t;
+uniform float u_l; uniform float u_f; uniform float u_c; uniform float u_sc; uniform float u_paper; uniform float u_fig; uniform float u_ghost; uniform float u_time;
+float hash(float n){return fract(sin(n*12.9898)*43758.5453);}
+void over(inout vec4 dst,vec3 c,float a){dst.rgb=c*a+dst.rgb*(1.-a);dst.a=a+dst.a*(1.-a);}
+void main(){
+  vec2 f=vec2(gl_FragCoord.x,u_res.y-gl_FragCoord.y)/u_res*vec2(1252.,1600.);
+  vec2 dl=f-u_t;vec2 cp=vec2((u_cs.x*dl.x+u_cs.y*dl.y)/u_s.x,(-u_cs.y*dl.x+u_cs.x*dl.y)/u_s.y);
+  vec2 cuv=cp/vec2(1196.,1600.);
+  bool inC=cuv.x>=0.&&cuv.y>=0.&&cuv.x<=1.&&cuv.y<=1.;
+  vec4 t1=inC?texture2D(u_t1,cuv):vec4(1.,1.,0.,0.);
+  vec4 t2=inC?texture2D(u_t2,cuv):vec4(0.);
+  vec4 ch=inC?texture2D(u_char,cuv):vec4(1.);
+  vec4 ln=inC?texture2D(u_line,cuv):vec4(1.);
+  vec2 fuv=f/vec2(1252.,1600.);
+  vec4 fi=texture2D(u_final,fuv);
+  vec4 o=vec4(vec3(.957,.944,.906)*u_paper,u_paper);
+  /* composition ghost */
+  float gl=dot(fi.rgb,vec3(.3,.59,.11));over(o,vec3(.62,.6,.56)+gl*.2,fi.a*u_ghost*.16);
+  /* scene, revealed like wet paint running down */
+  float col=floor(f.x/30.);float xc=fract(f.x/30.)-.5;
+  float ext=pow(hash(col+3.),3.)*.17*(1.-smoothstep(.22,.5,abs(xc)));
+  float front=u_sc*1.38-.2+ext;float m=smoothstep(0.,.005,front-fuv.y);
+  vec3 fc=fi.rgb+exp(-pow((front-fuv.y)*160.,2.))*.35*step(.001,u_sc)*step(u_sc,.999);
+  over(o,fc,fi.a*m);
+  /* figure layers */
+  float fig=u_fig;
+  float rt=t1.g*255.;float frev=clamp((u_f*254.-rt+1.)/5.,0.,1.)*step(rt,254.5);
+  float wet=frev*(1.-clamp((u_f*254.-rt+1.)/16.,0.,1.));
+  over(o,t2.rgb+wet*.18,t2.a*frev*fig);
+  float cw=smoothstep(0.,.06,u_c*1.3-(cuv.y*.85+cuv.x*.15));
+  over(o,vec3(.04),t1.b*smoothstep(0.,.3,u_f)*(1.-cw)*fig);
+  float figA=smoothstep(.2,.8,t1.a);
+  over(o,ch.rgb,figA*cw*fig);
+  float lt=t1.r*255.;float lr=clamp((u_l*254.-lt+1.)/3.,0.,1.)*step(lt,254.5);
+  float dark=clamp((1.-dot(ln.rgb,vec3(.299,.587,.114)))*1.3,0.,1.);
+  float tip=lr*(1.-clamp((u_l*254.-lt+1.)/14.,0.,1.))*step(u_l,.999);
+  over(o,mix(vec3(.05,.05,.045),vec3(.88,.45,.24),tip),dark*lr*fig);
+  gl_FragColor=o;
+}`;
+function buildInk() {
+  return Promise.all([load("line"), load("char")]).then(([li, ci]) => {
+    const L = pixels(li, 800), C = pixels(ci, 800), W = L.W, H = L.H, N = W * H, ld = L.id.data, cd = C.id.data;
+    const lum = (d, i) => (d[i * 4] * .299 + d[i * 4 + 1] * .587 + d[i * 4 + 2] * .114) / 255;
+    const line = new Uint8Array(N), cline = new Uint8Array(N), bg = new Uint8Array(N), q = new Int32Array(N);
+    for (let i = 0; i < N; i++) { line[i] = lum(ld, i) < .55 ? 1 : 0; cline[i] = lum(cd, i) < .3 ? 1 : 0; }
+    /* paper around the figure: flood near-white from the border */
+    let h = 0, t = 0;
+    const white = i => Math.min(cd[i * 4], cd[i * 4 + 1], cd[i * 4 + 2]) > 219;
+    const pb = i => { if (!bg[i] && white(i)) { bg[i] = 1; q[t++] = i; } };
+    for (let x = 0; x < W; x++) { pb(x); pb((H - 1) * W + x); } for (let y = 0; y < H; y++) { pb(y * W); pb(y * W + W - 1); }
+    while (h < t) { const i = q[h++], x = i % W; if (x > 0) pb(i - 1); if (x < W - 1) pb(i + 1); if (i >= W) pb(i - W); if (i < N - W) pb(i + W); }
+    /* linework: connected strokes, geodesic distance from each stroke's top */
+    const ldist = new Float32Array(N).fill(-1), lcomp = new Int32Array(N).fill(-1), lc = [];
+    for (let s = 0; s < N; s++) {
+      if (!line[s] || lcomp[s] >= 0) continue;
+      const id = lc.length; h = 0; t = 0; q[t++] = s; lcomp[s] = id; ldist[s] = 0; let mx = 0;
+      while (h < t) {
+        const i = q[h++], x = i % W, y = (i - x) / W, di = ldist[i] + 1;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          if (!dx && !dy) continue; const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+          const j = ny * W + nx; if (line[j] && lcomp[j] < 0) { lcomp[j] = id; ldist[j] = di; q[t++] = j; if (di > mx) mx = di; }
+        }
+      }
+      lc.push({ n: t, mx });
+    }
+    const rankOf = arr => { const o = arr.map((c, i) => i).sort((a, b) => arr[b].n - arr[a].n), r = new Int32Array(arr.length); o.forEach((id, k) => r[id] = k); return r; };
+    const lr = rankOf(lc), lmax = Math.max(1, ...lc.map(c => c.mx)), ln1 = Math.max(1, lc.length - 1);
+    const ltime = new Float32Array(N).fill(-1); let ltmax = 0;
+    for (let i = 0; i < N; i++) if (line[i]) { const c = lcomp[i]; const v = .6 * Math.pow(lr[c] / ln1, .6) + ldist[i] / lmax * .4; ltime[i] = v; if (v > ltmax) ltmax = v; }
+    /* flat shapes: regions closed by any line */
+    const free = new Uint8Array(N); for (let i = 0; i < N; i++) free[i] = !bg[i] && !cline[i] && !line[i] ? 1 : 0;
+    const reg = new Int32Array(N).fill(-1), rg = [];
+    for (let s = 0; s < N; s++) {
+      if (!free[s] || reg[s] >= 0) continue;
+      const id = rg.length; h = 0; t = 0; q[t++] = s; reg[s] = id; let sx = 0, sy = 0, r = 0, g = 0, b = 0;
+      while (h < t) {
+        const i = q[h++], x = i % W, y = (i - x) / W; sx += x; sy += y; r += cd[i * 4]; g += cd[i * 4 + 1]; b += cd[i * 4 + 2];
+        if (x > 0 && free[i - 1] && reg[i - 1] < 0) { reg[i - 1] = id; q[t++] = i - 1; }
+        if (x < W - 1 && free[i + 1] && reg[i + 1] < 0) { reg[i + 1] = id; q[t++] = i + 1; }
+        if (i >= W && free[i - W] && reg[i - W] < 0) { reg[i - W] = id; q[t++] = i - W; }
+        if (i < N - W && free[i + W] && reg[i + W] < 0) { reg[i + W] = id; q[t++] = i + W; }
+      }
+      rg.push({ n: t, cx: sx / t, cy: sy / t, c: [r / t, g / t, b / t], seed: s, bd: 1e12, mx: 1 });
+    }
+    for (let i = 0; i < N; i++) { const id = reg[i]; if (id < 0) continue; const R = rg[id], x = i % W, y = (i - x) / W, d = (x - R.cx) ** 2 + (y - R.cy) ** 2; if (d < R.bd) { R.bd = d; R.seed = i; } }
+    const rdist = new Float32Array(N).fill(-1);
+    rg.forEach((R, id) => {
+      h = 0; t = 0; q[t++] = R.seed; rdist[R.seed] = 0;
+      while (h < t) {
+        const i = q[h++], x = i % W, di = rdist[i] + 1;
+        const nb = [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i >= W ? i - W : -1, i < N - W ? i + W : -1];
+        for (const j of nb) if (j >= 0 && reg[j] === id && rdist[j] < 0) { rdist[j] = di; q[t++] = j; if (di > R.mx) R.mx = di; }
+      }
+    });
+    const rr = rankOf(rg), rmax = Math.max(1, ...rg.map(R => Math.min(R.mx, 400))), rn1 = Math.max(1, rg.length - 1);
+    const rtime = new Float32Array(N).fill(-1); let rtmax = 0;
+    for (let i = 0; i < N; i++) { const id = reg[i]; if (id < 0) continue; const v = .55 * Math.pow(rr[id] / rn1, .5) + Math.min(rdist[i], 400) / rmax * .45; rtime[i] = v; if (v > rtmax) rtmax = v; }
+    /* pack: T1 = line time, region time, colour-layer ink, figure mask · T2 = flat colour */
+    const T1 = new Uint8Array(N * 4), T2 = new Uint8Array(N * 4);
+    for (let i = 0; i < N; i++) {
+      T1[i * 4] = ltime[i] < 0 ? 255 : 1 + Math.round(ltime[i] / ltmax * 252);
+      T1[i * 4 + 1] = rtime[i] < 0 ? 255 : 1 + Math.round(rtime[i] / rtmax * 252);
+      T1[i * 4 + 2] = cline[i] ? Math.round(clamp((1 - lum(cd, i)) * 1.2) * 255) : 0;
+      T1[i * 4 + 3] = bg[i] ? 0 : 255;
+      const id = reg[i]; if (id >= 0) { const c = rg[id].c; T2[i * 4] = c[0]; T2[i * 4 + 1] = c[1]; T2[i * 4 + 2] = c[2]; T2[i * 4 + 3] = 255; }
+    }
+    /* grow line times and flat fills by a couple of pixels so sampling never shows seams */
+    for (let pass = 0; pass < 2; pass++) {
+      const R0 = T1.slice(), C0 = T2.slice();
+      for (let i = 0; i < N; i++) {
+        const x = i % W, nb = [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i >= W ? i - W : -1, i < N - W ? i + W : -1];
+        if (R0[i * 4] === 255) { let m = 255; for (const j of nb) if (j >= 0 && R0[j * 4] < m) m = R0[j * 4]; T1[i * 4] = m; }
+        if (!C0[i * 4 + 3] && !bg[i]) for (const j of nb) if (j >= 0 && C0[j * 4 + 3]) { T2[i * 4] = C0[j * 4]; T2[i * 4 + 1] = C0[j * 4 + 1]; T2[i * 4 + 2] = C0[j * 4 + 2]; T2[i * 4 + 3] = 255; T1[i * 4 + 1] = R0[j * 4 + 1]; break; }
+      }
+    }
+    return { W, H, T1, T2, li, ci, strokes: lc.length, shapes: rg.length };
+  });
+}
+(function drawn() {
+  const stage = $("#dStage"), cam = $("#cam"), slot = $("#slot"), cv = $("#inkCv"), guides = $("#guides"), tee = $("#tee");
+  setCrop(tee, PM + "mnt-tee.webp", TEE.W, TEE.H, TEE.back.x, TEE.back.y, TEE.back.w, TEE.back.h);
+  const SL = { x: TEE.art.x - TEE.back.x, y: TEE.art.y - TEE.back.y, w: TEE.art.w, h: TEE.art.h }, WD = { w: TEE.back.w, h: TEE.back.h };
+  Object.assign(cam.style, { width: WD.w + "px", height: WD.h + "px" });
+  Object.assign(slot.style, { left: SL.x + "px", top: SL.y + "px", width: SL.w + "px", height: SL.h + "px" });
+  const P = { ghost: 0, l: 0, f: 0, c: 0, s: 0, paper: 1, fig: 1, z: 0, cvs: 1 };
+  let kZ = 1, gl = null, u = null, ready = false;
+  const G = makeGL(cv, INK_FRAG, { alpha: true, premultipliedAlpha: true });
+  if (G) { gl = G.gl; u = G.u; }
+  function size() {
+    const sw = stage.clientWidth, sh = stage.clientHeight;
+    kZ = Math.min(sw / SL.w, sh / SL.h) * (desktop.matches ? .9 : .94);
+    if (gl) { const d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(SL.w * kZ * d); cv.height = Math.round(SL.h * kZ * d); gl.viewport(0, 0, cv.width, cv.height); }
+    render();
+  }
+  function camera() {
+    const sw = stage.clientWidth, sh = stage.clientHeight, kE = Math.min(sw / WD.w, sh / WD.h) * .97, z = P.z;
+    const k = Math.exp(lerp(Math.log(kZ), Math.log(kE), z));
+    const ex = (sw - WD.w * kE) / 2 + (SL.x + SL.w / 2) * kE, ey = (sh - WD.h * kE) / 2 + (SL.y + SL.h / 2) * kE;
+    const sx = lerp(sw / 2, ex, z), sy = lerp(sh / 2 + (desktop.matches ? 10 : 0), ey, z);
+    cam.style.transform = `translate(${sx - (SL.x + SL.w / 2) * k}px,${sy - (SL.y + SL.h / 2) * k}px) scale(${k})`;
+  }
+  function render() {
+    camera(); cv.style.opacity = P.cvs; slot.style.setProperty("--paper", P.paper);
+    if (!gl || !ready) return;
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(u.u_res, cv.width, cv.height);
+    gl.uniform1f(u.u_l, P.l); gl.uniform1f(u.u_f, P.f); gl.uniform1f(u.u_c, P.c); gl.uniform1f(u.u_sc, P.s);
+    gl.uniform1f(u.u_paper, P.paper); gl.uniform1f(u.u_fig, P.fig); gl.uniform1f(u.u_ghost, P.ghost);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  size(); addEventListener("resize", size);
+  if (gl) {
+    const rad = REG.rot * Math.PI / 180;
+    gl.uniform2f(u.u_cs, Math.cos(rad), Math.sin(rad)); gl.uniform2f(u.u_s, REG.sx, REG.sy); gl.uniform2f(u.u_t, REG.tx, REG.ty);
+    const start = () => buildInk().then(D => Promise.all([load("golf")]).then(([fi]) => {
+      tex(gl, 0, D.li); tex(gl, 1, D.ci); tex(gl, 2, fi);
+      tex(gl, 3, D.T1, { w: D.W, h: D.H }); tex(gl, 4, D.T2, { w: D.W, h: D.H });
+      ["u_line", "u_char", "u_final", "u_t1", "u_t2"].forEach((k, i) => gl.uniform1i(u[k], i));
+      ready = true; stage.dataset.strokes = D.strokes; render();
+    }));
+    ScrollTrigger.create({ trigger: ".drawn", start: "top 250%", once: true, onEnter: () => setTimeout(start, 30) });
+  }
+  /* the scroll timeline */
+  const steps = $$("#stages li"), hudS = $("#hudStage"), hudP = $("#hudPct");
+  const names = ["Composition", "Linework", "Vector shapes", "Color", "Scene & proof"], T = [0, 1.6, 3.8, 5.6, 7.0, 10.4];
+  let cur = -1;
+  const setStep = i => { if (i === cur) return; cur = i; steps.forEach((s, j) => s.classList.toggle("on", j === i)); hudS.textContent = `0${i + 1} / 05 · ${names[i]}`; };
+  const glabels = $$("text", guides);
+  const tl = gsap.timeline({ defaults: { ease: "none" } });
+  tl.add(WC.drawStrokes(guides, { sel: ".g", duration: 1.1, stagger: .05, ease: "power1.inOut" }), .05)
+    .fromTo($$(".f", guides), { opacity: 0 }, { opacity: 1, duration: .5, stagger: .06 }, 0)
+    .fromTo(glabels, { opacity: 0 }, { opacity: 1, duration: .4, stagger: .08 }, .6)
+    .to(P, { ghost: 1, duration: .8 }, .2).to(P, { ghost: 0, duration: .8 }, 1.7)
+    .to(guides, { opacity: .2, duration: .6 }, 2.0)
+    .to(P, { l: 1, duration: 2.2 }, 1.6)
+    .to(guides, { opacity: 0, duration: .5 }, 3.4)
+    .to(P, { f: 1, duration: 1.8 }, 3.8)
+    .to(P, { c: 1, duration: 1.4 }, 5.6)
+    .to(P, { s: 1, duration: 1.6 }, 7.0)
+    .to(P, { paper: 0, duration: .45 }, 8.0)
+    .to(P, { fig: 0, duration: .25 }, 8.35)
+    .to(P, { z: 1, duration: 1.3, ease: "power2.inOut" }, 8.6)
+    .to(tee, { opacity: 1, duration: .8 }, 8.7)
+    .to(".proofcap", { opacity: 1, duration: .4 }, 9.4)
+    .to(P, { cvs: 0, duration: .3 }, 9.7)
+    .to({}, { duration: .4 });
+  tl.eventCallback("onUpdate", () => {
+    render(); const t = tl.time(), i = t < T[1] ? 0 : t < T[2] ? 1 : t < T[3] ? 2 : t < T[4] ? 3 : 4; setStep(i);
+    hudP.textContent = i === 0 ? "Guides" : i === 1 ? Math.round(P.l * 100) + "% inked" : i === 2 ? Math.round(P.f * 100) + "% filled" : i === 3 ? Math.round(P.c * 100) + "% colored" : P.z > .5 ? "Shirt-back proof" : "Scene";
+  });
+  setStep(0);
+  const st = ScrollTrigger.create({ trigger: ".drawn", start: "top top", end: "+=560%", pin: ".drawn-pin", scrub: reduce ? true : .6, animation: tl, invalidateOnRefresh: true, onRefresh: size });
+  steps.forEach((s, i) => s.addEventListener("click", () => {
+    const y = st.start + (st.end - st.start) * ((T[i] + (i ? .9 : .2)) / tl.duration());
+    WC.lenis ? WC.lenis.scrollTo(y, { duration: 1.2 }) : scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+  }));
+})();
+
+/* =========================================================
+   UP CLOSE — drag a frame over the complete drawing, read it at full resolution
+   ========================================================= */
+(function closeup() {
+  const whole = $("#whole"), frame = $("#frame"), detail = $("#detail"), pins = $("#pins"), notes = $("#notes"), presets = $("#presets"), read = $("#readout"), flab = $("#frameLab");
+  presets.innerHTML = DETAILS.map(d => `<button class="chip" data-id="${d.id}">${d.name}</button>`).join("");
+  const R = { x: 0, y: 0, w: 320 }; let preset = null;
+  const apply = () => {
+    const k = whole.clientWidth / FW;
+    frame.style.width = frame.style.height = R.w * k + "px";
+    frame.style.transform = `translate(${R.x * k}px,${R.y * k}px)`;
+    finalCrop(detail, [R.x, R.y, R.w, R.w]);
+    const shown = detail.clientWidth / (R.w * 1.5);
+    read.innerHTML = `<b>${R.w} × ${R.w}</b> of 1252 × 1600<br>Shown at <b>×${(detail.clientWidth / (R.w * whole.clientWidth / FW)).toFixed(1)}</b> the full view · ${shown >= 1 ? "×" + shown.toFixed(1) + " of the export" : "1 : 1"}`;
+  };
+  const setPreset = d => {
+    preset = d; Object.assign(R, { x: d.crop[0], y: d.crop[1], w: d.crop[2] }); flab.textContent = d.name;
+    pins.innerHTML = d.notes.map(([x, y], i) => `<i style="left:${x * 100}%;top:${y * 100}%">${i + 1}</i>`).join("");
+    notes.innerHTML = d.notes.map(([, , txt], i) => `<li data-i="${i}"><b>0${i + 1}</b><span>${txt}</span></li>`).join("");
+    pins.classList.remove("off"); notes.classList.remove("off");
+    $$("li", notes).forEach(li => { const pin = pins.children[+li.dataset.i]; li.addEventListener("pointerenter", () => pin.classList.add("hot")); li.addEventListener("pointerleave", () => pin.classList.remove("hot")); });
+    $$(".chip", presets).forEach(c => c.classList.toggle("on", c.dataset.id === d.id));
+    if (!reduce) gsap.fromTo(pins.children, { scale: 0 }, { scale: 1, duration: .5, stagger: .1, ease: "back.out(2.4)", clearProps: "transform" });
+    apply();
+  };
+  const free = () => { if (!preset) return; preset = null; pins.classList.add("off"); notes.classList.add("off"); flab.textContent = "Free look"; $$(".chip", presets).forEach(c => c.classList.remove("on")); };
+  const moveTo = (x, y) => { R.x = Math.round(clamp(x, 0, FW - R.w)); R.y = Math.round(clamp(y, 0, FH - R.w)); apply(); };
+  $$(".chip", presets).forEach(c => c.addEventListener("click", () => {
+    const d = DETAILS.find(q => q.id === c.dataset.id), from = { ...R };
+    if (reduce) return setPreset(d);
+    gsap.to(from, { x: d.crop[0], y: d.crop[1], w: d.crop[2], duration: .7, ease: "power3.inOut", onUpdate: () => { Object.assign(R, { x: Math.round(from.x), y: Math.round(from.y), w: Math.round(from.w) }); apply(); }, onComplete: () => setPreset(d) });
+  }));
+  let drag = null;
+  const toFinal = e => { const r = whole.getBoundingClientRect(), k = FW / r.width; return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
+  frame.addEventListener("pointerdown", e => { e.preventDefault(); frame.setPointerCapture(e.pointerId); const [x, y] = toFinal(e); drag = { dx: x - R.x, dy: y - R.y }; });
+  frame.addEventListener("pointermove", e => { if (!drag) return; const [x, y] = toFinal(e); free(); moveTo(x - drag.dx, y - drag.dy); });
+  const up = () => { drag = null; }; frame.addEventListener("pointerup", up); frame.addEventListener("pointercancel", up);
+  whole.addEventListener("pointerdown", e => { if (e.target.closest(".frame")) return; const [x, y] = toFinal(e); free(); moveTo(x - R.w / 2, y - R.w / 2); });
+  frame.addEventListener("keydown", e => { const s = e.shiftKey ? 60 : 16, m = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key]; if (!m) return; e.preventDefault(); free(); moveTo(R.x + m[0], R.y + m[1]); });
+  setPreset(DETAILS[0]); addEventListener("resize", apply);
+  $("#whole img").decode ? $("#whole img").decode().then(apply).catch(() => {}) : 0;
+})();
+
+/* =========================================================
+   HANDOFF + CTA
+   ========================================================= */
+setCrop($("#teeCard"), PM + "mnt-tee.webp", TEE.W, TEE.H, 860, 40, 520, 390);
+(function cta() {
+  const cv = $("#liquid"); let mx = .5, my = .5, tmx = .5, tmy = .5;
+  cv.parentElement.addEventListener("pointermove", e => { tmx = e.clientX / innerWidth; tmy = 1 - e.clientY / innerHeight; });
+  const C = { base: "#0b0c0c", cold: "#1d4a1c", warm: "#a8262a", hot: "#ffb838" };
+  WC.shaderLoop(cv, WC.LIQUID_FRAG, { scale: .5, setUniforms: (gl, u) => {
+    mx += (tmx - mx) * .03; my += (tmy - my) * .03; gl.uniform2f(u.u_mouse, mx, my);
+    gl.uniform3fv(u.u_base, WC.hex(C.base)); gl.uniform3fv(u.u_cold, WC.hex(C.cold)); gl.uniform3fv(u.u_warm, WC.hex(C.warm)); gl.uniform3fv(u.u_hot, WC.hex(C.hot)); gl.uniform1f(u.u_seam, .16);
+  } });
+  if (!reduce) gsap.from(".cta-h span", { yPercent: 40, autoAlpha: 0, stagger: .12, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".cta", start: "top 65%" } });
+})();
+WC.navSpy(); // after the pins, so its positions include the pin spacing
+addEventListener("load", () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

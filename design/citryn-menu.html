@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>WestCose Designs — Liquid glass menu study</title>
+  <script id="wc-menu-shader" type="text/plain">precision highp float;
+
+/** @resolution */
+uniform vec2 u_resolution;
+
+/** @sdf */
+uniform sampler2D u_shape;
+
+/** @backdrop */
+uniform sampler2D u_backdrop;
+
+/**
+ * @label Bevel
+ * @default 90
+ * @range 4, 300
+ */
+uniform float u_bevel;
+
+/**
+ * @label Refraction
+ * @default 1
+ * @range 0, 3
+ */
+uniform float u_refract;
+
+/**
+ * @label IOR
+ * @default 1.5
+ * @range 1, 2.4
+ */
+uniform float u_ior;
+
+/**
+ * @label Dispersion
+ * @default 1
+ * @range 0, 3
+ */
+uniform float u_disp;
+
+/**
+ * @label Frost
+ * @default 0
+ * @range 0, 1
+ */
+uniform float u_frost;
+
+/**
+ * @label Highlight
+ * @default 1
+ * @range 0, 3
+ */
+uniform float u_highlight;
+
+/**
+ * @label Light Angle
+ * @default 110
+ * @range 0, 360
+ */
+uniform float u_lightAngle;
+
+/**
+ * @label Caustics
+ * @default 0.8
+ * @range 0, 3
+ */
+uniform float u_caustics;
+
+/**
+ * @label Fresnel
+ * @default 0.6
+ * @range 0, 2
+ */
+uniform float u_fresnel;
+
+/**
+ * @label Tint
+ * @color
+ * @default #ffffff
+ */
+uniform vec3 u_tint;
+
+const int N = 10;
+
+vec3 spectrum(float s) {
+  return clamp(vec3(1.5 - abs(4.0 * s - 0.5),
+                    1.5 - abs(4.0 * s - 2.0),
+                    1.5 - abs(4.0 * s - 3.5)), 0.0, 1.0);
+}
+
+void main() {
+  vec2 px = gl_FragCoord.xy;
+  vec2 uv = px / u_resolution;
+
+  vec4 field = texture2D(u_shape, uv);
+  float d = max(field.r, 0.0);
+  vec2 g = field.gb;
+  float glen = length(g);
+
+  vec2 inward = glen > 1e-5 ? g / glen : vec2(0.0);
+
+  float bw = max(u_bevel, 1.0);
+  float t = clamp(d / bw, 0.0, 1.0);
+  float h = sqrt(max(1.0 - (1.0 - t) * (1.0 - t), 0.0));
+  float slope = t < 1.0 ? (1.0 - t) / max(h, 0.06) : 0.0;
+  vec3 n = normalize(vec3(-inward * slope, 1.0));
+  vec3 view = vec3(0.0, 0.0, -1.0);
+
+  float depth = bw * 1.2 * u_refract * (0.4 + 0.6 * h);
+
+  float maxOff = bw * 1.1;
+  float jit = fract(52.9829189 * fract(dot(px, vec2(0.06711056, 0.00583715))));
+  vec3 acc = vec3(0.0);
+  vec3 wsum = vec3(0.0);
+  for (int i = 0; i < N; i++) {
+    float s = (float(i) + 0.5) / float(N);
+    float ior = max(u_ior + (s - 0.5) * 0.16 * u_disp, 1.0);
+    vec3 rd = refract(view, n, 1.0 / ior);
+    vec2 off = rd.xy / max(-rd.z, 0.15) * depth;
+    float ol = length(off);
+    if (ol > 1e-3) {
+      float e2 = exp(-2.0 * ol / maxOff);
+      off *= maxOff * (1.0 - e2) / (1.0 + e2) / ol;
+    }
+
+    float a = (float(i) + jit) * 2.39996;
+    vec2 fr = vec2(cos(a), sin(a)) * sqrt((float(i) + jit) / float(N)) * u_frost * 24.0;
+    vec3 w = spectrum(s);
+    vec3 c = texture2D(u_backdrop, clamp((px + off + fr) / u_resolution, 0.0, 1.0)).rgb;
+    acc += c * w;
+    wsum += w;
+  }
+  vec3 col = acc / wsum;
+  col *= u_tint;
+
+  col += u_frost * 0.04;
+
+  float la = radians(u_lightAngle);
+  vec2 ld = vec2(cos(la), sin(la));
+  vec2 outward = -inward;
+  float facing = dot(outward, ld);
+  float lw = 0.8 + bw * 0.025;
+  float line = exp(-pow((d - lw * 2.2) / lw, 2.0));
+  float halo = exp(-d / (bw * 0.18));
+  float lit = pow(max(facing, 0.0), 1.5);
+
+  float along = dot(px / u_resolution.y, vec2(-ld.y, ld.x));
+  float sweep = 0.55 + 0.45 * sin(along * 3.0 + 0.8);
+  col += vec3(line * 1.8 * sweep + halo * 0.25) * lit * u_highlight;
+
+  float back = pow(max(-facing, 0.0), 1.5);
+  float seg = smoothstep(0.1, 0.9, 0.5 + 0.5 * sin(along * 9.0 + 1.3) * sin(along * 3.7));
+  vec3 glint = mix(spectrum(0.5 + 0.5 * sin(along * 4.0 + 0.6)), vec3(1.0), 0.2);
+  float gl = exp(-pow((d - lw * 3.0) / (lw * 1.6), 2.0));
+  col += glint * gl * seg * back * 1.6 * u_caustics;
+
+  float f = pow(1.0 - n.z, 3.0);
+  col += vec3(0.7, 0.85, 1.0) * f * 0.35 * u_fresnel;
+  float hair = 1.0 - smoothstep(0.0, 1.6, d);
+  col += vec3(0.85, 0.92, 1.0) * hair * 0.35 * u_fresnel;
+
+  vec3 over = max(col - 0.85, 0.0);
+  col = min(col, vec3(0.85)) + over / (1.0 + 1.5 * over);
+
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}
+</script>
+  <script src="../public/optics/menu-glass.js" defer></script>
+  <style>
+    @font-face { font-family: Manrope; src: url('../app/fonts/manrope-latin.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+    :root { font: 15px/1.45 Manrope, "Segoe UI", sans-serif; color: #eceeeb; --muted: #dddeda; --line: #e4eff139; --ease: cubic-bezier(.22,.79,.22,1); }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-height: 100dvh; background: #101311; }
+    a, button { color: inherit; font: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+    .scene, .scrim { position: fixed; inset: 0; }
+    .scene img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .scrim { pointer-events: none; opacity: 0; background: #100f162d; transition: opacity .2s; }
+    body.revealed .scrim { opacity: 1; }
+    .dock { position: relative; width: min(1224px, calc(100% - 72px)); margin: 24px auto 0; z-index: 1; }
+    wc-menu-lens { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+    .bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 72px; padding: 8px 12px 8px 25px; border-radius: 38px; color: #fafafa;
+      border: 1px solid #ffffff65; background: var(--glass-rim, none) center / 100% 100% no-repeat, rgb(17 17 17 / 64%);
+      -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px) var(--live-optics, blur(0px));
+      box-shadow: inset 0 1px 1px #ffffff75, inset 0 -1px 1px #ffffff24, 0 6px 22px #0004; }
+    .bar :focus-visible { outline-color: white; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; border-radius: 8px; }
+    .brand img { width: 32px; height: 33px; }
+    .brand span { font-size: 24px; font-weight: 800; letter-spacing: -1.9px; line-height: 1; }
+    .tabs { display: flex; align-items: center; gap: 2px; position: relative; }
+    .pill { position: absolute; top: 0; left: 0; height: 44px; border-radius: 24px; background: linear-gradient(166deg,#ffffff37,#ffffff14 60%,#ffffff25);
+      box-shadow: inset 0 1.5px 2px #ffffff88,inset 0 -1px 2px #ffffff68,0 1px 4px #0004; transition: transform .26s var(--ease), width .26s var(--ease), opacity .16s; opacity: 0; }
+    .tab, .section-toggle { position: relative; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 0 17px; border-radius: 24px; font-weight: 650; font-size: 14px; }
+    .icon { display: block; width: 20px; height: 20px; flex: none; }
+    .arrow { width: 15px; height: 15px; }
+    .caret { width: 13px; height: 13px; color: currentColor; transition: transform .2s; }
+    [aria-expanded="true"] > .caret { transform: rotate(180deg); }
+    .actions { display: flex; align-items: center; gap: 6px; }
+    .brief { display: flex; align-items: center; justify-content: center; gap: 13px; min-height: 46px; padding: 0 18px; background: linear-gradient(165deg,#ffffffeb,#e6e6e6); color: #171717; border-radius: 25px; box-shadow: inset 0 1px 1px #edf8ff9c,0 1px 3px #13203350; font-size: 14px; font-weight: 650; }
+    .brief .arrow { color: currentColor; }
+    .brief:hover { background: #fff; }
+    .brief:focus-visible { outline-color: #fff; }
+    .sheet-toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid #ffffff66; background: #ffffff1f; border-radius: 50%; }
+    .sheet-toggle[aria-expanded="true"] { background: #ffffff30; }
+    .panel, .sheet { position: relative; margin-top: 10px; border: 1px solid #ffffff56; border-radius: 28px;
+      background: var(--glass-rim, none) center / 100% 100% no-repeat, rgb(18 18 18 / 76%);
+      -webkit-backdrop-filter: blur(7px); backdrop-filter: var(--live-optics, blur(1px)) blur(6px);
+      box-shadow: inset 0 1px 2px #ffffff52, inset 0 -1px 2px #ffffff28, 0 18px 48px #0006; }
+    .panel-reveal { border-radius: 28px; overflow: clip; margin-top: 10px; height: 0; visibility: hidden; transition: height .23s var(--ease), visibility 0s .23s; }
+    .panel-reveal.visible { visibility: visible; transition-delay: 0s; box-shadow: 0 18px 48px #0006; }
+    .panel { overflow: hidden; margin-top: 0; }
+    .inside { display: grid; grid-template-columns: minmax(0,1fr) minmax(260px,29%); gap: 24px; padding: 12px; max-height: calc(100dvh - 132px); overflow: auto; overscroll-behavior: contain; }
+    .directory { padding: 15px 0 0 17px; display: flex; flex-direction: column; min-width: 0; }
+    .groups { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px 28px; align-items: start; flex: 1; }
+    .column { display: grid; gap: 19px; }
+    .group h2 { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.65px; color: #dfdfdf; margin: 0 0 6px; padding: 0 0 9px; border-bottom: 1px solid var(--line); }
+    .item { display: flex; align-items: center; min-height: 57px; gap: 12px; padding: 5px 7px 5px 2px; border-radius: 12px; }
+    .item:hover, .item:focus-visible { background: #d5e2ef15; }
+    .tile { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 11px; background: var(--tint); color: var(--tone); }
+    .tile { --tint: #ffffff18; --tone: #efefef; }
+    .copy { min-width: 0; display: grid; gap: 2px; }
+    .copy strong { font-size: 15px; font-weight: 750; letter-spacing: -.35px; }
+    .copy small { font-size: 12px; color: var(--muted); }
+    .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 15px; border-top: 1px solid var(--line); padding: 3px 0 0; }
+    .foot a { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; min-height: 44px; }
+    .foot a:last-child { color: #e4e4e4; font-weight: 550; }
+    .feature { align-self: stretch; min-width: 0; display: flex; flex-direction: column; background: #24362f; color: #f9f7eb; border-radius: 19px; overflow: hidden; }
+    .feature:focus-visible { outline-color: #fff; }
+    .art { flex: 1; min-height: 132px; height: 0; position: relative; overflow: hidden; background: #264d52; }
+    .art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .art > img { position: absolute; inset: 0; }
+    .feature[data-art="industries"] .art { background: #dce6d5; }
+    .feature[data-art="studio"] .art { background: #34303a; }
+    .feature[data-art="services"] .art { background: #adb6b8; min-height: 235px; }
+    .art .prints { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; gap: 11px; }
+    .prints img { height: auto; width: 40%; min-width: 0; flex: none; object-fit: contain; box-shadow: 4px 7px 13px #13272f36; }
+    .prints img:first-child { translate: 0 -10px; }
+    .prints img:last-child { translate: 0 10px; }
+    .feature-info { display: grid; gap: 5px; padding: 19px 20px 18px; }
+    .feature[data-art="services"] { background: #272b2c; }
+    .feature[data-art="studio"] { background: #382f3d; }
+    .stamp { font-size: 10px; font-weight: 750; letter-spacing: 1.8px; color: #d2daca; text-transform: uppercase; }
+    .feature h3 { font-size: 27px; font-weight: 700; letter-spacing: -1.2px; line-height: 1.1; margin: 2px 0 0; }
+    .feature-info p { font-size: 13px; color: #dfE5da; margin: 0; }
+    .feature-action { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; font-weight: 700; }
+    .sheet, .sheet-toggle, [hidden] { display: none; }
+    .notice { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); padding: 11px 18px; max-width: calc(100% - 30px); border-radius: 12px; color: #fffdf2; background: #242a22; z-index: 3; font-size: 13px; text-align: center; box-shadow: 0 6px 20px #0003; }
+    .notice:empty { display: none; }
+    @media (max-width:1080px) {
+      .dock { width: min(650px,calc(100% - 24px)); margin-top: 12px; }
+      .bar { height: 62px; padding: 6px 8px 6px 16px; gap: 6px; }
+      .brand { gap: 7px; }
+      .brand img { width: 26px; height: 27px; }
+      .brand span { font-size: 20px; letter-spacing: -1.5px; }
+      .tabs, .panel-reveal { display: none; }
+      .sheet-toggle, .sheet:not([hidden]) { display: flex; }
+      .brief { min-height: 44px; padding: 0 13px; gap: 7px; font-size: 12px; }
+      .sheet { flex-direction: column; padding: 8px; max-height: calc(100dvh - 98px); overflow-y: auto; overscroll-behavior: contain; border-radius: 24px; scrollbar-width: thin; }
+      .section-toggle { width: 100%; min-height: 55px; padding: 0 15px; justify-content: space-between; font-size: 18px; letter-spacing: -.55px; border-radius: 14px; }
+      .section-toggle[aria-expanded="true"] { background: #ffffff20; box-shadow: inset 0 1px 0 #ffffff38; }
+      .section-toggle .caret { width: 17px; height: 17px; }
+      .sheet-body { padding: 10px 7px 11px; }
+      .groups, .column { display: flex; flex-direction: column; gap: 14px; }
+      .group, .column { width: 100%; }
+      .group h2 { font-size: 10px; }
+      .item { min-height: 54px; gap: 10px; }
+      .tile { width: 33px; height: 33px; border-radius: 10px; }
+      .feature { display: grid; grid-template-columns: 78px 1fr; border-radius: 13px; margin-bottom: 17px; }
+      .art, .feature[data-art="services"] .art { width: 100%; height: 100%; min-height: 86px; }
+      .art .prints { gap: 2px; }
+      .prints img:first-child { display: none; }
+      .prints img:last-child { height: 82%; width: auto; translate: none; }
+      .feature-info { align-content: center; padding: 10px 12px; gap: 3px; }
+      .stamp { font-size: 9px; letter-spacing: 1px; }
+      .feature h3 { font-size: 18px; letter-spacing: -.6px; }
+      .feature-info p, .feature-action { display: none; }
+    }
+    @media (max-width:360px) { .dock { width: calc(100% - 16px); } .brand span { font-size: 18px; } .bar { padding-left: 11px; } .brief { gap: 4px; padding: 0 10px; } .actions { gap: 4px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0s !important; animation: none !important; } }
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+      .bar { background: #252525; }
+      .panel, .sheet { background: #222; }
+      .bar, .panel, .sheet { backdrop-filter: none !important; box-shadow: none; }
+      .brief { color: #151515; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene" aria-hidden="true"><picture><source media="(max-width:600px)" srcset="images/menu-options/home-phone.jpg"><img src="images/menu-options/home-desktop.jpg" alt=""></picture></div>
+  <div class="scrim" aria-hidden="true"></div>
+  <header class="dock" aria-label="WestCose">
+    <div class="bar"><wc-menu-lens aria-hidden="true"></wc-menu-lens>
+      <a class="brand" href="/" aria-label="WestCose home"><img src="../public/brand/westcose-monogram-reversed.svg" alt=""><span>WestCose</span></a>
+      <nav class="tabs" aria-label="Sections"><span class="pill" aria-hidden="true"></span></nav>
+      <div class="actions"><a class="brief" href="/start-a-project/">Start a Project</a><button class="sheet-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-sheet"></button></div>
+    </div>
+    <div class="panel-reveal"><div class="panel" id="desktop-panel"><wc-menu-lens aria-hidden="true"></wc-menu-lens></div></div>
+    <nav class="sheet" id="mobile-sheet" aria-label="Sections" hidden></nav>
+  </header>
+  <div class="notice" role="status" aria-live="polite"></div>
+  <script id="icon-set" type="application/json">{"Seal":"<path d=\"M232,128c0,12.51-17.82,21.95-22.68,33.69-4.68,11.32,1.42,30.64-7.78,39.85s-28.53,3.1-39.85,7.78C150,214.18,140.5,232,128,232s-22-17.82-33.69-22.68c-11.32-4.68-30.64,1.42-39.85-7.78s-3.1-28.53-7.78-39.85C41.82,150,24,140.5,24,128s17.82-22,22.68-33.69C51.36,83,45.26,63.67,54.46,54.46S83,51.36,94.31,46.68C106.05,41.82,115.5,24,128,24S150,41.82,161.69,46.68c11.32,4.68,30.64-1.42,39.85,7.78s3.1,28.53,7.78,39.85C214.18,106.05,232,115.5,232,128Z\" opacity=\"0.2\"></path><path d=\"M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.57-1.47-7.63-5.37-11.57-9.14C146.27,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.57-5.37,7.63-9.14,11.57C23.51,109.73,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.57,1.47,7.63,5.37,11.57,9.14C109.73,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.57,5.37-7.63,9.14-11.57C232.49,146.27,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.14-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32h0c-3.11-3.1-3.22-10.39-3.32-17.43-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.14,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.14,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.14,214.31,142.11Z\"></path>","Newspaper":"<path d=\"M224,64V184a16,16,0,0,1-16,16H32a16,16,0,0,0,16-16V64a8,8,0,0,1,8-8H216A8,8,0,0,1,224,64Z\" opacity=\"0.2\"></path><path d=\"M88,112a8,8,0,0,1,8-8h80a8,8,0,0,1,0,16H96A8,8,0,0,1,88,112Zm8,40h80a8,8,0,0,0,0-16H96a8,8,0,0,0,0,16ZM232,64V184a24,24,0,0,1-24,24H32A24,24,0,0,1,8,184.11V88a8,8,0,0,1,16,0v96a8,8,0,0,0,16,0V64A16,16,0,0,1,56,48H216A16,16,0,0,1,232,64Zm-16,0H56V184a23.84,23.84,0,0,1-1.37,8H208a8,8,0,0,0,8-8Z\"></path>","BaseballCap":"<path d=\"M224,152v32a16,16,0,0,1-25.48,12.88C182.53,185.26,159,176,128,176s-54.53,9.26-70.52,20.88A16,16,0,0,1,32,184V152a160,160,0,0,1,192,0Z\" opacity=\"0.2\"></path><path d=\"M128,24A104.12,104.12,0,0,0,24,128v56a24,24,0,0,0,24,24,24.11,24.11,0,0,0,14.18-4.64C74.33,194.53,95.6,184,128,184s53.67,10.52,65.81,19.35A24,24,0,0,0,232,184V128A104.12,104.12,0,0,0,128,24Zm88,104v8.87a166,166,0,0,0-40.94-18.22A167,167,0,0,0,146.19,41.9,88.15,88.15,0,0,1,216,128ZM128,44.27a152.47,152.47,0,0,1,30.4,70.46,170.85,170.85,0,0,0-60.84,0A153.31,153.31,0,0,1,128,44.27ZM109.81,41.9a167,167,0,0,0-28.87,76.76A166,166,0,0,0,40,136.88V128A88.15,88.15,0,0,1,109.81,41.9ZM211.66,191.11a8,8,0,0,1-8.44-.69C189.16,180.2,164.7,168,128,168S66.84,180.2,52.78,190.42a8,8,0,0,1-8.44.69A7.77,7.77,0,0,1,40,184V156.07a152,152,0,0,1,176,0V184A7.77,7.77,0,0,1,211.66,191.11Z\"></path>","GameController":"<path d=\"M216.86,207.57a28,28,0,0,1-24.66-7.77L150.09,152H172a51.94,51.94,0,0,0,51.2-61h0l16.36,84.17A28,28,0,0,1,216.86,207.57Z\" opacity=\"0.2\"></path><path d=\"M176,112H152a8,8,0,0,1,0-16h24a8,8,0,0,1,0,16ZM104,96H96V88a8,8,0,0,0-16,0v8H72a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0v-8h8a8,8,0,0,0,0-16ZM241.48,200.65a36,36,0,0,1-54.94,4.81c-.12-.12-.24-.24-.35-.37L146.48,160h-37L69.81,205.09l-.35.37A36.08,36.08,0,0,1,44,216,36,36,0,0,1,8.56,173.75a.68.68,0,0,1,0-.14L24.93,89.52A59.88,59.88,0,0,1,83.89,40H172a60.08,60.08,0,0,1,59,49.25c0,.06,0,.12,0,.18l16.37,84.17a.68.68,0,0,1,0,.14A35.74,35.74,0,0,1,241.48,200.65ZM172,144a44,44,0,0,0,0-88H83.89A43.9,43.9,0,0,0,40.68,92.37l0,.13L24.3,176.59A20,20,0,0,0,58,194.3l41.92-47.59a8,8,0,0,1,6-2.71Zm59.7,32.59-8.74-45A60,60,0,0,1,172,160h-4.2L198,194.31a20.09,20.09,0,0,0,17.46,5.39,20,20,0,0,0,16.23-23.11Z\"></path>","Package":"<path d=\"M128,129.09V232a8,8,0,0,1-3.84-1l-88-48.18a8,8,0,0,1-4.16-7V80.18a8,8,0,0,1,.7-3.25Z\" opacity=\"0.2\"></path><path d=\"M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z\"></path>","TShirt":"<path d=\"M247.11,78.77l-19.27,36.81a8.44,8.44,0,0,1-7.5,4.42H192V40l51.78,28.25A7.81,7.81,0,0,1,247.11,78.77Zm-238.22,0,19.27,36.81a8.44,8.44,0,0,0,7.5,4.42H64V40L12.22,68.25A7.81,7.81,0,0,0,8.89,78.77Z\" opacity=\"0.2\"></path><path d=\"M247.59,61.22,195.83,33A8,8,0,0,0,192,32H160a8,8,0,0,0-8,8,24,24,0,0,1-48,0,8,8,0,0,0-8-8H64a8,8,0,0,0-3.84,1L8.41,61.22A15.76,15.76,0,0,0,1.82,82.48l19.27,36.81A16.37,16.37,0,0,0,35.67,128H56v80a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V128h20.34a16.37,16.37,0,0,0,14.58-8.71l19.27-36.81A15.76,15.76,0,0,0,247.59,61.22ZM35.67,112a.62.62,0,0,1-.41-.13L16.09,75.26,56,53.48V112ZM184,208H72V48h16.8a40,40,0,0,0,78.38,0H184Zm36.75-96.14a.55.55,0,0,1-.41.14H200V53.48l39.92,21.78Z\"></path>","Shapes":"<path d=\"M64,64l40,120H24ZM200,76a44,44,0,1,0-44,44A44,44,0,0,0,200,76Zm-64,76v56h88V152Z\" opacity=\"0.2\"></path><path d=\"M224,144H136a8,8,0,0,0-8,8v56a8,8,0,0,0,8,8h88a8,8,0,0,0,8-8V152A8,8,0,0,0,224,144Zm-8,56H144V160h72ZM71.59,61.47a8,8,0,0,0-15.18,0l-40,120A8,8,0,0,0,24,192h80a8,8,0,0,0,7.59-10.53ZM35.1,176,64,89.3,92.9,176ZM208,76a52,52,0,1,0-52,52A52.06,52.06,0,0,0,208,76Zm-88,0a36,36,0,1,1,36,36A36,36,0,0,1,120,76Z\"></path>","PenNib":"<path d=\"M128,48,68.32,70.38a8,8,0,0,0-5.08,6.17L40,216l139.45-23.24a8,8,0,0,0,6.17-5.08L208,128Zm-4,104a20,20,0,1,1,20-20A20,20,0,0,1,124,152Z\" opacity=\"0.2\"></path><path d=\"M248,92.68a15.86,15.86,0,0,0-4.69-11.31L174.63,12.68a16,16,0,0,0-22.63,0L123.57,41.11l-58,21.77A16.06,16.06,0,0,0,55.35,75.23L32.11,214.68A8,8,0,0,0,40,224a8.4,8.4,0,0,0,1.32-.11l139.44-23.24a16,16,0,0,0,12.35-10.17l21.77-58L243.31,104A15.87,15.87,0,0,0,248,92.68Zm-69.87,92.19L63.32,204l47.37-47.37a28,28,0,1,0-11.32-11.32L52,192.7,71.13,77.86,126,57.29,198.7,130ZM112,132a12,12,0,1,1,12,12A12,12,0,0,1,112,132Zm96-15.32L139.31,48l24-24L232,92.68Z\"></path>","ScribbleLoop":"<path d=\"M108.6,208c-64,0-64-96,32-96a134.44,134.44,0,0,1,44.73,7.83h0C187,162.36,159.88,208,108.6,208Z\" opacity=\"0.2\"></path><path d=\"M253.93,154.63c-1.32-1.46-24.09-26.22-61-40.56-1.72-18.42-8.46-35.17-19.41-47.92C158.87,49,137.58,40,112,40,60.48,40,26.89,86.18,25.49,88.15a8,8,0,0,0,13,9.31C38.8,97.05,68.81,56,112,56c20.77,0,37.86,7.11,49.41,20.57,7.42,8.64,12.44,19.69,14.67,32A140.87,140.87,0,0,0,140.6,104c-26.06,0-47.93,6.81-63.26,19.69C63.78,135.09,56,151,56,167.25A47.59,47.59,0,0,0,69.87,201.3c9.66,9.62,23.06,14.7,38.73,14.7,51.81,0,81.18-42.13,84.49-84.42a161.43,161.43,0,0,1,49,33.79,8,8,0,1,0,11.86-10.74Zm-94.46,21.64C150.64,187.09,134.66,200,108.6,200,83.32,200,72,183.55,72,167.25,72,144.49,93.47,120,140.6,120a124.34,124.34,0,0,1,36.78,5.68C176.93,144.44,170.46,162.78,159.47,176.27Z\"></path>","Browser":"<path d=\"M224,56V96H32V56a8,8,0,0,1,8-8H216A8,8,0,0,1,224,56Z\" opacity=\"0.2\"></path><path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Zm0,144H40V104H216v96Z\"></path>","Megaphone":"<path d=\"M240,120a40,40,0,0,1-40,40H160V80h40A40,40,0,0,1,240,120Z\" opacity=\"0.2\"></path><path d=\"M248,120a48.05,48.05,0,0,0-48-48H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48.07,48.07,0,0,0,248,120ZM48,199.93V40h0c42.81,35.91,86.63,45,104,47.24v65.48C134.65,155,90.84,164.07,48,199.93Zm131,8,0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z\"></path>","Signpost":"<path d=\"M240,112l-33.62,37.35a8,8,0,0,1-5.94,2.65H40a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H200.44a8,8,0,0,1,5.94,2.65Z\" opacity=\"0.2\"></path><path d=\"M246,106.65,212.33,69.3A16,16,0,0,0,200.44,64H136V32a8,8,0,0,0-16,0V64H40A16,16,0,0,0,24,80v64a16,16,0,0,0,16,16h80v64a8,8,0,0,0,16,0V160h64.44a16,16,0,0,0,11.89-5.3L246,117.35A8,8,0,0,0,246,106.65ZM200.44,144H40V80H200.44l28.8,32Z\"></path>","Stack":"<path d=\"M224,80l-96,56L32,80l96-56Z\" opacity=\"0.2\"></path><path d=\"M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z\"></path>","HouseLine":"<path d=\"M216,116.69V216H152V152H104v64H40V116.69l82.34-82.35a8,8,0,0,1,11.32,0Z\" opacity=\"0.2\"></path><path d=\"M240,208H224V136l2.34,2.34A8,8,0,0,0,237.66,127L139.31,28.68a16,16,0,0,0-22.62,0L18.34,127a8,8,0,0,0,11.32,11.31L32,136v72H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM48,120l80-80,80,80v88H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48Zm96,88H112V160h32Z\"></path>","Path":"<path d=\"M224,200a24,24,0,1,1-24-24A24,24,0,0,1,224,200Z\" opacity=\"0.2\"></path><path d=\"M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z\"></path>","BookOpen":"<path d=\"M232,56V200H160a32,32,0,0,0-32,32,32,32,0,0,0-32-32H24V56H96a32,32,0,0,1,32,32,32,32,0,0,1,32-32Z\" opacity=\"0.2\"></path><path d=\"M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z\"></path>","Notebook":"<path d=\"M80,40V216H48a8,8,0,0,1-8-8V48a8,8,0,0,1,8-8Z\" opacity=\"0.2\"></path><path d=\"M184,112a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h64A8,8,0,0,1,184,112Zm-8,24H112a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm48-88V208a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32H208A16,16,0,0,1,224,48ZM48,208H72V48H48Zm160,0V48H88V208H208Z\"></path>","Flask":"<path d=\"M208,216H48a8,8,0,0,1-6.86-12.12l30.48-50.8h0c13.23-2.48,32-1.41,56.37,10.92,32.25,16.33,54.75,12.91,67.5,7.65h0l19.34,32.23A8,8,0,0,1,208,216Z\" opacity=\"0.2\"></path><path d=\"M221.69,199.77,160,96.92V40h8a8,8,0,0,0,0-16H88a8,8,0,0,0,0,16h8V96.92L34.31,199.77A16,16,0,0,0,48,224H208a16,16,0,0,0,13.72-24.23ZM110.86,103.25A7.93,7.93,0,0,0,112,99.14V40h32V99.14a7.93,7.93,0,0,0,1.14,4.11L183.36,167c-12,2.37-29.07,1.37-51.75-10.11-15.91-8.05-31.05-12.32-45.22-12.81ZM48,208l28.54-47.58c14.25-1.73,30.31,1.85,47.82,10.72,19,9.61,35,12.88,48,12.88a69.89,69.89,0,0,0,19.55-2.7L208,208Z\"></path>","Storefront":"<path d=\"M224,96v16a32,32,0,0,1-64,0V96H96v16a32,32,0,0,1-64,0V96L46.34,45.8A8,8,0,0,1,54,40H202a8,8,0,0,1,7.69,5.8Z\" opacity=\"0.2\"></path><path d=\"M231.69,93.81,217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.81A7.94,7.94,0,0,0,24,96v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96A7.94,7.94,0,0,0,231.69,93.81ZM54,48H202l11.42,40H42.61Zm98,56v8a24,24,0,0,1-48,0v-8ZM51.06,132.2A24,24,0,0,1,40,112v-8H88v8a24,24,0,0,1-35.12,21.26A7.88,7.88,0,0,0,51.06,132.2ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm16-96a24,24,0,0,1-11.07,20.2,8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48Z\"></path>","GraduationCap":"<path d=\"M216,113.07v53.22a8,8,0,0,1-2,5.31c-11.3,12.59-38.9,36.4-86,36.4s-74.68-23.81-86-36.4a8,8,0,0,1-2-5.31V113.07L128,160Z\" opacity=\"0.2\"></path><path d=\"M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z\"></path>","Factory":"<path d=\"M216,136v80H40V88l64,48V88l64,48Z\" opacity=\"0.2\"></path><path d=\"M116,176a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h28A8,8,0,0,1,116,176Zm60-8H148a8,8,0,0,0,0,16h28a8,8,0,0,0,0-16Zm64,48a8,8,0,0,1-8,8H24a8,8,0,0,1,0-16h8V88a8,8,0,0,1,12.8-6.4L96,120V88a8,8,0,0,1,12.8-6.4l38.74,29.05L159.1,29.74A16.08,16.08,0,0,1,174.94,16h18.12A16.08,16.08,0,0,1,208.9,29.74l15,105.13s.08.78.08,1.13v72h8A8,8,0,0,1,240,216Zm-77.86-94.4,8.53,6.4h36.11L193.06,32H174.94ZM48,208H208V144H168a8,8,0,0,1-4.8-1.6l-14.4-10.8,0,0L112,104v32a8,8,0,0,1-12.8,6.4L48,104Z\"></path>","ArrowUpRight":"<path d=\"M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z\"></path>","ArrowRight":"<path d=\"M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z\"></path>","CaretDown":"<path d=\"M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z\"></path>","X":"<path d=\"M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z\"></path>","List":"<path d=\"M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z\"></path>"}</script>
+  <script>
+    const sections = [
+      { title: 'Work', columns: [
+        [['Selected projects', [
+          ['Greenfield','District identity and school marks','/portfolio/greenfield/','Seal','moss'],
+          ['Kern Energy','Illustrated campaign posters','/portfolio/kern-energy/','Newspaper','slate'],
+          ['Lafferty Daniels','Identity and apparel','/portfolio/lafferty-daniels/','BaseballCap','sand']]]],
+        [['More work', [
+          ['WestCose World','A playable coastal town','/portfolio/westcose-world/','GameController','iris'],
+          ['Off Label','Packaging for a product family','/portfolio/off-label/','Package','clay'],
+          ['Vested Clothing Co.','Marks for an apparel brand','/portfolio/vested/','TShirt','moss']]]]
+      ], foot: [['All work','/portfolio/'],['Our process','/process/']],
+      feature: ['work','World building','WestCose World','A coastal town built for play.','Explore the project','/portfolio/westcose-world/','coast-key-art-v3.webp'] },
+      { title: 'Services', columns: [
+        [['Build the brand', [
+          ['Brand identity','Visual systems and brand development','/services/brand-identity/','Shapes','clay'],
+          ['Logo design','Marks, wordmarks and lockups','/logo-design/','PenNib','sand']]],
+         ['Create the experience', [
+          ['Illustration & mascots','Characters and original artwork','/illustration-design/','ScribbleLoop','iris'],
+          ['Web & interface','Websites and digital experiences','/website-design/','Browser','slate'],
+          ['Game artwork','Assets for playable worlds','/services/game-artwork/','GameController','moss']]]],
+        [['Put it to work', [
+          ['Apparel & merchandise','Graphics for things you wear','/services/apparel-merchandise/','TShirt','moss'],
+          ['Packaging & labels','Product families and shelf presence','/services/packaging-labels/','Package','sand'],
+          ['Campaign design','Campaigns and corporate communications','/services/campaign-design/','Megaphone','clay'],
+          ['Graphics & signage','Wayfinding and environmental graphics','/services/environmental-graphics/','Signpost','slate'],
+          ['Design support','Ongoing creative production','/services/design-support/','Stack','iris']]]]
+      ], foot: [['All services','/services/'],['Studio capabilities','/capabilities/']],
+      feature: ['services','Poster study','Kern Energy','Hydrogen Recovery campaign concepts.','View the artwork','/portfolio/kern-energy/','kern-poster.webp'] },
+      { title: 'Studio', columns: [
+        [['The studio', [
+          ['About WestCose','Meet the design studio','/studio/','HouseLine','moss'],
+          ['Process','From first conversation to handoff','/process/','Path','slate'],
+          ['Capabilities','Explore the studio deck','/capabilities/','BookOpen','sand']]],
+        ],[['From the studio',[
+          ['Insights','Field notes from the work','/insights/','Notebook','clay'],
+          ['WestCose Labs','Software, games and experiments','/westcose-labs/','Flask','iris'],
+          ['Shop','Apparel and prints · reopening soon','/shop/','Storefront','sand']]]]
+      ], foot: [['Contact the studio','/contact-us/'],['Privacy','/privacy-policy/']],
+      feature: ['studio','Studio apparel','From print to play','A shirt graphic carried into WestCose World.','Explore the world','/portfolio/westcose-world/','shirt-art.webp'] },
+      { title: 'Industries', columns: [
+        [['By sector', [
+          ['Education & institutions','Schools and district identities','/industries/education/','GraduationCap','moss'],
+          ['Industrial & trade','Design for industry and the trades','/industries/industrial-trade/','Factory','slate']]]],
+        [['Consumer brands', [
+          ['Consumer & lifestyle','Apparel, retail and product brands','/industries/consumer-lifestyle/','Storefront','clay']]]]
+      ], foot: [['All industries','/industries/'],['Selected work','/portfolio/']],
+      feature: ['industries','District identity','Greenfield','One district with a family of school marks.','View the identity','/portfolio/greenfield/','greenfield-seal.webp'] }
+    ];
+    const glyphs = JSON.parse(document.querySelector('#icon-set').textContent);
+    const icon = (name, cls = '') => '<svg aria-hidden="true" class="icon '+cls+'" viewBox="0 0 256 256" fill="currentColor" data-icon="'+name+'">'+glyphs[name]+'</svg>';
+    const route = ([label, href]) => '<a href="'+href+'"><span>'+label+'</span>'+icon('ArrowUpRight','arrow')+'</a>';
+    const tabs = document.querySelector('.tabs'), panel = document.querySelector('.panel'), sheet = document.querySelector('.sheet');
+    const pill = document.querySelector('.pill'), toggle = document.querySelector('.sheet-toggle'), dock = document.querySelector('.dock');
+    const mobile = matchMedia('(max-width:1080px)'), hover = matchMedia('(hover:hover) and (pointer:fine)');
+    const tabButton = (s,i,small) => '<button type="button" data-index="'+i+'" class="'+(small?'section-toggle':'tab')+'" aria-controls="'+(small?'body-'+i:'desktop-panel')+'" aria-expanded="false"><span>'+s.title+'</span>'+icon('CaretDown','caret')+'</button>';
+    tabs.insertAdjacentHTML('beforeend',sections.map((s,i)=>tabButton(s,i,false)).join(''));
+    document.querySelector('.brief').insertAdjacentHTML('beforeend',icon('ArrowUpRight','arrow'));
+    function groups(section) {
+      return '<div class="groups">'+section.columns.map(col=>'<div class="column">'+col.map(([name,rows])=>'<section class="group"><h2>'+name+'</h2>'+rows.map(([label,detail,href,glyph,tone])=>'<a class="item" href="'+href+'" data-color="'+tone+'"><span class="tile">'+icon(glyph)+'</span><span class="copy"><strong>'+label+'</strong><small>'+detail+'</small></span></a>').join('')+'</section>').join('')+'</div>').join('')+'</div>';
+    }
+    function feature(section) {
+      const [art,stamp,title,detail,cta,href,img] = section.feature;
+      const base = '../content/proof-media/';
+      const image = art==='services' ? '<div class="prints"><img src="'+base+'kern-dark.webp" alt=""><img src="'+base+img+'" alt=""></div>' : '<img src="'+base+img+'" alt=""'+(['industries','studio'].includes(art)?' style="object-fit:contain;padding:16px"':'')+'>';
+      return '<a class="feature" href="'+href+'" data-art="'+art+'"><div class="art">'+image+'</div><div class="feature-info"><span class="stamp">'+stamp+'</span><h3>'+title+'</h3><p>'+detail+'</p><span class="feature-action"><span>'+cta+'</span>'+icon('ArrowRight','arrow')+'</span></div></a>';
+    }
+    const footer = s => '<div class="foot">'+s.foot.map(route).join('')+'</div>';
+    const inside = s => '<div class="inside"><div class="directory">'+groups(s)+footer(s)+'</div>'+feature(s)+'</div>';
+    sheet.innerHTML = sections.map((s,i)=>'<div>'+tabButton(s,i,true)+'<div class="sheet-body" id="body-'+i+'" hidden>'+feature(s)+groups(s)+footer(s)+'</div></div>').join('');
+    sheet.append(document.createElement("wc-menu-lens"));
+    let active = -1, sheetOpen = false, timer, toastTimer, hoverOpened = false;
+    function placePill() {
+      const b = tabs.querySelector('[aria-expanded="true"]');
+      pill.style.opacity = b?'1':'0';
+      if (b) { pill.style.transform = 'translateX('+b.offsetLeft+'px)'; pill.style.width = b.offsetWidth+'px'; }
+    }
+    function sizePanel() { if (active>=0 && !mobile.matches && panel.firstElementChild) panel.parentElement.style.height = panel.offsetHeight+'px'; }
+    function show(i, fromHover=false) {
+      clearTimeout(timer);
+      const prior = active; active = i; hoverOpened = fromHover;
+      tabs.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-expanded',String(n===i && !mobile.matches)));
+      sheet.querySelectorAll('button').forEach((b,n)=>{ const on=n===i && mobile.matches && sheetOpen; b.setAttribute('aria-expanded',String(on)); b.nextElementSibling.hidden=!on; });
+      placePill();
+      if (!mobile.matches && i>=0) {
+        panel.inert=false; panel.querySelector(".inside")?.remove(); panel.insertAdjacentHTML("afterbegin",inside(sections[i]));
+        if (prior>=0 && prior!==i) panel.firstElementChild.classList.add(prior<i?'enter-next':'enter-prev');
+        panel.parentElement.classList.add('visible'); sizePanel();
+      } else { panel.parentElement.classList.remove('visible'); panel.inert=true; panel.parentElement.style.height='0px'; }
+      document.body.classList.toggle('revealed',sheetOpen||i>=0);
+    }
+    function setSheet(open) {
+      sheetOpen=open; sheet.hidden=!open; toggle.setAttribute('aria-expanded',String(open));
+      toggle.setAttribute('aria-label',open?'Close menu':'Open menu'); toggle.innerHTML=icon(open?'X':'List');
+      if (!open) sheet.scrollTop=0;
+      show(-1);
+    }
+    dock.addEventListener('click',event=>{
+      const b=event.target.closest('button');
+      if (b===toggle) { setSheet(!sheetOpen); return; }
+      if (b?.hasAttribute('data-index')) {
+        const i=Number(b.dataset.index);
+        if (hoverOpened && i===active && event.detail>0) { hoverOpened=false; return; }
+        show(active===i?-1:i);
+        if (mobile.matches && active>=0) sheet.scrollTop=Math.max(0,sheet.scrollTop + b.getBoundingClientRect().top - sheet.getBoundingClientRect().top - 9);
+        return;
+      }
+      const link=event.target.closest('a');
+      if (!link) return;
+      event.preventDefault();
+      const notice=document.querySelector('.notice');
+      const title=link.querySelector('strong,h3')?.textContent || link.getAttribute('aria-label') || link.textContent.trim();
+      clearTimeout(toastTimer); setSheet(false);
+      if (mobile.matches) toggle.focus(); else tabs.querySelector('button').focus();
+      notice.textContent='Preview destination · '+title+' · '+link.getAttribute('href');
+      toastTimer=setTimeout(()=>notice.textContent='',3200);
+    });
+    tabs.querySelectorAll('button').forEach((b,i)=>b.addEventListener('pointerenter',e=>{
+      if (!hover.matches || mobile.matches || e.pointerType==='touch') return;
+      clearTimeout(timer); if (i!==active) timer=setTimeout(()=>show(i,true), active<0?110:40);
+    }));
+    dock.addEventListener('pointerleave',()=>{ if (!mobile.matches && hover.matches) { clearTimeout(timer); timer=setTimeout(()=>{ if (!dock.querySelector(':focus-visible')) show(-1); },260); } });
+    dock.addEventListener('pointerenter',()=>clearTimeout(timer));
+    document.addEventListener('pointerdown',e=>{ if (!dock.contains(e.target)) setSheet(false); });
+    dock.addEventListener('focusout',e=>{ if (e.relatedTarget && !dock.contains(e.relatedTarget)) setSheet(false); });
+    document.addEventListener('keydown',e=>{
+      if (e.key==='Escape') {
+        if (active>=0) { const b=(mobile.matches?sheet:tabs).querySelector('[aria-expanded="true"]'); show(-1); b?.focus(); }
+        else if (sheetOpen) { setSheet(false); toggle.focus(); }
+      }
+      if (!mobile.matches && e.key==='Tab' && !e.shiftKey && active>=0 && document.activeElement===tabs.querySelector('[aria-expanded="true"]')) {
+        e.preventDefault(); panel.querySelector('a')?.focus();
+      } else if (!mobile.matches && e.key==='Tab' && e.shiftKey && active>=0 && document.activeElement===panel.querySelector('a')) {
+        e.preventDefault(); tabs.querySelector('[aria-expanded="true"]').focus();
+      } else if (!mobile.matches && e.key==='Tab' && !e.shiftKey && active>=0 && document.activeElement===Array.from(panel.querySelectorAll('a')).at(-1)) {
+        e.preventDefault(); const next=tabs.querySelectorAll('button')[active+1] || document.querySelector('.brief'); show(-1); next.focus();
+      }
+    });
+    mobile.addEventListener('change',()=>setSheet(false));
+    window.addEventListener('resize',()=>{ placePill(); sizePanel(); });
+    setSheet(mobile.matches);
+    if (!mobile.matches) show(1);
+    document.fonts.ready.then(()=>{ placePill(); sizePanel(); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Brand Identity — Concept 02 · Rulebook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/bi.css">
+<style>
+:root{--ink:#16150f;--red:#d2552b;--cloth:#13272d}
+
+/* ===== THE BOOK (hero + pinned page turns) ===== */
+.bk{background:#0b0b0a}
+.bk-pin{position:relative;height:100vh;overflow:hidden;background:radial-gradient(55% 65% at 64% 42%,#2b2822 0%,#141412 52%,#0b0b0a 100%)}
+.bk-pin::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 2px,transparent 2px 7px),radial-gradient(40% 30% at 64% 18%,rgba(255,214,170,.07),transparent 70%)}
+.hero-copy{position:absolute;left:var(--gut);top:70px;bottom:20px;width:min(600px,42vw);display:flex;flex-direction:column;justify-content:center;gap:22px;z-index:3}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px}
+.stage{position:absolute;inset:0;display:grid;place-items:center;perspective:2400px;perspective-origin:50% 40%}
+.bookwrap{position:relative;transform-style:preserve-3d;will-change:transform}
+.book{--ph:min(76vh,720px);--pw:calc(var(--ph) * .72);--open:0;position:relative;width:calc(var(--pw) * 2);height:var(--ph);transform-style:preserve-3d;transform:translateX(calc((var(--open) - 1) * var(--pw) / 2))}
+.book::before,.book::after{content:"";position:absolute;top:1.2%;bottom:1.2%;width:10px;background:repeating-linear-gradient(90deg,#d9d4c6 0 1px,#f2eee4 1px 2px);box-shadow:0 20px 40px rgba(0,0,0,.4);transform:translateZ(-2px)}
+.book::after{left:calc(100% - 3px);border-radius:0 3px 3px 0}
+.book::before{right:calc(100% - 3px);border-radius:3px 0 0 3px;opacity:var(--open)}
+.shadow{position:absolute;left:calc(50% - 50% * var(--open));right:0;bottom:-6%;height:12%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),transparent 70%);transform:translateZ(-40px);filter:blur(10px);pointer-events:none}
+.leaf{position:absolute;left:50%;top:0;width:var(--pw);height:100%;transform-origin:0 50%;transform-style:preserve-3d;--a:0;--z:0;--sh:0;transform:translateZ(calc(var(--z) * 1px)) rotateY(calc(var(--a) * 1deg))}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;container-type:size;background:#f4f1ea;color:var(--ink);border-radius:2px 6px 6px 2px}
+.face.back{transform:rotateY(180deg);border-radius:6px 2px 2px 6px}
+.face::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,.03) 5%,transparent 12%),radial-gradient(120% 90% at 70% 10%,rgba(255,255,255,.35),transparent 60%)}
+.face.back::before{background:linear-gradient(270deg,rgba(0,0,0,.16),rgba(0,0,0,.03) 5%,transparent 12%),radial-gradient(120% 90% at 30% 10%,rgba(255,255,255,.35),transparent 60%)}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;background:#000;opacity:var(--sh)}
+/* page furniture — everything sized off the page itself */
+.pg{position:absolute;inset:0;padding:7.5cqh 8cqw 6cqh;display:flex;flex-direction:column;gap:2.2cqh}
+.run{display:flex;justify-content:space-between;font-family:var(--mono);font-size:1.5cqh;letter-spacing:.12em;text-transform:uppercase;color:#7a766b;padding-bottom:1.4cqh;border-bottom:1px solid rgba(22,21,15,.14)}
+.pno{position:absolute;bottom:3cqh;font-family:var(--mono);font-size:1.5cqh;color:#9a958a}
+.face:not(.back) .pno{right:8cqw}.face.back .pno{left:8cqw}
+.sec{font-family:var(--display);font-weight:700;text-transform:uppercase;line-height:.88;font-size:9cqh;letter-spacing:-.01em}
+.sec small{display:block;font-family:var(--mono);font-weight:500;font-size:1.6cqh;letter-spacing:.14em;color:var(--red);margin-bottom:1.6cqh}
+.ptxt{font-size:2.05cqh;line-height:1.45;color:#3d3a32;max-width:58ch}
+.fine{font-family:var(--mono);font-size:1.3cqh;color:#8a857a;letter-spacing:.04em;margin-top:auto}
+.lab{font-family:var(--mono);font-size:1.35cqh;letter-spacing:.08em;text-transform:uppercase;color:#6f6b60}
+.lab b{color:var(--ink);font-weight:600}
+.srcl{font-family:var(--mono);font-size:1.25cqh;color:#8a857a}
+.srcl::before{content:"Source · ";color:var(--red)}
+/* cover */
+.face.cover{background:var(--cloth);color:var(--ld-pantone);border-radius:3px 9px 9px 3px;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.face.cover::before{background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.06) 3%,transparent 7%),radial-gradient(90% 70% at 70% 20%,rgba(255,255,255,.08),transparent 60%)}
+.cover .pg{align-items:center;text-align:center;justify-content:space-between}
+.cover .top{font-family:var(--mono);font-size:1.7cqh;letter-spacing:.4em;color:rgba(157,198,212,.75)}
+.cover canvas{position:absolute;left:12%;top:16%;width:76%;aspect-ratio:1;display:block}
+.cover h3{font-family:var(--display);font-weight:700;font-size:8cqh;letter-spacing:.06em;line-height:.9;text-transform:uppercase;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.cover .bot{display:flex;flex-direction:column;gap:1.6cqh;align-items:center}
+.cover .by{font-family:var(--mono);font-size:1.3cqh;letter-spacing:.2em;color:rgba(157,198,212,.6);text-transform:uppercase}
+/* page content blocks */
+.flist{list-style:none;display:grid;gap:1.3cqh}
+.flist li{display:grid;grid-template-columns:7cqh 1fr;gap:3cqw;align-items:center;padding:1cqh;border:1px solid rgba(22,21,15,.12);border-radius:1cqh;background:#fbf9f4}
+.flist .th{width:7cqh;height:7cqh;border-radius:.8cqh;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1px rgba(22,21,15,.08)}
+.flist .th.dk{background:var(--ink)}
+.flist img{width:78%;height:78%;object-fit:contain}
+.flist b{display:block;font-family:var(--mono);font-size:1.55cqh;font-weight:600}
+.flist span{font-size:1.6cqh;color:#6f6b60}
+.check{list-style:none;display:grid;gap:.4cqh}
+.check li{display:grid;grid-template-columns:4cqh 1fr auto;gap:3cqw;align-items:center;padding:1.15cqh 0;border-bottom:1px dashed rgba(22,21,15,.18);cursor:pointer;user-select:none}
+.check .bx{width:3.4cqh;height:3.4cqh;border:2px solid var(--ink);border-radius:.6cqh;position:relative}
+.check .bx svg{position:absolute;inset:-35%;width:170%;height:170%;overflow:visible}
+.check .bx path{fill:none;stroke:var(--red);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset .45s var(--ease)}
+.check li.on .bx path{stroke-dashoffset:0}
+.check .t{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:2.7cqh;line-height:1}
+.check .s{font-family:var(--mono);font-size:1.3cqh;color:#8a857a;text-transform:uppercase;letter-spacing:.06em}
+.margin-note{font-family:var(--mono);font-size:1.5cqh;color:var(--red);line-height:1.5;padding-left:2cqw;border-left:2px solid var(--red)}
+.cs{position:relative;flex:1;min-height:0}
+.cs img{position:absolute;left:50%;top:50%;height:62%;width:auto;transform:translate(-50%,-50%)}
+.hero-copy .h1{font-size:clamp(54px,6.3vw,112px)}
+.sqbox{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);aspect-ratio:1;max-width:100%}
+.sqbox img{width:100%;height:100%;object-fit:contain}
+.cs svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cs .draw{fill:none;stroke:var(--red);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.cs .dash{stroke-dasharray:5 5}
+.cs text{font-family:var(--mono);font-size:11px;fill:var(--red)}
+.sizes{display:flex;align-items:flex-end;gap:5cqw;padding-top:1.5cqh;border-top:1px solid rgba(22,21,15,.12)}
+.sizes div{display:flex;flex-direction:column;align-items:center;gap:.8cqh}
+.sigs2{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,minmax(0,1fr));gap:1.6cqh;flex:1;min-height:0}
+.sg{border-radius:1cqh;display:flex;flex-direction:column;justify-content:space-between;padding:1.6cqh;background:#fbf9f4;box-shadow:inset 0 0 0 1px rgba(22,21,15,.1);min-height:0;overflow:hidden}
+.sg.wide{grid-column:span 2}
+.sg.dk{background:var(--ink)}.sg.dk .lab{color:#a9a597}.sg.dk .lab b{color:var(--bone)}
+.sg .art{position:relative;flex:1;min-height:0;margin:.6cqh 0}
+.sg .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.sg .crop{width:20cqw;flex:none;aspect-ratio:.75;border-radius:.8cqh;background-color:#1a1a1a}
+.chips{display:grid;gap:1.2cqh;flex:1;min-height:0}
+.chip{display:grid;grid-template-columns:38% 1fr;border-radius:1cqh;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(22,21,15,.12);background:#fbf9f4;cursor:copy;transition:transform .35s var(--ease)}
+.chip:hover{transform:translateX(1.2cqw)}
+.chip i{background:var(--c)}
+.chip div{padding:1.2cqh 1.6cqh;display:flex;flex-direction:column;justify-content:center;gap:.4cqh}
+.chip b{font-family:var(--display);font-weight:600;font-size:2.5cqh;text-transform:uppercase;line-height:1}
+.chip span{font-family:var(--mono);font-size:1.35cqh;color:#6f6b60}
+.chip em{font-style:normal;font-family:var(--mono);font-size:1.2cqh;color:var(--red);opacity:0;transition:opacity .2s}
+.chip:hover em{opacity:1}
+.bgs{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqh;flex:1;min-height:0}
+.bgc{position:relative;border-radius:1cqh;display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(22,21,15,.1)}
+.bgc .m{width:52%;height:52%}
+.bgc .v{position:absolute;left:1.2cqh;top:1.2cqh;width:3.6cqh;height:3.6cqh;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-weight:600;font-size:2cqh;background:#fff;color:#2a7a4f;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.bgc .v.x{color:var(--red)}
+.bgc small{position:absolute;left:1.2cqh;bottom:1cqh;font-family:var(--mono);font-size:1.2cqh;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.swatch-big{flex:1;min-height:0;border-radius:1cqh;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(22,21,15,.1);background:#fff}
+.swatch-big img{width:100%;height:100%;object-fit:cover}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:1cqh 3cqw}
+.specs div{border-top:1px solid rgba(22,21,15,.14);padding-top:1cqh}
+.specs b{display:block;font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:2.2cqh;line-height:1.05}
+.specs span{font-size:1.65cqh;color:#5c584e}
+.shot{position:relative;flex:1;min-height:0;border-radius:1cqh;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px rgba(22,21,15,.1)}
+.shot img{width:100%;height:100%;object-fit:contain}
+.call{position:absolute;display:flex;align-items:center;gap:1cqw;font-family:var(--mono);font-size:1.3cqh;letter-spacing:.06em;text-transform:uppercase;color:var(--red);white-space:nowrap}
+.call::before{content:"";width:1.4cqh;height:1.4cqh;border-radius:50%;border:2px solid var(--red);background:#fff}
+.tree{font-family:var(--mono);font-size:1.65cqh;line-height:2;color:#3d3a32;padding:1.6cqh 2cqw;border-radius:1cqh;background:#fbf9f4;box-shadow:inset 0 0 0 1px rgba(22,21,15,.1)}
+.tree .d{font-weight:600;color:var(--ink)}
+.tree .d::before{content:"▸ ";color:var(--red)}
+.tree .f{padding-left:3cqw;color:#6f6b60}
+.tree .f i{font-style:normal;color:var(--red)}
+.fin{display:flex;align-items:center;gap:3cqw;margin-top:auto;padding-top:2cqh;border-top:1px solid rgba(22,21,15,.14)}
+.fin a{font-family:var(--mono);font-size:1.5cqh;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:1.3cqh 2.4cqw;border-radius:99px;background:var(--ink);color:var(--paper)}
+/* tabs, counter, hint */
+.tabs{position:absolute;left:100%;top:9%;display:flex;flex-direction:column;gap:6px;transform:translateZ(-1px)}
+.tab{display:block;padding:8px 10px 8px 14px;border-radius:0 8px 8px 0;background:#e9e4d6;color:#5c584e;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 6px 14px rgba(0,0,0,.3);transition:background .3s,color .3s,transform .3s var(--ease);text-align:left;opacity:var(--open)}
+.tab:hover{transform:translateX(4px)}
+.tab.on{background:var(--red);color:#fff}
+.counter{position:absolute;right:var(--gut);bottom:clamp(24px,5vh,50px);display:flex;flex-direction:column;align-items:flex-end;gap:4px;color:var(--muted);z-index:3;opacity:0}
+.counter b{font-family:var(--display);font-size:clamp(46px,5vw,80px);line-height:.8;color:var(--bone)}
+.hint{position:absolute;left:50%;bottom:clamp(20px,4vh,40px);transform:translateX(-50%);color:var(--muted);display:flex;align-items:center;gap:10px;z-index:3}
+.hint i{width:1px;height:28px;background:linear-gradient(var(--warm),transparent);animation:drip 1.8s var(--ease) infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ===== RULES — break them to see why ===== */
+.rules{padding:clamp(90px,11vw,160px) var(--gut);background:var(--bg2)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(30px,4vw,56px)}
+.switch{display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 18px;border-radius:999px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.switch .k{width:54px;height:30px;border-radius:99px;background:rgba(236,232,220,.14);position:relative;transition:background .3s}
+.switch .k::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--bone);transition:transform .35s var(--ease)}
+.switch[aria-pressed="true"] .k{background:var(--red)}
+.switch[aria-pressed="true"] .k::after{transform:translateX(24px)}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rule{border-radius:22px;overflow:hidden;background:#f4f1ea;color:var(--ink);display:flex;flex-direction:column;cursor:pointer;text-align:left}
+.rule .demo{position:relative;aspect-ratio:1.5;display:grid;place-items:center;overflow:hidden;background:#fbf9f4;border-bottom:1px solid rgba(22,21,15,.1)}
+.rule .demo.dk{background:var(--ink)}
+.rule .mk{transition:transform .7s var(--ease),filter .7s var(--ease),opacity .5s}
+.rule .stamp{position:absolute;right:14px;top:14px;padding:6px 10px;border-radius:8px;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:2px solid #2a7a4f;color:#2a7a4f;background:rgba(255,255,255,.8);transition:transform .45s cubic-bezier(.3,1.6,.5,1),color .3s,border-color .3s}
+.rule.wrong .stamp{color:var(--red);border-color:var(--red);transform:rotate(-8deg) scale(1.08)}
+.rule .stamp .w{display:none}.rule.wrong .stamp .w{display:inline}.rule.wrong .stamp .r{display:none}
+.rule .txt{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px}
+.rule .txt b{font-family:var(--display);font-weight:700;font-size:24px;text-transform:uppercase;line-height:1}
+.rule .txt p{font-size:14px;color:#5c584e}
+.rule .txt .why{display:none;color:var(--red)}
+.rule.wrong .txt .why{display:block}.rule.wrong .txt .ok{display:none}
+/* the six rules */
+.r-stretch .mk{width:34%;height:62%}
+.r-stretch.wrong .mk{transform:scaleX(1.75) scaleY(.78)}
+.r-crowd .wrap{position:relative;width:70%;display:grid;place-items:center}
+.r-crowd .mk{width:100%;aspect-ratio:6.1}
+.r-crowd .cs-box{position:absolute;inset:-26% -6%;border:1.5px dashed var(--red);border-radius:6px;transition:opacity .4s}
+.r-crowd .nb{position:absolute;left:50%;top:calc(100% + 28%);transform:translateX(-50%);font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transition:top .7s var(--ease),font-size .7s var(--ease)}
+.r-crowd.wrong .nb{top:58%;font-size:22px}
+.r-crowd.wrong .cs-box{border-color:var(--red);background:rgba(210,85,43,.08)}
+.r-recolor .mk{width:42%;height:70%}
+.r-recolor.wrong .mk{filter:hue-rotate(140deg) saturate(2.4) brightness(1.1)}
+.r-contrast .wrap{position:relative;width:70%;aspect-ratio:6.1}
+.r-contrast .wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s}
+.r-contrast .wrap .bad{opacity:0}
+.r-contrast.wrong .wrap .bad{opacity:1}.r-contrast.wrong .wrap .good{opacity:0}
+.r-effects .mk{width:46%;height:76%}
+.r-effects.wrong .mk{transform:rotate(-14deg) skewX(-8deg);filter:drop-shadow(10px 10px 0 #d2552b) drop-shadow(0 0 14px #00a8e8)}
+.r-small .cap{width:46%;aspect-ratio:1;border-radius:50%;background:#1d1d1b;display:grid;place-items:center;box-shadow:inset 0 -10px 20px rgba(0,0,0,.4)}
+.r-small .cap{position:relative}
+.r-small .cap span{position:absolute;left:50%;top:50%;width:16%;aspect-ratio:.78;margin:-10% 0 0 -8%;transition:opacity .4s}
+.r-small .cap .sc{width:20%;aspect-ratio:6.1;margin:-1.6% 0 0 -10%;opacity:0}
+.r-small .demo::after{content:"Cap side panel";position:absolute;left:14px;bottom:12px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8f8b80}
+.r-small.wrong .cap .ld{opacity:0}.r-small.wrong .cap .sc{opacity:1}
+
+/* ===== INDEX — the package, as the book's contents page ===== */
+.ix{padding:clamp(80px,10vw,150px) var(--gut);background:var(--bg)}
+.ix-list{list-style:none;border-top:1px solid var(--line)}
+.ix-row{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);cursor:default}
+.ix-row .n{font-family:var(--mono);font-size:12px;color:var(--warm)}
+.ix-row h3{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(34px,4.6vw,72px);line-height:.9;display:flex;align-items:baseline;gap:18px;transition:color .3s,transform .5s var(--ease)}
+.ix-row h3::after{content:"";flex:1;border-bottom:2px dotted var(--line2);transform:translateY(-.15em)}
+.ix-row p{grid-column:2;color:#a9a597;max-width:62ch;margin-top:8px}
+.ix-row .pp{font-family:var(--mono);font-size:13px;color:var(--soft)}
+.ix-row:hover h3{color:var(--warm);transform:translateX(10px)}
+.ix-prev{position:fixed;left:0;top:0;width:260px;aspect-ratio:1;border-radius:18px;overflow:hidden;pointer-events:none;z-index:70;opacity:0;transform:scale(.7) rotate(-4deg);transition:opacity .25s,transform .4s var(--ease);background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.ix-prev.on{opacity:1;transform:scale(1) rotate(-2deg)}
+.ix-prev img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;transition:opacity .25s}
+.quote{margin-top:22px;padding:18px 22px;border-radius:20px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.quote p{color:#d6d1c3;max-width:70ch}
+
+/* ===== CTA — film leaks over the cap board (design/film-leak.glsl) ===== */
+.cta-h em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--bone)}
+
+@media (max-width:980px){
+  .bk-pin{height:auto;padding:100px var(--gut) 40px;overflow:visible}
+  .hero-copy{position:relative;left:auto;top:auto;transform:none;width:auto;margin-bottom:40px}
+  .stage{position:relative;inset:auto;display:block;place-items:normal;perspective:none}
+  .bookwrap,.book,.leaf,.face{transform:none!important}
+  .bookwrap{width:100%}
+  .book{width:100%;height:auto;--ph:auto}
+  .book::before,.book::after,.shadow,.tabs,.counter,.hint{display:none}
+  .leaf{position:relative;left:auto;width:100%;height:auto}
+  .face{position:relative;aspect-ratio:.72;margin-bottom:16px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+  .face:empty{display:none}
+  .face::after{display:none}
+  .rgrid{grid-template-columns:1fr 1fr}
+  .ix-row{grid-template-columns:44px 1fr}.ix-row .pp{grid-column:2}
+  .sec-head{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:560px){.rgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="hd glass" id="hd">
+  <a class="brand" href="#top"><img src="../images/logo-service/patch-logo.webp" alt="" width="40" height="40"><span>WestCose<br>Designs</span></a>
+  <nav class="mono" aria-label="Page"><a href="#top">The book</a><a href="#rules">Rules</a><a href="#index">What’s inside</a><a href="#request">Request</a></nav>
+  <a class="btn btn-solid" data-inquiry href="/start-a-project/?service=brand-identity">Request a brand kit</a>
+</header>
+
+<main>
+<!-- ===== 01 THE BOOK — hero, then the kit opens page by page ===== -->
+<section class="bk" id="top" aria-label="Brand identity">
+  <div class="bk-pin">
+    <div class="hero-copy" id="heroCopy">
+      <p class="eyebrow mono" data-intro>WestCose / Brand Identity</p>
+      <h1 class="h1" aria-label="Every brand needs a rulebook.">
+        <span class="ln"><span>Every brand</span></span>
+        <span class="ln"><span>needs a</span></span>
+        <span class="ln"><span><em>rulebook.</em></span></span>
+      </h1>
+      <p class="lede" data-intro>A logo project gives you the mark. A brand kit — one additional package, quoted individually — is the rulebook that makes it usable: every signature, color, pattern and file, and the rules for using them.</p>
+      <div class="decide" data-intro aria-label="How brand identity is bought">
+        <div class="step glass"><i>Step 01 · Logo project</i><b><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12.5l5 5L20 6"/></svg></span>The mark</b><span>Establishes the signature.</span></div>
+        <span class="plus" aria-hidden="true">+</span>
+        <div class="step glass now"><i>Step 02 · This page</i><b>The brand kit</b><span>Makes it usable everywhere. Individually quoted.</span></div>
+      </div>
+      <div class="cta-row" data-intro>
+        <a class="btn btn-solid" data-inquiry href="/start-a-project/?service=brand-identity">Request a brand kit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="btn glass" href="#index">What’s inside</a>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="bookwrap" id="bookwrap">
+        <div class="book" id="book">
+          <div class="shadow"></div>
+          <!-- leaf 0: cover / inside cover -->
+          <div class="leaf">
+            <div class="face cover"><canvas id="foil" aria-hidden="true"></canvas><div class="pg"><span class="top">LAFFERTY DANIELS</span><div class="bot"><h3>Brand Kit</h3><span class="by">Logo family · Visual system · Applications · Files</span><span class="by">Prepared by WestCose Designs</span></div></div></div>
+            <div class="face back"><div class="pg">
+              <div class="run"><span>Lafferty Daniels · Brand kit</span><span>Start</span></div>
+              <h3 class="sec"><small>Before page one</small>What you<br>bring.</h3>
+              <p class="ptxt">The kit starts from your approved logo files — from the logo project, or the editable artwork you already have. These are the files Lafferty Daniels’ kit was built from.</p>
+              <ul class="flist">
+                <li><span class="th"><img src="../../content/proof-media/lafferty-mark-small.webp" alt=""></span><div><b>Logo.png</b><span>LD monogram</span></div></li>
+                <li><span class="th"><img src="../../content/proof-media/lafferty-script-small.webp" alt=""></span><div><b>Script Logo.png</b><span>Script signature</span></div></li>
+                <li><span class="th dk"><img src="../../content/proof-media/ld-white-small.webp" alt=""></span><div><b>Script Logo White.png</b><span>Reversed script</span></div></li>
+                <li><span class="th"><img src="../../content/proof-media/ld-flag-small.webp" alt=""></span><div><b>Flag.png</b><span>Flag monogram</span></div></li>
+                <li><span class="th"><img src="../../content/proof-media/ld-emblem-small.webp" alt=""></span><div><b>Circle Patch-01.png</b><span>Patch emblem</span></div></li>
+              </ul>
+              <span class="pno">02</span>
+            </div></div>
+          </div>
+          <!-- leaf 1: application list / logo family -->
+          <div class="leaf">
+            <div class="face"><div class="pg">
+              <div class="run"><span>Start</span><span>Application list</span></div>
+              <h3 class="sec"><small>Then the list</small>Where it has<br>to live.</h3>
+              <ul class="check" id="check">
+                <li class="on"><span class="bx"><svg viewBox="0 0 24 24"><path d="M4 13l5 5L21 4"/></svg></span><span class="t">Polo chest</span><span class="s">Garment</span></li>
+                <li class="on"><span class="bx"><svg viewBox="0 0 24 24"><path d="M4 13l5 5L21 4"/></svg></span><span class="t">Cap crown</span><span class="s">Headwear</span></li>
+                <li class="on"><span class="bx"><svg viewBox="0 0 24 24"><path d="M4 13l5 5L21 4"/></svg></span><span class="t">Cap side panel</span><span class="s">Headwear</span></li>
+                <li class="on"><span class="bx"><svg viewBox="0 0 24 24"><path d="M4 13l5 5L21 4"/></svg></span><span class="t">All-over print</span><span class="s">Pattern</span></li>
+                <li class="on"><span class="bx"><svg viewBox="0 0 24 24"><path d="M4 13l5 5L21 4"/></svg></span><span class="t">Dark garments</span><span class="s">Reversed</span></li>
+                <li><span class="bx"><svg viewBox="0 0 24 24"><path d="M4 13l5 5L21 4"/></svg></span><span class="t">Website &amp; social</span><span class="s">Screen</span></li>
+              </ul>
+              <p class="margin-note">Every placement on this list gets a signature built for it — see the family on p. 04–05.</p>
+              <span class="pno">03</span>
+            </div></div>
+            <div class="face back"><div class="pg">
+              <div class="run"><span>Lafferty Daniels · Brand kit</span><span>§ 01 Logo family</span></div>
+              <h3 class="sec"><small>§ 01 · Logo family</small>The<br>monogram.</h3>
+              <div class="cs" id="cs">
+                <img id="csImg" src="../../content/proof-media/lafferty-mark.webp" alt="LD monogram with clear-space construction lines">
+                <svg id="csSvg" aria-hidden="true"></svg>
+              </div>
+              <div class="sizes">
+                <div><img src="../../content/proof-media/lafferty-mark-small.webp" alt="" style="height:6cqh"><span class="lab">Print</span></div>
+                <div><img src="../../content/proof-media/lafferty-mark-small.webp" alt="" style="height:3.4cqh"><span class="lab">Side panel</span></div>
+                <div><img src="../../content/proof-media/lafferty-mark-small.webp" alt="" style="height:2cqh"><span class="lab">Avatar</span></div>
+                <p class="lab" style="margin-left:auto;text-align:right"><b>Clear space · x</b><br>Size floor set per kit</p>
+              </div>
+              <span class="srcl">Lafferty Daniels/Brand Kit/Logo Design/Logo.png · spacing illustrated</span>
+              <span class="pno">04</span>
+            </div></div>
+          </div>
+          <!-- leaf 2: signatures & emblems / color -->
+          <div class="leaf">
+            <div class="face"><div class="pg">
+              <div class="run"><span>§ 01 Logo family</span><span>Signatures &amp; emblems</span></div>
+              <div class="sigs2">
+                <div class="sg wide"><div class="art"><img src="../../content/proof-media/lafferty-script.webp" alt="Lafferty Daniels script"></div><span class="lab"><b>Horizontal script</b> · Script Logo.png</span></div>
+                <div class="sg wide dk"><div class="art"><img src="../../content/proof-media/ld-white.webp" alt="Lafferty Daniels script, reversed"></div><span class="lab"><b>Reversed script</b> · Script Logo White.png</span></div>
+                <div class="sg"><div class="art"><img src="../../content/proof-media/ld-flag-small.webp" alt="Flag monogram"></div><span class="lab"><b>Flag</b> · Flag.png</span></div>
+                <div class="sg"><div class="art"><img src="../../content/proof-media/ld-emblem-small.webp" alt="Circle patch emblem"></div><span class="lab"><b>Patch</b> · Circle Patch-01.png</span></div>
+                <div class="sg wide" style="flex-direction:row;align-items:center;gap:3cqw"><div class="crop" id="shieldCrop" role="img" aria-label="LD shield badge as applied on a cap"></div><span class="lab"><b>Vertical badge</b><br>LD shield, as applied on the cap board<br><span class="srcl" style="text-transform:none">Brand Kit/Lafferty-04.jpg</span></span></div>
+              </div>
+              <span class="pno">05</span>
+            </div></div>
+            <div class="face back"><div class="pg">
+              <div class="run"><span>Lafferty Daniels · Brand kit</span><span>§ 02 Color</span></div>
+              <h3 class="sec"><small>§ 02 · Visual system</small>Color.</h3>
+              <div class="chips" id="chips">
+                <div class="chip" data-hex="#9DC6D4" style="--c:var(--ld-pantone)"><i></i><div><b>Pantone P 120-1 C</b><span>≈ #9DC6D4 · from the polo sheet</span><em>Click to copy hex</em></div></div>
+                <div class="chip" data-hex="#00A8E8" style="--c:var(--ld-flag)"><i></i><div><b>Flag blue</b><span>≈ #00A8E8 · from Flag.png</span><em>Click to copy hex</em></div></div>
+                <div class="chip" data-hex="#7E2517" style="--c:var(--ld-maroon)"><i></i><div><b>Patch maroon</b><span>≈ #7E2517 · from Circle Patch-01.png</span><em>Click to copy hex</em></div></div>
+                <div class="chip" data-hex="#0C0C0B" style="--c:#0c0c0b"><i></i><div><b>Ink</b><span>#0C0C0B · Logo.png</span><em>Click to copy hex</em></div></div>
+              </div>
+              <p class="fine">Hex values sampled from the source files for screen reference. Production colors are confirmed with your printer — Pantone or CMYK.</p>
+              <span class="pno">06</span>
+            </div></div>
+          </div>
+          <!-- leaf 3: background choice / pattern -->
+          <div class="leaf">
+            <div class="face"><div class="pg">
+              <div class="run"><span>§ 02 Color</span><span>Background choice</span></div>
+              <h3 class="sec" style="font-size:6.4cqh"><small>Rule</small>Pick the version<br>for the ground.</h3>
+              <div class="bgs">
+                <div class="bgc" style="background:#fff"><span class="m inkmark" data-ink="mark" style="--ink:var(--ld-pantone)"></span><span class="v">✓</span><small>P 120-1 C on white</small></div>
+                <div class="bgc" style="background:#0c0c0b;color:var(--bone)"><span class="m inkmark" data-ink="white" style="--ink:#fff;width:80%"></span><span class="v">✓</span><small>Reversed on ink</small></div>
+                <div class="bgc" style="background:var(--ld-pantone)"><span class="m inkmark" data-ink="mark" style="--ink:#fff"></span><span class="v">✓</span><small>White on P 120-1 C</small></div>
+                <div class="bgc" style="background:var(--ld-flag)"><span class="m inkmark" data-ink="mark" style="--ink:var(--ld-pantone)"></span><span class="v x">✕</span><small>Low contrast</small></div>
+                <div class="bgc" style="background:var(--ld-maroon);color:var(--bone)"><span class="m inkmark" data-ink="script" style="--ink:#0c0c0b;width:80%"></span><span class="v x">✕</span><small>Dark on dark</small></div>
+                <div class="bgc" style="background:#f4f1ea"><img class="m" src="../../content/proof-media/ld-flag-small.webp" alt="" style="object-fit:contain"><span class="v">✓</span><small>Full color on light</small></div>
+              </div>
+              <p class="fine">Illustrated with the Lafferty marks. Each kit sets its own background rules.</p>
+              <span class="pno">07</span>
+            </div></div>
+            <div class="face back"><div class="pg">
+              <div class="run"><span>Lafferty Daniels · Brand kit</span><span>§ 03 Pattern</span></div>
+              <h3 class="sec"><small>§ 03 · Visual system</small>The repeat.</h3>
+              <div class="swatch-big"><img src="../../content/proof-media/lafferty-pattern.webp" alt="Waterbury repeat: outlined flags in light blue on white" data-loupe="../../content/proof-media/lafferty-pattern-full.webp"></div>
+              <div class="specs">
+                <div><b>Motif</b><span>The flag monogram, outlined</span></div>
+                <div><b>Color</b><span>Pantone P 120-1 C on white</span></div>
+                <div><b>Use</b><span>All-over print and backgrounds</span></div>
+                <div><b>Pairs with</b><span>LD chest mark, P 120-1 C trim</span></div>
+              </div>
+              <span class="srcl">Lafferty Daniels/Waterbury/Final/Pattern.jpg</span>
+              <span class="pno">08</span>
+            </div></div>
+          </div>
+          <!-- leaf 4: polo / caps -->
+          <div class="leaf">
+            <div class="face"><div class="pg">
+              <div class="run"><span>§ 04 Applications</span><span>Polo &amp; cap</span></div>
+              <h3 class="sec" style="font-size:6.4cqh"><small>§ 04 · Applications</small>On the polo.</h3>
+              <div class="shot"><div class="sqbox"><img src="../../content/proof-media/lafferty-polo.webp" alt="Waterbury polo and cap presentation" data-loupe="../../content/proof-media/lafferty-polo-full.webp">
+                <span class="call" style="left:33.4%;top:44.6%">LD chest mark</span>
+                <span class="call" style="left:15%;top:72%">Waterbury repeat</span>
+                <span class="call" style="left:36.5%;top:29%">P 120-1 C collar</span>
+                <span class="call" style="left:39%;top:11%">Cap patch</span>
+              </div></div>
+              <span class="srcl">Lafferty Daniels/Waterbury/Final/Flag Polo and Hat-01.jpg</span>
+              <span class="pno">09</span>
+            </div></div>
+            <div class="face back"><div class="pg">
+              <div class="run"><span>Lafferty Daniels · Brand kit</span><span>§ 04 Applications</span></div>
+              <h3 class="sec" style="font-size:6.4cqh"><small>§ 04 · Applications</small>On the cap.</h3>
+              <div class="shot" style="flex:none;aspect-ratio:16/9"><img src="../../content/proof-media/lafferty-hats.webp" alt="Twelve caps: crown lockups and side-panel marks" data-loupe="../../content/proof-media/lafferty-hats-full.webp" data-zones="caps"></div>
+              <div class="specs">
+                <div><b>Crown</b><span>Wide lockups — script, circle seal, shield badges, patches.</span></div>
+                <div><b>Side panel</b><span>Compact marks only — the flag and the LD.</span></div>
+              </div>
+              <span class="srcl">Lafferty Daniels/Brand Kit/Lafferty-04.jpg · cap application board</span>
+              <span class="pno">10</span>
+            </div></div>
+          </div>
+          <!-- leaf 5: files -->
+          <div class="leaf">
+            <div class="face"><div class="pg">
+              <div class="run"><span>§ 05 Files</span><span>Handoff</span></div>
+              <h3 class="sec"><small>§ 05 · File handoff</small>Every file,<br>named.</h3>
+              <div class="tree" aria-label="Example handoff folder">
+                <div class="d">Brand Kit</div>
+                <div class="f">01 Logo family / <i>AI · EPS · SVG</i></div>
+                <div class="f">02 Print / <i>PDF · vector</i></div>
+                <div class="f">03 Screen / <i>PNG · SVG</i></div>
+                <div class="f">04 Palette &amp; type / <i>specs</i></div>
+                <div class="f">05 Patterns / <i>repeat tiles</i></div>
+                <div class="f">06 Applications / <i>mockups</i></div>
+              </div>
+              <p class="ptxt">Organized editable sources, print vectors and PDFs, and clearly named screen exports — so whoever prints, stitches or posts it grabs the right file.</p>
+              <div class="fin"><span class="lab"><b>End of kit</b><br>Example folder structure</span><a data-inquiry href="/start-a-project/?service=brand-identity" style="margin-left:auto">Request a brand kit</a></div>
+              <span class="pno">11</span>
+            </div></div>
+            <div class="face back"></div>
+          </div>
+          <nav class="tabs" id="tabs" aria-label="Kit chapters">
+            <button class="tab" data-s="1">Start</button><button class="tab" data-s="2">01 Family</button><button class="tab" data-s="3">02 Color</button><button class="tab" data-s="4">03 Pattern</button><button class="tab" data-s="5">04–05 Files</button>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <div class="counter mono" id="counter"><b id="cN">01</b><span id="cT">Spread 01 / 05 · Start</span></div>
+    <p class="hint mono" id="hint"><i></i>Scroll to open the kit</p>
+  </div>
+</section>
+
+<!-- ===== 02 RULES ===== -->
+<section class="rules" id="rules">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">Why a rulebook</p><h2 class="h2" style="margin-top:18px">Rules keep it<br><em>looking right.</em></h2></div>
+    <div style="display:flex;flex-direction:column;gap:18px;align-items:flex-start"><p class="lede">The kit tells your printer, embroiderer and social manager how the mark should look. Flip a card to see what happens without it.</p><button class="switch glass" id="breakAll" aria-pressed="false">Break every rule <span class="k"></span></button></div>
+  </div>
+  <div class="rgrid" id="rgrid">
+    <button class="rule r-stretch"><span class="demo"><span class="mk inkmark" data-ink="mark" style="--ink:#0c0c0b"></span><span class="stamp"><span class="r">✓ Kit rule</span><span class="w">✕ Broken</span></span></span><span class="txt"><b>Never stretch it</b><p class="ok">Scale the mark evenly. Proportions are part of the signature.</p><p class="why">Stretched to fill a space — now it’s a different mark.</p></span></button>
+    <button class="rule r-crowd"><span class="demo"><span class="wrap"><span class="cs-box"></span><img class="mk" src="../../content/proof-media/lafferty-script-small.webp" alt=""><span class="nb">Waterbury Open</span></span><span class="stamp"><span class="r">✓ Kit rule</span><span class="w">✕ Broken</span></span></span><span class="txt"><b>Give it room</b><p class="ok">Clear space keeps type and graphics from crowding the signature.</p><p class="why">Event type pushed into the clear space — both lose.</p></span></button>
+    <button class="rule r-recolor"><span class="demo"><img class="mk" src="../../content/proof-media/ld-flag-small.webp" alt="" style="object-fit:contain"><span class="stamp"><span class="r">✓ Kit rule</span><span class="w">✕ Broken</span></span></span><span class="txt"><b>Stay in the palette</b><p class="ok">Use the agreed colors — or a one-color version.</p><p class="why">Recolored on a whim — it no longer matches the polo or the cap.</p></span></button>
+    <button class="rule r-contrast"><span class="demo dk"><span class="wrap"><img class="good" src="../../content/proof-media/ld-white-small.webp" alt=""><img class="bad" src="../../content/proof-media/lafferty-script-small.webp" alt="" style="filter:brightness(1.6)"></span><span class="stamp"><span class="r">✓ Kit rule</span><span class="w">✕ Broken</span></span></span><span class="txt"><b>Reverse on dark</b><p class="ok">On dark blanks, use the delivered reversed script.</p><p class="why">The dark script on a dark blank disappears.</p></span></button>
+    <button class="rule r-effects"><span class="demo"><img class="mk" src="../../content/proof-media/ld-emblem-small.webp" alt="" style="object-fit:contain"><span class="stamp"><span class="r">✓ Kit rule</span><span class="w">✕ Broken</span></span></span><span class="txt"><b>No added effects</b><p class="ok">The patch is finished artwork. Place it as delivered.</p><p class="why">Tilted, skewed and drop-shadowed — it reads as a knock-off.</p></span></button>
+    <button class="rule r-small"><span class="demo dk"><span class="cap"><span class="ld inkmark" data-ink="mark" style="--ink:#f4f1ea"></span><span class="sc inkmark" data-ink="script" style="--ink:#f4f1ea"></span></span><span class="stamp"><span class="r">✓ Kit rule</span><span class="w">✕ Broken</span></span></span><span class="txt"><b>Compact for small spots</b><p class="ok">Tight placements get the compact mark — the LD or the flag.</p><p class="why">The full script shrunk to fit a side panel can’t be read.</p></span></button>
+  </div>
+</section>
+
+<!-- ===== 03 INDEX — the package contents ===== -->
+<section class="ix" id="index">
+  <div class="sec-head"><div><p class="eyebrow mono">Contents</p><h2 class="h2" style="margin-top:18px">What’s in<br>the <em>kit.</em></h2></div><p class="lede">One brand-kit package, built on your approved logo and quoted individually. Hover a chapter to see it.</p></div>
+  <ol class="ix-list" id="ixList">
+    <li class="ix-row" data-prev="lafferty-mark"><span class="n">01</span><div><h3>Logo family</h3><p>Primary, horizontal and vertical signatures, compact emblem options, and black, white, reversed and agreed color variants.</p></div><span class="pp">pp. 04–05</span></li>
+    <li class="ix-row" data-prev="lafferty-pattern"><span class="n">02</span><div><h3>Visual system</h3><p>Complementary palettes, type specifications, repeat patterns and practical guidance on scale, spacing and background choice.</p></div><span class="pp">pp. 06–08</span></li>
+    <li class="ix-row" data-prev="lafferty-polo"><span class="n">03</span><div><h3>Applications</h3><p>Mockups of the agreed placements, so you can see which assets to use where.</p></div><span class="pp">pp. 09–10</span></li>
+    <li class="ix-row" data-prev="ld-emblem"><span class="n">04</span><div><h3>File handoff</h3><p>Organized editable sources, print vectors and PDFs, and clearly named screen exports.</p></div><span class="pp">p. 11</span></li>
+  </ol>
+  <div class="quote glass flat"><p>Pricing, timing and revision rounds are set in your quote. No mark yet? A logo project establishes it — the kit builds on it.</p><a class="btn glass" href="/logo-design/">Start with a logo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+  <div class="ix-prev" id="ixPrev" aria-hidden="true"></div>
+</section>
+
+<!-- ===== 04 FAQ ===== -->
+<section class="faq">
+  <div><p class="eyebrow mono">Questions</p><h2 class="h2" style="margin-top:18px">Read the<br><em>fine print.</em></h2></div>
+  <div>
+    <details><summary>Do I need a logo first?<i></i></summary><p>Yes — the kit builds on an approved mark. If you don’t have one yet, a <a href="/logo-design/">logo project</a> establishes it. If you do, bring the editable files.</p></details>
+    <details><summary>What goes on the application list?<i></i></summary><p>Everywhere the brand has to appear: garments and caps, patches, signs, your website and social accounts, print. The list decides which signatures, palettes and patterns the kit includes.</p></details>
+    <details><summary>How is a brand kit priced?<i></i></summary><p>It’s one additional package, quoted individually from your logo files and application list. Pricing, timing and revision rounds are set in your quote.</p></details>
+    <details><summary>Will my printer know what to do with it?<i></i></summary><p>That’s the point of the rulebook: each file is named for where it goes, with print vectors and PDFs for production and screen exports for everything else. Production colors are confirmed with your printer.</p></details>
+  </div>
+</section>
+
+<!-- ===== 05 CTA ===== -->
+<section class="cta" id="request">
+  <canvas id="leak" aria-hidden="true"></canvas>
+  <div class="cta-in">
+    <p class="eyebrow mono">Brand identity · individually quoted</p>
+    <h2 class="cta-h"><span>Request a</span><span><em>brand kit.</em></span></h2>
+    <p>Send your approved logo files and your application list. We’ll quote the rulebook that makes the mark work everywhere it has to.</p>
+    <div class="btns">
+      <a class="btn btn-solid" data-inquiry href="/start-a-project/?service=brand-identity">Request a brand kit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn glass" href="/logo-design/">Need the logo first?</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft mono"><span>© 2026 WestCose Designs</span><span>Brand identity — Concept 02 · Rulebook</span></footer>
+<div class="loupe" id="loupe" aria-hidden="true"><b></b></div>
+
+<script src="assets/lafferty.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script>window.gsap||document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"><\/script>')</script>
+<script src="../../node_modules/gsap/dist/ScrollTrigger.min.js"></script>
+<script>window.ScrollTrigger||document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"><\/script>')</script>
+<script src="../../node_modules/lenis/dist/lenis.min.js"></script>
+<script>window.Lenis||document.write('<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"><\/script>')</script>
+<script src="assets/bi.js"></script>
+<script>
+(() => {
+"use strict";
+const { $, $$, clamp, reduce, desktop, LD, PM, capCrop } = WC;
+WC.applyMasks(); WC.loupe(); WC.magnets(".cta .btn, .hero-copy .btn");
+WC.heroIntro($(".hero-copy"));
+capCrop($("#shieldCrop"), 1);
+
+/* ===== cover foil — the LD stamped in live Pantone-blue mercury ===== */
+const foil = WC.shape($("#foil"), { forms: ["mark"], box: (w, h) => ({ x: w / 2, y: h / 2, s: Math.min(w, h) }), palette: "pantone", bg: "#13272d", glow: .35, S: 640, range: 28, pointer: $(".bk-pin") });
+
+/* ===== small page interactions ===== */
+$$("#check li").forEach(li => li.addEventListener("click", () => li.classList.toggle("on")));
+$$("#chips .chip").forEach(c => c.addEventListener("click", () => {
+  const em = c.querySelector("em"); navigator.clipboard && navigator.clipboard.writeText(c.dataset.hex).catch(() => {});
+  em.textContent = "Copied " + c.dataset.hex; setTimeout(() => em.textContent = "Click to copy hex", 1400);
+}));
+/* clear-space construction, measured off the monogram as laid out (x = the L's stem width) */
+let csDraw = [], csDrawn = false;
+function layoutCS() {
+  const cs = $("#cs"), im = $("#csImg"), svg = $("#csSvg"); if (!im.offsetWidth) return;
+  const W = cs.offsetWidth, H = cs.offsetHeight, w = im.offsetWidth, h = im.offsetHeight, x0 = (W - w) / 2, y0 = (H - h) / 2, x = w * .14;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = `<rect class="draw dash" x="${x0 - x}" y="${y0 - x}" width="${w + 2 * x}" height="${h + 2 * x}"/>
+    <rect class="draw" x="${x0}" y="${y0}" width="${w}" height="${h}"/>
+    <line class="draw" x1="${x0 - x}" y1="${y0 - x - 10}" x2="${x0}" y2="${y0 - x - 10}"/><line class="draw" x1="${x0 - x}" y1="${y0 - x - 15}" x2="${x0 - x}" y2="${y0 - x - 5}"/><line class="draw" x1="${x0}" y1="${y0 - x - 15}" x2="${x0}" y2="${y0 - x - 5}"/>
+    <text x="${x0 - x / 2 - 3}" y="${y0 - x - 16}">x</text>
+    <line class="draw" x1="${x0}" y1="${y0 + h + 6}" x2="${x0 + x}" y2="${y0 + h + 6}" style="stroke-width:3"/><text x="${x0}" y="${y0 + h + x + 14}">stem = x</text>
+    <line class="draw" x1="${x0 + w + x + 10}" y1="${y0}" x2="${x0 + w + x + 10}" y2="${y0 + h}"/><text x="${x0 + w + x + 14}" y="${y0 + h / 2}">${Math.round(h / x)}x</text>`;
+  csDraw = $$(".draw", svg).filter(el => !el.classList.contains("dash")).map(el => { const l = el.getTotalLength(); el.style.strokeDasharray = l; el.style.strokeDashoffset = csDrawn ? 0 : l; return [el, l]; });
+}
+const drawCS = () => { csDrawn = true; csDraw.forEach(([el], k) => gsap.to(el, { strokeDashoffset: 0, duration: 1.1, delay: .15 + k * .1, ease: "power2.inOut" })); };
+(im => im.complete ? layoutCS() : im.addEventListener("load", layoutCS))($("#csImg"));
+addEventListener("resize", layoutCS);
+
+/* ===== THE BOOK — hero, then the kit opens page by page ===== */
+const mm = gsap.matchMedia();
+mm.add("(min-width: 981px)", () => {
+  const book = $("#book"), wrap = $("#bookwrap"), leaves = $$(".leaf", book), N = leaves.length, tabs = $$(".tab"), cN = $("#cN"), cT = $("#cT");
+  const NAMES = ["Cover", "Start", "01 Logo family", "02 Color", "03 Pattern · 04 Polo", "04 Caps · 05 Files"];
+  const L = leaves.map((el, i) => ({ el, a: 0, i }));
+  const apply = l => {
+    const turned = l.a < -90;
+    l.el.style.setProperty("--a", l.a.toFixed(2));
+    l.el.style.setProperty("--z", (turned ? l.i + 1 : N - l.i) * .6);
+    l.el.style.setProperty("--sh", (Math.sin(Math.abs(l.a) * Math.PI / 180) * .28).toFixed(3));
+  };
+  L.forEach(apply);
+  // pointer tilt while the book is closed
+  const tilt = { x: 0, y: 0 }, base = { p: 1 };
+  const rx = gsap.quickTo(tilt, "x", { duration: .9, ease: "power3" }), ry = gsap.quickTo(tilt, "y", { duration: .9, ease: "power3" });
+  const pin = $(".bk-pin");
+  const onMove = e => { rx((e.clientX / innerWidth - .5) * 2); ry((e.clientY / innerHeight - .5) * 2); };
+  pin.addEventListener("pointermove", onMove);
+  const pose = { x: 22, ry: -24, rx: 12, rz: -3, s: .84 };
+  const render = () => { const k = base.p; wrap.style.transform = `translateX(${pose.x}vw) rotateX(${pose.rx - tilt.y * 6 * k}deg) rotateY(${pose.ry + tilt.x * 10 * k}deg) rotateZ(${pose.rz}deg) scale(${pose.s})`; };
+  gsap.ticker.add(render);
+  const state = { open: 0 };
+  const tl = gsap.timeline({ defaults: { ease: "power2.inOut" } })
+    .addLabel("s0")
+    .to({}, { duration: .35 })
+    .to("#heroCopy", { autoAlpha: 0, x: -80, duration: .8 }, "lift")
+    .to("#hint", { autoAlpha: 0, duration: .3 }, "lift")
+    .to(pose, { x: 0, ry: 0, rx: 0, rz: 0, s: 1, duration: 1 }, "lift")
+    .to(base, { p: 0, duration: 1 }, "lift")
+    .to("#counter", { autoAlpha: 1, duration: .4 }, "lift+=.7");
+  L.forEach((l, i) => {
+    if (i === N - 1) return;
+    tl.to(l, { a: -180, duration: 1, onUpdate: () => apply(l) }, i === 0 ? "lift+=.9" : "+=.55");
+    if (i === 0) tl.to(state, { open: 1, duration: 1, onUpdate: () => { book.style.setProperty("--open", state.open); $("#tabs").style.setProperty("--open", state.open); } }, "<");
+    tl.addLabel("s" + (i + 1));
+  });
+  tl.to({}, { duration: .6 });
+  let cur = -1;
+  const setSpread = s => {
+    if (s === cur) return; cur = s;
+    tabs.forEach(t => t.classList.toggle("on", +t.dataset.s === s));
+    cN.textContent = String(Math.max(1, s)).padStart(2, "0"); cT.textContent = `Spread ${String(Math.max(1, s)).padStart(2, "0")} / 05 · ${NAMES[s]}`;
+    if (s === 2 && !csDrawn) drawCS();
+  };
+  tl.eventCallback("onUpdate", () => { const t = tl.time(); let s = 0; for (let i = 1; i < N; i++) if (t >= tl.labels["s" + i] - .5) s = i; setSpread(s); });
+  const st = ScrollTrigger.create({ trigger: ".bk", start: "top top", end: "+=720%", pin: ".bk-pin", scrub: reduce ? true : .9, animation: tl, invalidateOnRefresh: true });
+  tabs.forEach(t => t.addEventListener("click", () => {
+    const y = st.start + (st.end - st.start) * (tl.labels["s" + t.dataset.s] / tl.duration());
+    WC.lenis ? WC.lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: "smooth" });
+  }));
+  return () => { gsap.ticker.remove(render); pin.removeEventListener("pointermove", onMove); wrap.style.transform = ""; };
+});
+mm.add("(max-width: 980px)", () => {
+  $$(".face").forEach(f => gsap.from(f, { y: 50, autoAlpha: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: f, start: "top 88%" } }));
+  layoutCS();
+  ScrollTrigger.create({ trigger: "#cs", start: "top 70%", once: true, onEnter: drawCS });
+});
+
+/* ===== RULES — flip one, or break them all ===== */
+(function rules() {
+  const cards = $$("#rgrid .rule"), all = $("#breakAll");
+  cards.forEach(c => {
+    c.setAttribute("aria-pressed", "false");
+    c.addEventListener("click", () => { const on = c.classList.toggle("wrong"); c.setAttribute("aria-pressed", on); });
+    if (matchMedia("(hover:hover)").matches) { c.addEventListener("pointerenter", () => c.classList.add("wrong")); c.addEventListener("pointerleave", () => { if (all.getAttribute("aria-pressed") !== "true") c.classList.remove("wrong"); }); }
+  });
+  all.addEventListener("click", () => { const on = all.getAttribute("aria-pressed") !== "true"; all.setAttribute("aria-pressed", on); cards.forEach((c, i) => setTimeout(() => c.classList.toggle("wrong", on), reduce ? 0 : i * 90)); });
+  gsap.from(cards, { y: 60, autoAlpha: 0, rotate: i => (i % 3 - 1) * 2, duration: .9, stagger: .08, ease: "power3.out", scrollTrigger: { trigger: "#rgrid", start: "top 82%" } });
+})();
+
+/* ===== INDEX — hover a chapter, its page follows the cursor ===== */
+(function index() {
+  const pv = $("#ixPrev"), rows = $$("#ixList .ix-row");
+  pv.innerHTML = rows.map(r => `<img src="${PM}${r.dataset.prev}-small.webp" alt="" style="opacity:0">`).join("");
+  const ims = $$("img", pv), x = gsap.quickTo(pv, "x", { duration: .45, ease: "power3" }), y = gsap.quickTo(pv, "y", { duration: .45, ease: "power3" });
+  rows.forEach((r, i) => {
+    r.addEventListener("pointerenter", e => { if (e.pointerType === "touch") return; ims.forEach((im, j) => im.style.opacity = j === i ? 1 : 0); pv.classList.add("on"); });
+    r.addEventListener("pointerleave", () => pv.classList.remove("on"));
+  });
+  addEventListener("pointermove", e => { x(e.clientX + 30); y(e.clientY - 130); }, { passive: true });
+  gsap.from(rows, { y: 40, autoAlpha: 0, duration: .9, stagger: .1, ease: "power3.out", scrollTrigger: { trigger: "#ixList", start: "top 82%" } });
+})();
+
+/* ===== CTA — film leaks over the cap board (design/film-leak.glsl) ===== */
+(function leak() {
+  const FRAG = `precision highp float;
+uniform vec2 u_resolution; uniform float u_time; uniform sampler2D u_image; uniform vec2 u_tex; uniform vec2 u_mouse;
+float hash21(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
+float hash11(float n){return fract(sin(n*12.9898)*43758.5453123);}
+float osc(float x){return .5+.5*sin(x);}
+float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash21(i),hash21(i+vec2(1.,0.)),f.x),mix(hash21(i+vec2(0.,1.)),hash21(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<4;i++){v+=a*vnoise(p);p=m*p;a*=.5;}return v;}
+vec3 toLin(vec3 c){return pow(max(c,0.),vec3(2.2));}
+vec3 toS(vec3 c){return pow(max(c,0.),vec3(1./2.2));}
+vec2 coverUv(vec2 f){float fa=u_resolution.x/u_resolution.y,ta=u_tex.x/u_tex.y;vec2 s=fa>ta?vec2(1.,ta/fa):vec2(fa/ta,1.);vec2 uv=(f/u_resolution-.5)*s+.5;uv.y=1.-uv.y;return uv;}
+float edgeWash(vec2 p,int e,float reach,float bend){float d=e==0?p.x:e==1?1.-p.x:e==2?1.-p.y:p.y;float al=e<2?p.y:p.x;d+=sin(al*(2.5+bend*4.)+bend*10.)*.07;return exp(-pow(max(d,0.)/reach,1.5));}
+vec3 leakField(vec2 p){
+  float ang=radians(-20.+u_mouse.x*40.);float asp=u_resolution.x/u_resolution.y;vec2 q=(p-.5)*vec2(asp,1.);q=mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*q;p=q/vec2(asp,1.)+.5;
+  float tex=.65+.55*fbm(p*1.6+u_time*.03);vec3 leak=vec3(0.);float T=u_time*.18;
+  for(int i=0;i<4;i++){
+    float b0=3.*19.19+float(i)*7.123;float type=hash11(b0+2.1),rx=hash11(b0+3.9)+.12*sin(T+float(i)*1.7),rw=hash11(b0+4.5),rs=hash11(b0+6.7),ra=hash11(b0+9.4);
+    float strength=.5+hash11(b0+8.2)*.4;vec3 c=toLin(mix(vec3(.88,.52,.33),vec3(0.,.66,.91),step(.5,hash11(b0+4.1))));float heat;
+    if(type<.65){float a=p.y*(1.8+hash11(b0+5.3)*2.5)+hash11(b0+1.1)*6.28+T;float cx=rx+.06*sin(a);float bw=(.06+rw*.18)*1.1*mix(1.,.6+.8*osc(a*1.2),.5);
+      float dxg=(p.x-cx)/bw;float dxc=(p.x-cx-.5*bw*.45*sin(a*1.5))/(bw*(.18+.22*osc(a*1.8)));
+      float glow=exp(-dxg*dxg*1.25),core=exp(-dxc*dxc)*(.7+.9*osc(a*1.1));float hot=rs<.5?p.y:1.-p.y;heat=(glow*.7+core*1.3)*(.45+.55*hot);}
+    else{int e=int(min(floor(ra*4.),3.));float reach=(.22+rs*.4);heat=edgeWash(p,e,reach,ra+T*.2)*.7+edgeWash(p,e,reach*.4,ra)*1.3;}
+    leak+=c*heat*strength*tex;}
+  return leak*.85;}
+void main(){
+  vec2 p=gl_FragCoord.xy/u_resolution;vec3 base=texture2D(u_image,coverUv(gl_FragCoord.xy)).rgb;
+  float l=dot(base,vec3(.299,.587,.114));base=vec3(l)*.2+.02;
+  float ab=.008;vec3 leak=vec3(leakField(p+vec2(ab,0.)).r,leakField(p).g,leakField(p-vec2(ab,0.)).b);
+  float lm=max(max(leak.r,leak.g),leak.b);leak+=vec3(max(lm-1.,0.))*.8;
+  vec2 cq=(p-.5)*vec2(u_resolution.x/u_resolution.y,1.);
+  float hole=smoothstep(.05,.75,length(cq*vec2(.75,1.25)));
+  vec3 col=toS(toLin(base)+leak*.34*mix(.25,1.,hole));
+  float vig=smoothstep(1.25,.3,length(cq));col*=mix(.45,1.,vig);
+  vec3 g=vec3(hash21(gl_FragCoord.xy+fract(u_time)),hash21(gl_FragCoord.xy+19.3+fract(u_time)),hash21(gl_FragCoord.xy+47.1));
+  col+=(g-.5)*.07;gl_FragColor=vec4(clamp(col,0.,1.),1.);
+}`;
+  let mx = .5, tmx = .5;
+  $(".cta").addEventListener("pointermove", e => tmx = e.clientX / innerWidth);
+  WC.loadSrc(LD.hats.src).then(im => WC.shaderLoop($("#leak"), FRAG, {
+    scale: .7,
+    init: (gl, u) => { gl.activeTexture(gl.TEXTURE0); WC.texFrom(gl, im); gl.uniform1i(u.u_image, 0); gl.uniform2f(u.u_tex, im.naturalWidth, im.naturalHeight); },
+    setUniforms: (gl, u) => { mx += (tmx - mx) * .04; gl.uniform2f(u.u_mouse, mx, .5); }
+  }));
+  gsap.from(".cta-h span", { yPercent: 40, autoAlpha: 0, filter: "blur(12px)", stagger: .12, ease: "none", scrollTrigger: { trigger: ".cta", start: "top 70%", end: "top 20%", scrub: true } });
+})();
+
+WC.navSpy();
+addEventListener("load", () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

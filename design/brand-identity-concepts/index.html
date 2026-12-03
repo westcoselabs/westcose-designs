@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand Identity Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c0b;--bone:#ece8dc;--muted:#8f8b80;--line:rgba(236,232,220,.12);--orange:#e18453;--gut:clamp(16px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--bone);font-family:"Manrope",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;padding:clamp(40px,6vw,80px) var(--gut)}
+.mono{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:clamp(30px,4vw,50px)}
+h1{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(40px,6vw,88px);line-height:.9}
+header p{color:var(--muted);max-width:56ch}
+a.card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center;color:inherit;text-decoration:none;margin-bottom:clamp(36px,5vw,64px);padding-bottom:clamp(30px,4vw,50px);border-bottom:1px solid var(--line)}
+.shot{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.1,1)}
+a.card:hover .shot img{transform:scale(1.04)}
+.num{position:absolute;left:12px;top:12px;height:44px;padding:0 12px;border-radius:10px;display:grid;place-items:center;background:var(--orange);color:var(--bg);font-family:"Oswald",sans-serif;font-weight:700;font-size:24px}
+.txt{display:flex;flex-direction:column;gap:14px}
+.tag{align-self:flex-start;padding:5px 10px;border-radius:999px;border:1px solid rgba(225,132,83,.5);color:var(--orange)}
+h2{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(34px,3.6vw,56px);line-height:.95}
+.txt p{color:#c9c5b8;font-size:15.5px}
+ul{list-style:none;display:grid;gap:7px;padding-top:12px;border-top:1px solid var(--line)}
+li{color:var(--muted)}
+li b{color:var(--bone);font-weight:600}
+.open{color:var(--orange)}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,48px);padding-top:10px}
+.notes h3{font-family:"Oswald",sans-serif;font-weight:600;text-transform:uppercase;font-size:22px;margin-bottom:12px}
+.notes ol{padding-left:18px;display:grid;gap:8px;color:#c9c5b8;font-size:14.5px}
+.notes a{color:var(--orange)}
+.round{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 clamp(26px,3vw,40px);padding-bottom:14px;border-bottom:1px solid var(--line)}
+.round h2{font-size:clamp(28px,3vw,44px)}
+.round p{color:var(--muted);max-width:60ch}
+.r2 .num{background:#d5a75a}.r2 .tag{border-color:rgba(213,167,90,.5);color:#d5a75a}.r2 .open{color:#d5a75a}
+.old{opacity:.8}
+footer{margin-top:clamp(40px,5vw,70px);padding-top:20px;border-top:1px solid var(--line);color:var(--muted)}
+@media (max-width:900px){a.card,.notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div><p class="mono" style="color:var(--orange);margin-bottom:14px">WestCose Designs · Brand Identity service</p><h1>Landing page<br>concepts</h1></div>
+  <p>Working directions for <b>/services/brand-identity/</b>. <b>Round 2</b> follows the updated brief in docs/direction/services.md — WestCose Designs’ own kit, from Logos/svg — and builds on the Rulebook pages and the Kit Drop box. Scroll, drag, hold and click everything; each page also works on a phone.</p>
+</header>
+
+
+<div class="round"><h2>Round 2 · WestCose’s own kit</h2><p>Brief updated Nov 20: the studio’s own identity shows what the optional, individually quoted brand kit adds to Logo Design — cap, patch and repeat, then the package and the handoff.</p></div>
+
+<a class="card r2" href="04-pop-up.html">
+  <div class="shot"><img src="assets/thumbs/04-pop-up.webp" alt="Concept 04: the brand book tilted back on a desk, the cap proof standing up as a pop-up beside the script contrast table"><span class="num">04</span></div>
+  <div class="txt">
+    <span class="mono tag">Material · paper engineering</span>
+    <h2>Pop-Up</h2>
+    <p>The Rulebook, rebuilt as a movable book. The horizontal script is gold foil on a black cloth cover; scroll opens it and the spreads do things — the cap proof pops up out of the page and a pull-tab flips it from crown to crown, the patch is a volvelle whose name ring spins and re-registers, and a second pull-tab pulls the repeat back from close crop to full.</p>
+    <ul class="mono">
+      <li><b>Hero → book</b> — gold-foil script cover (mercury-shape.glsl) · belly band slides off</li>
+      <li><b>Bring</b> — endpaper printed with the repeat · file cards in a pocket · tick the first places</li>
+      <li><b>Cap</b> — book tilts back, the proof stands up · pull-tab slats · swap to the wrong script</li>
+      <li><b>Patch</b> — 30° construction grid measured from W.svg · spin-the-ring volvelle</li>
+      <li><b>Repeat · files</b> — pull-tab zoom with row guides · tab-divider contents · “who’s it for?” pocket</li>
+      <li><b>After</b> — logo family dealt from a fanned hand · aurora.glsl CTA in the kit’s gold</li>
+      <li class="open">Open concept →</li>
+    </ul>
+  </div>
+</a>
+
+<a class="card r2" href="05-unboxed.html">
+  <div class="shot"><img src="assets/thumbs/05-unboxed.webp" alt="Concept 05: the opened black box with tissue folded back, four compartments and the packing slip"><span class="num">05</span></div>
+  <div class="txt">
+    <span class="mono tag">Material · packaging &amp; objects</span>
+    <h2>Unboxed</h2>
+    <p>The Kit Drop box, as the spine of the page. The hero is the lid: the script cut as a liquid-glass window onto tissue printed with the repeat. Scroll pulls back to a real 3D box, lifts the lid and opens the tissue onto a packing slip and four compartments — then each one gets its own scene, ending in a knolled flat lay of everything in the box.</p>
+    <ul class="mono">
+      <li><b>Hero → box</b> — liquid-glass-2.glsl script window · gold-foil “Design Company” · click ripples</li>
+      <li><b>Cap</b> — crown × script chooser · real proofs, or recolored “wrong” pairings · contrast meter</li>
+      <li><b>Patch</b> — the real 3D W (Logos/svg/GLTF/w.gltf) flies in and lands in the emblem</li>
+      <li><b>Repeat</b> — the folded swatch opens like a map, each fold pulling back</li>
+      <li><b>Files · kit</b> — card-catalog drawer · knolled flat lay · shipping-label CTA (hero-liquid-field.glsl)</li>
+      <li class="open">Open concept →</li>
+    </ul>
+  </div>
+</a>
+
+<a class="card r2" href="06-stitched.html">
+  <div class="shot"><img src="assets/thumbs/06-stitched.webp" alt="Concept 06: the WestCose script stitched in white 3D puff on dark heather, inspected through a linen-tester loupe"><span class="num">06</span></div>
+  <div class="txt">
+    <span class="mono tag">Material · thread</span>
+    <h2>Stitched</h2>
+    <p>The kit in the material WestCose’s caps are made of. A custom stitch shader embroiders the script in 3D puff live on the hero — satin across every stroke, sheen that follows your light, a linen-tester loupe on hold. The cap decision is a hoop you re-thread, the patch stitches out as you scroll, and the repeat runs on cloth.</p>
+    <ul class="mono">
+      <li><b>Hero</b> — live stitch-out · hold for the loupe (glass-lens.glsl optics) · switch crown + thread</li>
+      <li><b>Work order</b> — approved files + first places, ticked with a stitched X</li>
+      <li><b>Cap</b> — embroidery hoop · 4 crowns × 2 threads · contrast · the two real proofs</li>
+      <li><b>Patch</b> — scroll drives the needle: gold ring, name, fill, then the monogram</li>
+      <li><b>Repeat · kit</b> — WebGL cloth pull-back · woven labels · film-leak.glsl CTA</li>
+      <li class="open">Open concept →</li>
+    </ul>
+  </div>
+</a>
+
+<section class="notes" style="margin-bottom:clamp(50px,6vw,90px)">
+  <div>
+    <h3>What all three follow (round 2)</h3>
+    <ol>
+      <li>Open with the horizontal WestCose script; the brand kit is the optional, individually quoted package that follows a logo project.</li>
+      <li>Ask for the approved logo and the first places it goes; each place becomes a decision.</li>
+      <li><b>Cap</b> — black and reversed white scripts against the grey and dark-heather proofs. Contrast is computed; mismatched pairings are recolored from the proofs and labelled as comparisons.</li>
+      <li><b>Patch</b> — the compact monogram fills the center, the name wraps the edge, the gold ring is the accent, beside black and gold monogram options. The 2024 patch-on-cap proofs show one emblem on every crown.</li>
+      <li><b>Repeat</b> — a close crop of script–rule–monogram, pulled back to the full repeat with row guides (rows every 36 units, row B shifted half a tile).</li>
+      <li>The four package contents together, an organized handoff (“who’s it for?”), <b>Request a brand kit</b> and a cross-link to Logo Design.</li>
+      <li>All marks come from <span class="mono" style="font-size:10px">Logos/svg</span>; proofs from <span class="mono" style="font-size:10px">Website/Hats 2022</span>, <span class="mono" style="font-size:10px">Summer 2024</span> and <span class="mono" style="font-size:10px">Summer 2025</span>. Re-export with <span class="mono" style="font-size:10px">node design/brand-identity-concepts/assets/export-westcose.mjs</span>.</li>
+    </ol>
+  </div>
+  <div>
+    <h3>Open items for review (round 2)</h3>
+    <ol>
+      <li>The stacked lockup and the type specification stay placeholders until Brandon confirms them, per the brief.</li>
+      <li><span class="mono" style="font-size:10px">westcose-arrow.svg</span> (badge) and <span class="mono" style="font-size:10px">alternate-01.svg</span> are in Logos/svg but not in the brief — shown as “role to confirm”.</li>
+      <li>The light and dark repeat tiles use different spacing: <b>136 × 144</b> (pattern-01) vs <b>144 × 144</b> (pattern-02). Confirm the approved one.</li>
+      <li>Gold is sampled for screen: monogram <b>#D5A75A</b> (WC mono Gold-02.png), ring <b>#CE8D2B</b> (Patch Logo-01.svg). The gold monogram on the pages is W.svg recolored.</li>
+      <li>W.svg and Patch Logo-01.svg each carry a stray 3-unit yellow (#FCED17) dot at the center. The exports drop it; worth removing from the masters.</li>
+      <li>Concept 06’s patch stitch-out and the hoop’s black and stone crowns are illustrative; only the two Hats 2022 caps are proofs of the script.</li>
+    </ol>
+  </div>
+</section>
+
+<div class="round old"><h2>Round 1 · Lafferty Daniels</h2><p>Built Nov 19 to the earlier brief, which told the kit through Lafferty Daniels. Kept for reference — the Rulebook pages and the Kit Drop box carried into round 2.</p></div>
+<a class="card" href="01-mercury.html">
+  <div class="shot"><img src="assets/thumbs/01-mercury.webp" alt="Concept 01 hero: the LD monogram as live chrome beside the headline One mark. Every form."><span class="num">01</span></div>
+  <div class="txt">
+    <span class="mono tag">Material · liquid metal</span>
+    <h2>Mercury</h2>
+    <p>The kit as one material that takes every form. The LD monogram is rendered live as liquid chrome and flows into the flag, the circle patch and the script — the signature family, shown as a single substance changing shape for each placement.</p>
+    <ul class="mono">
+      <li><b>Hero</b> — WebGL mercury mark · click to morph · moves with the light</li>
+      <li><b>Start</b> — tick your application list → the signatures it needs</li>
+      <li><b>Forms</b> — pinned SDF morph through the family, with the real placement</li>
+      <li><b>System</b> — swatch fan → flag pattern builder → the Waterbury polo</li>
+      <li><b>Tested</b> — loupe over the cap board · 24 px checks</li>
+      <li><b>Shaders</b> — mercury-shape.glsl · aurora-shape.glsl</li>
+      <li class="open">Open concept →</li>
+    </ul>
+  </div>
+</a>
+
+<a class="card" href="02-rulebook.html">
+  <div class="shot"><img src="assets/thumbs/02-rulebook.webp" alt="Concept 02: an open brand book spread showing the LD monogram with clear-space construction and the signature family"><span class="num">02</span></div>
+  <div class="txt">
+    <span class="mono tag">Material · paper &amp; cloth</span>
+    <h2>Rulebook</h2>
+    <p>The kit as the brand guidelines book it really is. A cloth-bound book with a live foil-stamped LD opens on scroll and turns its pages: what you bring, the family with construction lines, color, the repeat, the polo, the caps and the files.</p>
+    <ul class="mono">
+      <li><b>Hero → book</b> — 3D book tilts, opens, turns 5 spreads · chapter tabs</li>
+      <li><b>Pages</b> — real HTML, sized to the page · tick the list · copy hex</li>
+      <li><b>Rules</b> — six cards you break: stretch, crowd, recolor, contrast…</li>
+      <li><b>Contents</b> — the package as an index; previews follow the cursor</li>
+      <li><b>Shaders</b> — mercury-shape.glsl (cover foil) · film-leak.glsl (CTA)</li>
+      <li class="open">Open concept →</li>
+    </ul>
+  </div>
+</a>
+
+<a class="card" href="03-kit-drop.html">
+  <div class="shot"><img src="assets/thumbs/03-kit-drop.webp" alt="Concept 03 hero: the Waterbury flag repeat as a waving cloth behind the headline Make it fit everywhere."><span class="num">03</span></div>
+  <div class="txt">
+    <span class="mono tag">Material · fabric &amp; objects</span>
+    <h2>Kit Drop</h2>
+    <p>The kit as a physical drop. The Waterbury repeat hangs as live cloth; the logo sits alone on a cutting mat until the kit lands and gets knolled; visitors fit signatures onto surfaces themselves; the package unboxes on scroll.</p>
+    <ul class="mono">
+      <li><b>Hero</b> — WebGL cloth with Pattern.jpg · pointer wind · lifts on scroll</li>
+      <li><b>The kit</b> — mark alone → 14 pieces drop → knolled into four groups</li>
+      <li><b>Fit it</b> — drag signatures onto 6 surfaces · verdicts · Lafferty’s answer</li>
+      <li><b>Tested</b> — filter the 12-cap board by placement or signature</li>
+      <li><b>Unbox</b> — tape tears, flaps open, four package cards come out</li>
+      <li><b>Shaders</b> — custom cloth mesh · hero-liquid-field.glsl (CTA)</li>
+      <li class="open">Open concept →</li>
+    </ul>
+  </div>
+</a>
+
+<section class="notes">
+  <div>
+    <h3>What all three follow (round 1)</h3>
+    <ol>
+      <li>Open on the buying decision: the logo project establishes the mark; the brand kit is one additional, individually quoted package.</li>
+      <li>Start from the approved logo files and the client’s application list, then show how placements decide the signature family.</li>
+      <li>Palette, pattern and applications from Lafferty Daniels: script and reversed script, flag, circle patch, the Waterbury repeat and the polo/cap presentation.</li>
+      <li>The four package contents shown together, a closing <b>Request a brand kit</b> to <span class="mono" style="font-size:10px">/start-a-project/?service=brand-identity</span>, and a cross-link to Logo Design.</li>
+      <li>Every artwork carries a label naming its actual source file.</li>
+    </ol>
+  </div>
+  <div>
+    <h3>Open items for review (round 1)</h3>
+    <ol>
+      <li>Concepts A and B in westcose-home.pen weren’t readable this session (the file wasn’t open in pen.dev). These are HTML prototypes like the logo concepts.</li>
+      <li>The “vertical” example is the LD shield badge cropped from the cap board (Lafferty-04.jpg). Confirm it’s a kit file, or supply a verified vertical/horizontal lockup.</li>
+      <li>Hex values are sampled from the source art for screen reference. Only Pantone P 120-1 C is named in the source.</li>
+      <li>No type specification exists in the Lafferty sources, so type is listed as a deliverable but not illustrated.</li>
+      <li>Clear-space and background rules in Concept 02 are labelled as illustrative.</li>
+    </ol>
+  </div>
+</section>
+<footer class="mono">Open from disk or any static server · round 2 artwork: assets/wc + assets/westcose.js (exported from Logos/svg) · round 1: content/proof-media + assets/lafferty.js · libraries: node_modules (gsap, lenis) with CDN fallback · <a href="../logo-concepts/index.html" style="color:var(--orange)">Logo Design concepts →</a></footer>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Illustration Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c0b;--bone:#ece8dc;--muted:#8f8b80;--line:rgba(236,232,220,.12);--orange:#e18453;--gold:#ffb838;--gut:clamp(16px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--bone);font-family:"Manrope",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;padding:clamp(40px,6vw,80px) var(--gut)}
+.mono{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:clamp(30px,4vw,50px)}
+h1{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(40px,6vw,88px);line-height:.9}
+header p{color:var(--muted);max-width:58ch}
+a.card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center;color:inherit;text-decoration:none;margin-bottom:clamp(36px,5vw,64px);padding-bottom:clamp(30px,4vw,50px);border-bottom:1px solid var(--line)}
+.shot{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.shot>img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.1,1)}
+a.card:hover .shot>img{transform:scale(1.04)}
+.inset{position:absolute;right:12px;bottom:12px;width:34%;aspect-ratio:16/10;border-radius:10px;overflow:hidden;box-shadow:0 0 0 2px var(--bg),0 12px 30px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.inset img{width:100%;height:100%;object-fit:cover;display:block}
+a.card:hover .inset{transform:translateY(-6px) scale(1.06)}
+.num{position:absolute;left:12px;top:12px;height:44px;padding:0 12px;border-radius:10px;display:grid;place-items:center;background:var(--orange);color:var(--bg);font-family:"Oswald",sans-serif;font-weight:700;font-size:24px}
+.txt{display:flex;flex-direction:column;gap:14px}
+.tag{align-self:flex-start;padding:5px 10px;border-radius:999px;border:1px solid rgba(225,132,83,.5);color:var(--orange)}
+h2{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(34px,3.6vw,56px);line-height:.95}
+.txt p{color:#c9c5b8;font-size:15.5px}
+ul{list-style:none;display:grid;gap:7px;padding-top:12px;border-top:1px solid var(--line)}
+li{color:var(--muted)}
+li b{color:var(--bone);font-weight:600}
+.open{color:var(--orange)}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,48px);padding-top:10px}
+.notes h3{font-family:"Oswald",sans-serif;font-weight:600;text-transform:uppercase;font-size:22px;margin-bottom:12px}
+.notes ol{padding-left:18px;display:grid;gap:8px;color:#c9c5b8;font-size:14.5px}
+.notes a{color:var(--orange)}
+footer{margin-top:clamp(40px,5vw,70px);padding-top:20px;border-top:1px solid var(--line);color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 20px}
+footer a{color:var(--orange)}
+@media (max-width:900px){a.card,.notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div><p class="mono" style="color:var(--orange);margin-bottom:14px">WestCose Designs · Illustration service</p><h1>Landing page<br>concepts</h1></div>
+  <p>Three working directions for <b>/illustration-design/</b>, built to the brief in docs/direction/services.md and told entirely through MNT’s Golfing Bear. Scroll, drag, zoom and click everything — each page also works on a phone.</p>
+</header>
+
+<a class="card" href="01-ink-flow.html">
+  <div class="shot"><img src="assets/thumbs/01-ink-flow.webp" alt="Concept 01 hero: the finished Golfing Bear with a glass lens showing the pines as ink only, beside the headline Your idea, drawn line by line"><span class="num">01</span><span class="inset"><img src="assets/thumbs/01-ink-flow-stage.webp" alt="The linework drawing itself on cream paper over composition guides"></span></div>
+  <div class="txt">
+    <span class="mono tag">Material · ink &amp; paper</span>
+    <h2>Ink Flow</h2>
+    <p>The drawing as craft. A glass lens lifts the color off the finished piece to show the ink underneath, then one stage builds the Golfing Bear from its real layers: guides, linework drawing itself stroke by stroke, shapes flooding with flat color, the color layer, the landscape dripping in — and a pull-back onto the shirt.</p>
+    <ul class="mono">
+      <li><b>Hero</b> — glass-lens.glsl over Final.png · ink-only / full-color lens · hold to zoom</li>
+      <li><b>Commission</b> — six elements spotlit on the finished piece</li>
+      <li><b>Drawn</b> — pinned WebGL build: line arrival traced along each stroke, shapes flood-filled</li>
+      <li><b>Up close</b> — drag a frame over the drawing, read it at full res with notes</li>
+      <li><b>Shaders</b> — glass-lens.glsl · hero-liquid-field.glsl (CTA in MNT ink colors)</li>
+      <li class="open">Open concept →</li>
+    </ul>
+  </div>
+</a>
+
+<a class="card" href="02-layer-stack.html">
+  <div class="shot"><img src="assets/thumbs/02-layer-stack.webp" alt="Concept 02 hero: the Golfing Bear exploded into four floating layers beside the headline Drawn in layers. Printed as one."><span class="num">02</span><span class="inset"><img src="assets/thumbs/02-layer-stack-plates.webp" alt="Color separation plates exploded in 3D"></span></div>
+  <div class="txt">
+    <span class="mono tag">Material · layers &amp; screens</span>
+    <h2>Layer Stack</h2>
+    <p>The illustration as the file it really is. The layers float apart in 3D, a print-shop job ticket holds the brief, an Illustrator-style layers panel uses the real group names (with the pose reference locked away), and the piece splits into ink plates that register back onto the shirt.</p>
+    <ul class="mono">
+      <li><b>Hero</b> — CSS 3D stack of the real layers · turns with the pointer · hover to lift</li>
+      <li><b>Brief</b> — the job ticket prints as you scroll · elements found on the thumbnail</li>
+      <li><b>Layers</b> — eye toggles, five-stage build, auto-play</li>
+      <li><b>Press</b> — six color plates + underbase · screen / DTF / poster method</li>
+      <li><b>Line weight</b> — zoom to ×24, ruler in px → mm at chest, back and poster size</li>
+      <li><b>Shaders</b> — aurora-shape.glsl inside the art’s silhouette (CTA)</li>
+      <li class="open">Open concept →</li>
+    </ul>
+  </div>
+</a>
+
+<a class="card" href="03-big-picture.html">
+  <div class="shot"><img src="assets/thumbs/03-big-picture.webp" alt="Concept 03 hero: the finished Golfing Bear beside the headline Every detail holds up, with a zoom ladder"><span class="num">03</span><span class="inset"><img src="assets/thumbs/03-big-picture-zoom.webp" alt="Zoomed into the bear head's halftone shading"></span></div>
+  <div class="txt">
+    <span class="mono tag">Material · scale &amp; print</span>
+    <h2>Big Picture</h2>
+    <p>The illustration by size. One continuous camera move goes from the complete drawing into the halftone on the bear’s head, then back out past the drawing onto the shirt and the whole mockup sheet. The commission becomes six stickers you throw around and then assemble, followed by a to-scale size studio and a sideways contact sheet.</p>
+    <ul class="mono">
+      <li><b>Hero</b> — powers-of-ten zoom about true fixed points · drawing → detail → shirt → sheet</li>
+      <li><b>Idea</b> — six die-cut stickers with physics · “put them together” assembles the piece</li>
+      <li><b>Size</b> — chest, back, poster, large format next to a 5 ft 9 in figure · 300 ppi export size</li>
+      <li><b>Process</b> — horizontal film strip · line ↔ color wipe · loupe</li>
+      <li><b>Shaders</b> — film-leak.glsl over the finished poster (CTA)</li>
+      <li class="open">Open concept →</li>
+    </ul>
+  </div>
+</a>
+
+<section class="notes">
+  <div>
+    <h3>What all three follow</h3>
+    <ol>
+      <li>Open with one finished, intricate composition: the Golfing Bear, Final.png.</li>
+      <li>Describe the commission as the idea, the elements to combine, the garment or poster, and the final dimensions.</li>
+      <li>Walk through composition, linework, vector shapes, color and the shirt-back proof, using the real Golfing Bear.ai exports and Mock ups.ai.</li>
+      <li>Show the complete drawing and a close crop where line weight can be inspected.</li>
+      <li>Hand off a sized illustration, production artwork matched to the printer and a placement proof, then close with <b>Commission an illustration</b> to <span class="mono" style="font-size:10px">/start-a-project/?service=illustration</span>.</li>
+      <li>No “mascot” service label. Surf, hockey, Pumpkin Head and the Headless Horseman appear only as a link to the MNT story.</li>
+    </ol>
+  </div>
+  <div>
+    <h3>Open items for review</h3>
+    <ol>
+      <li>Concepts A and B in westcose-home.pen weren’t readable this session because the file wasn’t open in pen.dev. These are HTML prototypes, like the logo and brand-identity concepts.</li>
+      <li><b>Original sketch.</b> Still unconfirmed. Every concept shows composition guides labeled “drawn for this page” plus an open-item note in its place.</li>
+      <li><b>Vector shapes.</b> There’s no separate flats export. Concept 01 derives flat fills from the character-color layer (labeled “derived”). Concepts 02 and 03 show shapes and color together.</li>
+      <li><b>Registration.</b> The linework and color exports were fitted onto Final.png using the head, gloves, club and trousers. The trailing shoe was redrawn in the final, so it shifts a few pixels during the build-ups.</li>
+      <li><b>Derived visuals.</b> The color plates in 02 are split from Final.png for illustration. The stroke measurements come from the 1879 × 2400 export. The sizes in 03 are labeled as typical.</li>
+      <li><b>Pose reference.</b> It’s never shown. Concept 02 lists it as a locked “reference only” layer. Confirm with Brandon that mentioning it is fine.</li>
+    </ol>
+  </div>
+</section>
+<footer class="mono"><span>Open from disk or any static server · artwork: content/proof-media + assets/mnt.js · libraries: node_modules (gsap, lenis) with CDN fallback</span><a href="../logo-concepts/index.html">Logo Design concepts →</a><a href="../brand-identity-concepts/index.html">Brand Identity concepts →</a></footer>
+</body>
+</html>

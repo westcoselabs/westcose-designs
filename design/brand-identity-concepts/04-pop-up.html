@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Brand Identity — Concept 04 · Pop-Up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/bi.css">
+<link rel="stylesheet" href="assets/wc.css">
+<style>
+:root{--ink:#231f20;--acc:#9a6b1f;--cloth:#151413;--paper:#f4f1ea}
+
+/* ===== THE BOOK ===== */
+.bk{background:#0b0b0a}
+.bk-pin{position:relative;height:100vh;overflow:hidden;background:radial-gradient(60% 70% at 62% 46%,#2a2620 0%,#141311 55%,#0a0a09 100%)}
+.bk-pin::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;background:repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 2px,transparent 2px 7px),radial-gradient(40% 30% at 62% 16%,rgba(255,214,170,.08),transparent 70%)}
+.hero-copy{position:absolute;left:var(--gut);top:70px;bottom:20px;width:min(600px,42vw);display:flex;flex-direction:column;justify-content:center;gap:22px;z-index:3}
+.hero-copy .h1{font-size:clamp(54px,6.4vw,116px)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px}
+.stage{position:absolute;inset:0;display:grid;place-items:center;perspective:2200px;perspective-origin:50% 38%}
+.bookwrap{position:relative;transform-style:preserve-3d;will-change:transform}
+.book{--ph:min(74vh,700px);--pw:calc(var(--ph) * .72);--open:0;position:relative;width:calc(var(--pw) * 2);height:var(--ph);transform-style:preserve-3d;transform:translateX(calc((var(--open) - 1) * var(--pw) / 2))}
+.book::before,.book::after{content:"";position:absolute;top:1.2%;bottom:1.2%;width:10px;background:repeating-linear-gradient(90deg,#d9d4c6 0 1px,#f2eee4 1px 2px);transform:translateZ(-2px)}
+.book::after{left:calc(100% - 3px);border-radius:0 3px 3px 0}
+.book::before{right:calc(100% - 3px);border-radius:3px 0 0 3px;opacity:var(--open)}
+.shadow{position:absolute;left:calc(50% - 50% * var(--open));right:-2%;top:2%;bottom:-4%;background:radial-gradient(50% 50% at 50% 55%,rgba(0,0,0,.6),transparent 72%);transform:translateZ(-30px);filter:blur(14px);pointer-events:none}
+.leaf{position:absolute;left:50%;top:0;width:var(--pw);height:100%;transform-origin:0 50%;transform-style:preserve-3d;--a:0;--z:0;--sh:0;transform:translateZ(calc(var(--z) * 1px)) rotateY(calc(var(--a) * 1deg))}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;container-type:size;background:var(--paper);color:var(--ink);border-radius:2px 6px 6px 2px}
+.face.back{transform:rotateY(180deg);border-radius:6px 2px 2px 6px}
+.face::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,.03) 5%,transparent 12%),radial-gradient(120% 90% at 70% 10%,rgba(255,255,255,.35),transparent 60%)}
+.face.back::before{background:linear-gradient(270deg,rgba(0,0,0,.16),rgba(0,0,0,.03) 5%,transparent 12%),radial-gradient(120% 90% at 30% 10%,rgba(255,255,255,.35),transparent 60%)}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;background:#000;opacity:var(--sh)}
+/* page furniture, sized off the page */
+.pg{position:absolute;inset:0;padding:7cqh 8cqw 6cqh;display:flex;flex-direction:column;gap:2cqh}
+.run{display:flex;justify-content:space-between;font-family:var(--mono);font-size:1.45cqh;letter-spacing:.12em;text-transform:uppercase;color:#7a766b;padding-bottom:1.3cqh;border-bottom:1px solid rgba(35,31,32,.14)}
+.pno{position:absolute;bottom:2.8cqh;font-family:var(--mono);font-size:1.45cqh;color:#9a958a}
+.face:not(.back) .pno{right:8cqw}.face.back .pno{left:8cqw}
+.sec{font-family:var(--display);font-weight:700;text-transform:uppercase;line-height:.88;font-size:7.4cqh;letter-spacing:-.01em}
+.sec small{display:block;font-family:var(--mono);font-weight:500;font-size:1.55cqh;letter-spacing:.14em;color:var(--acc);margin-bottom:1.4cqh}
+.ptxt{font-size:1.95cqh;line-height:1.45;color:#3d3a32}
+.fine{font-family:var(--mono);font-size:1.25cqh;color:#8a857a;letter-spacing:.04em}
+.lab{font-family:var(--mono);font-size:1.3cqh;letter-spacing:.08em;text-transform:uppercase;color:#6f6b60}
+.lab b{color:var(--ink);font-weight:600}
+.srcl{font-family:var(--mono);font-size:1.2cqh;color:#8a857a;margin-top:auto}
+.srcl::before{content:"Source · ";color:var(--acc)}
+.margin-note{font-family:var(--mono);font-size:1.45cqh;color:var(--acc);line-height:1.5;padding-left:2cqw;border-left:2px solid var(--acc)}
+
+/* cover: black cloth, the horizontal script in gold foil */
+.face.cover{background:var(--cloth);color:var(--gold);border-radius:3px 9px 9px 3px;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.face.cover::before{background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(255,255,255,.05) 3%,transparent 7%),radial-gradient(90% 70% at 70% 20%,rgba(255,255,255,.06),transparent 60%)}
+.cover canvas{position:absolute;left:3%;top:calc(50% - 47cqw);width:94%;aspect-ratio:1;display:block;mix-blend-mode:screen}
+.cover .pg{align-items:center;text-align:center;justify-content:space-between}
+.cover .top{font-family:var(--mono);font-size:1.6cqh;letter-spacing:.4em;color:rgba(213,167,90,.7)}
+.cover .bot{display:flex;flex-direction:column;gap:1.4cqh;align-items:center}
+.cover .vol{font-family:var(--display);font-weight:600;font-size:3.4cqh;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.cover .by{font-family:var(--mono);font-size:1.25cqh;letter-spacing:.2em;color:rgba(213,167,90,.55);text-transform:uppercase}
+.band{position:absolute;left:0;right:0;top:66%;height:9cqh;z-index:4;background:linear-gradient(180deg,#e9dcc0,#d8c69f);display:flex;align-items:center;justify-content:center;gap:4cqw;font-family:var(--mono);font-size:1.4cqh;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#4a3816;box-shadow:0 2px 0 rgba(0,0,0,.2),0 -1px 0 rgba(255,255,255,.2)}
+.band i{width:1px;height:3cqh;background:rgba(74,56,22,.35)}
+/* inside cover: endpaper printed with the WestCose repeat */
+.face.endp{background:#ebe5d6}
+.face.endp .ep{position:absolute;inset:0;opacity:.16;background:url("assets/wc/pattern-dark-tile.svg") 0 0/16cqh 16cqh repeat}
+.plate{position:relative;z-index:1;background:var(--paper);padding:3cqh 4cqw;border-radius:1cqh;box-shadow:0 1px 0 rgba(0,0,0,.06),0 0 0 1px rgba(35,31,32,.08);display:flex;flex-direction:column;gap:1.6cqh}
+.pocket-wrap{position:relative;flex:1;min-height:0;z-index:1}
+.fcard{position:absolute;bottom:22%;width:34%;aspect-ratio:.78;border-radius:1cqh;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.18);padding:1.4cqh;display:flex;flex-direction:column;gap:1cqh;transition:transform .55s var(--ease);cursor:default}
+.fcard .th{flex:1;min-height:0;border-radius:.6cqh;display:grid;place-items:center;background:#f7f5ef}
+.fcard .th img{width:80%;height:80%;object-fit:contain}
+.fcard b{font-family:var(--mono);font-size:1.25cqh;font-weight:600;line-height:1.25;word-break:break-all}
+.fcard span{font-family:var(--mono);font-size:1.1cqh;color:#8a857a;text-transform:uppercase;letter-spacing:.06em}
+.fcard:nth-child(1){left:2%;transform:rotate(-7deg)}.fcard:nth-child(2){left:33%;transform:rotate(1deg)}.fcard:nth-child(3){left:64%;transform:rotate(6deg)}
+.fcard:nth-child(1):hover{transform:translateY(-34%) rotate(-3deg)}.fcard:nth-child(2):hover{transform:translateY(-34%)}.fcard:nth-child(3):hover{transform:translateY(-34%) rotate(3deg)}
+.pocket{position:absolute;left:-3%;right:-3%;bottom:0;height:46%;z-index:2;background:linear-gradient(180deg,#d9cba9,#cdbb93);clip-path:polygon(0 18%,50% 0,100% 18%,100% 100%,0 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8cqh;box-shadow:inset 0 2px 0 rgba(255,255,255,.3);pointer-events:none}
+.pocket b{font-family:var(--display);font-weight:600;font-size:2.6cqh;letter-spacing:.12em;text-transform:uppercase;color:#4a3816}
+.pocket span{font-family:var(--mono);font-size:1.2cqh;letter-spacing:.14em;text-transform:uppercase;color:#6d5a30}
+/* checklist */
+.check{list-style:none;display:grid}
+.check li{display:grid;grid-template-columns:3.6cqh 1fr auto;gap:3cqw;align-items:center;padding:1.05cqh 0;border-bottom:1px dashed rgba(35,31,32,.18);cursor:pointer;user-select:none}
+.check .bx{width:3.2cqh;height:3.2cqh;border:2px solid var(--ink);border-radius:.6cqh;position:relative}
+.check .bx svg{position:absolute;inset:-35%;width:170%;height:170%;overflow:visible}
+.check .bx path{fill:none;stroke:var(--acc);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset .45s var(--ease)}
+.check li.on .bx path{stroke-dashoffset:0}
+.check .t{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:2.5cqh;line-height:1}
+.check .s{font-family:var(--mono);font-size:1.25cqh;color:#8a857a;text-transform:uppercase;letter-spacing:.06em}
+.check li.on .s.ref{color:var(--acc);font-weight:600}
+/* cap decision (left page) */
+.sv{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqh}
+.sv div{border-radius:1cqh;aspect-ratio:2.1;display:grid;place-items:center;padding:1.6cqh;box-shadow:inset 0 0 0 1px rgba(35,31,32,.1)}
+.sv div img{width:100%;height:100%;object-fit:contain}
+.ctab{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:1.35cqh}
+.ctab th,.ctab td{padding:1cqh .6cqw;border-bottom:1px solid rgba(35,31,32,.12);text-align:left;font-weight:500}
+.ctab th{font-size:1.15cqh;letter-spacing:.08em;text-transform:uppercase;color:#8a857a}
+.ctab .sw{display:inline-block;width:2.2cqh;height:2.2cqh;border-radius:50%;vertical-align:-.5cqh;margin-right:1cqw;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.ctab td.r{font-weight:600}
+.ctab .ok{color:#2a7a4f}.ctab .weak{color:#9a6b1f}.ctab .bad{color:#c2412b}
+/* pop-up base page (right) */
+.popbase{position:absolute;inset:0}
+.pshade{position:absolute;left:18%;width:64%;top:30%;height:46%;background:linear-gradient(0deg,rgba(0,0,0,.42),rgba(0,0,0,0) 85%);transform-origin:50% 100%;transform:scaleY(var(--pop,0));opacity:calc(var(--pop,0) * .9);filter:blur(1.2cqh);border-radius:1cqh}
+.pslot{position:absolute;left:16%;width:68%;top:75.6%;height:.7cqh;background:rgba(35,31,32,.25);border-radius:1px}
+.ptrack{position:relative;height:6.4cqh;border-radius:99px;background:#e8e2d3;box-shadow:inset 0 2px 4px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:space-between;padding:0 3cqw;touch-action:none;cursor:ew-resize;user-select:none}
+.ptrack span{font-family:var(--mono);font-size:1.2cqh;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7a766b;pointer-events:none}
+.ptab{position:absolute;top:50%;left:0;width:30%;height:8.6cqh;margin-top:-4.3cqh;border-radius:1.2cqh;background:linear-gradient(180deg,#c9a24a,#9a6b1f);color:#fff8e6;display:flex;align-items:center;justify-content:center;gap:1cqw;font-family:var(--mono);font-size:1.3cqh;font-weight:600;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 6px 14px rgba(0,0,0,.25);pointer-events:none}
+.ptab::before,.ptab::after{content:"";width:.25cqh;height:3cqh;background:rgba(255,248,230,.5);border-radius:2px;box-shadow:.7cqh 0 0 rgba(255,248,230,.5)}
+.pcap{position:absolute;left:8cqw;right:8cqw;bottom:6cqh;display:flex;flex-direction:column;gap:1.4cqh}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:2cqw}
+.pbtn{font-family:var(--mono);font-size:1.25cqh;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:1cqh 2cqw;border-radius:99px;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.pbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+/* the pop-up card itself: lives in the page on phones, stands out of the leaf on desktop */
+.pop{--pop:0;transform-style:preserve-3d}
+.leaf>.pop{position:absolute;left:18%;top:30%;width:64%;height:46%;transform-origin:50% 100%;transform:translateZ(.6px) rotateX(calc(var(--pop) * var(--stand,-40) * 1deg));z-index:3}
+.pop .card{position:absolute;inset:0;border-radius:1.2%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);transform-style:preserve-3d;padding:3.5%}
+.pop .card::after{content:"";position:absolute;left:6%;right:6%;bottom:-3.5%;height:3.5%;background:#e2dccd;border-radius:0 0 4px 4px}
+.slats{position:absolute;inset:3.5%;transform-style:preserve-3d}
+.sl{position:absolute;top:0;bottom:0;left:calc(var(--i) * 100% / 9);width:calc(100% / 9 + .6px);transform-style:preserve-3d;transform:rotateY(calc(var(--r,0) * 1deg))}
+.sl i{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-size:900% 100%;background-position:calc(var(--i) * 12.5%) 0;background-color:#fff}
+.sl .fa{background-image:var(--a)}.sl .fb{background-image:var(--b);transform:rotateY(180deg)}
+.pstamp{position:absolute;right:0;bottom:calc(100% + 8px);padding:.6em .9em;border-radius:8px;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.92);border:2px solid #2a7a4f;color:#2a7a4f;transform:translateZ(2px);transition:color .3s,border-color .3s,transform .45s cubic-bezier(.3,1.6,.5,1);white-space:nowrap}
+.pstamp.bad{color:#c2412b;border-color:#c2412b;transform:translateZ(2px) rotate(-4deg)}
+.pcapt{position:absolute;left:0;top:calc(100% + 10px);font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#6f6b60;background:rgba(255,255,255,.9);padding:.4em .7em;border-radius:6px;transform:translateZ(2px)}
+/* patch decision (left) */
+.monofig{position:relative;flex:1;min-height:0;display:grid;place-items:center}
+.monofig .mf{position:relative;height:96%;aspect-ratio:481.09/500}
+.monofig img{position:absolute;inset:0;width:100%;height:100%}
+.monofig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.monofig .grid line{stroke:var(--acc);stroke-width:.6;opacity:.35;vector-effect:non-scaling-stroke}
+.monofig .hex{fill:none;stroke:var(--acc);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.monofig text{font-family:var(--mono);font-size:15px;fill:var(--acc)}
+.mopts{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2cqh}
+.mopt{border-radius:1cqh;padding:1.2cqh;display:flex;flex-direction:column;gap:.8cqh;align-items:center;box-shadow:inset 0 0 0 1px rgba(35,31,32,.12);background:#fbf9f4;transition:box-shadow .3s}
+.mopt img{height:7cqh;width:auto}
+.mopt span{font-family:var(--mono);font-size:1.15cqh;letter-spacing:.06em;text-transform:uppercase;color:#6f6b60;text-align:center;line-height:1.3}
+.mopt.dk{background:#1d1b1c}.mopt.dk span{color:#bdb7a8}
+.mopt[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--acc)}
+/* volvelle (right) */
+.vv{position:relative;width:78%;aspect-ratio:1;margin:0 auto;touch-action:none;cursor:grab;user-select:none}
+.vv:active{cursor:grabbing}
+.vv svg{position:absolute;inset:0;width:100%;height:100%}
+.vv>div{position:absolute;inset:0}
+.vv .disc{position:absolute;inset:-3%;border-radius:50%;background:#e8e2d3;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 1px 0 rgba(255,255,255,.6)}
+.vv .ring{will-change:transform;filter:drop-shadow(0 .4cqh .5cqh rgba(0,0,0,.25))}
+.vv .rivet{position:absolute;left:50%;top:50%;width:3%;height:3%;margin:-1.5% 0 0 -1.5%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f6e2b0,#9a6b1f);box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.vv .reg{position:absolute;left:50%;top:-6.5%;transform:translateX(-50%);font-family:var(--mono);font-size:1.15cqh;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);white-space:nowrap}
+.vcall{font-family:var(--mono);font-size:1.15cqh;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:.8cqw;white-space:nowrap}
+.vcall::before{content:"";width:1.3cqh;height:1.3cqh;border-radius:50%;border:2px solid var(--acc);background:#fff}
+.pcaps{display:grid;grid-template-columns:repeat(4,1fr);gap:1cqh}
+.pcaps div{aspect-ratio:1;border-radius:.8cqh;background:#fff center/120% no-repeat;box-shadow:inset 0 0 0 1px rgba(35,31,32,.1)}
+/* repeat */
+.win{position:relative;flex:1;min-height:0;border-radius:1.4cqh;overflow:hidden;box-shadow:inset 0 3px 8px rgba(0,0,0,.28),0 0 0 1.4cqh #e8e2d3,0 0 0 calc(1.4cqh + 1px) rgba(0,0,0,.1);margin:1.4cqh}
+.win canvas,.rep canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.winlab{display:flex;justify-content:space-between;gap:1cqw}
+.winlab span{font-family:var(--mono);font-size:1.2cqh;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6f6b60}
+.rep{position:relative;flex:1;min-height:0;border-radius:1cqh;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(35,31,32,.12)}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:1cqh 2cqw}
+.specs div{border-top:1px solid rgba(35,31,32,.14);padding-top:.8cqh}
+.specs b{display:block;font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:2cqh;line-height:1.05}
+.specs span{font-size:1.45cqh;color:#5c584e}
+.flip{display:flex;gap:1cqw}
+/* contents: tab dividers */
+.divs{position:relative;flex:1;min-height:0;display:grid;gap:1.2cqh;align-content:start}
+.dv{position:relative;border-radius:1cqh 0 1cqh 1cqh;padding:1.6cqh 2.4cqw;background:var(--c);display:grid;grid-template-columns:4.6cqh 1fr;gap:2cqw;transition:transform .45s var(--ease);margin-right:12%}
+.dv::after{content:attr(data-tab);position:absolute;left:100%;top:var(--t);width:13%;padding:.8cqh 0;text-align:center;border-radius:0 .8cqh .8cqh 0;background:var(--c);font-family:var(--mono);font-size:1.15cqh;font-weight:600;letter-spacing:.06em;color:var(--tc,#231f20)}
+.dv:hover{transform:translateX(1.4cqw)}
+.dv .n{font-family:var(--display);font-weight:700;font-size:3.6cqh;line-height:1;color:rgba(35,31,32,.55)}
+.dv b{display:block;font-family:var(--display);font-weight:700;font-size:2.7cqh;text-transform:uppercase;line-height:1}
+.dv p{font-size:1.5cqh;line-height:1.4;color:#3d3a32;margin-top:.5cqh}
+/* handoff pocket (right) */
+.hf{display:flex;flex-direction:column;gap:1.4cqh;flex:1;min-height:0}
+.hf .dests{gap:.8cqh;grid-template-columns:repeat(4,minmax(0,1fr))}
+.hf .dests button{padding:1cqh 1.2cqw;border-radius:1cqh;border-color:rgba(35,31,32,.2);color:var(--ink)}
+.hf .dests button b{font-size:1.8cqh}.hf .dests button span{font-size:1cqh;color:#8a857a;line-height:1.2}
+.hf .dests button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.hf .dests button[aria-pressed="true"] span{color:#c9c2b0}
+.hf .ftree{font-size:1.18cqh;line-height:1.35;gap:.3cqh;padding:1.2cqh 1.6cqw;border-radius:1cqh;background:#fbf9f4;box-shadow:inset 0 0 0 1px rgba(35,31,32,.1);flex:1;min-height:0;overflow:hidden}
+.hf .ftree .dn{color:var(--ink);padding:.2cqh 0}
+.hf .ftree .ff{padding:.08cqh 1cqw .08cqh 2.4cqw;color:#7a766b;border-radius:.6cqh}
+.hf .ftree .ff i{font-size:1.05cqh}
+.hf .ftree .ff.hit{background:var(--acc);color:#fff}
+.hf .why{font-family:var(--mono);font-size:1.3cqh;line-height:1.5;color:var(--acc);min-height:4cqh}
+.fin{display:flex;align-items:center;gap:3cqw}
+.fin a{font-family:var(--mono);font-size:1.4cqh;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:1.2cqh 2.4cqw;border-radius:99px;background:var(--ink);color:var(--paper)}
+.face.backcover{background:var(--cloth)}
+/* tabs, counter, hint */
+.tabs{position:absolute;left:100%;top:9%;display:flex;flex-direction:column;gap:6px;transform:translateZ(-1px)}
+.tab{display:block;padding:8px 10px 8px 14px;border-radius:0 8px 8px 0;background:#e9e4d6;color:#5c584e;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 6px 14px rgba(0,0,0,.3);transition:background .3s,color .3s,transform .3s var(--ease);text-align:left;opacity:var(--open)}
+.tab:hover{transform:translateX(4px)}
+.tab.on{background:var(--gold);color:#1a1408}
+.counter{position:absolute;right:var(--gut);bottom:clamp(24px,5vh,50px);display:flex;flex-direction:column;align-items:flex-end;gap:4px;color:var(--muted);z-index:3;opacity:0}
+.counter b{font-family:var(--display);font-size:clamp(46px,5vw,80px);line-height:.8;color:var(--bone)}
+.counter em{font-style:normal;color:var(--gold)}
+.hint{position:absolute;left:50%;bottom:clamp(20px,4vh,40px);transform:translateX(-50%);color:var(--muted);display:flex;align-items:center;gap:10px;z-index:3}
+.hint i{width:1px;height:28px;background:linear-gradient(var(--gold),transparent);animation:drip 1.8s var(--ease) infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ===== LOGO FAMILY — the first chapter, dealt like a hand of cards ===== */
+.fam{padding:clamp(90px,11vw,160px) var(--gut);background:var(--bg2);overflow:hidden}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(30px,4vw,56px)}
+.fgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.fc{position:relative;border-radius:18px;background:#f4f1ea;color:var(--ink);aspect-ratio:.74;display:flex;flex-direction:column;padding:14px;gap:10px;box-shadow:0 20px 40px rgba(0,0,0,.35);transition:box-shadow .4s;will-change:transform}
+.fc:hover{box-shadow:0 0 0 2px var(--gold),0 30px 60px rgba(0,0,0,.5)}
+.fc .art{position:relative;flex:1;min-height:0;border-radius:10px;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.fc .art img{max-width:82%;max-height:78%;object-fit:contain}
+.fc .art.dk{background:#1a1919}
+.fc .art.ph{background:repeating-linear-gradient(135deg,#efe9dc 0 8px,#f7f3ea 8px 16px);box-shadow:inset 0 0 0 1.5px rgba(154,107,31,.45)}
+.fc .art.ph span{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);text-align:center;padding:0 14px}
+.fc b{font-family:var(--display);font-weight:700;font-size:20px;text-transform:uppercase;line-height:1}
+.fc span.f{font-family:var(--mono);font-size:10px;color:#7a766b;letter-spacing:.04em;line-height:1.4}
+.fc .tag{position:absolute;right:20px;top:20px;padding:3px 8px;border-radius:99px;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--gold);color:#1a1408}
+.fc .tag.q{background:#fff;color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.fam-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:clamp(26px,3vw,40px)}
+
+/* ===== CTA — design/aurora.glsl in the kit's gold ===== */
+.cta-h em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--bone)}
+.cta .cta-in{z-index:1}
+
+@media (max-width:980px){
+  .bk-pin{height:auto;padding:100px var(--gut) 40px;overflow:visible}
+  .hero-copy{position:relative;left:auto;top:auto;width:auto;margin-bottom:40px}
+  .stage{position:relative;inset:auto;display:block;place-items:normal;perspective:none}
+  .bookwrap,.book,.leaf,.face{transform:none!important}
+  .bookwrap{width:100%}
+  .book{width:100%;height:auto;--ph:auto}
+  .book::before,.book::after,.shadow,.tabs,.counter,.hint,.band{display:none}
+  .leaf{position:relative;left:auto;width:100%;height:auto}
+  .face{position:relative;aspect-ratio:.72;margin-bottom:16px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+  .face.backcover{display:none}
+  .face::after{display:none}
+  .pg .pop{position:absolute;left:18%;top:30%;width:64%;height:46%}
+  .pshade{display:none}
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fam-foot{grid-template-columns:1fr}
+  .sec-head{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header class="hd glass" id="hd">
+  <a class="brand" href="#top"><img src="assets/wc/patch.svg" alt="" width="40" height="40"><span>WestCose<br>Designs</span></a>
+  <nav class="mono" aria-label="Page"><a href="#top">The book</a><a href="#family">Logo family</a><a href="#faq">Questions</a><a href="#request">Request</a></nav>
+  <a class="btn btn-solid" data-inquiry href="/start-a-project/?service=brand-identity">Request a brand kit</a>
+</header>
+
+<main>
+<!-- ===== 01 THE BOOK — hero, then the kit opens and its pages pop up ===== -->
+<section class="bk" id="top" aria-label="Brand identity">
+  <div class="bk-pin">
+    <div class="hero-copy" id="heroCopy">
+      <p class="eyebrow mono" data-intro>WestCose / Brand Identity</p>
+      <h1 class="h1" aria-label="The logo is page one.">
+        <span class="ln"><span>The logo is</span></span>
+        <span class="ln"><span><em>page one.</em></span></span>
+      </h1>
+      <p class="lede" data-intro>A logo project gives you the mark. A brand kit — optional, and quoted individually — is the rest of the book: which script goes on which cap, what fills the patch, how the repeat lines up, and every file, named. This one is WestCose’s own.</p>
+      <div class="decide" data-intro aria-label="How brand identity is bought">
+        <div class="step glass"><i>Step 01 · Logo project</i><b><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12.5l5 5L20 6"/></svg></span>The mark</b><span>Establishes the signature.</span></div>
+        <span class="plus" aria-hidden="true">+</span>
+        <div class="step glass now"><i>Step 02 · This page</i><b>The brand kit</b><span>Optional. Quoted individually.</span></div>
+      </div>
+      <div class="cta-row" data-intro>
+        <a class="btn btn-solid" data-inquiry href="/start-a-project/?service=brand-identity">Request a brand kit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="btn glass" href="#family">See the logo family</a>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="bookwrap" id="bookwrap">
+        <div class="book" id="book">
+          <div class="shadow"></div>
+
+          <!-- leaf 0 · cover / inside cover -->
+          <div class="leaf">
+            <div class="face cover"><canvas id="foil" aria-hidden="true"></canvas>
+              <div class="pg"><span class="top">WESTCOSE DESIGNS</span><div class="bot"><span class="vol">Brand Kit</span><span class="by">Logo family · Visual system · Applications · Files</span></div></div>
+              <div class="band" id="band"><span>Optional package</span><i></i><span>Quoted individually</span></div>
+            </div>
+            <div class="face back endp"><span class="ep"></span><div class="pg">
+              <div class="plate">
+                <div class="run" style="border:0;padding:0"><span>Inside cover</span><span>Before page one</span></div>
+                <h3 class="sec"><small>What you bring</small>Your approved<br>logo files.</h3>
+                <p class="ptxt">The kit starts where the logo project ends — with the approved artwork, or the editable files you already have. These are WestCose’s, from its Logos/svg folder.</p>
+              </div>
+              <div class="pocket-wrap">
+                <div class="fcard"><span class="th"><img src="assets/wc/script.svg" alt="WestCose horizontal script"></span><b>WestCose logo NEW.svg</b><span>Horizontal script</span></div>
+                <div class="fcard"><span class="th"><img src="assets/wc/mono.svg" alt="W monogram"></span><b>W.svg</b><span>Monogram</span></div>
+                <div class="fcard"><span class="th"><img src="assets/wc/patch.svg" alt="Circular patch emblem"></span><b>Patch Logo-01.svg</b><span>Emblem</span></div>
+                <div class="pocket"><b>Approved logo</b><span>Hover a file · then list the places →</span></div>
+              </div>
+            </div></div>
+          </div>
+
+          <!-- leaf 1 · first places / decision 01 text -->
+          <div class="leaf">
+            <div class="face"><div class="pg">
+              <div class="run"><span>p. 01</span><span>The first places</span></div>
+              <h3 class="sec"><small>And where it goes first</small>Tick the<br>first places.</h3>
+              <ul class="check" id="places"></ul>
+              <p class="margin-note">Every place you tick becomes a decision in the kit. WestCose ticked three — they’re the next three spreads.</p>
+              <span class="pno">01</span>
+            </div></div>
+            <div class="face back"><div class="pg">
+              <div class="run"><span>WestCose · Brand kit</span><span>Decision 01 · Cap</span></div>
+              <h3 class="sec"><small>Decision 01 · The cap</small>Which script<br>for which crown?</h3>
+              <div class="sv">
+                <div style="background:#fff"><img src="assets/wc/script.svg" alt="Black script"></div>
+                <div style="background:#1d1b1c"><img src="assets/wc/script-white.svg" alt="Reversed white script"></div>
+              </div>
+              <table class="ctab" id="ctab" aria-label="Contrast of each script on each crown"></table>
+              <p class="ptxt">The crown color decides which version stays legible. The kit names the pairing, so whoever orders the next run stitches the right one.</p>
+              <span class="srcl">Logos/svg/WestCose logo NEW.svg · reversed version is the same vector in white</span>
+              <span class="pno">02</span>
+            </div></div>
+          </div>
+
+          <!-- leaf 2 · the cap pop-up / decision 02 text -->
+          <div class="leaf" id="leafCap">
+            <div class="face" id="capPage"><div class="pg">
+              <div class="run"><span>p. 03</span><span>Proof · pull the tab</span></div>
+              <div class="popbase"><span class="pshade" id="pshade"></span><span class="pslot"></span>
+                <div class="pop" id="pop">
+                  <div class="card"><div class="slats" id="slats"></div><span class="pstamp" id="pstamp">✓ Proof</span><span class="pcapt" id="pcapt">Hats 2022-05.jpg</span></div>
+                </div>
+              </div>
+              <div class="pcap">
+                <div class="ptrack" id="capTrack" role="slider" aria-label="Crown color" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" tabindex="0"><span>Grey crown</span><span>Dark heather</span><b class="ptab" id="capTab">Pull</b></div>
+                <div class="prow"><span class="lab" id="capLab"><b>Grey crown</b> · black script</span><button class="pbtn" id="swap" aria-pressed="false">Swap the script</button></div>
+              </div>
+              <span class="pno">03</span>
+            </div></div>
+            <div class="face back"><div class="pg">
+              <div class="run"><span>WestCose · Brand kit</span><span>Decision 02 · Patch</span></div>
+              <h3 class="sec"><small>Decision 02 · The patch</small>What fills<br>the center?</h3>
+              <div class="monofig"><div class="mf"><img src="assets/wc/mono.svg" alt="W monogram"><svg id="monoGrid" viewBox="0 0 481.09 500" aria-hidden="true"></svg></div></div>
+              <div class="mopts" id="mopts">
+                <button class="mopt" aria-pressed="true" data-c="#000000"><img src="assets/wc/mono.svg" alt=""><span>Black<br>W.svg</span></button>
+                <button class="mopt" aria-pressed="false" data-c="#d5a75a"><img src="assets/wc/mono-gold.svg" alt=""><span>Gold<br>#D5A75A</span></button>
+                <button class="mopt dk" aria-pressed="false" data-c="#ffffff"><img src="assets/wc/mono-white.svg" alt=""><span>Reversed<br>white</span></button>
+              </div>
+              <p class="ptxt">The compact monogram fills the patch’s center while the studio name wraps around the edge. Pick a monogram to preview it in the patch.</p>
+              <span class="srcl">Logos/svg/W.svg · gold sampled from WC mono Gold-02.png · grid measured from W.svg</span>
+              <span class="pno">04</span>
+            </div></div>
+          </div>
+
+          <!-- leaf 3 · volvelle / decision 03 close crop -->
+          <div class="leaf">
+            <div class="face"><div class="pg">
+              <div class="run"><span>p. 05</span><span>Spin the ring</span></div>
+              <div class="vv" id="vv" aria-label="Patch emblem: drag to spin the ring">
+                <span class="disc"></span>
+                <div id="vvBase"></div>
+                <div id="vvRing" class="ring"></div>
+                <span class="rivet"></span>
+                <span class="reg">▼ Registered</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;gap:2cqw">
+                <span class="vcall">Gold accent · ring</span><span class="vcall">Name wraps the edge</span><span class="vcall">Monogram centered</span>
+              </div>
+              <p class="lab"><b>Applied</b> · one emblem works on every crown — its white field and gold ring carry their own contrast</p>
+              <div class="pcaps" id="pcaps"></div>
+              <span class="srcl" style="margin-top:0">Logos/svg/Patch Logo-01.svg · Website/Summer 2024/SummerFall Hats 2024-02…05</span>
+              <span class="pno">05</span>
+            </div></div>
+            <div class="face back"><div class="pg">
+              <div class="run"><span>WestCose · Brand kit</span><span>Decision 03 · Repeat</span></div>
+              <h3 class="sec"><small>Decision 03 · The repeat</small>Up close.</h3>
+              <div class="win"><canvas id="closeCv" aria-label="Close crop of the WestCose repeat: the script, a rule, the monogram"></canvas></div>
+              <div class="winlab"><span>Script</span><span>—</span><span>Rule</span><span>—</span><span>Monogram</span><span>—</span><span>Rule</span></div>
+              <p class="ptxt">The repeat is the script alternating with the monogram, joined by a rule. Pull the tab on the next page to see how the rows line up.</p>
+              <span class="srcl">Logos/svg/pattern-02.svg · close crop of the swatch</span>
+              <span class="pno">06</span>
+            </div></div>
+          </div>
+
+          <!-- leaf 4 · full repeat / contents -->
+          <div class="leaf">
+            <div class="face"><div class="pg">
+              <div class="run"><span>p. 07</span><span>Pull back</span></div>
+              <div class="rep"><canvas id="farCv" aria-label="The full WestCose repeat with row guides"></canvas></div>
+              <div class="ptrack" id="patTrack" role="slider" aria-label="Zoom from close crop to full repeat" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" tabindex="0"><span>Close crop</span><span>Full repeat</span><b class="ptab" id="patTab">Pull</b></div>
+              <div class="prow"><div class="flip"><button class="pbtn" data-k="dark" aria-pressed="true">Dark on light</button><button class="pbtn" data-k="light" aria-pressed="false">Light on dark</button></div><span class="lab" id="patLab">pattern-02.svg</span></div>
+              <div class="specs"><div><b>Rows</b><span>Every 36 units</span></div><div><b>Offset</b><span>Row B shifts ½ tile</span></div><div><b>Lines up</b><span>Script over monogram</span></div></div>
+              <span class="pno">07</span>
+            </div></div>
+            <div class="face back"><div class="pg">
+              <div class="run"><span>WestCose · Brand kit</span><span>Contents</span></div>
+              <h3 class="sec"><small>The package</small>What’s in<br>the kit.</h3>
+              <div class="divs" id="divs"></div>
+              <p class="fine">One optional package, built on your approved logo and quoted individually. Pricing, timing and revision rounds are set in your quote.</p>
+              <span class="pno">08</span>
+            </div></div>
+          </div>
+
+          <!-- leaf 5 · handoff / back cover -->
+          <div class="leaf">
+            <div class="face"><div class="pg">
+              <div class="run"><span>p. 09</span><span>The handoff</span></div>
+              <h3 class="sec" style="font-size:4.8cqh"><small>Every file, named</small>Who’s it for?</h3>
+              <div class="hf" id="hf">
+                <div class="dests" id="dests"></div>
+                <div id="treeHost"></div>
+                <p class="why" id="why"></p>
+              </div>
+              <div class="fin"><span class="lab"><b>Example structure</b><br>names are set per kit</span><a data-inquiry href="/start-a-project/?service=brand-identity" style="margin-left:auto">Request a brand kit</a></div>
+              <span class="pno">09</span>
+            </div></div>
+            <div class="face back backcover"></div>
+          </div>
+
+          <nav class="tabs" id="tabs" aria-label="Kit chapters">
+            <button class="tab" data-s="1">Start</button><button class="tab" data-s="2">01 Cap</button><button class="tab" data-s="3">02 Patch</button><button class="tab" data-s="4">03 Repeat</button><button class="tab" data-s="5">Files</button>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <div class="counter mono" id="counter"><b id="cN">01</b><span id="cT">Spread 01 / 05 · Start</span></div>
+    <p class="hint mono" id="hint"><i></i>Scroll to open the kit</p>
+  </div>
+</section>
+
+<!-- ===== 02 LOGO FAMILY ===== -->
+<section class="fam" id="family">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">Chapter 01 of the kit</p><h2 class="h2" style="margin-top:18px">The logo<br><em>family.</em></h2></div>
+    <p class="lede">Every signature in every version, named for where it goes. These are WestCose’s — straight from its Logos/svg folder.</p>
+  </div>
+  <div class="fgrid" id="fgrid">
+    <div class="fc"><span class="art"><img src="assets/wc/script.svg" alt="Horizontal script, black"></span><b>Horizontal</b><span class="f">WestCose logo NEW.svg · black</span></div>
+    <div class="fc"><span class="art dk"><img src="assets/wc/script-white.svg" alt="Horizontal script, reversed"></span><b>Reversed</b><span class="f">Same vector in white · dark crowns, dark headers</span></div>
+    <div class="fc"><span class="art"><img src="assets/wc/mono.svg" alt="W monogram, black" style="max-height:62%"></span><b>Monogram</b><span class="f">W.svg · black</span></div>
+    <div class="fc"><span class="art dk"><img src="assets/wc/mono-gold.svg" alt="W monogram, gold" style="max-height:62%"></span><b>Monogram, gold</b><span class="f">W.svg · #D5A75A</span></div>
+    <div class="fc"><span class="art"><img src="assets/wc/patch.svg" alt="Circular emblem, full color" style="max-height:72%"></span><b>Emblem</b><span class="f">Patch Logo-01.svg · gold ring</span></div>
+    <div class="fc"><span class="art"><img src="assets/wc/patch-cut.svg" alt="Circular emblem, one color cut" style="max-height:72%"></span><b>Emblem, 1-color</b><span class="f">Patch Logo cut.svg · vinyl &amp; engraving</span></div>
+    <div class="fc"><span class="tag q">Role to confirm</span><span class="art"><img src="assets/wc/arrow-badge.svg" alt="Script inside a chevron badge"></span><b>Badge</b><span class="f">westcose-arrow.svg</span></div>
+    <div class="fc"><span class="tag q">Role to confirm</span><span class="art dk"><img src="assets/wc/alternate.svg" alt="Arched alternate wordmark"></span><b>Alternate</b><span class="f">alternate-01.svg</span></div>
+    <div class="fc"><span class="tag q">Open item</span><span class="art ph"><span>Stacked lockup<br>awaiting approved artwork</span></span><b>Stacked</b><span class="f">To confirm with Brandon</span></div>
+    <div class="fc"><span class="tag q">Open item</span><span class="art ph"><span>Type specification<br>to confirm</span></span><b>Type spec</b><span class="f">Visual system · to confirm</span></div>
+  </div>
+  <div class="fam-foot">
+    <p class="open-note"><b>Open items</b>The stacked lockup and the type specification are confirmed with Brandon before they’re illustrated. The badge and alternate are in Logos/svg; their role in the family is to confirm.</p>
+    <div class="open-note" style="justify-content:space-between;align-items:center"><span>No mark yet? A logo project establishes it — the kit builds on it.</span><a class="btn glass" href="/logo-design/" style="height:44px">Logo Design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ===== 03 FAQ ===== -->
+<section class="faq" id="faq">
+  <div><p class="eyebrow mono">Questions</p><h2 class="h2" style="margin-top:18px">Read the<br><em>fine print.</em></h2></div>
+  <div>
+    <details><summary>Do I need a logo first?<i></i></summary><p>Yes — the kit builds on an approved mark. If you don’t have one yet, a <a href="/logo-design/">logo project</a> establishes it. If you do, bring the editable files.</p></details>
+    <details><summary>What goes on the list of first places?<i></i></summary><p>Wherever the mark has to show up first: caps, patches, an all-over print, tees, your website, signs. Each one becomes a decision the kit settles — like which script goes on which crown.</p></details>
+    <details><summary>How is a brand kit priced?<i></i></summary><p>It’s one optional package, quoted individually from your logo files and your list. Pricing, timing and revision rounds are set in your quote.</p></details>
+    <details><summary>Will my printer know what to do with it?<i></i></summary><p>That’s what the handoff is for: editable sources, print vectors and PDFs, and clearly named screen exports. Production colors are confirmed with your printer.</p></details>
+  </div>
+</section>
+
+<!-- ===== 04 CTA ===== -->
+<section class="cta" id="request">
+  <canvas id="aurora" aria-hidden="true"></canvas>
+  <div class="cta-in">
+    <p class="eyebrow mono">Brand identity · individually quoted</p>
+    <h2 class="cta-h"><span>Request a</span><span><em>brand kit.</em></span></h2>
+    <p>Send your approved logo files and the first places it has to go. We’ll quote the rest of the book.</p>
+    <div class="btns">
+      <a class="btn btn-solid" data-inquiry href="/start-a-project/?service=brand-identity">Request a brand kit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn glass" href="/logo-design/">Need the logo first?</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft mono"><span>© 2026 WestCose Designs</span><span>Brand identity — Concept 04 · Pop-Up</span></footer>
+<div class="loupe" id="loupe" aria-hidden="true"><b></b></div>
+
+<script src="assets/westcose.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script>window.gsap||document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"><\/script>')</script>
+<script src="../../node_modules/gsap/dist/ScrollTrigger.min.js"></script>
+<script>window.ScrollTrigger||document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"><\/script>')</script>
+<script src="../../node_modules/lenis/dist/lenis.min.js"></script>
+<script>window.Lenis||document.write('<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"><\/script>')</script>
+<script src="assets/bi.js"></script>
+<script src="assets/wc.js"></script>
+<script>
+(() => {
+"use strict";
+const { $, $$, clamp, lerp, reduce, COL, contrast, verdict, capVariants, CAP, PATCH_CAPS, patternView, PLACES, PACKAGE, DEST, treeHTML, finder, inlineSVG, A } = WC;
+WC.loupe(); WC.magnets(".cta .btn, .hero-copy .btn"); WC.heroIntro($(".hero-copy"));
+
+/* ===== cover — the horizontal script in live gold foil (design/mercury-shape.glsl optics) ===== */
+WC.shape($("#foil"), { forms: ["script"], box: (w, h) => ({ x: w / 2, y: h / 2, s: Math.min(w, h) }), palette: "gold", bg: "#000000", glow: .3, S: 1024, range: 18, pad: .05, pointer: $(".bk-pin") });
+
+/* ===== p.01 — the first places ===== */
+const REF = { cap: "→ pp. 02–03", patch: "→ pp. 04–05", pattern: "→ pp. 06–07" };
+$("#places").innerHTML = PLACES.map(p => `<li class="${p.on ? "on" : ""}"><span class="bx"><svg viewBox="0 0 24 24"><path d="M4 13l5 5L21 4"/></svg></span><span class="t">${p.t}</span><span class="s${REF[p.d] ? " ref" : ""}">${REF[p.d] || p.s}</span></li>`).join("");
+$$("#places li").forEach(li => li.addEventListener("click", () => li.classList.toggle("on")));
+
+/* ===== p.02 — contrast of each script on each crown ===== */
+(function ctab() {
+  const crowns = [["Grey crown", COL.grey], ["Dark heather", COL.heather]], scripts = [["Black script", COL.black], ["White script", COL.white]];
+  $("#ctab").innerHTML = `<tr><th>Crown</th>${scripts.map(s => `<th>${s[0]}</th>`).join("")}</tr>` + crowns.map(([n, c]) =>
+    `<tr><td><span class="sw" style="background:${c}"></span>${n}</td>${scripts.map(([, s]) => { const r = contrast(c, s), v = verdict(r); return `<td class="r ${v.k}">${r.toFixed(1)}:1 ${v.k === "ok" ? "✓" : "✕"}</td>`; }).join("")}</tr>`).join("");
+})();
+
+/* ===== a paper pull-tab: drag (or arrow keys) along its track ===== */
+function pullTab(track, tab, onChange, { snap = true, start = 0 } = {}) {
+  const st = { p: start };
+  const place = () => { tab.style.left = `${st.p * (track.clientWidth - tab.offsetWidth)}px`; track.setAttribute("aria-valuenow", st.p.toFixed(2)); onChange(st.p); };
+  const from = e => { const r = track.getBoundingClientRect(), w = r.width * (1 - tab.offsetWidth / track.clientWidth); return clamp((e.clientX - r.left - r.width * (tab.offsetWidth / track.clientWidth) / 2) / w); };
+  let drag = false;
+  track.addEventListener("pointerdown", e => { drag = true; track.setPointerCapture(e.pointerId); gsap.killTweensOf(st); gsap.to(st, { p: from(e), duration: .25, onUpdate: place }); });
+  track.addEventListener("pointermove", e => { if (!drag) return; gsap.killTweensOf(st); st.p = from(e); place(); });
+  const up = () => { if (!drag) return; drag = false; if (snap) gsap.to(st, { p: Math.round(st.p), duration: .6, ease: "back.out(1.6)", onUpdate: place }); };
+  track.addEventListener("pointerup", up); track.addEventListener("pointercancel", up);
+  track.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); gsap.to(st, { p: e.key === "ArrowRight" ? 1 : 0, duration: .7, ease: "power2.inOut", onUpdate: place }); } });
+  addEventListener("resize", place); requestAnimationFrame(place);
+  return { st, place, to: (p, d = 1) => gsap.to(st, { p, duration: d, ease: "power2.inOut", onUpdate: place }) };
+}
+
+/* ===== p.03 — the cap pops up; the pull-tab flips it from crown to crown ===== */
+(function cap() {
+  const N = 9, slats = $("#slats");
+  slats.innerHTML = Array.from({ length: N }, (_, i) => `<span class="sl" style="--i:${i}"><i class="fa"></i><i class="fb"></i></span>`).join("");
+  const sl = $$(".sl", slats), stamp = $("#pstamp"), capt = $("#pcapt"), lab = $("#capLab"), swap = $("#swap");
+  let V = { grayBlack: A + "cap-gray.webp", heatherWhite: A + "cap-heather.webp" }, wrong = false, p = 0;
+  const imgs = () => { slats.style.setProperty("--a", `url("${wrong ? V.grayWhite || V.grayBlack : V.grayBlack}")`); slats.style.setProperty("--b", `url("${wrong ? V.heatherBlack || V.heatherWhite : V.heatherWhite}")`); };
+  const label = () => {
+    const crown = p > .5 ? CAP.heather : CAP.grey, scr = wrong ? (crown.right === "black" ? "white" : "black") : crown.right;
+    const r = contrast(crown.crown, scr === "black" ? COL.black : COL.white), v = verdict(r);
+    stamp.textContent = (wrong ? "✕ " : "✓ ") + `${scr} script · ${r.toFixed(1)}:1`; stamp.classList.toggle("bad", wrong);
+    capt.textContent = wrong ? "Recolored from the proof for comparison" : crown.file.split("/").pop();
+    lab.innerHTML = `<b>${crown.name}</b> · ${scr} script — ${v.t.toLowerCase()}`;
+  };
+  const flip = q => { p = q; sl.forEach((s, i) => { const k = clamp(q * 1.5 - i * (.5 / (N - 1))); s.style.setProperty("--r", (k * k * (3 - 2 * k) * 180).toFixed(1)); }); label(); };
+  imgs(); label();
+  const tab = pullTab($("#capTrack"), $("#capTab"), flip);
+  swap.addEventListener("click", () => { wrong = !wrong; swap.setAttribute("aria-pressed", wrong); imgs(); label(); });
+  capVariants().then(v => { V = v; imgs(); });
+  WC.capTab = tab;
+})();
+
+/* ===== p.04 — the monogram's 30° construction, measured from W.svg ===== */
+(function grid() {
+  const svg = $("#monoGrid"), X = 24.054, Y = 27.77, t = Math.tan(Math.PI / 6);
+  let g = '<g class="grid">';
+  for (let k = 0; k <= 20; k++) g += `<line x1="${k * X}" y1="0" x2="${k * X}" y2="500"/>`;
+  for (let m = -18; m <= 36; m++) { g += `<line x1="0" y1="${m * Y}" x2="481.09" y2="${m * Y + 481.09 * t}"/><line x1="0" y1="${m * Y}" x2="481.09" y2="${m * Y - 481.09 * t}"/>`; }
+  g += "</g>";
+  const hex = "240.55,0 481.09,138.89 481.09,361.11 240.55,500 0,361.11 0,138.89";
+  svg.innerHTML = `<defs><clipPath id="hexClip"><polygon points="${hex}"/></clipPath></defs><g clip-path="url(#hexClip)">${g}</g><polygon class="hex" points="${hex}"/><text x="250" y="-12">30° grid · module 24 units</text>`;
+  const poly = $(".hex", svg), L = 1660; poly.style.strokeDasharray = L; poly.style.strokeDashoffset = L;
+  WC.drawGrid = () => { gsap.to(poly, { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }); gsap.fromTo($(".grid", svg), { opacity: 0 }, { opacity: 1, duration: 1.2, delay: .4 }); };
+})();
+
+/* ===== p.05 — the patch as a volvelle: the name ring spins and always registers back ===== */
+(function volvelle() {
+  const vv = $("#vv"), base = $("#vvBase"), ring = $("#vvRing");
+  base.innerHTML = inlineSVG("patchBase", "pb", 'aria-hidden="true"'); ring.innerHTML = inlineSVG("patchRing", "pr", 'aria-hidden="true"');
+  const mono = $("svg path", base);
+  $$("#mopts .mopt").forEach(b => b.addEventListener("click", () => {
+    $$("#mopts .mopt").forEach(x => x.setAttribute("aria-pressed", x === b)); mono.style.fill = b.dataset.c;
+    gsap.fromTo(mono, { scale: .86, transformOrigin: "50% 50%" }, { scale: 1, duration: .7, ease: "elastic.out(1,.5)" });
+  }));
+  const st = { a: 0 }; const set = () => ring.style.transform = `rotate(${st.a}deg)`;
+  let d = null;
+  const ang = e => { const r = vv.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
+  vv.addEventListener("pointerdown", e => { gsap.killTweensOf(st); d = { a0: ang(e), s0: st.a, last: ang(e), acc: 0 }; vv.setPointerCapture(e.pointerId); });
+  vv.addEventListener("pointermove", e => { if (!d) return; let a = ang(e), da = a - d.last; if (da > 180) da -= 360; if (da < -180) da += 360; d.acc += da; d.last = a; st.a = d.s0 + d.acc; set(); });
+  const up = () => { if (!d) return; d = null; gsap.to(st, { a: Math.round(st.a / 360) * 360, duration: 1.8, ease: "elastic.out(1,.35)", onUpdate: set }); };
+  vv.addEventListener("pointerup", up); vv.addEventListener("pointercancel", up);
+  WC.spinHint = () => gsap.fromTo(st, { a: -360 }, { a: 0, duration: 2.4, ease: "power3.out", onUpdate: set });
+  $("#pcaps").innerHTML = PATCH_CAPS.slice(0, 4).map(c => `<div style="background-image:url('${A + c.f}')" data-loupe="${A + c.f}" title="${c.crown}" role="img" aria-label="Patch on a ${c.crown} cap"></div>`).join("");
+})();
+
+/* ===== pp.06–07 — the repeat: a close crop, then pull back ===== */
+const closeV = patternView($("#closeCv"), { kind: "dark", guides: false });
+const farV = patternView($("#farCv"), { kind: "dark", close: 150, far: 760 });
+const patTab = pullTab($("#patTrack"), $("#patTab"), p => { farV.st.zoom = p; farV.st.guides = clamp((p - .45) / .4); farV.draw(); }, { snap: false });
+$$(".flip .pbtn").forEach(b => b.addEventListener("click", () => {
+  $$(".flip .pbtn").forEach(x => x.setAttribute("aria-pressed", x === b));
+  farV.use(b.dataset.k); closeV.use(b.dataset.k);
+  $("#patLab").textContent = b.dataset.k === "dark" ? "pattern-02.svg" : "pattern-01.svg";
+}));
+
+/* ===== p.08 — contents as tab dividers ===== */
+const DV = [["#e9dcc0", "pp. 02–05", "6%"], ["#d8e0d6", "pp. 04–07", "30%"], ["#e6d6cf", "pp. 03–05", "54%"], ["#d6dbe3", "p. 09", "78%"]];
+$("#divs").innerHTML = PACKAGE.map((p, i) => `<div class="dv" style="--c:${DV[i][0]};--t:${DV[i][2]}" data-tab="${DV[i][1]}"><span class="n">${p.n}</span><div><b>${p.t}</b><p>${p.d}</p></div></div>`).join("");
+
+/* ===== p.09 — the handoff ===== */
+$("#dests").innerHTML = Object.entries(DEST).map(([k, d]) => `<button data-dest="${k}" aria-pressed="false"><b>${d.t}</b><span>${d.s}</span></button>`).join("");
+$("#treeHost").innerHTML = treeHTML(); $("#treeHost").style.cssText = "flex:1;min-height:0;display:flex";
+finder($("#hf"), { out: $("#why") })("maker");
+
+/* ===== THE BOOK — opens on scroll; the cap spread tilts the book back so the proof stands up ===== */
+const mm = gsap.matchMedia();
+mm.add("(min-width: 981px)", () => {
+  const book = $("#book"), wrap = $("#bookwrap"), leaves = $$(".leaf", book), N = leaves.length, tabs = $$(".tab"), cN = $("#cN"), cT = $("#cT");
+  const pop = $("#pop"), leafCap = $("#leafCap"), pshade = $("#pshade"), capPg = pop.parentElement;
+  leafCap.appendChild(pop); // stand it out of the leaf, not the (flattened) page
+  const NAMES = ["Cover", "Start", "01 · The cap", "02 · The patch", "03 · The repeat", "Contents · Files"];
+  const TILT = [0, 12, 44, 14, 12, 14], ZOOM = [1, 1, 1.06, 1, 1, 1];
+  const L = leaves.map((el, i) => ({ el, a: 0, i }));
+  const cam = { rx: 0, s: 1 };
+  const popAmt = () => { const k = clamp((-L[1].a - 120) / 60) * clamp(1 + L[2].a / 35); return k * k * (3 - 2 * k); };
+  const apply = l => {
+    const turned = l.a < -90;
+    l.el.style.setProperty("--a", l.a.toFixed(2));
+    l.el.style.setProperty("--z", (turned ? l.i + 1 : N - l.i) * .6);
+    l.el.style.setProperty("--sh", (Math.sin(Math.abs(l.a) * Math.PI / 180) * .28).toFixed(3));
+  };
+  L.forEach(apply);
+  const tilt = { x: 0, y: 0 }, base = { p: 1 };
+  const rx = gsap.quickTo(tilt, "x", { duration: .9, ease: "power3" }), ry = gsap.quickTo(tilt, "y", { duration: .9, ease: "power3" });
+  const pin = $(".bk-pin");
+  const onMove = e => { rx((e.clientX / innerWidth - .5) * 2); ry((e.clientY / innerHeight - .5) * 2); };
+  pin.addEventListener("pointermove", onMove);
+  const pose = { x: 21, ry: -18, rx: 34, rz: -7, s: .8 };
+  const render = () => {
+    const k = base.p, pp = popAmt();
+    wrap.style.transform = `translateX(${pose.x}vw) rotateX(${pose.rx + cam.rx - tilt.y * (3 + 4 * k)}deg) rotateY(${pose.ry + tilt.x * (4 + 8 * k)}deg) rotateZ(${pose.rz}deg) scale(${pose.s * cam.s})`;
+    pop.style.setProperty("--pop", pp.toFixed(3)); pop.style.setProperty("--stand", (-(cam.rx + 6)).toFixed(1)); pop.style.visibility = pp < .002 ? "hidden" : "visible";
+    pshade.style.setProperty("--pop", pp.toFixed(3));
+  };
+  gsap.ticker.add(render);
+  const state = { open: 0 };
+  const tl = gsap.timeline({ defaults: { ease: "power2.inOut" } })
+    .addLabel("s0")
+    .to({}, { duration: .35 })
+    .to("#heroCopy", { autoAlpha: 0, x: -80, duration: .8 }, "lift")
+    .to("#hint", { autoAlpha: 0, duration: .3 }, "lift")
+    .to("#band", { yPercent: 420, rotate: 4, duration: .9, ease: "power2.in" }, "lift")
+    .to(pose, { x: 0, ry: 0, rx: 0, rz: 0, s: 1, duration: 1 }, "lift")
+    .to(base, { p: 0, duration: 1 }, "lift")
+    .to("#counter", { autoAlpha: 1, duration: .4 }, "lift+=.7");
+  L.forEach((l, i) => {
+    if (i === N - 1) return;
+    tl.to(l, { a: -180, duration: 1, onUpdate: () => apply(l) }, i === 0 ? "lift+=.9" : "+=.7");
+    tl.to(cam, { rx: TILT[i + 1], s: ZOOM[i + 1], duration: 1 }, "<");
+    if (i === 0) tl.to(state, { open: 1, duration: 1, onUpdate: () => { book.style.setProperty("--open", state.open); $("#tabs").style.setProperty("--open", state.open); } }, "<");
+    tl.addLabel("s" + (i + 1));
+  });
+  tl.to({}, { duration: .6 });
+  let cur = -1; const seen = {};
+  const setSpread = s => {
+    if (s === cur) return; cur = s;
+    tabs.forEach(t => t.classList.toggle("on", +t.dataset.s === s));
+    cN.innerHTML = String(Math.max(1, s)).padStart(2, "0"); cT.textContent = `Spread ${String(Math.max(1, s)).padStart(2, "0")} / 05 · ${NAMES[s]}`;
+    if (seen[s]) return; seen[s] = 1;
+    if (s === 2) setTimeout(() => WC.capTab.to(1, 1.1).then(() => WC.capTab.to(0, 1.1)), 700);
+    if (s === 3) { WC.drawGrid(); WC.spinHint(); }
+    if (s === 4) gsap.delayedCall(.6, () => patTab.to(.35, 1.2));
+  };
+  tl.eventCallback("onUpdate", () => { const t = tl.time(); let s = 0; for (let i = 1; i < N; i++) if (t >= tl.labels["s" + i] - .45) s = i; setSpread(s); });
+  const st = ScrollTrigger.create({ trigger: ".bk", start: "top top", end: "+=760%", pin: ".bk-pin", scrub: reduce ? true : .9, animation: tl, invalidateOnRefresh: true });
+  tabs.forEach(t => t.addEventListener("click", () => {
+    const y = st.start + (st.end - st.start) * (tl.labels["s" + t.dataset.s] / tl.duration());
+    WC.lenis ? WC.lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: "smooth" });
+  }));
+  return () => { gsap.ticker.remove(render); pin.removeEventListener("pointermove", onMove); wrap.style.transform = ""; capPg.querySelector(".popbase").appendChild(pop); };
+});
+mm.add("(max-width: 980px)", () => {
+  $("#pop").style.setProperty("--pop", 0);
+  $$(".face").forEach(f => gsap.from(f, { y: 50, autoAlpha: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: f, start: "top 88%" } }));
+  WC.onceVisible($("#monoGrid"), () => { WC.drawGrid(); WC.spinHint(); });
+});
+
+/* ===== LOGO FAMILY — dealt from a fanned hand into the grid ===== */
+(function family() {
+  const cards = $$("#fgrid .fc"), grid = $("#fgrid"), n = cards.length, mid = (n - 1) / 2;
+  const m2 = gsap.matchMedia();
+  m2.add("(min-width: 981px)", () => {
+    const off = cards.map(c => ({ x: 0, y: 0 }));
+    const measure = () => { const g = grid.getBoundingClientRect(); cards.forEach((c, i) => { const r = c.getBoundingClientRect(); off[i].x = g.left + g.width / 2 - (r.left + r.width / 2) + (i - mid) * 46; off[i].y = g.top + g.height / 2 - (r.top + r.height / 2) + Math.abs(i - mid) * Math.abs(i - mid) * 7; }); };
+    gsap.set(cards, { clearProps: "transform" }); measure();
+    gsap.from(cards, { x: i => off[i].x, y: i => off[i].y, rotate: i => (i - mid) * 6, ease: "none", stagger: { each: .02, from: "center" },
+      scrollTrigger: { trigger: grid, start: "top 92%", end: "top 30%", scrub: .8, invalidateOnRefresh: true, onRefreshInit: () => { gsap.set(cards, { x: 0, y: 0, rotate: 0 }); measure(); } } });
+  });
+  m2.add("(max-width: 980px)", () => { gsap.from(cards, { y: 40, autoAlpha: 0, stagger: .05, duration: .8, scrollTrigger: { trigger: grid, start: "top 85%" } }); });
+})();
+
+/* ===== CTA — design/aurora.glsl, re-colored with the kit (ink, bronze, gold, cream) ===== */
+(function aurora() {
+  const FRAG = `precision highp float;
+uniform vec2 u_resolution; uniform float u_time; uniform vec2 u_mouse; uniform vec3 u_color1,u_color2,u_color3,u_color4;
+float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float octave(vec2 p,float t){float v=sin(p.x*3.+t);v+=sin(p.y*3.7-t*.8);v+=sin((p.x+p.y)*2.3+t*.6);v+=sin(length(p-.5)*6.-t);return v*.25;}
+float fbm(vec2 p,float t){float v=0.,amp=.65;for(int i=0;i<3;i++){v+=octave(p,t)*amp;p*=2.;t*=1.2;amp*=.5;}return v;}
+float flowField(vec2 p,float t,out float warp){vec2 q=vec2(fbm(p,t),fbm(p+vec2(5.2,1.3),t));vec2 r=vec2(fbm(p+1.8*q+vec2(1.7,9.2),t*.6),fbm(p+1.8*q+vec2(8.3,2.8),t*.6));warp=length(r);return fbm(p+2.*r,t);}
+float ease(float x){return x*x*x*(x*(x*6.-15.)+10.);}
+vec3 paletteColor(float t){float seg=fract(t)*4.;float f=ease(fract(seg));if(seg<1.)return mix(u_color1,u_color2,f);if(seg<2.)return mix(u_color2,u_color3,f);if(seg<3.)return mix(u_color3,u_color4,f);return mix(u_color4,u_color1,f);}
+void main(){
+  vec2 uv=gl_FragCoord.xy/u_resolution;float angle=radians(45.+u_mouse.x*60.);vec2 dir=vec2(cos(angle),sin(angle));
+  float gradient=dot(uv-.5,dir)+.5;float t=u_time*.12;vec2 drift=dir*.5*t;float warp;
+  float flow=flowField(uv*vec2(u_resolution.x/u_resolution.y,1.)*.55+drift,t,warp)*.6;
+  vec3 color=paletteColor(gradient*.3+t+flow);
+  color+=smoothstep(.5,1.4,warp)*.18*vec3(1.,.93,.8);color*=.78+.22*smoothstep(1.3,0.,warp);
+  float vig=smoothstep(1.25,.2,length((uv-.5)*vec2(u_resolution.x/u_resolution.y,1.)));color*=mix(.35,1.,vig);
+  color=mix(color,vec3(.04,.035,.03),.35);
+  color+=(hash(gl_FragCoord.xy+fract(u_time))-.5)*.04;gl_FragColor=vec4(color,1.);}`;
+  let mx = 0, tx = 0;
+  $(".cta").addEventListener("pointermove", e => tx = e.clientX / innerWidth - .5);
+  WC.shaderLoop($("#aurora"), FRAG, { scale: .55,
+    init: (gl, u) => { [["u_color1", "#0e0c09"], ["u_color2", "#5e4519"], ["u_color3", "#d5a75a"], ["u_color4", "#2b2a27"]].forEach(([k, h]) => gl.uniform3fv(u[k], WC.hex(h))); },
+    setUniforms: (gl, u) => { mx += (tx - mx) * .04; gl.uniform2f(u.u_mouse, mx, 0); } });
+  gsap.from(".cta-h span", { yPercent: 40, autoAlpha: 0, filter: "blur(12px)", stagger: .12, ease: "none", scrollTrigger: { trigger: ".cta", start: "top 70%", end: "top 20%", scrub: true } });
+})();
+
+WC.navSpy();
+addEventListener("load", () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Brand Identity — Concept 05 · Unboxed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/bi.css">
+<link rel="stylesheet" href="assets/wc.css">
+<style>
+:root{--box:#121212;--foam:#1c1d1d;--tissue:#efebe2}
+
+/* ===== 01 HERO — the lid, then the box ===== */
+.ub{background:#0a0a0a}
+.ub-pin{position:relative;height:100vh;overflow:hidden;background:radial-gradient(70% 60% at 55% 55%,#1b1a18,#0a0a0a 72%)}
+.ub-pin::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.01) 0 1px,transparent 1px 6px)}
+.scene{position:absolute;inset:0;perspective:2000px;perspective-origin:50% 26%}
+.box3{position:absolute;left:50%;top:50%;width:var(--W);height:var(--D);margin:calc(var(--D) / -2) 0 0 calc(var(--W) / -2);transform-style:preserve-3d;will-change:transform}
+.box3 *{transform-style:preserve-3d}
+.floor{position:absolute;inset:0;background:#0d0d0d;transform:translateZ(calc(var(--H) * -1))}
+.wall{position:absolute;background:linear-gradient(#202020,#121212);box-shadow:inset 0 0 0 1px rgba(255,255,255,.03)}
+.wall.n{left:0;top:0;width:100%;height:var(--H);transform-origin:50% 0;transform:rotateX(-90deg)}
+.wall.s{left:0;top:100%;width:100%;height:var(--H);transform-origin:50% 0;transform:rotateX(-90deg);background:linear-gradient(#1a1a1a,#0c0c0c)}
+.wall.w{left:0;top:0;width:var(--H);height:100%;transform-origin:0 50%;transform:rotateY(90deg);background:linear-gradient(90deg,#1c1c1c,#111)}
+.wall.e{left:100%;top:0;width:var(--H);height:100%;transform-origin:0 50%;transform:rotateY(90deg);background:linear-gradient(90deg,#161616,#0b0b0b)}
+.insert{position:absolute;inset:1.4%;transform:translateZ(calc(var(--H) * -.36));background:var(--foam);border-radius:6px;
+  background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1.2px);background-size:7px 7px}
+.slot{position:absolute;border-radius:14px;background:#0c0c0c;box-shadow:inset 0 10px 24px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.04)}
+.slot>*{position:absolute}
+.slot .stag{left:10px;bottom:calc(100% + 6px);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);opacity:0;white-space:nowrap}
+.s-cap{left:3%;top:7%;width:44%;height:86%}
+.s-cap .proof{inset:7%;border-radius:10px;background:#fff url("assets/wc/cap-gray.webp") center/112% no-repeat;box-shadow:0 18px 30px rgba(0,0,0,.6)}
+.s-patch{left:51%;top:7%;width:22%;height:46%}
+.s-patch img{inset:6%;width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.6))}
+.s-rep{left:76%;top:7%;width:21%;height:46%}
+.s-rep .sw{inset:10%;border-radius:4px;background:var(--tissue) url("assets/wc/pattern-dark-tile.svg") 0 0/60px 60px;box-shadow:0 14px 24px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.08);transform:rotate(-3deg)}
+.s-rep .sw::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.25),transparent 40%,rgba(0,0,0,.12))}
+.s-files{left:51%;top:59%;width:46%;height:34%}
+.s-files .drv{inset:12% 8%;border-radius:12px;background:linear-gradient(135deg,#1e1d1b,#0f0f0e);box-shadow:0 14px 24px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);display:flex;align-items:center;gap:6%;padding:0 7%}
+.s-files .drv img{position:static;height:56%;width:auto}
+.s-files .drv b{font-family:var(--display);font-weight:600;font-size:clamp(14px,1.7vw,24px);letter-spacing:.14em;color:var(--gold);text-transform:uppercase;line-height:1.05}
+.s-files .drv small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#8f8b80}
+.tis{position:absolute;top:1.4%;bottom:1.4%;width:49.2%;transform:translateZ(calc(var(--H) * -.2));background:rgba(239,235,226,.94) url("assets/wc/pattern-dark-tile.svg") 0 0/90px 90px;box-shadow:inset 0 0 40px rgba(0,0,0,.12)}
+.tis::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.07),transparent 30%,rgba(255,255,255,.18) 60%,transparent);opacity:.9}
+.tis.l{left:1.4%;transform-origin:0 50%}
+.tis.r{right:1.4%;transform-origin:100% 50%}
+.tis .seal{position:absolute;top:50%;width:13%;aspect-ratio:1;margin-top:-6.5%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d899,#b98a35 60%,#7a5a1d);display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.tis.r .seal{left:-6.5%}
+.tis .seal img{width:58%;filter:brightness(0) opacity(.55)}
+.slip3{position:absolute;left:8%;top:14%;width:32%;height:62%;background:#fbf8f1;border-radius:4px;transform:translateZ(calc(var(--H) * -.12)) rotate(-4deg);box-shadow:0 10px 24px rgba(0,0,0,.35);padding:3%;display:flex;flex-direction:column;gap:6%}
+.slip3 i{display:block;height:5%;border-radius:2px;background:#e3ddcf}
+.slip3 i:first-child{width:60%;height:9%;background:#231f20}
+.lid{position:absolute;inset:-6px;transform:translateZ(calc(var(--lz,0) * 1px)) translateY(calc(var(--ly,0) * 1px)) rotateX(calc(var(--lrx,0) * 1deg))}
+.lid-top{position:absolute;inset:0;background:#0d0d0e;border-radius:3px;transform:translateZ(1px);overflow:hidden}
+.lid-top canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lside{position:absolute;background:linear-gradient(#171718,#0b0b0b)}
+.lside.n{left:0;top:0;width:100%;height:var(--LH);transform-origin:50% 0;transform:rotateX(-90deg)}
+.lside.s{left:0;top:100%;width:100%;height:var(--LH);transform-origin:50% 0;transform:rotateX(-90deg);background:linear-gradient(#141415,#09090a)}
+.lside.w{left:0;top:0;width:var(--LH);height:100%;transform-origin:0 50%;transform:rotateY(90deg)}
+.lside.e{left:100%;top:0;width:var(--LH);height:100%;transform-origin:0 50%;transform:rotateY(90deg)}
+.lside.s .gseal{position:absolute;left:50%;top:50%;width:calc(var(--LH) * 1.1);aspect-ratio:1;margin:calc(var(--LH) * -.55) 0 0 calc(var(--LH) * -.55);border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d899,#b98a35 60%,#7a5a1d);display:grid;place-items:center}
+.lside.s .gseal img{width:56%;filter:brightness(0) opacity(.55)}
+.hero-copy{position:absolute;left:var(--gut);bottom:clamp(28px,6vh,64px);width:min(940px,calc(100% - 2 * var(--gut)));display:flex;flex-direction:column;gap:20px;z-index:3}
+.hero-copy .h1{font-size:clamp(48px,5.8vw,104px)}
+.hero-copy .lede{max-width:56ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px}
+.lid-tag{position:absolute;right:var(--gut);bottom:clamp(28px,6vh,64px);text-align:right;color:var(--muted);line-height:1.9;z-index:3}
+.lid-tag b{color:var(--bone)}
+.slip{position:absolute;left:var(--gut);top:50%;width:min(390px,30vw);transform:translateY(-46%);background:#fbf8f1;color:var(--wink);border-radius:6px;padding:22px 22px 18px;box-shadow:0 30px 70px rgba(0,0,0,.55);z-index:4;opacity:0;visibility:hidden;font-size:14px}
+.slip::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:radial-gradient(circle at 6px 8px,transparent 5px,#fbf8f1 5.5px) 0 0/12px 8px repeat-x}
+.slip .hd2{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:12px;border-bottom:2px solid var(--wink)}
+.slip h3{font-family:var(--display);font-weight:700;font-size:28px;text-transform:uppercase;line-height:.95}
+.slip .no{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-align:right;color:#6f6b60;line-height:1.5}
+.slip h4{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8a6420;margin:14px 0 6px}
+.slip ul{list-style:none;display:grid}
+.slip li{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed rgba(35,31,32,.2);font-family:var(--mono);font-size:12px}
+.slip li .bx{width:15px;height:15px;border:1.5px solid var(--wink);border-radius:3px;display:grid;place-items:center;font-size:11px;line-height:1}
+.slip li.on .bx::after{content:"✓";color:#8a6420;font-weight:700}
+.slip li i{font-style:normal;font-size:10px;color:#8a857a;letter-spacing:.06em;text-transform:uppercase}
+.slip li.pl{cursor:pointer}
+.slip li.on i.c{color:#8a6420;font-weight:600}
+.slip .foot{margin-top:12px;font-family:var(--mono);font-size:10.5px;color:#6f6b60;line-height:1.5}
+.ub-steps{position:absolute;right:var(--gut);bottom:clamp(24px,5vh,50px);display:flex;flex-direction:column;align-items:flex-end;gap:4px;color:var(--muted);z-index:3;opacity:0}
+.ub-steps b{font-family:var(--display);font-size:clamp(40px,4.4vw,70px);line-height:.85;color:var(--bone)}
+
+/* ===== section scaffolding ===== */
+.sec{padding:clamp(90px,10vw,150px) var(--gut);position:relative}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(30px,4vw,56px)}
+.comp{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
+.comp::before{content:"";width:28px;height:28px;border-radius:8px;background:#0c0c0c;box-shadow:inset 0 4px 8px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.06)}
+
+/* ===== 02 CAP ===== */
+.capx{background:var(--bg2)}
+.cap-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,64px);align-items:center}
+.plinth{position:relative;aspect-ratio:1.3;border-radius:28px;overflow:hidden;background:radial-gradient(70% 60% at 50% 40%,#f7f6f2,#dcd9d1 80%);box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.plinth .foamcut{position:absolute;left:8%;right:8%;bottom:6%;height:20%;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.28),transparent 70%);filter:blur(6px)}
+.plinth .capimg{position:absolute;inset:0;background:center 58%/auto 112% no-repeat;will-change:transform}
+.plinth .capimg.b{opacity:0}
+.plinth .cap-stamp{position:absolute;left:22px;top:22px;padding:8px 12px;border-radius:10px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.92);border:2px solid #2a7a4f;color:#2a7a4f;transition:color .3s,border-color .3s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.plinth .cap-stamp.bad{color:#c2412b;border-color:#c2412b;transform:rotate(-4deg)}
+.plinth .cap-src{position:absolute;left:22px;bottom:18px;font-family:var(--mono);font-size:10px;color:#6f6b60;letter-spacing:.04em}
+.ctrl{display:flex;flex-direction:column;gap:22px}
+.ctrl h4{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.meter{position:relative;height:56px;border-radius:14px;background:rgba(236,232,220,.06);border:1px solid var(--line);overflow:hidden}
+.meter i{position:absolute;left:0;top:0;bottom:0;width:var(--v,0%);background:linear-gradient(90deg,rgba(213,167,90,.25),var(--mc,var(--gold)));transition:width .7s var(--ease),--mc .4s}
+.meter span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-family:var(--display);font-weight:700;font-size:26px}
+.meter u{position:absolute;top:0;bottom:0;left:var(--th);width:2px;background:var(--bone);opacity:.6}
+.meter u::after{content:"4.5:1";position:absolute;left:6px;bottom:6px;font-family:var(--mono);font-size:9.5px;text-decoration:none;color:var(--bone)}
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answer button{border-radius:14px;overflow:hidden;background:#fff;aspect-ratio:1.1;position:relative;box-shadow:0 0 0 1px var(--line)}
+.answer button img{width:100%;height:100%;object-fit:cover}
+.answer button span{position:absolute;left:8px;bottom:8px;padding:3px 8px;border-radius:99px;background:rgba(17,17,17,.82);color:var(--bone);font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase}
+
+/* ===== 03 PATCH — the 3D W from Logos/svg/GLTF/w.gltf flies into the emblem ===== */
+.patx{background:var(--bg)}
+.pat-pin{position:relative;height:100vh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(20px,3vw,48px);padding:90px var(--gut) 30px}
+.pat-pin canvas.w3{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.pat-copy{display:flex;flex-direction:column;gap:20px;position:relative;z-index:4}
+.pat-copy .h2{font-size:clamp(44px,5.4vw,92px)}
+.calls{list-style:none;display:grid;gap:0}
+.calls li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line);color:#7d7a71;transition:color .4s}
+.calls li b{display:block;font-family:var(--display);font-weight:600;font-size:20px;text-transform:uppercase;color:#a9a597;transition:color .4s}
+.calls li .n{font-family:var(--mono);font-size:11px;padding-top:5px}
+.calls li.on{color:#d6d1c3}.calls li.on b{color:var(--bone)}.calls li.on .n{color:var(--gold)}
+.ptch{position:relative;justify-self:center;width:min(66vh,560px);aspect-ratio:1;z-index:2}
+.ptch .base,.ptch .ringl{position:absolute;inset:0}
+.ptch svg{width:100%;height:100%;display:block}
+.ptch .glow{position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(206,141,43,.35),transparent 70%);opacity:0;filter:blur(10px)}
+.ptch .base{filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.mchips{display:flex;gap:8px;flex-wrap:wrap}
+
+.pcaps5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media (max-width:980px){.pcaps5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ===== 04 REPEAT — the folded swatch opens like a map ===== */
+.repx{background:var(--bg2)}
+.rep-pin{position:relative;height:100vh;overflow:hidden;display:grid;place-items:center}
+.rep-head{position:absolute;left:var(--gut);right:var(--gut);top:92px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;z-index:3;pointer-events:none}
+.rep-head>*{pointer-events:auto}
+.rep-head .h2{font-size:clamp(40px,4.8vw,80px)}
+.mapcam{position:relative;width:var(--SW);height:var(--SH);transform-origin:0 0;perspective:2400px}
+.sheet{position:absolute;left:0;top:0;width:var(--SW);height:var(--SH);transform-style:preserve-3d}
+.mp{position:absolute;background-color:var(--g);background-image:var(--tile);background-size:var(--TS);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mp.back{background:#e8e3d7;transform:rotateY(180deg)}
+.flap{position:absolute;transform-style:preserve-3d}
+.f1{left:var(--P);top:0;width:var(--P);height:var(--P);transform-origin:0 50%}
+.f2{left:0;top:var(--P);width:calc(var(--P) * 2);height:var(--P);transform-origin:50% 0}
+.f2 .back{transform:rotateX(180deg)}
+.f3{left:calc(var(--P) * 2);top:0;width:calc(var(--P) * 2);height:calc(var(--P) * 2);transform-origin:0 50%}
+.flap .mp{inset:0}
+.creases{position:absolute;inset:0;pointer-events:none;transform:translateZ(1.5px);background:linear-gradient(90deg,transparent calc(25% - 1px),rgba(0,0,0,.12) 25%,transparent calc(25% + 2px),transparent calc(50% - 1px),rgba(0,0,0,.14) 50%,transparent calc(50% + 2px),transparent calc(75% - 1px),rgba(0,0,0,.1) 75%,transparent calc(75% + 2px)),linear-gradient(0deg,transparent calc(50% - 1px),rgba(0,0,0,.12) 50%,transparent calc(50% + 2px));opacity:0}
+.guides{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;overflow:visible;transform:translateZ(2px)}
+.guides line{stroke:var(--gc);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.guides .dash{stroke-dasharray:6 6}
+.guides rect{fill:none;stroke:var(--gc);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.guides text{font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:.06em;fill:var(--gc);stroke:var(--g);stroke-width:6px;paint-order:stroke;stroke-linejoin:round}
+.rep-foot{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(20px,4vh,40px);display:flex;justify-content:space-between;align-items:center;gap:20px;z-index:3;color:var(--muted)}
+.rep-foot b{color:var(--bone)}
+
+/* ===== 05 FILES — the card drawer ===== */
+.filx{background:var(--bg)}
+.fil-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
+.drawer{position:relative;height:min(64vh,560px);perspective:1500px;perspective-origin:50% -20%}
+.dcards{position:absolute;left:4%;right:4%;bottom:10%;height:72%;transform-style:preserve-3d;transform:rotateX(-14deg)}
+.icard{position:absolute;inset:0;border-radius:14px 14px 6px 6px;background:#f4f1ea;color:var(--wink);padding:16px 18px;transform:translateZ(calc(var(--i) * -64px)) translateY(calc(var(--i) * -26px + var(--up,0px)));transition:transform .7s var(--ease),box-shadow .5s;box-shadow:0 -1px 0 rgba(0,0,0,.08),0 20px 40px rgba(0,0,0,.35)}
+.icard::before{content:attr(data-tab);position:absolute;bottom:100%;left:calc(8% + var(--i) * 17%);padding:6px 14px 5px;border-radius:10px 10px 0 0;background:inherit;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5c584e;white-space:nowrap}
+.dcards.pick .icard:not(.hit){--up:16%;filter:brightness(.82)}
+.icard.hit{--up:-62%;box-shadow:0 0 0 2px var(--gold),0 30px 60px rgba(0,0,0,.5)}
+.icard.hit::before{background:var(--gold);color:#1a1408}
+.icard .ffl{display:grid;gap:3px;font-family:var(--mono);font-size:12px}
+.icard .ffl span{display:flex;justify-content:space-between;gap:10px;padding:4px 8px;border-radius:6px;color:#6f6b60}
+.icard .ffl span.hit{background:var(--wink);color:#fff}
+.icard .ffl span.open{font-style:italic;opacity:.55}
+.icard .ffl span i{font-style:normal;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.drawer .front{position:absolute;left:0;right:0;bottom:0;height:24%;border-radius:12px;background:linear-gradient(#1b1b1b,#0e0e0e);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 30px 60px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;gap:16px;z-index:2}
+.drawer .front img{height:40%}
+.drawer .front b{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.drawer .front i{position:absolute;left:50%;top:62%;width:64px;height:8px;margin-left:-32px;border-radius:99px;background:#2b2b2b;box-shadow:inset 0 1px 2px rgba(0,0,0,.8)}
+.why{font-family:var(--mono);font-size:13px;line-height:1.55;color:var(--gold);min-height:42px}
+
+/* ===== 06 EVERYTHING IN THE BOX — knolled ===== */
+.knx{background:var(--bg2)}
+.kgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kgrp{position:relative;border-radius:22px;border:1.5px dashed rgba(213,167,90,.35);padding:34px 14px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.kgrp>h3{position:absolute;left:14px;top:-11px;padding:2px 10px;border-radius:99px;background:var(--bg2);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.ki{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1;background:#f4f1ea;box-shadow:0 12px 24px rgba(0,0,0,.35);display:grid;place-items:center;will-change:transform}
+.ki img{max-width:80%;max-height:70%;object-fit:contain}
+.ki.full img{max-width:none;max-height:none;width:100%;height:100%;object-fit:cover}
+.ki.dk{background:#1a1919}
+.ki.w2{grid-column:span 2;aspect-ratio:2.1}
+.ki small{position:absolute;left:6px;bottom:6px;right:6px;font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:#6f6b60;background:rgba(255,255,255,.85);padding:2px 6px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ki.dk small{background:rgba(0,0,0,.6);color:#bdb7a8}
+.ki.chip{place-items:end start;padding:10px;background:var(--c);color:var(--t,#111)}
+.ki.chip b{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.04em;line-height:1.35;cursor:copy}
+.ki.chip em{position:absolute;right:8px;top:8px;font-style:normal;font-family:var(--mono);font-size:9px;opacity:.7}
+.ki.ph{background:repeating-linear-gradient(135deg,#efe9dc 0 8px,#f7f3ea 8px 16px);box-shadow:inset 0 0 0 1.5px rgba(154,107,31,.45)}
+.ki.ph span{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#9a6b1f;text-align:center;padding:0 8px}
+.ki.folder{background:linear-gradient(#e8c58c,#d8ac67);place-items:end start;padding:12px;color:#3a2a12}
+.ki.folder b{font-family:var(--display);font-size:18px;text-transform:uppercase;line-height:1}
+.ki.folder small{position:static;background:none;padding:0;color:#3a2a12;white-space:normal}
+.kfoot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:22px}
+
+/* ===== CTA — design/hero-liquid-field.glsl behind a shipping label ===== */
+.label{position:relative;width:min(640px,100%);background:#fbf8f1;color:var(--wink);border-radius:10px;padding:26px 28px;text-align:left;box-shadow:0 40px 90px rgba(0,0,0,.55);transform:rotate(-1.5deg)}
+.label .lr{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:10px 0;border-bottom:1.5px solid var(--wink)}
+.label .lr:first-child{padding-top:0}
+.label .lr span{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8a6420;padding-top:4px}
+.label .lr b{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.4vw,32px);text-transform:uppercase;line-height:1}
+.label .lr p{font-size:14px;color:#4d4a42}
+.label .bar{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-top:16px}
+.label .code{height:54px;flex:1;max-width:260px;background:repeating-linear-gradient(90deg,var(--wink) 0 2px,transparent 2px 4px,var(--wink) 4px 7px,transparent 7px 9px,var(--wink) 9px 10px,transparent 10px 13px)}
+.label .btn{background:var(--wink);color:#fff}
+.label .btn:hover{background:var(--gold);color:#111}
+.cta .cta-in{gap:34px}
+
+@media (max-width:980px){
+  .ub-pin{height:auto;padding:96px var(--gut) 40px;overflow:visible}
+  .scene{position:relative;inset:auto;perspective:none;height:62vw;margin-bottom:28px}
+  .box3{position:relative;left:auto;top:auto;margin:0;width:100%;height:100%;transform:none!important}
+  .box3 *{transform-style:flat}
+  .wall,.floor,.tis,.slip3,.lside,.insert{display:none}
+  .lid{inset:0;transform:none!important;border-radius:14px;overflow:hidden}
+  .lid-top{transform:none}
+  .hero-copy,.lid-tag{position:relative;left:auto;bottom:auto;right:auto;width:auto;text-align:left}
+  .lid-tag{margin-top:16px}
+  .slip{position:relative;left:auto;top:auto;width:auto;transform:none;opacity:1;visibility:visible;margin-top:28px}
+  .ub-steps{display:none}
+  .cap-grid,.fil-grid{grid-template-columns:1fr}
+  .pat-pin{height:auto;grid-template-columns:1fr;padding:90px var(--gut) 60px}
+  .ptch{width:min(86vw,460px)}
+  .rep-pin{height:auto;display:block;padding:90px var(--gut) 60px}
+  .rep-head,.rep-foot{position:relative;left:auto;right:auto;top:auto;bottom:auto;flex-direction:column;align-items:flex-start;margin-bottom:20px}
+  .mapcam{transform:none!important;width:100%;height:auto;aspect-ratio:2}
+  .sheet{width:100%;height:100%}
+  .kgrid{grid-template-columns:1fr 1fr}.kfoot{grid-template-columns:1fr}
+  .sec-head{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:560px){.kgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="hd glass" id="hd">
+  <a class="brand" href="#top"><img src="assets/wc/patch.svg" alt="" width="40" height="40"><span>WestCose<br>Designs</span></a>
+  <nav class="mono" aria-label="Page"><a href="#top">The box</a><a href="#cap">Cap</a><a href="#patch">Patch</a><a href="#repeat">Repeat</a><a href="#files">Files</a></nav>
+  <a class="btn btn-solid" data-inquiry href="/start-a-project/?service=brand-identity">Request a brand kit</a>
+</header>
+
+<main>
+<!-- ===== 01 THE BOX ===== -->
+<section class="ub" id="top" aria-label="Brand identity">
+  <div class="ub-pin">
+    <div class="scene">
+      <div class="box3" id="box">
+        <div class="floor"></div>
+        <div class="wall n"></div><div class="wall s"></div><div class="wall w"></div><div class="wall e"></div>
+        <div class="insert" id="insert">
+          <div class="slot s-cap"><span class="stag">01 · The cap</span><div class="proof" role="img" aria-label="Grey cap proof with the black script"></div></div>
+          <div class="slot s-patch"><span class="stag">02 · The patch</span><img src="assets/wc/patch.svg" alt="Circular emblem"></div>
+          <div class="slot s-rep"><span class="stag">03 · The repeat</span><div class="sw"></div></div>
+          <div class="slot s-files"><span class="stag">04 · The files</span><div class="drv"><img src="assets/wc/mono-gold.svg" alt=""><div><b>Brand kit</b><small>Files · named for where they go</small></div></div></div>
+        </div>
+        <div class="tis l" id="tisL"></div>
+        <div class="tis r" id="tisR"><span class="seal"><img src="assets/wc/mono.svg" alt=""></span></div>
+        <div class="slip3" id="slip3"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="lid" id="lid">
+          <div class="lid-top"><canvas id="lidCv" aria-label="The WestCose horizontal script cut into a black box lid as a glass window onto pattern-printed tissue"></canvas></div>
+          <div class="lside n"></div><div class="lside s"><span class="gseal"><img src="assets/wc/mono.svg" alt=""></span></div><div class="lside w"></div><div class="lside e"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-copy" id="heroCopy">
+      <p class="eyebrow mono" data-intro>WestCose / Brand Identity</p>
+      <h1 class="h1" aria-label="Everything your logo ships with.">
+        <span class="ln"><span>Everything your</span></span>
+        <span class="ln"><span>logo <em>ships with.</em></span></span>
+      </h1>
+      <p class="lede" data-intro>A logo project gives you the mark. A brand kit — optional, and quoted individually — is the box it ships in: the script for each cap, the patch, the repeat, and every file, named. Here’s WestCose’s own, unboxed.</p>
+      <div class="cta-row" data-intro>
+        <a class="btn btn-solid" data-inquiry href="/start-a-project/?service=brand-identity">Request a brand kit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="btn glass" href="/logo-design/">Start with a logo</a>
+      </div>
+    </div>
+    <p class="lid-tag mono" id="lidTag" data-intro>WestCose logo NEW.svg · cut as a glass window<br><b>Move</b> the light · <b>Click</b> the glass · <b>Scroll</b> to open</p>
+
+    <aside class="slip" id="slip" aria-label="Packing slip">
+      <div class="hd2"><h3>Packing<br>slip</h3><span class="no">ORDER · BRAND KIT<br>FOR · WESTCOSE DESIGNS<br>1 PACKAGE · QUOTED</span></div>
+      <h4>What you sent us</h4>
+      <ul>
+        <li class="on"><span class="bx"></span><span>WestCose logo NEW.svg</span><i>Script</i></li>
+        <li class="on"><span class="bx"></span><span>W.svg</span><i>Monogram</i></li>
+        <li class="on"><span class="bx"></span><span>Patch Logo-01.svg</span><i>Emblem</i></li>
+      </ul>
+      <h4>The first places it goes · tick yours</h4>
+      <ul id="slipPlaces"></ul>
+      <p class="foot">Each place becomes a compartment — WestCose’s three are in the box. Approved logo files are the starting point; no mark yet? <a href="/logo-design/" style="color:#8a6420;border-bottom:1px solid">Start with a logo</a>.</p>
+    </aside>
+    <div class="ub-steps mono" id="ubSteps"><b id="ubN">01</b><span id="ubT">The lid</span></div>
+  </div>
+</section>
+
+<!-- ===== 02 CAP ===== -->
+<section class="sec capx" id="cap">
+  <div class="sec-head">
+    <div><p class="comp">Compartment 01 · The cap</p><h2 class="h2" style="margin-top:18px">Which script for<br><em>which crown?</em></h2></div>
+    <p class="lede">The crown color decides which version stays legible. Pick a crown and a script — the proof answers, and the kit writes the pairing down.</p>
+  </div>
+  <div class="cap-grid">
+    <div class="plinth" id="plinth">
+      <span class="foamcut"></span>
+      <div class="capimg a" id="capA"></div><div class="capimg b" id="capB"></div>
+      <span class="cap-stamp" id="capStamp">✓ Proof</span>
+      <span class="cap-src" id="capSrc">Website/Hats 2022/Hats 2022-05.jpg</span>
+    </div>
+    <div class="ctrl">
+      <div><h4>Crown</h4><div class="seg" id="segCrown"><button data-v="grey" aria-pressed="true"><i style="--c:#9d9d9d"></i>Grey</button><button data-v="heather" aria-pressed="false"><i style="--c:#4e5253"></i>Dark heather</button></div></div>
+      <div><h4>Script</h4><div class="seg" id="segScript"><button data-v="black" aria-pressed="true"><i style="--c:#000"></i>Black</button><button data-v="white" aria-pressed="false"><i style="--c:#fff"></i>Reversed white</button></div></div>
+      <div><h4>Contrast on the crown</h4><div class="meter" id="meter" style="--th:42%"><i></i><span id="mVal">7.7:1</span><u></u></div></div>
+      <p><span class="verdict ok" id="verd">Stays legible</span></p>
+      <div><h4>WestCose’s answer · the real proofs</h4><div class="answer"><button data-c="grey" data-s="black"><img src="assets/wc/cap-gray.webp" alt="Grey cap with black script"><span>Grey · black</span></button><button data-c="heather" data-s="white"><img src="assets/wc/cap-heather.webp" alt="Dark heather cap with white script"><span>Heather · white</span></button></div></div>
+      <p class="src" style="text-transform:none">Website/Hats 2022/Hats 2022-05.jpg · -07.jpg — mismatched pairings are recolored from these proofs for comparison</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 PATCH ===== -->
+<section class="patx" id="patch">
+  <div class="pat-pin">
+    <canvas class="w3" id="w3" aria-hidden="true"></canvas>
+    <div class="pat-copy">
+      <p class="comp">Compartment 02 · The patch</p>
+      <h2 class="h2">What fills<br><em>the center?</em></h2>
+      <ul class="calls" id="calls">
+        <li><span class="n">01</span><div><b>The compact monogram</b>W.svg — the real 3D model from Logos/svg/GLTF lands in the center.</div></li>
+        <li><span class="n">02</span><div><b>The name wraps the edge</b>WestCose · Design Co, set around the ring.</div></li>
+        <li><span class="n">03</span><div><b>A gold accent</b>The outer ring — #CE8D2B on screen.</div></li>
+      </ul>
+      <div><p class="mono" style="color:var(--muted);margin-bottom:8px">Monogram options</p><div class="seg mchips" id="mchips"><button data-c="#000000" data-t="#1c1b1b" aria-pressed="true"><i style="--c:#111"></i>Black</button><button data-c="#d5a75a" data-t="#d5a75a" aria-pressed="false"><i style="--c:#d5a75a"></i>Gold</button></div></div>
+    </div>
+    <div class="ptch" id="ptch">
+      <span class="glow" id="pglow"></span>
+      <div class="base" id="pBase"></div>
+      <div class="ringl" id="pRing"></div>
+    </div>
+  </div>
+</section>
+<section class="sec patx" style="padding-top:0">
+  <div class="sec-head"><div><p class="eyebrow mono">Applied</p><h3 class="h2" style="font-size:clamp(34px,4vw,64px);margin-top:14px">One emblem,<br><em>every crown.</em></h3></div><p class="lede">Unlike the script, the patch brings its own white field and gold ring — so the same emblem holds on black, charcoal, heather and khaki.</p></div>
+  <div class="pcaps5" id="pcaps"></div>
+  <p class="src" style="text-transform:none;margin-top:14px">Website/Summer 2024/SummerFall Hats 2024-01…05.webp</p>
+</section>
+
+<!-- ===== 04 REPEAT ===== -->
+<section class="repx" id="repeat">
+  <div class="rep-pin">
+    <div class="rep-head">
+      <div><p class="comp">Compartment 03 · The repeat</p><h2 class="h2" style="margin-top:14px">Unfold<br><em>the swatch.</em></h2></div>
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-end"><p class="lede" style="text-align:right;max-width:38ch">Folded, it’s a close crop: the script, a rule, the monogram. Each fold you open pulls back — until the full repeat shows how the rows line up.</p>
+        <div class="seg" id="repSeg"><button data-k="dark" aria-pressed="true"><i style="--c:#efebe2"></i>Dark on light</button><button data-k="light" aria-pressed="false"><i style="--c:#151515"></i>Light on dark</button></div></div>
+    </div>
+    <div class="mapcam" id="mapcam">
+      <div class="sheet" id="sheet">
+        <div class="mp" id="mpA" style="left:0;top:0;width:var(--P);height:var(--P);transform:translateZ(1px)"></div>
+        <div class="flap f1" id="f1"><div class="mp" data-o="1,0"></div><div class="mp back"></div></div>
+        <div class="flap f2" id="f2"><div class="mp" data-o="0,1"></div><div class="mp back"></div></div>
+        <div class="flap f3" id="f3"><div class="mp" data-o="2,0"></div><div class="mp back"></div></div>
+        <div class="creases" id="creases"></div>
+        <svg class="guides" id="guides" aria-hidden="true"></svg>
+      </div>
+    </div>
+    <div class="rep-foot mono"><span id="repStep"><b>Folded</b> · close crop</span><span id="repSrc">Logos/svg/pattern-02.svg · tile 144 × 144</span></div>
+  </div>
+</section>
+
+<!-- ===== 05 FILES ===== -->
+<section class="sec filx" id="files">
+  <div class="fil-grid">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <p class="comp">Compartment 04 · The files</p>
+      <h2 class="h2">Every file,<br><em>named.</em></h2>
+      <p class="lede">The handoff is organized so whoever needs a mark can find it. Pick who it’s for — the right cards come up.</p>
+      <div class="dests" id="dests"></div>
+      <p class="why" id="why"></p>
+      <p class="open-note"><b>Example</b>Folder and file names illustrate the organization; each kit’s names are set in the handoff. Stacked lockup and type spec are open items.</p>
+    </div>
+    <div class="drawer" id="drawer">
+      <div class="dcards" id="dcards"></div>
+      <div class="front"><img src="assets/wc/mono-gold.svg" alt=""><b>Brand kit · files</b><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 06 EVERYTHING IN THE BOX ===== -->
+<section class="sec knx" id="kit">
+  <div class="sec-head"><div><p class="eyebrow mono">The package, all together</p><h2 class="h2" style="margin-top:18px">Everything<br><em>in the box.</em></h2></div><p class="lede">One optional package, built on your approved logo and quoted individually. Here is everything WestCose’s holds — knolled.</p></div>
+  <div class="kgrid" id="kgrid">
+    <div class="kgrp"><h3>01 Logo family</h3>
+      <div class="ki w2"><img src="assets/wc/script.svg" alt="Horizontal script"><small>WestCose logo NEW.svg</small></div>
+      <div class="ki w2 dk"><img src="assets/wc/script-white.svg" alt="Reversed script"><small>Reversed · white</small></div>
+      <div class="ki"><img src="assets/wc/mono.svg" alt="Monogram"><small>W.svg</small></div>
+      <div class="ki dk"><img src="assets/wc/mono-gold.svg" alt="Gold monogram"><small>W.svg · gold</small></div>
+      <div class="ki"><img src="assets/wc/patch.svg" alt="Emblem" style="max-height:80%"><small>Patch Logo-01.svg</small></div>
+      <div class="ki"><img src="assets/wc/patch-cut.svg" alt="One-color emblem" style="max-height:80%"><small>Patch Logo cut.svg</small></div>
+      <div class="ki ph"><span>Stacked lockup · to confirm</span></div>
+      <div class="ki"><img src="assets/wc/arrow-badge.svg" alt="Badge"><small>westcose-arrow.svg · role to confirm</small></div>
+    </div>
+    <div class="kgrp"><h3>02 Visual system</h3>
+      <div class="ki chip" style="--c:#231f20;--t:#ece8dc" data-hex="#231F20"><em>copy</em><b>Ink<br>#231F20</b></div>
+      <div class="ki chip" style="--c:#d5a75a" data-hex="#D5A75A"><em>copy</em><b>Gold<br>#D5A75A</b></div>
+      <div class="ki chip" style="--c:#ce8d2b" data-hex="#CE8D2B"><em>copy</em><b>Ring gold<br>#CE8D2B</b></div>
+      <div class="ki chip" style="--c:#ffffff" data-hex="#FFFFFF"><em>copy</em><b>Field<br>#FFFFFF</b></div>
+      <div class="ki full"><img src="assets/wc/pattern-02.svg" alt="Dark repeat on light"><small>pattern-02.svg</small></div>
+      <div class="ki full dk" style="background:#151515"><img src="assets/wc/pattern-01.svg" alt="Light repeat on dark"><small>pattern-01.svg</small></div>
+      <div class="ki ph w2"><span>Type specification · to confirm with Brandon</span></div>
+    </div>
+    <div class="kgrp"><h3>03 Applications</h3>
+      <div class="ki full"><img src="assets/wc/cap-gray.webp" alt="Grey cap proof"><small>Hats 2022-05.jpg</small></div>
+      <div class="ki full"><img src="assets/wc/cap-heather.webp" alt="Heather cap proof"><small>Hats 2022-07.jpg</small></div>
+      <div class="ki full"><img src="assets/wc/patch-cap-02.webp" alt="Patch on a black cap"><small>SummerFall Hats 2024-02</small></div>
+      <div class="ki full"><img src="assets/wc/patch-cap-04.webp" alt="Patch on a heather gray and tan cap"><small>SummerFall Hats 2024-04</small></div>
+      <div class="ki full w2 dk"><img src="assets/wc/surf-chest.webp" alt="Surf and Turf graphic with the W monogram" style="object-fit:contain"><small>Summer 2025 · the monogram rides along</small></div>
+    </div>
+    <div class="kgrp"><h3>04 File handoff</h3>
+      <div class="ki folder w2"><div><b>Brand kit</b><small>01 Logo family · 02 Visual system · 03 Applications · 04 Print · 05 Screen</small></div></div>
+      <div class="ki dk" style="place-items:center"><div style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;padding:8px"><span class="mono" style="color:#ece8dc;font-size:10px">AI · EPS · PDF</span><span class="mono" style="color:#ece8dc;font-size:10px">SVG · PNG</span></div><small>Print + screen</small></div>
+      <div class="ki"><img src="assets/wc/mono.svg" alt="" style="max-height:44%"><small>wc-monogram.svg · icon</small></div>
+    </div>
+  </div>
+  <div class="kfoot">
+    <p class="open-note"><b>Open items</b>Stacked lockup and type specification are confirmed with Brandon before they’re shown. The badge (westcose-arrow.svg) is in Logos/svg; its role is to confirm. Light and dark repeat tiles are 136 and 144 wide — confirm the approved spacing.</p>
+    <div class="open-note" style="justify-content:space-between;align-items:center"><span>No mark yet? A logo project establishes it — the kit builds on it.</span><a class="btn glass" href="/logo-design/" style="height:44px">Logo Design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq">
+  <div><p class="eyebrow mono">Questions</p><h2 class="h2" style="margin-top:18px">Before you<br><em>order.</em></h2></div>
+  <div>
+    <details><summary>Do I need a logo first?<i></i></summary><p>Yes — the kit builds on an approved mark. If you don’t have one yet, a <a href="/logo-design/">logo project</a> establishes it. If you do, send the editable files.</p></details>
+    <details><summary>What decides what’s in my box?<i></i></summary><p>The first places your mark has to go. Each one becomes a decision the kit settles — a cap needs the right script for the crown, a patch needs a compact center, an all-over print needs a repeat.</p></details>
+    <details><summary>How is a brand kit priced?<i></i></summary><p>It’s one optional package, quoted individually from your logo files and your list. Pricing, timing and revision rounds are set in your quote.</p></details>
+    <details><summary>Will my printer know which file to use?<i></i></summary><p>That’s what the handoff is for: editable sources, print vectors and PDFs, and clearly named screen exports. Production colors are confirmed with your printer.</p></details>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta" id="request">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="cta-in">
+    <p class="eyebrow mono">Brand identity · individually quoted</p>
+    <div class="label" id="label">
+      <div class="lr"><span>Ship to</span><b>Your brand</b></div>
+      <div class="lr"><span>Contents</span><div><b>One brand kit</b><p>Logo family · visual system · applications · file handoff</p></div></div>
+      <div class="lr"><span>Packed from</span><p>Your approved logo files and the first places it goes</p></div>
+      <div class="bar"><span class="code" aria-hidden="true"></span><a class="btn" data-inquiry href="/start-a-project/?service=brand-identity">Request a brand kit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+    <a class="btn glass" href="/logo-design/">Need the logo first? Logo Design</a>
+  </div>
+</section>
+</main>
+<footer class="ft mono"><span>© 2026 WestCose Designs</span><span>Brand identity — Concept 05 · Unboxed</span></footer>
+<div class="loupe" id="loupe" aria-hidden="true"><b></b></div>
+
+<script src="assets/westcose.js"></script>
+<script src="assets/w-gltf.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script>window.gsap||document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"><\/script>')</script>
+<script src="../../node_modules/gsap/dist/ScrollTrigger.min.js"></script>
+<script>window.ScrollTrigger||document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"><\/script>')</script>
+<script src="../../node_modules/lenis/dist/lenis.min.js"></script>
+<script>window.Lenis||document.write('<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"><\/script>')</script>
+<script src="assets/bi.js"></script>
+<script src="assets/wc.js"></script>
+<script>
+(() => {
+"use strict";
+const { $, $$, clamp, lerp, reduce, K, COL, contrast, verdict, capVariants, CAP, PATCH_CAPS, PAT, PLACES, TREE, DEST, inlineSVG, A, loadSrc, hex } = WC;
+WC.loupe(); WC.magnets(".hero-copy .btn, .label .btn"); WC.heroIntro($(".hero-copy")); WC.copyHex();
+
+/* ===== the lid: WestCose logo NEW.svg cut as a liquid-glass window (optics from design/liquid-glass-2.glsl)
+   onto tissue printed with pattern-02.svg; "Design Company" is gold-foil stamped on the lid ===== */
+const LID_FRAG = `precision highp float;
+uniform vec2 u_res; uniform float u_dpr; uniform sampler2D u_sdf; uniform sampler2D u_tile;
+uniform vec4 u_box; uniform float u_range; uniform vec2 u_tex; uniform float u_time; uniform vec2 u_mouse; uniform vec4 u_rip; uniform float u_tileS;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
+vec2 boxUV(vec2 p){return (p-(u_box.xy-u_box.zw*.5))/u_box.zw;}
+vec2 S(vec2 b){if(b.x<0.||b.y<0.||b.x>1.||b.y>1.)return vec2(-u_range);return (texture2D(u_sdf,vec2(b.x,1.-b.y)).rg-.5)*2.*u_range;}
+vec3 spectrum(float s){return clamp(vec3(1.5-abs(4.*s-.5),1.5-abs(4.*s-2.),1.5-abs(4.*s-3.5)),0.,1.);}
+vec3 tissue(vec2 p){vec2 q=p/u_tileS;vec3 c=texture2D(u_tile,vec2(q.x,-q.y)).rgb;
+  float cr=vnoise(p/(70.*u_dpr))*.6+vnoise(p/(24.*u_dpr))*.4;c*=.86+.16*cr;return c;}
+void main(){
+  vec2 p=gl_FragCoord.xy;float k=u_box.z/u_tex.x;
+  vec2 rv=p-u_rip.xy;float rd=length(rv);
+  float wave=u_rip.w*sin(rd/(13.*u_dpr)-u_rip.z*10.)*exp(-u_rip.z*1.5)*exp(-rd/(320.*u_dpr))*smoothstep(u_rip.z*900.*u_dpr+40.,u_rip.z*900.*u_dpr-120.,rd);
+  vec2 pq=p+(rd>.5?rv/rd:vec2(0.))*wave*9.*u_dpr;
+  vec2 b=boxUV(pq);vec2 sd=S(b)*k;float d=sd.x;float d2=sd.y;
+  vec2 uv=p/u_res;vec2 mo=u_mouse/u_res;vec2 Ld=normalize(u_mouse-u_res*vec2(.5,.45)+vec2(.001));
+  float asp=u_res.x/u_res.y;
+  float sheen=exp(-length((uv-mo)*vec2(asp,1.))*2.4);
+  vec3 lid=vec3(.047,.047,.05)+vec3(.06,.052,.042)*sheen*.9+vec3(.02)*smoothstep(.6,0.,uv.y);
+  lid+=(hash(floor(p/(1.2*u_dpr)))-.5)*.016;
+  vec3 col=lid;
+  vec2 e=vec2(1.5/u_tex.x,0.),f=vec2(0.,1.5/u_tex.y);
+  if(d>-2.*u_dpr){
+    vec2 g=vec2(S(b+e).x-S(b-e).x,S(b+f).x-S(b-f).x);vec2 inward=normalize(g+1e-6);
+    float bw=11.*u_dpr;float t=clamp(d/bw,0.,1.);float h=sqrt(max(1.-(1.-t)*(1.-t),0.));float slope=t<1.?(1.-t)/max(h,.06):0.;
+    vec3 n=normalize(vec3(-inward*slope,1.));float depth=bw*1.5*(.4+.6*h);float maxOff=bw*1.2;
+    vec2 par=(u_mouse-u_res*.5)*.03;vec3 acc=vec3(0.),ws=vec3(0.);
+    for(int i=0;i<6;i++){float s=(float(i)+.5)/6.;float ior=1.46+(s-.5)*.14;vec3 r=refract(vec3(0.,0.,-1.),n,1./ior);
+      vec2 off=r.xy/max(-r.z,.15)*depth;float ol=length(off);if(ol>1e-3){float e2=exp(-2.*ol/maxOff);off*=maxOff*(1.-e2)/(1.+e2)/ol;}
+      vec3 w=spectrum(s);acc+=tissue(p+off+par)*w;ws+=w;}
+    vec3 win=acc/ws;
+    float facing=dot(-inward,Ld);
+    win*=1.-.5*smoothstep(7.*u_dpr,0.,d)*clamp(-facing*.8+.45,0.,1.);
+    float lw=.9*u_dpr;float line=exp(-pow((d-lw*2.)/lw,2.));
+    win+=vec3(1.,.97,.9)*line*1.5*max(facing,0.);
+    win+=vec3(.75,.85,1.)*pow(1.-n.z,3.)*.3;
+    win+=vec3(1.)*pow(max(dot(reflect(-normalize(vec3(Ld,.9)),n),vec3(0.,0.,1.)),0.),40.)*.35*h;
+    col=mix(lid*.55,win,smoothstep(-1.,1.,d));
+  }
+  if(d2>-2.5*u_dpr){
+    vec2 g2=vec2(S(b+e).y-S(b-e).y,S(b+f).y-S(b-f).y);float em=dot(normalize(g2+1e-6),Ld);
+    vec3 foil=vec3(.84,.66,.36)*(.62+.6*sheen)+vec3(1.,.9,.7)*pow(max(em,0.),2.)*.25;
+    col=mix(col,foil,smoothstep(-.8,.8,d2));
+    col+=vec3(.14,.12,.08)*em*(1.-smoothstep(0.,1.6*u_dpr,abs(d2)));
+  }
+  float vig=smoothstep(1.4,.3,length((uv-.5)*vec2(asp,1.)));col*=mix(.7,1.,vig);
+  gl_FragColor=vec4(col,1.);
+}`;
+const lid = (function lidGlass() {
+  const cv = $("#lidCv"), G = WC.makeGL(cv, LID_FRAG); if (!G) return {};
+  const { gl, u } = G, TW = 1664, TH = 560, R = 22;
+  const st = { mx: 0, my: 0, tmx: 0, tmy: 0, rip: [0, 0, 9, 0], ready: false, scale: 1 };
+  let dpr = 1, vis = false, raf = 0; const t0 = performance.now();
+  const size = () => { dpr = Math.min(devicePixelRatio || 1, 1.5) * st.scale; const w = cv.clientWidth, h = cv.clientHeight; const cap = Math.min(1, 2400 / (w * dpr)); dpr *= cap; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); gl.viewport(0, 0, cv.width, cv.height); };
+  Promise.all([loadSrc(K.scriptOnly.src), loadSrc(K.tagline.src)]).then(([a, b]) => {
+    const ra = WC.rasterBox(a, TW, TH, .04), rb = WC.rasterBox(b, TW, TH, .04), N = TW * TH, ma = new Uint8Array(N), mb = new Uint8Array(N);
+    for (let i = 0; i < N; i++) { ma[i] = ra.d[i * 4 + 3] > 127 ? 1 : 0; mb[i] = rb.d[i * 4 + 3] > 127 ? 1 : 0; }
+    const fa = WC.signed(ma, TW, TH), fb = WC.signed(mb, TW, TH), px = new Uint8Array(N * 4);
+    for (let i = 0; i < N; i++) { px[i * 4] = clamp(.5 + fa[i] / (2 * R)) * 255; px[i * 4 + 1] = clamp(.5 + fb[i] / (2 * R)) * 255; px[i * 4 + 3] = 255; }
+    gl.activeTexture(gl.TEXTURE0); WC.dataTex(gl, TW, TH, px); gl.uniform1i(u.u_sdf, 0);
+    gl.activeTexture(gl.TEXTURE1); return WC.tileTex(gl, "dark", 1024);
+  }).then(() => { gl.uniform1i(u.u_tile, 1); st.ready = true; if (vis) raf = requestAnimationFrame(frame); });
+  const pin = $(".ub-pin");
+  pin.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); st.tmx = (e.clientX - r.left) / r.width * cv.width; st.tmy = (r.bottom - e.clientY) / r.height * cv.height; });
+  pin.addEventListener("pointerdown", e => { if (e.target.closest("a,button,li,.slip")) return; const r = cv.getBoundingClientRect(); st.rip = [(e.clientX - r.left) / r.width * cv.width, (r.bottom - e.clientY) / r.height * cv.height, 0, 1]; });
+  function frame(now) {
+    const t = (now - t0) / 1000, W = cv.width, H = cv.height;
+    if (!st.mx) { st.mx = st.tmx = W * .72; st.my = st.tmy = H * .8; }
+    st.mx += (st.tmx - st.mx) * .07; st.my += (st.tmy - st.my) * .07; st.rip[2] += 1 / 60;
+    // the script sits centred, upper half of the lid
+    const bw = W * .52 / .92, bh = bw * TH / TW;
+    gl.uniform2f(u.u_res, W, H); gl.uniform1f(u.u_dpr, W / cv.clientWidth); gl.uniform4f(u.u_box, W * .5, H * .72, bw, bh);
+    gl.uniform1f(u.u_range, R); gl.uniform2f(u.u_tex, TW, TH); gl.uniform1f(u.u_time, t); gl.uniform2f(u.u_mouse, st.mx, st.my);
+    gl.uniform4f(u.u_rip, st.rip[0], st.rip[1], st.rip[2], st.rip[3]); gl.uniform1f(u.u_tileS, 132 * W / cv.clientWidth);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (vis && !reduce) raf = requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(([en]) => { vis = en.isIntersecting; cancelAnimationFrame(raf); if (vis && st.ready) raf = requestAnimationFrame(frame); }).observe(cv);
+  size(); addEventListener("resize", size);
+  return { st, size, redraw: () => st.ready && requestAnimationFrame(frame) };
+})();
+
+/* ===== packing slip: the first places ===== */
+$("#slipPlaces").innerHTML = PLACES.map(p => `<li class="pl${p.on ? " on" : ""}"><span class="bx"></span><span>${p.t}</span><i class="${p.on ? "c" : ""}">${p.on ? "In the box" : p.s}</i></li>`).join("");
+$$("#slipPlaces li").forEach(li => li.addEventListener("click", () => li.classList.toggle("on")));
+
+/* ===== the box: pull back from the lid, lift it, open the tissue ===== */
+const mm = gsap.matchMedia();
+mm.add("(min-width: 981px)", () => {
+  const box = $("#box"), lidEl = $("#lid");
+  const dims = () => { const W = Math.min(1180, innerWidth * .9), D = W * .62, H = W * .13; box.style.setProperty("--W", W + "px"); box.style.setProperty("--D", D + "px"); box.style.setProperty("--H", H + "px"); box.style.setProperty("--LH", H * .38 + "px"); return { W, D, H }; };
+  let B = dims();
+  const s0 = () => Math.max(innerWidth / (B.W + 12), innerHeight / (B.D + 12)) * 1.03;
+  const cam = { s: s0(), rx: 0, rz: 0, x: 0, y: 0 }, lz = { z: 0, y: 0, rx: 0, o: 1 }, tis = { a: 0 };
+  lid.st && (lid.st.scale = Math.min(1.6, s0())); lid.size && lid.size();
+  const render = () => {
+    box.style.transform = `translate3d(${cam.x}vw, ${cam.y}vh, 0) scale(${cam.s}) rotateX(${cam.rx}deg) rotateZ(${cam.rz}deg)`;
+    lidEl.style.setProperty("--lz", lz.z * B.H); lidEl.style.setProperty("--ly", lz.y * B.D); lidEl.style.setProperty("--lrx", lz.rx); lidEl.style.opacity = lz.o;
+    $("#tisL").style.transform = `translateZ(${B.H * -.2}px) rotateY(${-tis.a}deg)`; $("#tisR").style.transform = `translateZ(${B.H * -.2}px) rotateY(${tis.a}deg)`;
+  };
+  gsap.ticker.add(render);
+  const onResize = () => { B = dims(); };
+  addEventListener("resize", onResize);
+  const steps = ["The lid", "The box", "Open it", "Packing slip", "Four compartments"];
+  const tl = gsap.timeline({ defaults: { ease: "power2.inOut" } })
+    .to({}, { duration: .3 })
+    .to(["#heroCopy", "#lidTag"], { autoAlpha: 0, y: 30, duration: .6 }, .3)
+    .to(cam, { s: .58, rx: 50, rz: -9, y: 7, duration: 1.2 }, .3)
+    .to("#ubSteps", { autoAlpha: 1, duration: .4 }, .9)
+    .addLabel("box")
+    .to(".lside.s .gseal", { scale: 1.25, rotate: 25, autoAlpha: 0, duration: .4 }, "box")
+    .to(lz, { z: 2.6, rx: -10, duration: .8, ease: "power2.out" }, "box+=.2")
+    .to(lz, { y: -1.5, o: 0, duration: .8, ease: "power2.in" }, ">-.1")
+    .addLabel("open")
+    .to(tis, { a: 168, duration: 1, stagger: 0 }, "open-=.2")
+    .to("#tisR .seal", { autoAlpha: 0, duration: .2 }, "open-=.15")
+    .addLabel("slip")
+    .to("#slip3", { autoAlpha: 0, y: -60, duration: .5 }, "slip")
+    .to(cam, { x: 14, s: .52, y: 9, duration: 1 }, "slip")
+    .fromTo("#slip", { autoAlpha: 0, x: -60, rotate: -6 }, { autoAlpha: 1, x: 0, rotate: -1.5, duration: .8, ease: "back.out(1.4)" }, "slip+=.2")
+    .to(".slot .stag", { autoAlpha: 1, stagger: .08, duration: .3 }, "slip+=.6")
+    .to({}, { duration: .7 });
+  const lab = $("#ubN"), labT = $("#ubT"); let cur = -1;
+  tl.eventCallback("onUpdate", () => { const t = tl.time(), L = tl.labels; const s = t < L.box - .2 ? 0 : t < L.open - .3 ? 1 : t < L.slip ? 2 : t < L.slip + .8 ? 3 : 4; if (s !== cur) { cur = s; lab.textContent = String(s + 1).padStart(2, "0"); labT.textContent = steps[s]; } });
+  ScrollTrigger.create({ trigger: ".ub", start: "top top", end: "+=330%", pin: ".ub-pin", scrub: reduce ? true : .8, animation: tl, invalidateOnRefresh: true,
+    onRefresh: () => { if (tl.progress() === 0) cam.s = s0(); } });
+  return () => { gsap.ticker.remove(render); removeEventListener("resize", onResize); box.style.transform = ""; };
+});
+
+/* ===== 02 cap: crown × script, real proof or recolored comparison ===== */
+(function cap() {
+  const st = { crown: "grey", script: "black" }; let V = null, front = $("#capA"), back = $("#capB");
+  const stamp = $("#capStamp"), srcl = $("#capSrc"), meter = $("#meter"), mv = $("#mVal"), vd = $("#verd");
+  meter.style.setProperty("--th", (4.5 / 21 * 100 * 2.4).toFixed(1) + "%");
+  const show = (first) => {
+    const C = CAP[st.crown], ok = C.right === st.script, url = V ? V[ok ? C.proof : C.wrong] : A + (st.crown === "grey" ? "cap-gray.webp" : "cap-heather.webp");
+    const r = contrast(C.crown, st.script === "black" ? COL.black : COL.white), v = verdict(r);
+    stamp.textContent = (ok ? "✓ " : "✕ ") + `${st.script} on ${st.crown === "grey" ? "grey" : "heather"} · ${r.toFixed(1)}:1`; stamp.classList.toggle("bad", !ok);
+    srcl.textContent = ok ? C.file : "Recolored from " + C.file.split("/").pop() + " for comparison";
+    meter.style.setProperty("--v", Math.min(100, r / 21 * 100 * 2.4).toFixed(1) + "%"); meter.style.setProperty("--mc", ok ? "#86c99c" : "#ef6b55"); mv.textContent = r.toFixed(1) + ":1";
+    vd.className = "verdict " + v.k; vd.textContent = v.t;
+    if (first) { front.style.backgroundImage = `url("${url}")`; return; }
+    back.style.backgroundImage = `url("${url}")`;
+    gsap.timeline().fromTo(front, { scaleX: 1, autoAlpha: 1 }, { scaleX: .02, duration: reduce ? 0 : .28, ease: "power2.in" })
+      .set(back, { scaleX: .02, autoAlpha: 1 }).to(back, { scaleX: 1, duration: reduce ? 0 : .38, ease: "back.out(1.4)" })
+      .add(() => { front.style.backgroundImage = back.style.backgroundImage; gsap.set(front, { scaleX: 1, autoAlpha: 1 }); gsap.set(back, { autoAlpha: 0 }); });
+  };
+  const seg = (id, key) => $$(`#${id} button`).forEach(b => b.addEventListener("click", () => { $$(`#${id} button`).forEach(x => x.setAttribute("aria-pressed", x === b)); st[key] = b.dataset.v; show(); }));
+  seg("segCrown", "crown"); seg("segScript", "script");
+  $$(".answer button").forEach(b => b.addEventListener("click", () => { st.crown = b.dataset.c; st.script = b.dataset.s; $$("#segCrown button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === st.crown)); $$("#segScript button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === st.script)); show(); }));
+  show(true); capVariants().then(v => V = v);
+  gsap.from("#plinth", { y: 120, rotateX: 12, autoAlpha: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: "#cap", start: "top 70%" } });
+})();
+
+/* ===== 03 patch: the real 3D W (Logos/svg/GLTF/w.gltf) flies into the emblem ===== */
+const pBase = $("#pBase"), pRing = $("#pRing");
+pBase.innerHTML = inlineSVG("patchBase", "pb", 'aria-hidden="true"'); pRing.innerHTML = inlineSVG("patchRing", "pr", 'aria-hidden="true"');
+const flatMono = $("svg path", pBase);
+const W3 = (function w3() {
+  const cv = $("#w3"), gl = cv.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true }); if (!gl || !window.WC_GLTF) return null;
+  const Gf = window.WC_GLTF, bin = Uint8Array.from(atob(Gf.buffers[0].uri.split(",")[1]), c => c.charCodeAt(0)).buffer;
+  const acc = i => { const a = Gf.accessors[i], bv = Gf.bufferViews[a.bufferView], off = (bv.byteOffset || 0) + (a.byteOffset || 0), n = a.count * ({ SCALAR: 1, VEC2: 2, VEC3: 3 })[a.type];
+    return a.componentType === 5126 ? new Float32Array(bin.slice(off, off + n * 4)) : a.componentType === 5125 ? Uint16Array.from(new Uint32Array(bin.slice(off, off + n * 4))) : new Uint16Array(bin.slice(off, off + n * 2)); };
+  const P = Gf.meshes[0].primitives[0], pos = acc(P.attributes.POSITION), nor = acc(P.attributes.NORMAL), idx = acc(P.indices);
+  const VS = `attribute vec3 a_p;attribute vec3 a_n;uniform mat3 u_rot;uniform vec2 u_off;uniform float u_s;uniform vec2 u_res;uniform float u_flat;varying vec3 v_n;
+void main(){vec3 p=a_p;p.z*=mix(1.,.04,u_flat);vec3 r=u_rot*p;vec3 nn=a_n;nn.z*=mix(1.,25.,u_flat);v_n=normalize(u_rot*nn);
+  float k=1./(1.-r.z*.9);vec2 s=u_off+r.xy*u_s*k;gl_Position=vec4(s/u_res*2.-1.,-r.z,1.);}`;
+  const FS = `precision highp float;varying vec3 v_n;uniform vec3 u_tint;uniform vec2 u_light;uniform float u_a;
+vec3 env(vec3 d){float sky=smoothstep(-.3,1.,d.y);vec3 c=mix(vec3(.02),vec3(.22),sky);
+  c+=vec3(1.4)*smoothstep(.7,.95,dot(d,normalize(vec3(-.55+u_light.x,.6+u_light.y,.55))));
+  c+=vec3(.9)*smoothstep(.86,.99,dot(d,normalize(vec3(.85,-.1,.45))));c+=vec3(.25)*smoothstep(.5,1.,-d.y)*.4;return c;}
+void main(){vec3 N=normalize(v_n);if(!gl_FrontFacing)N=-N;vec3 R=reflect(vec3(0.,0.,-1.),N);vec3 e=env(R);
+  float fr=pow(1.-max(N.z,0.),3.);vec3 col=u_tint*(e*.95+.06)+fr*.3*mix(u_tint,vec3(1.),.6);
+  gl_FragColor=vec4(col*u_a,u_a);}`;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(o)); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+  const buf = (data, loc, n) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); const l = gl.getAttribLocation(pr, loc); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, 0, 0); };
+  buf(pos, "a_p", 3); buf(nor, "a_n", 3);
+  const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+  const U = {}; ["u_rot", "u_off", "u_s", "u_res", "u_flat", "u_tint", "u_light", "u_a"].forEach(n => U[n] = gl.getUniformLocation(pr, n));
+  gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0);
+  const st = { x: .25, y: .5, size: .5, rx: -.5, ry: 1.2, rz: .15, flat: 0, a: 1, spin: 0, tint: hex("#1c1b1b"), ttint: hex("#1c1b1b"), lx: 0, ly: 0 };
+  let dpr = 1; const size = () => { dpr = Math.min(devicePixelRatio || 1, 1.75); cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr); gl.viewport(0, 0, cv.width, cv.height); };
+  size(); addEventListener("resize", size);
+  const sec = cv.parentElement;
+  sec.addEventListener("pointermove", e => { st.lx = (e.clientX / innerWidth - .5) * .8; st.ly = (.5 - e.clientY / innerHeight) * .6; });
+  let vis = false, raf = 0, last = performance.now();
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now; st.spin += dt * .6 * (1 - st.flat);
+    st.tint.forEach((v, i) => st.tint[i] = v + (st.ttint[i] - v) * .08);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const ry = st.ry + Math.sin(st.spin) * .35 * (1 - st.flat), rx = st.rx, rz = st.rz;
+    const cx = Math.cos(rx), sx = Math.sin(rx), cy = Math.cos(ry), sy = Math.sin(ry), cz = Math.cos(rz), sz = Math.sin(rz);
+    // R = Rz * Ry * Rx (column-major for GLSL)
+    const m = [cz * cy, sz * cy, -sy, cz * sy * sx - sz * cx, sz * sy * sx + cz * cx, cy * sx, cz * sy * cx + sz * sx, sz * sy * cx - cz * sx, cy * cx];
+    gl.uniformMatrix3fv(U.u_rot, false, new Float32Array(m));
+    gl.uniform2f(U.u_off, st.x * cv.width, (1 - st.y) * cv.height); gl.uniform1f(U.u_s, st.size * cv.height / .4157);
+    gl.uniform2f(U.u_res, cv.width, cv.height); gl.uniform1f(U.u_flat, st.flat); const fk = clamp((st.flat - .2) / .8), gold = [.84, .66, .36]; gl.uniform3fv(U.u_tint, st.tint.map((v, i) => gold[i] + (v - gold[i]) * fk)); gl.uniform2f(U.u_light, st.lx, st.ly); gl.uniform1f(U.u_a, st.a);
+    if (st.a > .002) gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+    if (vis && !reduce) raf = requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(([en]) => { vis = en.isIntersecting; cancelAnimationFrame(raf); if (vis) { last = performance.now(); raf = requestAnimationFrame(frame); } }).observe(cv);
+  return { st, cv, redraw: () => requestAnimationFrame(frame) };
+})();
+$$("#mchips button").forEach(b => b.addEventListener("click", () => {
+  $$("#mchips button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  flatMono.style.fill = b.dataset.c; if (W3) W3.st.ttint = hex(b.dataset.t);
+}));
+(function patchScroll() {
+  const calls = $$("#calls li"), ptch = $("#ptch");
+  const m2 = gsap.matchMedia();
+  m2.add("(min-width: 981px)", () => {
+    // where the flat monogram sits, as a fraction of the canvas (the W is ~44% of the emblem's height)
+    const land = () => { const c = W3.cv.getBoundingClientRect(), p = ptch.getBoundingClientRect(); return { x: (p.left + p.width / 2 - c.left) / c.width, y: (p.top + p.height / 2 - c.top) / c.height, s: p.height * .455 / c.height }; };
+    let L = land();
+    gsap.set(flatMono, { opacity: 0 }); gsap.set(pRing, { rotate: -140, autoAlpha: 0 });
+    const S = W3 ? W3.st : { x: 0, y: 0 };
+    const tl = gsap.timeline({ defaults: { ease: "power2.inOut" } })
+      .fromTo(S, { x: .46, y: .52, size: .62, rx: -.45, ry: 1.1, rz: .18, flat: 0 }, { x: () => (L = land()).x, y: () => L.y, size: () => L.s, rx: 0, ry: 0, rz: 0, duration: 1.4 }, .1)
+      .to(S, { flat: 1, duration: .3 }, ">-.15")
+      .to(flatMono, { opacity: 1, duration: .25 }, ">-.1")
+      .to(S, { a: 0, duration: .25 }, "<")
+      .to(pRing, { rotate: 0, autoAlpha: 1, duration: .9, ease: "power3.out" }, ">-.05")
+      .to("#pglow", { opacity: 1, duration: .5 }, ">-.2")
+      .to({}, { duration: .5 });
+    tl.eventCallback("onUpdate", () => { const t = tl.progress(); calls.forEach((c, i) => c.classList.toggle("on", t > [0, .55, .82][i])); });
+    ScrollTrigger.create({ trigger: "#patch", start: "top top", end: "+=200%", pin: ".pat-pin", scrub: reduce ? true : .7, animation: tl, invalidateOnRefresh: true, onRefresh: () => { L = land(); } });
+    return () => { gsap.set([flatMono, pRing], { clearProps: "all" }); };
+  });
+  m2.add("(max-width: 980px)", () => { if (W3) W3.st.a = 0; calls.forEach(c => c.classList.add("on")); });
+  $("#pcaps").innerHTML = PATCH_CAPS.map(c => `<div class="ki full" data-loupe="${A + c.f}"><img src="${A + c.f}" alt="Patch on a ${c.crown} cap"><small>${c.crown}</small></div>`).join("");
+  gsap.from("#pcaps .ki", { y: 50, autoAlpha: 0, stagger: .07, duration: .8, ease: "power3.out", scrollTrigger: { trigger: "#pcaps", start: "top 85%" } });
+})();
+
+/* ===== 04 repeat: the folded swatch opens like a map — each fold pulls back ===== */
+(function mapFold() {
+  const cam = $("#mapcam"), sheet = $("#sheet"), gsvg = $("#guides"), seg = $$("#repSeg button");
+  let kind = "dark", P = 400, UNIT = 150; // a panel shows 150 pattern units (the script + rule + monogram)
+  const setKind = k => {
+    kind = k; const Q = PAT[k];
+    sheet.style.setProperty("--g", Q.ground); sheet.style.setProperty("--tile", `url("assets/wc/${k === "dark" ? "pattern-dark-tile" : "pattern-light-tile"}.svg")`);
+    sheet.style.setProperty("--gc", Q.guide);
+    $("#repSrc").textContent = `${Q.file} · tile ${Q.w} × ${Q.h}`; layout();
+  };
+  function layout() {
+    const Q = PAT[kind], ppu = P / UNIT, TSx = Q.w * ppu, TSy = Q.h * ppu;
+    cam.style.setProperty("--P", P + "px"); cam.style.setProperty("--SW", P * 4 + "px"); cam.style.setProperty("--SH", P * 2 + "px");
+    sheet.style.setProperty("--TS", `${TSx}px ${TSy}px`);
+    // start the swatch on the close-crop pair: row A script, then a rule and the monogram
+    const ox = -(Q.a.script - 26) * ppu, oy = -(36 - 18) * ppu + P * .32;
+    $$(".mp:not(.back)", sheet).forEach(m => { const [cx, cy] = (m.dataset.o || "0,0").split(",").map(Number); m.style.backgroundPosition = `${ox - cx * P}px ${oy - cy * P}px`; });
+    // guides in sheet pixels: rows every 36 units, the script-over-monogram column, one tile
+    const W = P * 4, H = P * 2; let g = "";
+    for (let y = oy + 0 * ppu - 36 * ppu * 6; y < H; y += 36 * ppu) if (y > 0) g += `<line class="dash" x1="0" y1="${y}" x2="${W}" y2="${y}"/>`;
+    const colx = ox + (Q.a.script + Q.b.mono) / 2 * ppu; for (let x = colx - Q.w * ppu * 8; x < W; x += Q.w * ppu) if (x > 0) g += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" style="opacity:.55"/>`;
+    const tx = ox + Q.w * ppu, ty = oy - 18 * ppu + 36 * ppu * 2;
+    g += `<rect x="${tx}" y="${ty}" width="${Q.w * ppu}" height="${Q.h * ppu}"/><text x="${tx + 8}" y="${ty - 10}">ONE TILE · ${Q.w} × ${Q.h}</text>`;
+    g += `<text x="${8}" y="${oy + 36 * ppu * 2 - 12}">ROW A · SCRIPT — MONOGRAM</text><text x="${8}" y="${oy + 36 * ppu * 3 - 12}">ROW B · SHIFTED ½ TILE</text>`;
+    gsvg.setAttribute("viewBox", `0 0 ${W} ${H}`); gsvg.innerHTML = g;
+  }
+  seg.forEach(b => b.addEventListener("click", () => { seg.forEach(x => x.setAttribute("aria-pressed", x === b)); setKind(b.dataset.k); }));
+  setKind("dark");
+  const m3 = gsap.matchMedia();
+  m3.add("(min-width: 981px)", () => {
+    const st = { f1: 180, f2: -180, f3: 180, w: 1, h: 1, g: 0 };
+    const fit = () => { P = Math.round(Math.min(innerHeight * .5, innerWidth * .2)); layout(); };
+    fit();
+    const apply = () => {
+      $("#f1").style.transform = `translateZ(-1px) rotateY(${st.f1}deg)`; $("#f2").style.visibility = st.f1 <= 2 ? "visible" : "hidden"; $("#f3").style.visibility = st.f2 >= -2 ? "visible" : "hidden"; $("#f2").style.transform = `translateZ(-2px) rotateX(${st.f2}deg)`; $("#f3").style.transform = `translateZ(-3px) rotateY(${st.f3}deg)`;
+      // frame the unfolded area: w×h panels fit into ~76vw × 62vh
+      const top = 290, bot = 70, fw = innerWidth * .8, fh = innerHeight - top - bot, s = Math.min(fw / (st.w * P), fh / (st.h * P));
+      const x = (innerWidth - st.w * P * s) / 2, y = top + (fh - st.h * P * s) / 2;
+      cam.style.transform = `translate(${x - (innerWidth - P * 4) / 2}px, ${y - (innerHeight - P * 2) / 2}px) scale(${s})`;
+      $("#guides").style.opacity = st.g; $("#creases").style.opacity = st.g * .9;
+    };
+    const lab = $("#repStep"), STEPS = ["<b>Folded</b> · close crop", "<b>One fold open</b> · the rule continues", "<b>Two folds</b> · the next row, shifted", "<b>Open</b> · the full repeat"];
+    const tl = gsap.timeline({ defaults: { ease: "power2.inOut" }, onUpdate: apply })
+      .to({}, { duration: .3 })
+      .to(st, { f1: 0, w: 2, duration: 1 })
+      .to(st, { f2: 0, h: 2, duration: 1 }, "+=.2")
+      .to(st, { f3: 0, w: 4, duration: 1 }, "+=.2")
+      .to(st, { g: 1, duration: .5 }, "+=.1")
+      .to({}, { duration: .5 });
+    tl.eventCallback("onUpdate", () => { apply(); const t = tl.time(); const i = t < 1 ? 0 : t < 2.3 ? 1 : t < 3.5 ? 2 : 3; lab.innerHTML = STEPS[i]; });
+    apply();
+    ScrollTrigger.create({ trigger: "#repeat", start: "top top", end: "+=240%", pin: ".rep-pin", scrub: reduce ? true : .7, animation: tl, invalidateOnRefresh: true, onRefresh: () => { fit(); apply(); } });
+    return () => { cam.style.transform = ""; };
+  });
+  m3.add("(max-width: 980px)", () => {
+    const fit = () => { P = Math.round(cam.clientWidth / 4); layout(); };
+    ["f1", "f2", "f3"].forEach(id => $("#" + id).style.transform = "none"); $("#guides").style.opacity = 1; fit();
+    addEventListener("resize", fit); return () => removeEventListener("resize", fit);
+  });
+})();
+
+/* ===== 05 files: the card drawer ===== */
+(function drawer() {
+  const host = $("#dcards");
+  host.innerHTML = TREE.map((g, i) => `<div class="icard" style="--i:${i}" data-tab="${g.d}"><div class="ffl">${g.f.map(f => `<span data-f="${f.id}" class="${f.open ? "open" : ""}"><b>${f.n}</b><i>${f.k}</i></span>`).join("")}</div></div>`).join("");
+  $("#dests").innerHTML = Object.entries(DEST).map(([k, d]) => `<button data-dest="${k}" aria-pressed="false"><b>${d.t}</b><span>${d.s}</span></button>`).join("");
+  const cards = $$(".icard", host);
+  WC.finder($("#files"), { tree: host, out: $("#why"), onPick: (k, D) => { host.classList.add("pick"); cards.forEach(c => c.classList.toggle("hit", !!c.querySelector(".hit"))); } });
+  // finder marks file rows; make sure the row highlight class matches the card styles
+  const pick = k => { $$(`[data-dest="${k}"]`)[0].click(); };
+  WC.onceVisible($("#drawer"), () => setTimeout(() => pick("printer"), 300));
+  gsap.from(cards, { y: 120, autoAlpha: 0, stagger: .08, duration: .9, ease: "power3.out", scrollTrigger: { trigger: "#drawer", start: "top 80%" } });
+})();
+
+/* ===== 06 knolled: scattered from the box into four groups ===== */
+(function knoll() {
+  const items = $$("#kgrid .ki"), rnd = i => { const s = Math.sin(i * 91.7) * 43758.5453; return s - Math.floor(s); };
+  const m4 = gsap.matchMedia();
+  m4.add("(min-width: 981px)", () => {
+    gsap.from(items, { x: i => (rnd(i) - .5) * 520, y: i => (rnd(i + 3) - .5) * 360 - 120, rotate: i => (rnd(i + 7) - .5) * 70, ease: "none",
+      scrollTrigger: { trigger: "#kgrid", start: "top 95%", end: "top 25%", scrub: .8 } });
+    gsap.from(".kgrp", { borderColor: "rgba(213,167,90,0)", scrollTrigger: { trigger: "#kgrid", start: "top 40%", end: "top 25%", scrub: true } });
+  });
+  m4.add("(max-width: 980px)", () => gsap.from(items, { y: 30, autoAlpha: 0, stagger: .03, duration: .6, scrollTrigger: { trigger: "#kgrid", start: "top 85%" } }));
+})();
+
+/* ===== CTA — design/hero-liquid-field.glsl, in the kit's ink and gold ===== */
+(function field() {
+  const FRAG = `precision highp float;uniform vec2 u_resolution;uniform float u_time;uniform vec2 u_mouse;
+const vec3 B=vec3(.04,.038,.034);const vec3 C=vec3(.16,.15,.14);const vec3 W=vec3(.55,.40,.17);const vec3 HOT=vec3(.84,.65,.35);
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x),u.y);}
+float fbm(vec2 p){float v=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){v+=a*noise(p);p=r*p*2.02;a*=.5;}return v;}
+void main(){vec2 uv=gl_FragCoord.xy/u_resolution;float asp=u_resolution.x/max(u_resolution.y,1.);vec2 p=vec2(uv.x*asp,uv.y)*1.85+u_mouse*.25;float t=u_time*.09;
+  vec2 q=vec2(fbm(p+vec2(0.,t)),fbm(p+vec2(5.2,1.3-t*.7)));vec2 r=vec2(fbm(p+3.2*q+vec2(1.7,9.2)+t*.45),fbm(p+3.2*q+vec2(8.3,2.8)-t*.35));float f=fbm(p+3.2*r);
+  float depth=smoothstep(.15,.95,f),heat=smoothstep(.35,1.05,r.x+f*.55),cool=smoothstep(.2,.85,r.y);
+  vec3 col=B;col=mix(col,C,cool*.72*(1.-uv.y*.35));col=mix(col,W,heat*.7*smoothstep(.05,.85,uv.x));col=mix(col,HOT,pow(depth,3.)*.45);
+  float seamY=.62+.035*sin(uv.x*3.1+t*2.)+.02*(f-.5)+u_mouse.y*.05;float seam=exp(-pow((uv.y-seamY)*34.,2.));
+  col+=HOT*seam*.55*(.35+.65*smoothstep(0.,.6,uv.x));col+=vec3(1.)*exp(-pow((uv.y-seamY)*190.,2.))*.1;
+  float vig=smoothstep(1.35,.25,length((uv-.5)*vec2(asp,1.)));col*=mix(.42,1.,vig);col+=(hash(gl_FragCoord.xy+fract(u_time)*91.7)-.5)*.045;col=max(col,B*.85);gl_FragColor=vec4(col,1.);}`;
+  let mx = 0, my = 0, tx = 0, ty = 0;
+  $(".cta").addEventListener("pointermove", e => { tx = e.clientX / innerWidth - .5; ty = .5 - e.clientY / innerHeight; });
+  WC.shaderLoop($("#field"), FRAG, { scale: .6, setUniforms: (gl, u) => { mx += (tx - mx) * .04; my += (ty - my) * .04; gl.uniform2f(u.u_mouse, mx, my); } });
+  gsap.from("#label", { y: 140, rotate: 6, autoAlpha: 0, ease: "none", scrollTrigger: { trigger: ".cta", start: "top 80%", end: "top 25%", scrub: true } });
+})();
+
+WC.navSpy();
+addEventListener("load", () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

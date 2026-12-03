@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo Design — Landing Page Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c0b;--bone:#ece8dc;--muted:#8f8b80;--line:rgba(236,232,220,.12);--orange:#ec5b2a;--gut:clamp(16px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--bone);font-family:"Manrope",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;padding:clamp(40px,6vw,80px) var(--gut)}
+.mono{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:clamp(30px,4vw,50px)}
+h1{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(40px,6vw,88px);line-height:.9}
+header p{color:var(--muted);max-width:52ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+a.card{display:flex;flex-direction:column;gap:16px;color:inherit;text-decoration:none}
+.shot{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.1,1)}
+a.card:hover .shot img{transform:scale(1.04)}
+.letter{position:absolute;left:12px;top:12px;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--orange);color:var(--bg);font-family:"Oswald",sans-serif;font-weight:700;font-size:28px}
+h2{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(26px,2.4vw,36px);line-height:1}
+.card p{color:#c9c5b8;font-size:15px}
+ul{list-style:none;display:grid;gap:6px;padding-top:12px;border-top:1px solid var(--line)}
+li{color:var(--muted)}
+li b{color:var(--bone);font-weight:600}
+.open{color:var(--orange)}
+footer{margin-top:clamp(40px,5vw,70px);padding-top:20px;border-top:1px solid var(--line);color:var(--muted)}
+a.card.lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center;margin-bottom:clamp(40px,5vw,70px);padding-bottom:clamp(30px,4vw,50px);border-bottom:1px solid var(--line)}
+.lead .shot{aspect-ratio:16/10}
+.lead h2{font-size:clamp(34px,3.6vw,56px)}
+.tagnew{align-self:flex-start;display:inline-block;margin-bottom:12px;padding:5px 10px;border-radius:999px;background:var(--orange);color:var(--bg)}
+.sub{color:var(--muted);margin-bottom:16px}
+@media (max-width:900px){.grid,.lead{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div><p class="mono" style="color:var(--orange);margin-bottom:14px">WestCose Designs · Logo design service</p><h1>Landing page<br>concepts</h1></div>
+  <p>Working prototypes for the Logo Design service page — scroll, drag and click everything. F and G follow the new direction brief; C, D and E are the earlier explorations they draw from.</p>
+</header>
+<a class="card lead" href="f-design-rounds.html">
+  <div class="shot"><img src="assets/thumbs/f-design-rounds.webp" alt="Concept F hero: A good logo survives the close look"><span class="letter">F</span></div>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <span class="mono tagnew">New direction · one real project</span>
+    <h2>Design Rounds</h2>
+    <p>D’s loupe hero and closing sections, with the process told through Greenfield Union School District’s real presentations — round one, your picks, the refined seal and the final files.</p>
+    <ul class="mono">
+      <li><b>Process</b> — pulled into focus, f/1.4 → f/11</li>
+      <li><b>Round 1</b> — 7-page presentation fans out into two routes</li>
+      <li><b>Round 2</b> — picks highlighted on the sheet, combined into one seal</li>
+      <li><b>Finalize</b> — seal pulled apart, locked, packed into file versions</li>
+      <li><b>Shaders</b> — glass-lens.glsl · aurora.glsl</li>
+      <li class="open">Open concept →</li>
+    </ul>
+  </div>
+</a>
+<a class="card lead" href="g-shortlist.html">
+  <div class="shot"><img src="assets/thumbs/g-shortlist.webp" alt="Concept G hero: Many directions, one signature"><span class="letter">G</span></div>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <span class="mono tagnew">New direction · many brands</span>
+    <h2>Shortlist</h2>
+    <p>The same brief explained with work from many brands instead of one project — exploration sheets next to signatures, a wall of first-round options, and Ryde’s twelve lockups narrowed to two.</p>
+    <ul class="mono">
+      <li><b>Hero</b> — sheet → signature, cycling eight brands</li>
+      <li><b>Process</b> — viewfinder swaps brands per stage</li>
+      <li><b>Directions</b> — coverflow of nine sheets with loupe</li>
+      <li><b>Narrow</b> — Ryde: 12 → 4 flagged → 2 · Finalize with Proformance</li>
+      <li><b>Shaders</b> — hero-liquid-field.glsl · aurora.glsl</li>
+      <li class="open">Open concept →</li>
+    </ul>
+  </div>
+</a>
+<p class="mono sub">Earlier explorations</p>
+<div class="grid">
+  <a class="card" href="c-registration.html">
+    <div class="shot"><img src="assets/thumbs/c-registration.webp" alt="Concept C hero: It has to work in one color"><span class="letter">C</span></div>
+    <h2>Registration</h2>
+    <p>The print-shop proof. Logos as CMYK plates that snap into register, separate into screens and get pulled across real surfaces.</p>
+    <ul class="mono">
+      <li><b>Hero</b> — shake the proof · 5 inks · 5 marks</li>
+      <li><b>Scroll</b> — 3D screen separations · horizontal press run</li>
+      <li><b>Interactive</b> — squeegee re-proof on 6 substrates</li>
+      <li><b>Shader</b> — film-leak.glsl in the CTA</li>
+      <li class="open">Open concept →</li>
+    </ul>
+  </a>
+  <a class="card" href="d-loupe.html">
+    <div class="shot"><img src="assets/thumbs/d-loupe.webp" alt="Concept D hero: A good logo survives the close look"><span class="letter">D</span></div>
+    <h2>Loupe</h2>
+    <p>Precision under glass. A liquid-glass lens inspects a living wall of marks; the page proves a logo family holds up at every size.</p>
+    <ul class="mono">
+      <li><b>Hero</b> — WebGL refraction lens · hold to zoom</li>
+      <li><b>Scroll</b> — 16px → 4K size scrub with pixel grid</li>
+      <li><b>Interactive</b> — anatomy pins · family-sheet loupe</li>
+      <li><b>Shaders</b> — glass-lens.glsl · aurora.glsl</li>
+      <li class="open">Open concept →</li>
+    </ul>
+  </a>
+  <a class="card" href="e-sticker-wall.html">
+    <div class="shot"><img src="assets/thumbs/e-sticker-wall.webp" alt="Concept E hero: Good logos end up everywhere"><span class="letter">E</span></div>
+    <h2>Sticker Wall</h2>
+    <p>Loud, tactile, made to convert. Real portfolio marks as die-cut stickers you can throw, a live name-lockup lab and peel-back case studies.</p>
+    <ul class="mono">
+      <li><b>Hero</b> — physics sticker pile · drag &amp; throw</li>
+      <li><b>Lab</b> — type a name → 6 lockups → try on merch</li>
+      <li><b>Scroll</b> — peel stickers to reveal family sheets</li>
+      <li><b>Shader</b> — hero-liquid-field.glsl in the CTA</li>
+      <li class="open">Open concept →</li>
+    </ul>
+  </a>
+</div>
+<footer class="mono">Open from disk or any static server · assets: ../images/logo-service · libraries: node_modules (gsap, lenis) with CDN fallback</footer>
+</body>
+</html>
