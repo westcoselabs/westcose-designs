@@ -84,7 +84,7 @@ test("portfolio filters, view and history preserve the same collection", async (
   page,
 }) => {
   await page.goto("/portfolio/");
-  await expect(page.locator(".wi-project")).toHaveCount(31);
+  await expect(page.locator(".wi-project")).toHaveCount(27);
   await page
     .getByLabel("Discipline", { exact: true })
     .selectOption("brand-identity");
@@ -98,7 +98,7 @@ test("portfolio filters, view and history preserve the same collection", async (
     page.getByRole("heading", { name: "No projects in this combination." }),
   ).toBeVisible();
   await page.getByRole("link", { name: "Clear filters", exact: true }).click();
-  await expect(page.locator(".wi-project")).toHaveCount(31);
+  await expect(page.locator(".wi-project")).toHaveCount(27);
   await page.goBack();
   await expect(
     page.getByRole("heading", { name: "No projects in this combination." }),

@@ -36,16 +36,6 @@ const definitions = [
     ["Purple riot 2-03.jpg"],
   ],
   [
-    "hydrex-co",
-    "Hydrex Co.",
-    "Hydrex Co",
-    "industrial-trade",
-    ["logo-design", "brand-identity"],
-    "Identity design",
-    "A blue water-and-flame symbol pairs with a wide wordmark for the pressure-washing identity.",
-    ["Final/Hydrex Final-01.jpg", "Final/Hydrex Final-04.jpg"],
-  ],
-  [
     "yorba",
     "Yorba",
     "Yorba",
@@ -170,7 +160,8 @@ for (const [
       ["-small", 640],
       ["-full", 2400],
     ]) {
-      const file = id + suffix + ".webp";
+      const file = manifest.find(item => item.id === id + suffix)?.file ?? id + suffix + ".webp";
+      await fs.mkdir(path.dirname(path.join("content/proof-media", file)), { recursive: true });
       let output = await sharp(input)
         .rotate()
         .resize(size, size, { fit: "inside", withoutEnlargement: true })
@@ -297,7 +288,7 @@ for (const [
       : [],
     relatedProjects:
       slug === "yorba"
-        ? ["greenfield", "hydrex-co"]
+        ? ["greenfield"]
         : slug === "conspiracy-cards"
           ? ["lafferty-daniels", "westcose-illustration"]
           : ["yorba", "conspiracy-cards"],
@@ -308,7 +299,7 @@ for (const [
   };
   const idx = extra.findIndex((p) => p.slug === slug);
   if (idx < 0) extra.push(doc);
-  else extra[idx] = doc;
+  // Existing project documents contain hand-curated chapters. Only seed missing documents.
   const reviewItem = {
     slug,
     title,
@@ -333,4 +324,4 @@ for (const [file, data] of [
   ["content/curated-asset-selection.json", selection],
 ])
   await fs.writeFile(file, JSON.stringify(data, null, 2) + "\n");
-console.log("Ten review projects prepared; no publication approvals changed.");
+console.log("Review projects prepared; no publication approvals changed.");

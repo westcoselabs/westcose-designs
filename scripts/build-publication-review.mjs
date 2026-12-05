@@ -18,7 +18,6 @@ const definitions = [
   ["greenfield", "Greenfield", "Greenfield", "feature"],
   ["kern-energy", "Kern Energy", "Kern Energy", "feature"],
   ["lafferty-daniels", "Lafferty Daniels", "Lafferty Daniels", "feature"],
-  ["off-label", "Off Label", "Off Label", "feature"],
   [
     "west-coast-construction",
     "West Coast Construction",
@@ -28,18 +27,14 @@ const definitions = [
   ["westcose-world", "WestCose World", null, "feature"],
   ["simply-decorated", "Simply Decorated", "Simply Decorated", "plate"],
   ["proformance", "Proformance", "Proformance", "plate"],
-  ["med-ed-angels", "Med Ed. Angels", "Med Ed. Angels", "plate"],
   ["nutra-zone", "Nutra Zone", "Nutra Zone", "plate"],
   ["mnt", "MNT", "MNT", "plate"],
   ["cal-coast", "Cal Coast", "Cal Coast", "plate"],
   ["strands-co", "Strands Co", "Strands Co", "plate"],
-  ["fur-fresh", "Fur Fresh", "Fur Fresh", "plate"],
   ["vested", "Vested Clothing Co.", "Vested", "plate"],
   ["eightysixd", "86’D", "86'D", "plate"],
   ["puck-heads", "Puck Heads", "Puck Heads", "plate"],
-  ["iron-squad", "Iron Squad", "Iron Squad", "plate"],
   ["hillbilly-flannel", "Hillbilly Flannel Co.", "Hillbilly Flannel", "plate"],
-  ["kw-investigations", "KW Investigations", "KW Investigations", "plate"],
   ["garces-high-school", "Garces High School", "Garces High School", "plate"],
   ["nineteenth-hole", "19th Hole", "19th Hole", "plate"],
   ["full-cycle-glass", "Full Cycle Glass Gallery", "Full Cycle Glass", "plate"],
@@ -73,8 +68,8 @@ for (const [slug, title, folder, kind] of definitions) {
   const sourceDirectory = folder
     ? path.join(archive, folder)
     : slug === "westcose-world"
-      ? "D:/Projects/westcose-world"
-      : path.resolve("illustrations");
+      ? path.join(archive, "WestCoseDesigns", "Dead Coast")
+      : process.env.WESTCOSE_PORTFOLIO || "C:/Users/citry/OneDrive/Desktop/Portfolio";
   const exists = await fs
     .stat(sourceDirectory)
     .then((stat) => stat.isDirectory())

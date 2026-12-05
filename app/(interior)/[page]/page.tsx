@@ -43,7 +43,8 @@ export default async function SupportingPage({ params }: Props) {
         const byTitle = (title: string) => workshop.items.find(item => item.title === title)?.artwork;
         const line = byTitle("Vector linework"), color = byTitle("Character color"), tee = byTitle("On a shirt");
         if (line && color && tee) return <IllustrationService service={service}
-          media={{final: service.hero, line, color, tee}} hasMnt={content.projects.some(project => project.slug === "mnt")} />;
+          media={{final: service.hero, line, color, tee}} hasMnt={content.projects.some(project => project.slug === "mnt")}
+          hasStudioPortfolio={content.projects.some(project => project.slug === "westcose-illustration")} />;
       }
     }
     return (

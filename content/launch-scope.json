@@ -1,16 +1,20 @@
 {
-  "decidedAt": "2026-11-14",
+  "decidedAt": "2026-12-05",
   "projects": {
-    "features": 8,
-    "plates": 23
+    "features": 7,
+    "plates": 20
   },
   "services": 8,
   "deferredProjects": [
     "garces-high-school"
   ],
-  "evidence": "Owner removed Med-Ed Angels and KW Investigations because they did not design those logos; requested ten additional clients and nine priority clients. Retain three less-favored projects at the end. Use iCloud modification dates for ordering. Garces remains deferred.",
+  "evidence": "Owner removed Med-Ed Angels and KW Investigations because they did not design those logos; requested ten additional clients and nine priority clients. Retain three less-favored projects at the end. Use iCloud modification dates for ordering. Garces remains deferred. The owner removed four more clients from the showcase on December 5.",
   "excludedProjects": [
     "med-ed-angels",
-    "kw-investigations"
+    "kw-investigations",
+    "fur-fresh",
+    "hydrex-co",
+    "iron-squad",
+    "off-label"
   ]
 }

@@ -36,12 +36,15 @@ export async function IllustrationService({
   service,
   media,
   hasMnt,
+  hasStudioPortfolio,
 }: {
   service: ContentService;
   media: InkMedia;
   hasMnt: boolean;
+  hasStudioPortfolio: boolean;
 }) {
   const previewStory = hasMnt && (await contentIsPreview());
+  const galleries = service.sections.filter(section => section.type === "gallery" && section.id !== "workshop");
   return (
     <article className="ink-flow" data-nav-surface="dark">
       <noscript>
@@ -176,6 +179,31 @@ export async function IllustrationService({
           )}
         </section>
       </div>
+      {galleries.map(gallery => gallery.type === "gallery" && (
+        <section key={gallery.id} className="if-section" id={gallery.id} aria-labelledby={gallery.id + "-title"}>
+          <div className="if-section-head">
+            <h2 id={gallery.id + "-title"}>{gallery.title}</h2>
+            {gallery.description && <p className="if-lede">{gallery.description}</p>}
+            {gallery.id === "studio-portfolio" && hasStudioPortfolio && (
+              <Link className="if-secondary" href={projectUrl("westcose-illustration")}>See the full collection</Link>
+            )}
+          </div>
+          <div className="if-marks">
+            {gallery.items.map(({ artwork }) => (
+              <figure key={artwork.src}>
+                <a href={artwork.fullSrc ?? artwork.src}>
+                  <picture>
+                    {artwork.smallSrc && <source media="(max-width: 760px)" srcSet={artwork.smallSrc} />}
+                    <Image unoptimized src={artwork.src} width={artwork.width} height={artwork.height}
+                      alt={artwork.alt} loading="lazy" />
+                  </picture>
+                </a>
+                <figcaption>{artwork.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
       <section className="if-section if-faq">
         <div>
           <p className="if-kicker">Questions</p>

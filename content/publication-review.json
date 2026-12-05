@@ -1,8 +1,8 @@
 {
-  "updated": "2026-11-13",
+  "updated": "2026-12-05",
   "target": {
-    "features": 8,
-    "plates": 23
+    "features": 7,
+    "plates": 20
   },
   "projects": [
     {
@@ -42,18 +42,6 @@
       "nextAction": "Review selected artwork, copy, role, credits and application status before publication. Selected derivatives are recorded in proof-media-manifest.json."
     },
     {
-      "slug": "off-label",
-      "title": "Off Label",
-      "kind": "feature",
-      "sourceDirectory": "C:\\Users\\citry\\iCloudDrive\\Desktop\\Designs\\Off Label",
-      "sourceAvailable": true,
-      "ownerMayShowAndName": true,
-      "publication": "review",
-      "assetApproval": "pending",
-      "composition": "phase5-preview-implemented",
-      "nextAction": "Review selected artwork, copy, role, credits and application status before publication. Selected derivatives are recorded in proof-media-manifest.json."
-    },
-    {
       "slug": "west-coast-construction",
       "title": "West Coast Construction",
       "kind": "feature",
@@ -69,7 +57,7 @@
       "slug": "westcose-world",
       "title": "WestCose World",
       "kind": "feature",
-      "sourceDirectory": "D:/Projects/westcose-world",
+      "sourceDirectory": "C:\\Users\\citry\\iCloudDrive\\Desktop\\Designs\\WestCoseDesigns\\Dead Coast",
       "sourceAvailable": true,
       "ownerMayShowAndName": true,
       "publication": "review",
@@ -111,7 +99,7 @@
       "publication": "review",
       "assetApproval": "pending",
       "composition": "phase5-preview-implemented",
-      "nextAction": "Review selected artwork, copy, role, credits and application status before publication. Selected derivatives are recorded in proof-media-manifest.json."
+      "nextAction": "Review the separate logo and apparel, Tren Twins event, and Death Metal chapters. Verify third-party imagery and credits before publication."
     },
     {
       "slug": "mnt",
@@ -142,18 +130,6 @@
       "title": "Strands Co",
       "kind": "plate",
       "sourceDirectory": "C:\\Users\\citry\\iCloudDrive\\Desktop\\Designs\\Strands Co",
-      "sourceAvailable": true,
-      "ownerMayShowAndName": true,
-      "publication": "review",
-      "assetApproval": "pending",
-      "composition": "phase5-preview-implemented",
-      "nextAction": "Review selected artwork, copy, role, credits and application status before publication. Selected derivatives are recorded in proof-media-manifest.json."
-    },
-    {
-      "slug": "fur-fresh",
-      "title": "Fur Fresh",
-      "kind": "plate",
-      "sourceDirectory": "C:\\Users\\citry\\iCloudDrive\\Desktop\\Designs\\Fur Fresh",
       "sourceAvailable": true,
       "ownerMayShowAndName": true,
       "publication": "review",
@@ -198,18 +174,6 @@
       "nextAction": "Review selected artwork, copy, role, credits and application status before publication. Selected derivatives are recorded in proof-media-manifest.json."
     },
     {
-      "slug": "iron-squad",
-      "title": "Iron Squad",
-      "kind": "plate",
-      "sourceDirectory": "C:\\Users\\citry\\iCloudDrive\\Desktop\\Designs\\Iron Squad",
-      "sourceAvailable": true,
-      "ownerMayShowAndName": true,
-      "publication": "review",
-      "assetApproval": "pending",
-      "composition": "phase5-preview-implemented",
-      "nextAction": "Review selected artwork, copy, role, credits and application status before publication. Selected derivatives are recorded in proof-media-manifest.json."
-    },
-    {
       "slug": "hillbilly-flannel",
       "title": "Hillbilly Flannel Co.",
       "kind": "plate",
@@ -219,7 +183,7 @@
       "publication": "review",
       "assetApproval": "pending",
       "composition": "proof-implemented",
-      "nextAction": "Select final deliverables individually; confirm role, scope, provenance, captions and useful application evidence. Do not bulk-import the archive."
+      "nextAction": "Review the six numbered concept sheets and four finished graphics, including the single hat pattern."
     },
     {
       "slug": "garces-high-school",
@@ -261,13 +225,13 @@
       "slug": "westcose-illustration",
       "title": "WestCose illustration collection",
       "kind": "plate",
-      "sourceDirectory": "D:\\Projects\\westcose-designs\\illustrations",
+      "sourceDirectory": "C:\\Users\\citry\\OneDrive\\Desktop\\Portfolio",
       "sourceAvailable": true,
       "ownerMayShowAndName": true,
       "publication": "review",
       "assetApproval": "pending",
       "composition": "phase5-preview-implemented",
-      "nextAction": "Review selected artwork, copy, role, credits and application status before publication. Selected derivatives are recorded in proof-media-manifest.json."
+      "nextAction": "Review the OneDrive portfolio selections and credits."
     },
     {
       "slug": "hog",
@@ -298,18 +262,6 @@
       "title": "Purple Riot",
       "kind": "plate",
       "sourceDirectory": "C:\\Users\\citry\\iCloudDrive\\Desktop\\Designs\\Purple Riot",
-      "sourceAvailable": true,
-      "ownerMayShowAndName": true,
-      "publication": "review",
-      "assetApproval": "pending",
-      "composition": "curated-preview-implemented",
-      "nextAction": "Owner requested inclusion. Review selected deliverables, exact contribution, generated/adapted material, captions and final-production status before publication."
-    },
-    {
-      "slug": "hydrex-co",
-      "title": "Hydrex Co.",
-      "kind": "plate",
-      "sourceDirectory": "C:\\Users\\citry\\iCloudDrive\\Desktop\\Designs\\Hydrex Co",
       "sourceAvailable": true,
       "ownerMayShowAndName": true,
       "publication": "review",

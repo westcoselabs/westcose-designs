@@ -51,6 +51,9 @@
 .exhibit__frame,.exhibit__original {position:relative}
 .exhibit__original {overflow:hidden}
 .exhibit__original img {display:block;width:100%;height:auto}
+.brand-story #boards .exhibit__original {width:fit-content;max-width:100%;margin-inline:auto}
+.brand-story #boards .exhibit__original img {width:auto;max-width:100%;height:auto;max-height:65vh}
+.brand-story :is(#perk-art,#stickers,#studio-marks) .exhibit__frame {background:#242825}
 .exhibit__zoom {position:absolute;right:.55rem;bottom:.55rem;background:#151714;color:white;border-radius:99px;font-size:.84rem;z-index:1;text-decoration:none}
 .exhibit__lens {display:none;position:absolute;width:clamp(120px,15vw,220px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid white;background-color:#dfded6;background-repeat:no-repeat;pointer-events:none;box-shadow:0 4px 22px #0006}
 .exhibit__original:hover .exhibit__lens {display:block}

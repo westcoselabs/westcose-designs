@@ -61,6 +61,78 @@
       },
       {
         "type": "gallery",
+        "id": "client-logos",
+        "title": "Client logo studies",
+        "description": "Compare Conspiracy Cards’ archive lettering and circular seal with Runnin’ Rowdy’s cap script and shield.",
+        "items": [
+          {
+            "title": "Classified files",
+            "artwork": {
+              "src": "/api/proof-media/conspiracy-cards-idea-05.webp",
+              "smallSrc": "/api/proof-media/conspiracy-cards-idea-05-small.webp",
+              "fullSrc": "/api/proof-media/conspiracy-cards-idea-05-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "Cream and blue lettering sits above a small Classified Files tab.",
+              "caption": "Conspiracy Cards · Classified files",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Intelligence archive",
+            "artwork": {
+              "src": "/api/proof-media/conspiracy-cards-idea-06.webp",
+              "smallSrc": "/api/proof-media/conspiracy-cards-idea-06-small.webp",
+              "fullSrc": "/api/proof-media/conspiracy-cards-idea-06-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "A saucer and an eye in a triangle fill a circular archive seal.",
+              "caption": "Conspiracy Cards · Intelligence archive",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Script wordmark",
+            "artwork": {
+              "src": "/api/proof-media/runnin-rowdy-script.webp",
+              "smallSrc": "/api/proof-media/runnin-rowdy-script-small.webp",
+              "fullSrc": "/api/proof-media/runnin-rowdy-script-full.webp",
+              "width": 1448,
+              "height": 1086,
+              "alt": "Sweeping red and black script finishes with a Made for the Rowdy underline.",
+              "caption": "Runnin’ Rowdy · Script wordmark",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "RR shield",
+            "artwork": {
+              "src": "/api/proof-media/runnin-rowdy-rr-shield.webp",
+              "smallSrc": "/api/proof-media/runnin-rowdy-rr-shield-small.webp",
+              "fullSrc": "/api/proof-media/runnin-rowdy-rr-shield-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "A red RR sits above the name inside a six-sided shield.",
+              "caption": "Runnin’ Rowdy · RR shield",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "gallery",
         "id": "workshop",
         "title": "Inside the process",
         "items": [
@@ -147,6 +219,20 @@
         ]
       },
       {
+        "type": "relatedProject",
+        "id": "cards-project",
+        "project": "conspiracy-cards",
+        "title": "Conspiracy Cards",
+        "label": "See all 13 logo concepts"
+      },
+      {
+        "type": "relatedProject",
+        "id": "rowdy-project",
+        "project": "runnin-rowdy",
+        "title": "Runnin’ Rowdy",
+        "label": "Explore the headwear and badge series"
+      },
+      {
         "type": "deliverables",
         "id": "handoff",
         "title": "What you receive",
@@ -227,6 +313,117 @@
           {
             "title": "Review at output size",
             "description": "We check the large composition and close details at production size, then place it on a garment or poster proof."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "id": "studio-portfolio",
+        "title": "From the WestCose portfolio",
+        "items": [
+          {
+            "title": "Low Tide High Risk",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-low-tide-high-risk.webp",
+              "smallSrc": "/api/proof-media/westcose-art-low-tide-high-risk-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-low-tide-high-risk-full.webp",
+              "width": 1280,
+              "height": 1600,
+              "alt": "A woman in sunglasses stands in front of a motel sign and a breaking wave.",
+              "caption": "Low Tide High Risk",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Red Impala",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-red-impala.webp",
+              "smallSrc": "/api/proof-media/westcose-art-red-impala-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-red-impala-full.webp",
+              "width": 1350,
+              "height": 1080,
+              "alt": "A red lowrider rises above a partially visible front wheel.",
+              "caption": "Red Impala",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Pool Shark",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-pool-shark.webp",
+              "smallSrc": "/api/proof-media/westcose-art-pool-shark-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-pool-shark-full.webp",
+              "width": 1200,
+              "height": 1600,
+              "alt": "A pool-playing shark fills a vintage championship poster.",
+              "caption": "Pool Shark",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "id": "illustrated-marks",
+        "title": "Illustration in a client mark",
+        "description": "An alien collector, an off-road truck and a night drive give three small emblems a subject of their own.",
+        "items": [
+          {
+            "title": "Card collector",
+            "artwork": {
+              "src": "/api/proof-media/conspiracy-cards-idea-03.webp",
+              "smallSrc": "/api/proof-media/conspiracy-cards-idea-03-small.webp",
+              "fullSrc": "/api/proof-media/conspiracy-cards-idea-03-full.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "A green alien holds trading cards above the two-line wordmark.",
+              "caption": "Conspiracy Cards · Card collector",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Dust Club",
+            "artwork": {
+              "src": "/api/proof-media/runnin-rowdy-dust-club.webp",
+              "smallSrc": "/api/proof-media/runnin-rowdy-dust-club-small.webp",
+              "fullSrc": "/api/proof-media/runnin-rowdy-dust-club-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "An off-road truck kicks up a cloud of dust beneath the Dust Club lettering.",
+              "caption": "Runnin’ Rowdy · Dust Club",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "After Dark",
+            "artwork": {
+              "src": "/api/proof-media/runnin-rowdy-after-dark.webp",
+              "smallSrc": "/api/proof-media/runnin-rowdy-after-dark-small.webp",
+              "fullSrc": "/api/proof-media/runnin-rowdy-after-dark-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "A road winds through a desert at night beneath a green crescent moon.",
+              "caption": "Runnin’ Rowdy · After Dark",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
           }
         ]
       },

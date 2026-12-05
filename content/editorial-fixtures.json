@@ -245,16 +245,18 @@
     },
     {
       "slug": "westcose-world",
-      "title": "WestCose World",
+      "title": "Dead Coast / WestCose World",
       "client": "WestCose studio project",
       "kind": "feature",
-      "summary": "Illustration, signage and interface artwork become a place you can explore.",
+      "summary": "Skate decks, perk badges, boardwalk stickers and reclamation posters give Dead Coast its identity inside WestCose World.",
       "role": "Art direction, original graphics and asset preparation",
       "deliverables": [
-        "Environmental graphics",
-        "Apparel artwork",
-        "Interface art",
-        "Pier sign asset"
+        "Skateboard graphics",
+        "Zombie perk art and icons",
+        "Reclamation identity and signage",
+        "In-game wall artwork",
+        "Stickers and mascot",
+        "Apparel and environment graphics"
       ],
       "status": "Active development",
       "services": [
@@ -281,14 +283,15 @@
       "type": "project",
       "draft": false,
       "seo": {
-        "noIndex": false
+        "noIndex": false,
+        "description": "Skate decks, perk badges, boardwalk stickers and reclamation posters give Dead Coast its identity inside WestCose World."
       },
       "openingDevice": "world",
       "relatedProjects": [],
       "opening": {
         "eyebrow": "A WestCose studio project",
         "title": "Artwork.\nWith a world around it",
-        "intro": "WestCose World brings original illustration, fictional brands and interface art into one playable place.",
+        "intro": "Skate decks, perk badges, boardwalk stickers and reclamation posters give Dead Coast its identity inside WestCose World.",
         "action": {
           "label": "Play WestCose World",
           "href": "https://world.westcose.com"
@@ -328,6 +331,1253 @@
             {
               "time": 7.5,
               "label": "The whole world"
+            }
+          ]
+        },
+        {
+          "id": "logo",
+          "type": "gallery",
+          "title": "Dead Coast identity",
+          "items": [
+            {
+              "title": "Dead Coast mascot lockup",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-logo-dead-coast-mascot-lockup.webp",
+                "smallSrc": "/api/proof-media/dead-coast-logo-dead-coast-mascot-lockup-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-logo-dead-coast-mascot-lockup-full.webp",
+                "width": 1254,
+                "height": 1254,
+                "alt": "A cap-wearing gull perches above the red Dead Coast boardwalk sign.",
+                "caption": "Dead Coast mascot lockup",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Wooden signpost",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-logo-wooden-signpost.webp",
+                "smallSrc": "/api/proof-media/dead-coast-logo-wooden-signpost-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-logo-wooden-signpost-full.webp",
+                "width": 1254,
+                "height": 790,
+                "alt": "A red plank sign reads Dead Coast above A Westcose World.",
+                "caption": "Wooden signpost",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Seagull mascot",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-logo-seagull-mascot.webp",
+                "smallSrc": "/api/proof-media/dead-coast-logo-seagull-mascot-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-logo-seagull-mascot-full.webp",
+                "width": 1535,
+                "height": 1600,
+                "alt": "A red-capped gull holds a fish skeleton in its beak.",
+                "caption": "Seagull mascot",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            }
+          ]
+        },
+        {
+          "id": "boards",
+          "type": "gallery",
+          "title": "Skateboard decks",
+          "items": [
+            {
+              "title": "Coastal crest",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-boards-coastal-crest.webp",
+                "smallSrc": "/api/proof-media/dead-coast-boards-coastal-crest-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-boards-coastal-crest-full.webp",
+                "width": 800,
+                "height": 1600,
+                "alt": "A red sun and white circular crest above a blue ocean.",
+                "caption": "Coastal crest",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Generated",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "World in red",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-boards-world-in-red.webp",
+                "smallSrc": "/api/proof-media/dead-coast-boards-world-in-red-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-boards-world-in-red-full.webp",
+                "width": 800,
+                "height": 1600,
+                "alt": "A vertical Westcose World signature with red and blue wave details.",
+                "caption": "World in red",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Generated",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Motel Sunset",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-boards-motel-sunset.webp",
+                "smallSrc": "/api/proof-media/dead-coast-boards-motel-sunset-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-boards-motel-sunset-full.webp",
+                "width": 640,
+                "height": 1600,
+                "alt": "A motel sign at sunset along the coast.",
+                "caption": "Motel Sunset",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Seagull mascot",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-boards-seagull-mascot.webp",
+                "smallSrc": "/api/proof-media/dead-coast-boards-seagull-mascot-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-boards-seagull-mascot-full.webp",
+                "width": 533,
+                "height": 1600,
+                "alt": "A capped seagull head beneath red and white Dead Coast lettering.",
+                "caption": "Seagull mascot",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Never Nothing",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-boards-never-nothing.webp",
+                "smallSrc": "/api/proof-media/dead-coast-boards-never-nothing-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-boards-never-nothing-full.webp",
+                "width": 1024,
+                "height": 1536,
+                "alt": "A gull stands over Never Nothing lettering on a weathered deck.",
+                "caption": "Never Nothing",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Fish skeleton",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-boards-fish-skeleton.webp",
+                "smallSrc": "/api/proof-media/dead-coast-boards-fish-skeleton-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-boards-fish-skeleton-full.webp",
+                "width": 307,
+                "height": 925,
+                "alt": "A long fish skeleton runs down the center of a black deck.",
+                "caption": "Fish skeleton",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Wave rider",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-boards-wave-rider.webp",
+                "smallSrc": "/api/proof-media/dead-coast-boards-wave-rider-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-boards-wave-rider-full.webp",
+                "width": 800,
+                "height": 1600,
+                "alt": "A seagull rides a wave above a Dead Coast banner.",
+                "caption": "Wave rider",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Keep Out",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-boards-keep-out.webp",
+                "smallSrc": "/api/proof-media/dead-coast-boards-keep-out-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-boards-keep-out-full.webp",
+                "width": 800,
+                "height": 1600,
+                "alt": "A large gull head sits above a red Keep Out sign.",
+                "caption": "Keep Out",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Skeleton at sea",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-boards-skeleton-at-sea.webp",
+                "smallSrc": "/api/proof-media/dead-coast-boards-skeleton-at-sea-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-boards-skeleton-at-sea-full.webp",
+                "width": 800,
+                "height": 1600,
+                "alt": "A skeleton rides a curling wave on a dark deck.",
+                "caption": "Skeleton at sea",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Coastal club",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-boards-coastal-club.webp",
+                "smallSrc": "/api/proof-media/dead-coast-boards-coastal-club-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-boards-coastal-club-full.webp",
+                "width": 800,
+                "height": 1600,
+                "alt": "A black, cream and red coastal crest fills the board.",
+                "caption": "Coastal club",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Coastline map",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-boards-coastline-map.webp",
+                "smallSrc": "/api/proof-media/dead-coast-boards-coastline-map-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-boards-coastline-map-full.webp",
+                "width": 800,
+                "height": 1600,
+                "alt": "A faded map follows the California coastline down a cream deck.",
+                "caption": "Coastline map",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Skateboard collage",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-boards-skateboard-collage.webp",
+                "smallSrc": "/api/proof-media/dead-coast-boards-skateboard-collage-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-boards-skateboard-collage-full.webp",
+                "width": 914,
+                "height": 1600,
+                "alt": "A collage of stickers and lettering covers a pale deck.",
+                "caption": "Skateboard collage",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            }
+          ]
+        },
+        {
+          "id": "perk-art",
+          "type": "gallery",
+          "title": "Zombie perk artwork",
+          "items": [
+            {
+              "title": "Trigger Happy",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-perk-art-trigger-happy.webp",
+                "smallSrc": "/api/proof-media/dead-coast-perk-art-trigger-happy-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-perk-art-trigger-happy-full.webp",
+                "width": 1254,
+                "height": 1254,
+                "alt": "Orange lettering surrounds a burst of flying cartridges.",
+                "caption": "Trigger Happy",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Lifeline",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-perk-art-lifeline.webp",
+                "smallSrc": "/api/proof-media/dead-coast-perk-art-lifeline-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-perk-art-lifeline-full.webp",
+                "width": 1254,
+                "height": 1254,
+                "alt": "A life ring supports a skull above the blue Lifeline wordmark.",
+                "caption": "Lifeline",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Quick Rack",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-perk-art-quick-rack.webp",
+                "smallSrc": "/api/proof-media/dead-coast-perk-art-quick-rack-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-perk-art-quick-rack-full.webp",
+                "width": 1254,
+                "height": 1254,
+                "alt": "A lime-green Quick Rack graphic with a reloading hand.",
+                "caption": "Quick Rack",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Kick Push",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-perk-art-kick-push.webp",
+                "smallSrc": "/api/proof-media/dead-coast-perk-art-kick-push-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-perk-art-kick-push-full.webp",
+                "width": 1254,
+                "height": 1254,
+                "alt": "A sneaker and skateboard sit above yellow Kick Push lettering.",
+                "caption": "Kick Push",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Thick Skull",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-perk-art-thick-skull.webp",
+                "smallSrc": "/api/proof-media/dead-coast-perk-art-thick-skull-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-perk-art-thick-skull-full.webp",
+                "width": 1254,
+                "height": 1254,
+                "alt": "A red diving helmet sits above the Thick Skull wordmark.",
+                "caption": "Thick Skull",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Pelican Pouch",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-perk-art-pelican-pouch.webp",
+                "smallSrc": "/api/proof-media/dead-coast-perk-art-pelican-pouch-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-perk-art-pelican-pouch-full.webp",
+                "width": 1254,
+                "height": 1254,
+                "alt": "A pelican with a full bill sits above sea-green lettering.",
+                "caption": "Pelican Pouch",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Deadeye Drip",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-perk-art-deadeye-drip.webp",
+                "smallSrc": "/api/proof-media/dead-coast-perk-art-deadeye-drip-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-perk-art-deadeye-drip-full.webp",
+                "width": 1254,
+                "height": 1254,
+                "alt": "A purple target and dripping letters form the Deadeye Drip emblem.",
+                "caption": "Deadeye Drip",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            }
+          ]
+        },
+        {
+          "id": "perk-icons",
+          "type": "gallery",
+          "title": "Perk icons",
+          "items": [
+            {
+              "title": "Skate shoes",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-perk-icons-skate-shoes.webp",
+                "smallSrc": "/api/proof-media/dead-coast-perk-icons-skate-shoes-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-perk-icons-skate-shoes-full.webp",
+                "width": 435,
+                "height": 520,
+                "alt": "Sneakers riding a skateboard on a yellow shield.",
+                "caption": "Skate shoes",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Life ring",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-perk-icons-life-ring.webp",
+                "smallSrc": "/api/proof-media/dead-coast-perk-icons-life-ring-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-perk-icons-life-ring-full.webp",
+                "width": 435,
+                "height": 520,
+                "alt": "A skull in a life ring on a blue shield.",
+                "caption": "Life ring",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Quick reload",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-perk-icons-quick-reload.webp",
+                "smallSrc": "/api/proof-media/dead-coast-perk-icons-quick-reload-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-perk-icons-quick-reload-full.webp",
+                "width": 435,
+                "height": 520,
+                "alt": "A hand reloading on a green shield.",
+                "caption": "Quick reload",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Diving helmet",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-perk-icons-diving-helmet.webp",
+                "smallSrc": "/api/proof-media/dead-coast-perk-icons-diving-helmet-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-perk-icons-diving-helmet-full.webp",
+                "width": 435,
+                "height": 520,
+                "alt": "A skull in a diving helmet on a red shield.",
+                "caption": "Diving helmet",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Pelican pouch",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-perk-icons-pelican-pouch.webp",
+                "smallSrc": "/api/proof-media/dead-coast-perk-icons-pelican-pouch-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-perk-icons-pelican-pouch-full.webp",
+                "width": 435,
+                "height": 520,
+                "alt": "A pelican with objects in its bill on a teal shield.",
+                "caption": "Pelican pouch",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Automatic fire",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-perk-icons-automatic-fire.webp",
+                "smallSrc": "/api/proof-media/dead-coast-perk-icons-automatic-fire-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-perk-icons-automatic-fire-full.webp",
+                "width": 435,
+                "height": 520,
+                "alt": "A firing silhouette and spent cartridges on an orange shield.",
+                "caption": "Automatic fire",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Deadeye",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-perk-icons-deadeye.webp",
+                "smallSrc": "/api/proof-media/dead-coast-perk-icons-deadeye-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-perk-icons-deadeye-full.webp",
+                "width": 435,
+                "height": 520,
+                "alt": "A crosshair over the eye of a skull on a purple shield.",
+                "caption": "Deadeye",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            }
+          ]
+        },
+        {
+          "id": "building-art",
+          "type": "gallery",
+          "title": "Building artwork",
+          "items": [
+            {
+              "title": "Gallery wall",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-building-art-gallery-wall.webp",
+                "smallSrc": "/api/proof-media/dead-coast-building-art-gallery-wall-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-building-art-gallery-wall-full.webp",
+                "width": 1600,
+                "height": 900,
+                "alt": "A crashing wave surrounds a Westcose signature.",
+                "caption": "Gallery wall",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Graffiti stencil",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-building-art-graffiti-stencil.webp",
+                "smallSrc": "/api/proof-media/dead-coast-building-art-graffiti-stencil-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-building-art-graffiti-stencil-full.webp",
+                "width": 1254,
+                "height": 1254,
+                "alt": "Stacked white stencil lettering with orange drips.",
+                "caption": "Graffiti stencil",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Westcose graffiti",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-building-art-westcose-graffiti.webp",
+                "smallSrc": "/api/proof-media/dead-coast-building-art-westcose-graffiti-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-building-art-westcose-graffiti-full.webp",
+                "width": 1600,
+                "height": 900,
+                "alt": "An angular graffiti signature in cream, orange and teal.",
+                "caption": "Westcose graffiti",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Graffiti collage",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-building-art-graffiti-collage.webp",
+                "smallSrc": "/api/proof-media/dead-coast-building-art-graffiti-collage-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-building-art-graffiti-collage-full.webp",
+                "width": 1254,
+                "height": 1254,
+                "alt": "A stacked logo over layered studio graphics.",
+                "caption": "Graffiti collage",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Westcose or Nothing",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-building-art-westcose-or-nothing.webp",
+                "smallSrc": "/api/proof-media/dead-coast-building-art-westcose-or-nothing-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-building-art-westcose-or-nothing-full.webp",
+                "width": 1600,
+                "height": 900,
+                "alt": "Bright pink and yellow lettering against palms and checks.",
+                "caption": "Westcose or Nothing",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Shop banner",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-building-art-shop-banner.webp",
+                "smallSrc": "/api/proof-media/dead-coast-building-art-shop-banner-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-building-art-shop-banner-full.webp",
+                "width": 1600,
+                "height": 900,
+                "alt": "A skull, tentacles and a red lighthouse behind the shop signature.",
+                "caption": "Shop banner",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Studio collage",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-building-art-studio-collage.webp",
+                "smallSrc": "/api/proof-media/dead-coast-building-art-studio-collage-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-building-art-studio-collage-full.webp",
+                "width": 1600,
+                "height": 900,
+                "alt": "A panoramic collage of palms, lettering and checks.",
+                "caption": "Studio collage",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            }
+          ]
+        },
+        {
+          "id": "reclamation-branding",
+          "type": "gallery",
+          "title": "Reclamation Authority branding",
+          "items": [
+            {
+              "title": "Horizontal signature",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-reclamation-branding-horizontal-signature.webp",
+                "smallSrc": "/api/proof-media/dead-coast-reclamation-branding-horizontal-signature-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-reclamation-branding-horizontal-signature-full.webp",
+                "width": 1600,
+                "height": 533,
+                "alt": "An orange sun and blue waves sit beside the authority wordmark.",
+                "caption": "Horizontal signature",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Stacked signature",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-reclamation-branding-stacked-signature.webp",
+                "smallSrc": "/api/proof-media/dead-coast-reclamation-branding-stacked-signature-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-reclamation-branding-stacked-signature-full.webp",
+                "width": 1600,
+                "height": 800,
+                "alt": "The sun and wave symbol sits above the authority name.",
+                "caption": "Stacked signature",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Plant access",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-reclamation-branding-plant-access.webp",
+                "smallSrc": "/api/proof-media/dead-coast-reclamation-branding-plant-access-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-reclamation-branding-plant-access-full.webp",
+                "width": 1600,
+                "height": 800,
+                "alt": "A weathered blue sign points left toward plant access.",
+                "caption": "Plant access",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Process area",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-reclamation-branding-process-area.webp",
+                "smallSrc": "/api/proof-media/dead-coast-reclamation-branding-process-area-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-reclamation-branding-process-area-full.webp",
+                "width": 1600,
+                "height": 800,
+                "alt": "A rusted sign identifies clarifier basin 01.",
+                "caption": "Process area",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Process control",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-reclamation-branding-process-control.webp",
+                "smallSrc": "/api/proof-media/dead-coast-reclamation-branding-process-control-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-reclamation-branding-process-control-full.webp",
+                "width": 1600,
+                "height": 800,
+                "alt": "A metal plaque labels the auxiliary flush system.",
+                "caption": "Process control",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Authority badge",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-reclamation-branding-authority-badge.webp",
+                "smallSrc": "/api/proof-media/dead-coast-reclamation-branding-authority-badge-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-reclamation-branding-authority-badge-full.webp",
+                "width": 1254,
+                "height": 1254,
+                "alt": "A circular cream and blue authority seal.",
+                "caption": "Authority badge",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Reclamation Center",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-reclamation-branding-reclamation-center.webp",
+                "smallSrc": "/api/proof-media/dead-coast-reclamation-branding-reclamation-center-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-reclamation-branding-reclamation-center-full.webp",
+                "width": 1600,
+                "height": 533,
+                "alt": "A horizontal municipal water recovery facility sign.",
+                "caption": "Reclamation Center",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Authority sign",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-reclamation-branding-authority-sign.webp",
+                "smallSrc": "/api/proof-media/dead-coast-reclamation-branding-authority-sign-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-reclamation-branding-authority-sign-full.webp",
+                "width": 1600,
+                "height": 667,
+                "alt": "A weathered sign pairs the wave mark with the authority name.",
+                "caption": "Authority sign",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Plant stencil",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-reclamation-branding-plant-stencil.webp",
+                "smallSrc": "/api/proof-media/dead-coast-reclamation-branding-plant-stencil-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-reclamation-branding-plant-stencil-full.webp",
+                "width": 1448,
+                "height": 504,
+                "alt": "Stenciled plant identification and a wave symbol on a metal plate.",
+                "caption": "Plant stencil",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            }
+          ]
+        },
+        {
+          "id": "company-posters",
+          "type": "gallery",
+          "title": "Company propaganda",
+          "items": [
+            {
+              "title": "Every Drop Deserves a Second Chance",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-company-posters-every-drop-deserves-a-second-chance.webp",
+                "smallSrc": "/api/proof-media/dead-coast-company-posters-every-drop-deserves-a-second-chance-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-company-posters-every-drop-deserves-a-second-chance-full.webp",
+                "width": 1024,
+                "height": 1536,
+                "alt": "A water drop mascot stands beside the treatment plant.",
+                "caption": "Every Drop Deserves a Second Chance",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Keep the Coast Clean",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-company-posters-keep-the-coast-clean.webp",
+                "smallSrc": "/api/proof-media/dead-coast-company-posters-keep-the-coast-clean-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-company-posters-keep-the-coast-clean-full.webp",
+                "width": 1024,
+                "height": 1536,
+                "alt": "A cutaway coastal scene shows pipes beneath the waves.",
+                "caption": "Keep the Coast Clean",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Making Waves",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-company-posters-making-waves.webp",
+                "smallSrc": "/api/proof-media/dead-coast-company-posters-making-waves-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-company-posters-making-waves-full.webp",
+                "width": 1024,
+                "height": 1536,
+                "alt": "A smiling wave mascot promotes the authority.",
+                "caption": "Making Waves",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Nothing Goes to Waste — Clean water",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-company-posters-nothing-goes-to-waste-clean-water.webp",
+                "smallSrc": "/api/proof-media/dead-coast-company-posters-nothing-goes-to-waste-clean-water-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-company-posters-nothing-goes-to-waste-clean-water-full.webp",
+                "width": 1086,
+                "height": 1448,
+                "alt": "A dark pipe pours into a winding channel beneath the headline.",
+                "caption": "Nothing Goes to Waste — Clean water",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Nothing Goes to Waste — Treatment plant",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-company-posters-nothing-goes-to-waste-treatment-plant.webp",
+                "smallSrc": "/api/proof-media/dead-coast-company-posters-nothing-goes-to-waste-treatment-plant-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-company-posters-nothing-goes-to-waste-treatment-plant-full.webp",
+                "width": 1086,
+                "height": 1448,
+                "alt": "Water winds past a plant under a faded ochre headline.",
+                "caption": "Nothing Goes to Waste — Treatment plant",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "We Do the Dirty Work",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-company-posters-we-do-the-dirty-work.webp",
+                "smallSrc": "/api/proof-media/dead-coast-company-posters-we-do-the-dirty-work-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-company-posters-we-do-the-dirty-work-full.webp",
+                "width": 1024,
+                "height": 1536,
+                "alt": "An illustrated worker gives a thumbs-up at the plant.",
+                "caption": "We Do the Dirty Work",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            }
+          ]
+        },
+        {
+          "id": "zombie-posters",
+          "type": "gallery",
+          "title": "Zombie posters",
+          "items": [
+            {
+              "title": "Good Dogs, Bad Water",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-zombie-posters-good-dogs-bad-water.webp",
+                "smallSrc": "/api/proof-media/dead-coast-zombie-posters-good-dogs-bad-water-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-zombie-posters-good-dogs-bad-water-full.webp",
+                "width": 1600,
+                "height": 713,
+                "alt": "A waterlogged creature emerges from a breaking wave.",
+                "caption": "Good Dogs, Bad Water",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Night Shift worker",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-zombie-posters-night-shift-worker.webp",
+                "smallSrc": "/api/proof-media/dead-coast-zombie-posters-night-shift-worker-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-zombie-posters-night-shift-worker-full.webp",
+                "width": 1600,
+                "height": 530,
+                "alt": "A worker reaches forward beside the Night Shift headline.",
+                "caption": "Night Shift worker",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Nothing Goes to Waste — Outfall",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-zombie-posters-nothing-goes-to-waste-outfall.webp",
+                "smallSrc": "/api/proof-media/dead-coast-zombie-posters-nothing-goes-to-waste-outfall-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-zombie-posters-nothing-goes-to-waste-outfall-full.webp",
+                "width": 1536,
+                "height": 1024,
+                "alt": "A skeleton and a pipe sit in churning coastal water.",
+                "caption": "Nothing Goes to Waste — Outfall",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Nothing Goes to Waste — Operator",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-zombie-posters-nothing-goes-to-waste-operator.webp",
+                "smallSrc": "/api/proof-media/dead-coast-zombie-posters-nothing-goes-to-waste-operator-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-zombie-posters-nothing-goes-to-waste-operator-full.webp",
+                "width": 1600,
+                "height": 900,
+                "alt": "An operator smiles beside an outfall and reclamation tanks.",
+                "caption": "Nothing Goes to Waste — Operator",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Quarantine Division",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-zombie-posters-quarantine-division.webp",
+                "smallSrc": "/api/proof-media/dead-coast-zombie-posters-quarantine-division-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-zombie-posters-quarantine-division-full.webp",
+                "width": 1589,
+                "height": 683,
+                "alt": "A quarantine emblem sits beside a bold West Cose wordmark.",
+                "caption": "Quarantine Division",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Surf Skate Zombie",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-zombie-posters-surf-skate-zombie.webp",
+                "smallSrc": "/api/proof-media/dead-coast-zombie-posters-surf-skate-zombie-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-zombie-posters-surf-skate-zombie-full.webp",
+                "width": 1600,
+                "height": 900,
+                "alt": "A zombie skater holds a board against palms and a setting sun.",
+                "caption": "Surf Skate Zombie",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "The Night Shift",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-zombie-posters-the-night-shift.webp",
+                "smallSrc": "/api/proof-media/dead-coast-zombie-posters-the-night-shift-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-zombie-posters-the-night-shift-full.webp",
+                "width": 1254,
+                "height": 1254,
+                "alt": "A night-shift worker stands beside a reclamation control panel.",
+                "caption": "The Night Shift",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            }
+          ]
+        },
+        {
+          "id": "stickers",
+          "type": "gallery",
+          "title": "Boardwalk stickers",
+          "items": [
+            {
+              "title": "Diving gull",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-stickers-diving-gull.webp",
+                "smallSrc": "/api/proof-media/dead-coast-stickers-diving-gull-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-stickers-diving-gull-full.webp",
+                "width": 1600,
+                "height": 1600,
+                "alt": "A gull in a red cap spreads its wings in a dive.",
+                "caption": "Diving gull",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Dead Coast lettering",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-stickers-dead-coast-lettering.webp",
+                "smallSrc": "/api/proof-media/dead-coast-stickers-dead-coast-lettering-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-stickers-dead-coast-lettering-full.webp",
+                "width": 392,
+                "height": 459,
+                "alt": "Cream brush lettering with a red crown.",
+                "caption": "Dead Coast lettering",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Fish & Chips",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-stickers-fish-chips.webp",
+                "smallSrc": "/api/proof-media/dead-coast-stickers-fish-chips-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-stickers-fish-chips-full.webp",
+                "width": 512,
+                "height": 332,
+                "alt": "A fish skeleton nestled among fries.",
+                "caption": "Fish & Chips",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Gullty as Charged",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-stickers-gullty-as-charged.webp",
+                "smallSrc": "/api/proof-media/dead-coast-stickers-gullty-as-charged-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-stickers-gullty-as-charged-full.webp",
+                "width": 489,
+                "height": 491,
+                "alt": "A gull poses against a height chart.",
+                "caption": "Gullty as Charged",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Local Menace",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-stickers-local-menace.webp",
+                "smallSrc": "/api/proof-media/dead-coast-stickers-local-menace-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-stickers-local-menace-full.webp",
+                "width": 511,
+                "height": 497,
+                "alt": "A gull inside a round Local Menace seal.",
+                "caption": "Local Menace",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Beware of the Locals",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-stickers-beware-of-the-locals.webp",
+                "smallSrc": "/api/proof-media/dead-coast-stickers-beware-of-the-locals-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-stickers-beware-of-the-locals-full.webp",
+                "width": 482,
+                "height": 426,
+                "alt": "Red and yellow warning sign with dripping letters.",
+                "caption": "Beware of the Locals",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Fishbones",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-stickers-fishbones.webp",
+                "smallSrc": "/api/proof-media/dead-coast-stickers-fishbones-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-stickers-fishbones-full.webp",
+                "width": 510,
+                "height": 344,
+                "alt": "A grinning gull framed by crossed fish skeletons.",
+                "caption": "Fishbones",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Pier Pressure",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-stickers-pier-pressure.webp",
+                "smallSrc": "/api/proof-media/dead-coast-stickers-pier-pressure-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-stickers-pier-pressure-full.webp",
+                "width": 512,
+                "height": 387,
+                "alt": "A gull peers over a pier sign.",
+                "caption": "Pier Pressure",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Spilled drink",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-stickers-spilled-drink.webp",
+                "smallSrc": "/api/proof-media/dead-coast-stickers-spilled-drink-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-stickers-spilled-drink-full.webp",
+                "width": 509,
+                "height": 372,
+                "alt": "A gull walks with a spilling red cup.",
+                "caption": "Spilled drink",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Gull with a can",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-stickers-gull-with-a-can.webp",
+                "smallSrc": "/api/proof-media/dead-coast-stickers-gull-with-a-can-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-stickers-gull-with-a-can-full.webp",
+                "width": 482,
+                "height": 487,
+                "alt": "A gull carries a red can under one wing.",
+                "caption": "Gull with a can",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Beach chair",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-stickers-beach-chair.webp",
+                "smallSrc": "/api/proof-media/dead-coast-stickers-beach-chair-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-stickers-beach-chair-full.webp",
+                "width": 473,
+                "height": 365,
+                "alt": "A gull lounges in a chair surrounded by bottles.",
+                "caption": "Beach chair",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Drunk Seagull Social Club",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-stickers-drunk-seagull-social-club.webp",
+                "smallSrc": "/api/proof-media/dead-coast-stickers-drunk-seagull-social-club-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-stickers-drunk-seagull-social-club-full.webp",
+                "width": 426,
+                "height": 480,
+                "alt": "A pink neon club sign beside a palm tree.",
+                "caption": "Drunk Seagull Social Club",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Off Duty",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-stickers-off-duty.webp",
+                "smallSrc": "/api/proof-media/dead-coast-stickers-off-duty-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-stickers-off-duty-full.webp",
+                "width": 490,
+                "height": 433,
+                "alt": "A gull floats in an inflatable ring with a drink.",
+                "caption": "Off Duty",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Dead Coast Pier",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-stickers-dead-coast-pier.webp",
+                "smallSrc": "/api/proof-media/dead-coast-stickers-dead-coast-pier-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-stickers-dead-coast-pier-full.webp",
+                "width": 510,
+                "height": 280,
+                "alt": "A pier and setting sun inside a Dead Coast Pier patch.",
+                "caption": "Dead Coast Pier",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Cooler raid",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-stickers-cooler-raid.webp",
+                "smallSrc": "/api/proof-media/dead-coast-stickers-cooler-raid-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-stickers-cooler-raid-full.webp",
+                "width": 486,
+                "height": 295,
+                "alt": "A gull slumps over a red cooler among bottles and cans.",
+                "caption": "Cooler raid",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Gull in sunglasses",
+              "artwork": {
+                "src": "/api/proof-media/dead-coast-stickers-gull-in-sunglasses.webp",
+                "smallSrc": "/api/proof-media/dead-coast-stickers-gull-in-sunglasses-small.webp",
+                "fullSrc": "/api/proof-media/dead-coast-stickers-gull-in-sunglasses-full.webp",
+                "width": 477,
+                "height": 474,
+                "alt": "A gull head in sunglasses and a backward red cap.",
+                "caption": "Gull in sunglasses",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
             }
           ]
         },
@@ -709,11 +1959,11 @@
       "title": "Hillbilly Flannel Co.",
       "client": "Hillbilly Flannel Co.",
       "kind": "plate",
-      "summary": "Badges, characters and signatures with a shared visual voice.",
+      "summary": "Patch and mascot concepts for Hillbilly Flannel, with finished apparel graphics and one illustrated hat pattern.",
       "role": "Logo and visual identity design",
       "deliverables": [
-        "Primary mark",
-        "Supporting identity artwork"
+        "Badge and mascot concepts",
+        "Apparel graphics and hat pattern"
       ],
       "status": "Identity artwork",
       "services": [
@@ -727,7 +1977,7 @@
         "width": 1600,
         "height": 900,
         "alt": "Hillbilly Flannel Company identity family with badges, mascots, and lockups.",
-        "caption": "Hillbilly Flannel Co.. Badges, mascots, and lockups scale from one shared visual language.",
+        "caption": "Badges, mascots, and lockups from the Hillbilly Flannel identity.",
         "provenance": "Original",
         "approval": "review"
       },
@@ -745,17 +1995,184 @@
       "opening": {
         "eyebrow": "Selected identity",
         "title": "Hillbilly Flannel Co.",
-        "intro": "Badges, characters and signatures with a shared visual voice."
+        "intro": "Patch and mascot concepts for Hillbilly Flannel, with finished apparel graphics and one illustrated hat pattern."
       },
       "sections": [
         {
-          "type": "story",
-          "id": "identity",
-          "title": "The identity",
-          "paragraphs": [
-            "Hillbilly Flannel Co.. Badges, mascots, and lockups scale from one shared visual language. This presentation brings the supplied identity artwork together so the relationship between the primary mark and supporting expressions can be inspected."
-          ],
-          "share": true
+          "type": "gallery",
+          "id": "ideas",
+          "title": "Six design ideas",
+          "description": "The numbered sheets bring together the badge directions, character studies and individual patch concepts.",
+          "items": [
+            {
+              "title": "Badge ideas",
+              "artwork": {
+                "src": "/api/proof-media/hillbilly-flannel-idea-01.webp",
+                "fullSrc": "/api/proof-media/hillbilly-flannel-idea-01-full.webp",
+                "smallSrc": "/api/proof-media/hillbilly-flannel-idea-01-small.webp",
+                "width": 900,
+                "height": 1600,
+                "alt": "A tall contact sheet of Hillbilly Flannel patch and badge variations.",
+                "caption": "Badge ideas",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Mascot and icon studies",
+              "artwork": {
+                "src": "/api/proof-media/hillbilly-flannel-idea-02.webp",
+                "fullSrc": "/api/proof-media/hillbilly-flannel-idea-02-full.webp",
+                "smallSrc": "/api/proof-media/hillbilly-flannel-idea-02-small.webp",
+                "width": 900,
+                "height": 1600,
+                "alt": "Animal characters, bottles, cattle skulls and an outhouse arranged on a sketch sheet.",
+                "caption": "Mascot and icon studies",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Badge lineup",
+              "artwork": {
+                "src": "/api/proof-media/hillbilly-flannel-idea-03.webp",
+                "fullSrc": "/api/proof-media/hillbilly-flannel-idea-03-full.webp",
+                "smallSrc": "/api/proof-media/hillbilly-flannel-idea-03-small.webp",
+                "width": 1080,
+                "height": 1350,
+                "alt": "Nine badge and wordmark directions on a black presentation board.",
+                "caption": "Badge lineup",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Our Roots Run Deep",
+              "artwork": {
+                "src": "/api/proof-media/hillbilly-flannel-idea-04.webp",
+                "fullSrc": "/api/proof-media/hillbilly-flannel-idea-04-full.webp",
+                "smallSrc": "/api/proof-media/hillbilly-flannel-idea-04-small.webp",
+                "width": 1080,
+                "height": 1350,
+                "alt": "A bearded skull inside a blue and white Hillbilly Flannel badge.",
+                "caption": "Our Roots Run Deep",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Flannels & Firewater",
+              "artwork": {
+                "src": "/api/proof-media/hillbilly-flannel-idea-05.webp",
+                "fullSrc": "/api/proof-media/hillbilly-flannel-idea-05-full.webp",
+                "smallSrc": "/api/proof-media/hillbilly-flannel-idea-05-small.webp",
+                "width": 1080,
+                "height": 1350,
+                "alt": "A character raises a drink inside a rounded blue and white patch.",
+                "caption": "Flannels & Firewater",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Trash Raider Tactical Unit",
+              "artwork": {
+                "src": "/api/proof-media/hillbilly-flannel-idea-06.webp",
+                "fullSrc": "/api/proof-media/hillbilly-flannel-idea-06-full.webp",
+                "smallSrc": "/api/proof-media/hillbilly-flannel-idea-06-small.webp",
+                "width": 1080,
+                "height": 1350,
+                "alt": "An armed raccoon mascot inside a tan and rust Hillbilly patch.",
+                "caption": "Trash Raider Tactical Unit",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "final-artwork",
+          "title": "Finished graphics",
+          "description": "The hat pattern, two bottle treatments and Last Night artwork show how the identity was applied.",
+          "items": [
+            {
+              "title": "Illustrated hat pattern",
+              "artwork": {
+                "src": "/api/proof-media/hillbilly-flannel-hat-pattern.webp",
+                "fullSrc": "/api/proof-media/hillbilly-flannel-hat-pattern-full.webp",
+                "smallSrc": "/api/proof-media/hillbilly-flannel-hat-pattern-small.webp",
+                "width": 1600,
+                "height": 1600,
+                "alt": "A flat-brim hat viewed from above with blue and orange character artwork across the brim.",
+                "caption": "Illustrated hat pattern",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Liquid Courage",
+              "artwork": {
+                "src": "/api/proof-media/hillbilly-flannel-liquid-courage.webp",
+                "fullSrc": "/api/proof-media/hillbilly-flannel-liquid-courage-full.webp",
+                "smallSrc": "/api/proof-media/hillbilly-flannel-liquid-courage-small.webp",
+                "width": 1282,
+                "height": 1600,
+                "alt": "A skull inside a bottle surrounded by the words Liquid Courage to the Last Drop.",
+                "caption": "Liquid Courage",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Bottle emblem",
+              "artwork": {
+                "src": "/api/proof-media/hillbilly-flannel-bottle-emblem.webp",
+                "fullSrc": "/api/proof-media/hillbilly-flannel-bottle-emblem-full.webp",
+                "smallSrc": "/api/proof-media/hillbilly-flannel-bottle-emblem-small.webp",
+                "width": 1142,
+                "height": 1600,
+                "alt": "A blue-tinted bottle with a skull inside and the Hillbilly Flannel web address beneath it.",
+                "caption": "Bottle emblem",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            },
+            {
+              "title": "Last Night",
+              "artwork": {
+                "src": "/api/proof-media/hillbilly-flannel-last-night.webp",
+                "fullSrc": "/api/proof-media/hillbilly-flannel-last-night-full.webp",
+                "smallSrc": "/api/proof-media/hillbilly-flannel-last-night-small.webp",
+                "width": 1600,
+                "height": 1549,
+                "alt": "A longhorn skull over a desert scene under the gold Last Night script.",
+                "caption": "Last Night",
+                "fit": "contain",
+                "inspectDetail": true,
+                "provenance": "Unverified",
+                "approval": "review"
+              }
+            }
+          ]
         }
       ],
       "close": {
@@ -944,6 +2361,78 @@
         },
         {
           "type": "gallery",
+          "id": "client-identities",
+          "title": "Two families of marks",
+          "description": "Conspiracy Cards explores secret files and UFO sightings. Runnin’ Rowdy carries its red initials from collegiate lettering into a desert patch.",
+          "items": [
+            {
+              "title": "Top secret",
+              "artwork": {
+                "src": "/api/proof-media/conspiracy-cards-idea-07.webp",
+                "smallSrc": "/api/proof-media/conspiracy-cards-idea-07-small.webp",
+                "fullSrc": "/api/proof-media/conspiracy-cards-idea-07-full.webp",
+                "width": 1254,
+                "height": 1254,
+                "alt": "File folders and an eye emblem rise behind the blue and cream wordmark.",
+                "caption": "Conspiracy Cards · Top secret",
+                "provenance": "Unverified",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Area 51",
+              "artwork": {
+                "src": "/api/proof-media/conspiracy-cards-idea-12.webp",
+                "smallSrc": "/api/proof-media/conspiracy-cards-idea-12-small.webp",
+                "fullSrc": "/api/proof-media/conspiracy-cards-idea-12-full.webp",
+                "width": 1254,
+                "height": 1254,
+                "alt": "An Area 51 sign frames a desert scene beneath a hovering saucer.",
+                "caption": "Conspiracy Cards · Area 51",
+                "provenance": "Unverified",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Collegiate wordmark",
+              "artwork": {
+                "src": "/api/proof-media/runnin-rowdy-collegiate.webp",
+                "smallSrc": "/api/proof-media/runnin-rowdy-collegiate-small.webp",
+                "fullSrc": "/api/proof-media/runnin-rowdy-collegiate-full.webp",
+                "width": 1254,
+                "height": 1254,
+                "alt": "Black and red slab lettering arches around a small RR monogram.",
+                "caption": "Runnin’ Rowdy · Collegiate wordmark",
+                "provenance": "Unverified",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Desert Club",
+              "artwork": {
+                "src": "/api/proof-media/runnin-rowdy-desert-club.webp",
+                "smallSrc": "/api/proof-media/runnin-rowdy-desert-club-small.webp",
+                "fullSrc": "/api/proof-media/runnin-rowdy-desert-club-full.webp",
+                "width": 1254,
+                "height": 1254,
+                "alt": "A cactus and setting sun flank the red RR monogram in an oval.",
+                "caption": "Runnin’ Rowdy · Desert Club",
+                "provenance": "Unverified",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
           "id": "workshop",
           "title": "Inside the process",
           "items": [
@@ -1011,6 +2500,20 @@
               }
             }
           ]
+        },
+        {
+          "type": "relatedProject",
+          "id": "cards-project",
+          "project": "conspiracy-cards",
+          "title": "Conspiracy Cards",
+          "label": "See all 13 logo concepts"
+        },
+        {
+          "type": "relatedProject",
+          "id": "rowdy-project",
+          "project": "runnin-rowdy",
+          "title": "Runnin’ Rowdy",
+          "label": "Explore the headwear and badge series"
         },
         {
           "type": "deliverables",

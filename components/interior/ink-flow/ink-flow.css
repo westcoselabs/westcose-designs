@@ -101,6 +101,22 @@
 .if-section {
   padding: clamp(65px, 7.5vw, 130px) var(--gutter);
 }
+.if-marks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 24px;
+}
+.if-marks figure {
+  margin: 0;
+}
+.if-marks img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.if-marks figcaption {
+  margin-top: 10px;
+}
 .if-hero {
   min-height: clamp(650px, 100svh, 1100px);
   display: grid;

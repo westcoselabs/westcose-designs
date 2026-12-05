@@ -34,12 +34,12 @@ const routes = [
 ];
 
 test("expanded content has complete relationships and cannot publish unresolved provenance", () => {
-  expect(projects).toHaveLength(31);
-  expect(projects.filter((item) => item.kind === "feature")).toHaveLength(8);
+  expect(projects).toHaveLength(27);
+  expect(projects.filter((item) => item.kind === "feature")).toHaveLength(7);
   expect(projects.some((item) => item.slug === "garces-high-school")).toBe(
     false,
   );
-  expect(services).toHaveLength(10);
+  expect(services).toHaveLength(8);
   expect(editorials.filter((item) => item.type === "industry")).toHaveLength(3);
   expect(editorials.filter((item) => item.type === "article")).toHaveLength(4);
   expect(new Set(routes).size).toBe(routes.length);
@@ -126,7 +126,7 @@ test("new compositions stay readable on desktop and phone and pass automated mai
   const samples = [
     "/portfolio/kern-energy/",
     "/portfolio/lafferty-daniels/",
-    "/portfolio/off-label/",
+    "/portfolio/conspiracy-cards/",
     "/portfolio/west-coast-construction/",
     "/services/game-artwork/",
     "/services/packaging-labels/",

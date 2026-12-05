@@ -241,116 +241,6 @@
     ]
   },
   {
-    "id": "project-off-label",
-    "type": "project",
-    "slug": "off-label",
-    "title": "Off-Label",
-    "client": "Off-Label",
-    "kind": "feature",
-    "summary": "A restrained packaging family built around consistent typography, product distinction and a clear white label.",
-    "role": "Packaging and label design",
-    "deliverables": [
-      "Label layouts",
-      "Product-family presentation",
-      "Vial mockups"
-    ],
-    "status": "Packaging design presentations",
-    "services": [
-      "packaging-labels",
-      "brand-identity"
-    ],
-    "industry": "consumer-lifestyle",
-    "surface": "#e7e7e3",
-    "hero": {
-      "src": "/api/proof-media/offlabel-hero.webp",
-      "fullSrc": "/api/proof-media/offlabel-hero-full.webp",
-      "smallSrc": "/api/proof-media/offlabel-hero-small.webp",
-      "width": 1600,
-      "height": 900,
-      "alt": "Three Off-Label product vial mockups on a white circular display.",
-      "caption": "Off-Label packaging presentation. Product names are shown as design content; this is not product or medical guidance.",
-      "provenance": "Unverified",
-      "approval": "review",
-      "fit": "contain"
-    },
-    "gallery": [],
-    "publication": "review",
-    "draft": true,
-    "seo": {
-      "title": "Off-Label — Design & Artwork",
-      "description": "A restrained packaging family built around consistent typography, product distinction and a clear white label.",
-      "noIndex": true
-    },
-    "openingDevice": "product",
-    "opening": {
-      "eyebrow": "Off-Label / Packaging",
-      "title": "A family.\nClearly related.",
-      "intro": "A consistent label structure gives a small package a clear identity while allowing the product information to change."
-    },
-    "sections": [
-      {
-        "type": "story",
-        "id": "hierarchy",
-        "title": "Consistency earns its place.",
-        "paragraphs": [
-          "The Off-Label presentations use a simple arrangement: brand first, product identifier next, then supporting information. Keeping those positions consistent lets the differences between products become the point of comparison.",
-          "The white label and dark typography carry the system across clear and amber vial presentations. The mockups show how the graphic treatment reads around a small cylindrical surface. They are presentation images, not verification of a manufactured product."
-        ]
-      },
-      {
-        "type": "media",
-        "id": "family",
-        "title": "One structure across a range.",
-        "artwork": {
-          "src": "/api/proof-media/offlabel-family.webp",
-          "fullSrc": "/api/proof-media/offlabel-family-full.webp",
-          "smallSrc": "/api/proof-media/offlabel-family-small.webp",
-          "width": 700,
-          "height": 700,
-          "alt": "Four Off-Label vial mockups with a consistent typographic label system.",
-          "caption": "A family of packaging mockups using a shared label hierarchy.",
-          "provenance": "Adapted",
-          "approval": "review",
-          "fit": "contain"
-        }
-      },
-      {
-        "type": "media",
-        "id": "single",
-        "title": "The individual label.",
-        "artwork": {
-          "src": "/api/proof-media/offlabel-vial.webp",
-          "fullSrc": "/api/proof-media/offlabel-vial-full.webp",
-          "smallSrc": "/api/proof-media/offlabel-vial-small.webp",
-          "width": 1150,
-          "height": 1600,
-          "alt": "Amber Off-Label vial mockup showing centered typography and a white label.",
-          "caption": "Single-vial packaging mockup, not a photograph of a verified manufactured product.",
-          "provenance": "Adapted",
-          "approval": "review",
-          "fit": "contain"
-        }
-      },
-      {
-        "type": "story",
-        "id": "design-scope",
-        "title": "The boundary of the work.",
-        "paragraphs": [
-          "This case study covers visual design and packaging presentation. Product names and quantities visible in the artwork are supplied design content; the page makes no claims about safety, efficacy, certification or suitability for use.",
-          "A real packaging handoff also needs the current container specification, printer requirements and client-approved copy. Any regulatory or product claims must be reviewed by the appropriate client specialists before production."
-        ]
-      }
-    ],
-    "close": {
-      "title": "Make something with character.",
-      "service": "packaging-labels"
-    },
-    "relatedProjects": [
-      "lafferty-daniels",
-      "strands-co"
-    ]
-  },
-  {
     "id": "project-west-coast-construction",
     "type": "project",
     "slug": "west-coast-construction",
@@ -627,44 +517,505 @@
     "title": "Nutra Zone",
     "client": "Nutra Zone",
     "kind": "plate",
-    "summary": "A collection of bold red, black and white apparel graphics, with compact chest marks and larger illustrated placements.",
-    "role": "Graphic design",
+    "summary": "Logo and apparel designs for Nutra Zone, social graphics for the Tren Twins meet-and-greet, and the Death Metal apparel collection.",
+    "role": "Logo, apparel and campaign design",
     "deliverables": [
-      "Apparel graphic collection"
+      "Logo designs and garment mockups",
+      "Meet-and-greet social graphics",
+      "Death Metal apparel graphics"
     ],
     "status": "Selected artwork",
     "services": [
+      "logo-design",
       "apparel-merchandise"
     ],
     "industry": "consumer-lifestyle",
     "surface": "#121212",
     "hero": {
-      "src": "/api/proof-media/nutra-collection.webp",
-      "fullSrc": "/api/proof-media/nutra-collection-full.webp",
-      "smallSrc": "/api/proof-media/nutra-collection-small.webp",
-      "width": 900,
+      "src": "/api/proof-media/nutra-zone-blue-gray-square.webp",
+      "fullSrc": "/api/proof-media/nutra-zone-blue-gray-square-full.webp",
+      "smallSrc": "/api/proof-media/nutra-zone-blue-gray-square-small.webp",
+      "width": 1600,
       "height": 1600,
-      "alt": "Nutra Zone apparel artwork sheet in red, black and white.",
-      "caption": "Nutra Zone collection artwork sheet. Third-party names and imagery require final rights review.",
+      "alt": "Blue and gray blocks frame the NZ monogram in a rectangular badge.",
+      "caption": "Blue & gray square",
+      "fit": "contain",
+      "inspectDetail": true,
       "provenance": "Unverified",
-      "approval": "review",
-      "fit": "contain"
+      "approval": "review"
     },
     "gallery": [],
     "publication": "review",
     "draft": true,
     "seo": {
       "title": "Nutra Zone — Design & Artwork",
-      "description": "A collection of bold red, black and white apparel graphics, with compact chest marks and larger illustrated placements.",
+      "description": "Logo and apparel designs for Nutra Zone, social graphics for the Tren Twins meet-and-greet, and the Death Metal apparel collection.",
       "noIndex": true
     },
     "openingDevice": "plate",
     "opening": {
       "eyebrow": "Selected work",
       "title": "Nutra Zone",
-      "intro": "A collection of bold red, black and white apparel graphics, with compact chest marks and larger illustrated placements."
+      "intro": "Logo and apparel designs for Nutra Zone, social graphics for the Tren Twins meet-and-greet, and the Death Metal apparel collection."
     },
-    "sections": [],
+    "sections": [
+      {
+        "type": "gallery",
+        "id": "final-designs",
+        "title": "Logo designs and apparel mockups",
+        "description": "Individual marks and garment graphics followed by a mockup showing their placement.",
+        "items": [
+          {
+            "title": "Athletics Club",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-athletics-club.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-athletics-club-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-athletics-club-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "An arched Athletics wordmark, NZ monogram and Club banner.",
+              "caption": "Athletics Club",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Blue & gray square",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-blue-gray-square.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-blue-gray-square-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-blue-gray-square-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "Blue and gray blocks frame the NZ monogram in a rectangular badge.",
+              "caption": "Blue & gray square",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Body Builder",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-body-builder.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-body-builder-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-body-builder-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "A bodybuilding figure and smaller exercise studies in a technical layout.",
+              "caption": "Body Builder",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Japanese lettering design",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-japanese.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-japanese-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-japanese-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "A white italic Nutra Zone wordmark above blue Japanese lettering and California.",
+              "caption": "Japanese lettering design",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Globe chest mark",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-chest-globe.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-chest-globe-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-chest-globe-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "A white NZ monogram over a wireframe globe.",
+              "caption": "Globe chest mark",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Premium Supplements chest mark",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-chest-supplements.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-chest-supplements-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-chest-supplements-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "Blue Premium Supplements lettering surrounds a compact NZ monogram.",
+              "caption": "Premium Supplements chest mark",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Stacked chest mark",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-chest-stacked.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-chest-stacked-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-chest-stacked-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "White Nutra Zone lettering repeats in a narrow vertical stack.",
+              "caption": "Stacked chest mark",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Nutra Patch",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-patch.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-patch-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-patch-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "Blue circular lettering surrounds the Premium Supplements wordmark.",
+              "caption": "Nutra Patch",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Push Harder",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-push-harder.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-push-harder-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-push-harder-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "Wide outlined Nutra letters sit behind a blue Zone script.",
+              "caption": "Push Harder",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Pink and blue globe",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-globe.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-globe-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-globe-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "A pink Nutra Zone wordmark above a blue world map on grid lines.",
+              "caption": "Pink and blue globe",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Premium Supplements",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-premium.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-premium-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-premium-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "A large white NZ monogram with blue lettering around it.",
+              "caption": "Premium Supplements",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Transform Your Body",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-transform.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-transform-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-transform-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "A white wireframe globe paired with the Transform Your Body slogan.",
+              "caption": "Transform Your Body",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Vertical NZ",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-vertical.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-vertical-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-vertical-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "White block initials stacked with stripes and small graphics.",
+              "caption": "Vertical NZ",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "X-Ray",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-x-ray.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-x-ray-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-x-ray-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "A skeleton stands beside vertical Nutra Zone lettering and technical labels.",
+              "caption": "X-Ray",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Apparel placements",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-apparel-mockups.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-apparel-mockups-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-apparel-mockups-small.webp",
+              "width": 900,
+              "height": 1600,
+              "alt": "Front and back views show Nutra Zone marks and graphics across a series of black shirts.",
+              "caption": "Apparel placements",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "id": "tren-twins",
+        "title": "Tren Twins meet-and-greet",
+        "description": "Six individual social graphics and three shirt mockups from the event.",
+        "items": [
+          {
+            "title": "Feral ? Nutra",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-feral-nutra.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-feral-nutra-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-feral-nutra-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "Red Feral ? Nutra lettering and repeat NZ marks frame a black-and-white photo.",
+              "caption": "Feral ? Nutra",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Dog poster",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-dog-poster.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-dog-poster-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-dog-poster-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "A large black-and-white dog portrait with event lettering and sponsor marks.",
+              "caption": "Dog poster",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Tren Twins portrait",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-tren-twins-poster.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-tren-twins-poster-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-tren-twins-poster-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "Red title lettering above an image of the twins posing.",
+              "caption": "Tren Twins portrait",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Dog collage",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-dog-collage.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-dog-collage-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-dog-collage-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "A dog portrait alongside a red Nutra Zone strip and dense technical type.",
+              "caption": "Dog collage",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Photo treatment",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-tren-twins-photo.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-tren-twins-photo-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-tren-twins-photo-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "A black-and-white photo strip above the Nutra Zone signature.",
+              "caption": "Photo treatment",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Meet-and-greet map",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-meet-greet-map.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-meet-greet-map-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-meet-greet-map-small.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "A map grid with a highlighted route and event lettering.",
+              "caption": "Meet-and-greet map",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Feral ? Nutra shirt",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-feral-shirt.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-feral-shirt-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-feral-shirt-small.webp",
+              "width": 1080,
+              "height": 1080,
+              "alt": "Front and back views of the Feral ? Nutra design on a charcoal shirt.",
+              "caption": "Feral ? Nutra shirt",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Tren Twins shirt",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-twins-shirt.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-twins-shirt-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-twins-shirt-small.webp",
+              "width": 1080,
+              "height": 1080,
+              "alt": "Black shirt mockups show the event map and the red Tren Twins design.",
+              "caption": "Tren Twins shirt",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Photo-print shirt",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-photo-shirt.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-photo-shirt-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-photo-shirt-small.webp",
+              "width": 1080,
+              "height": 1080,
+              "alt": "A white shirt with a small front mark and black-and-white photo panels on the back.",
+              "caption": "Photo-print shirt",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "id": "death-metal",
+        "title": "Death Metal",
+        "description": "The wordmark and sword shown on their own and in the two garment colorways.",
+        "items": [
+          {
+            "title": "Death Metal wordmark",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-death-metal-wordmark.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-death-metal-wordmark-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-death-metal-wordmark-small.webp",
+              "width": 1280,
+              "height": 1600,
+              "alt": "Jagged cream Nutra Zone lettering on a dark background.",
+              "caption": "Death Metal wordmark",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Sword graphic",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-death-metal-sword.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-death-metal-sword-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-death-metal-sword-small.webp",
+              "width": 1280,
+              "height": 1600,
+              "alt": "A vertical antique-style sword on a textured black background.",
+              "caption": "Sword graphic",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Death Metal apparel",
+            "artwork": {
+              "src": "/api/proof-media/nutra-zone-death-metal-shirts.webp",
+              "fullSrc": "/api/proof-media/nutra-zone-death-metal-shirts-full.webp",
+              "smallSrc": "/api/proof-media/nutra-zone-death-metal-shirts-small.webp",
+              "width": 1600,
+              "height": 1370,
+              "alt": "Front and back mockups show the wordmark and sword in two shirt colorways.",
+              "caption": "Death Metal apparel",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          }
+        ]
+      }
+    ],
     "close": {
       "title": "Make something with character.",
       "service": "apparel-merchandise"
@@ -867,61 +1218,6 @@
     ]
   },
   {
-    "id": "project-fur-fresh",
-    "type": "project",
-    "slug": "fur-fresh",
-    "title": "Fur Fresh",
-    "client": "Fur Fresh",
-    "kind": "plate",
-    "summary": "An expressive dog mascot, grooming tools and blue bubbles bring the service into the identity.",
-    "role": "Graphic design",
-    "deliverables": [
-      "Illustrated identity"
-    ],
-    "status": "Selected artwork",
-    "services": [
-      "logo-design",
-      "illustration"
-    ],
-    "industry": "consumer-lifestyle",
-    "surface": "#dfedf0",
-    "hero": {
-      "src": "/api/proof-media/furfresh-mark.webp",
-      "fullSrc": "/api/proof-media/furfresh-mark-full.webp",
-      "smallSrc": "/api/proof-media/furfresh-mark-small.webp",
-      "width": 1600,
-      "height": 1600,
-      "alt": "Fur Fresh mobile grooming illustrated dog with brushes and blue bubbles.",
-      "caption": "Fur Fresh illustrated identity.",
-      "provenance": "Unverified",
-      "approval": "review",
-      "fit": "contain"
-    },
-    "gallery": [],
-    "publication": "review",
-    "draft": true,
-    "seo": {
-      "title": "Fur Fresh — Design & Artwork",
-      "description": "An expressive dog mascot, grooming tools and blue bubbles bring the service into the identity.",
-      "noIndex": true
-    },
-    "openingDevice": "plate",
-    "opening": {
-      "eyebrow": "Selected work",
-      "title": "Fur Fresh",
-      "intro": "An expressive dog mascot, grooming tools and blue bubbles bring the service into the identity."
-    },
-    "sections": [],
-    "close": {
-      "title": "Make something with character.",
-      "service": "logo-design"
-    },
-    "relatedProjects": [
-      "greenfield",
-      "puck-heads"
-    ]
-  },
-  {
     "id": "project-puck-heads",
     "type": "project",
     "slug": "puck-heads",
@@ -986,77 +1282,7 @@
       "service": "illustration"
     },
     "relatedProjects": [
-      "mnt",
-      "iron-squad"
-    ]
-  },
-  {
-    "id": "project-iron-squad",
-    "type": "project",
-    "slug": "iron-squad",
-    "title": "Iron Squad",
-    "client": "Iron Squad",
-    "kind": "plate",
-    "summary": "A circular identity brings a group silhouette and distinctive lettering together, with apparel applications shown in a coordinated presentation.",
-    "role": "Graphic design",
-    "deliverables": [
-      "Identity artwork",
-      "Apparel presentation"
-    ],
-    "status": "Selected artwork",
-    "services": [
-      "logo-design",
-      "apparel-merchandise"
-    ],
-    "industry": "consumer-lifestyle",
-    "surface": "#ede9dc",
-    "hero": {
-      "src": "/api/proof-media/iron-mark.webp",
-      "fullSrc": "/api/proof-media/iron-mark-full.webp",
-      "smallSrc": "/api/proof-media/iron-mark-small.webp",
-      "width": 1600,
-      "height": 1600,
-      "alt": "Circular Iron Squad mark with three figures and black lettering.",
-      "caption": "Iron Squad identity artwork.",
-      "provenance": "Original",
-      "approval": "review",
-      "fit": "contain"
-    },
-    "gallery": [
-      {
-        "src": "/api/proof-media/iron-apparel.webp",
-        "fullSrc": "/api/proof-media/iron-apparel-full.webp",
-        "smallSrc": "/api/proof-media/iron-apparel-small.webp",
-        "width": 900,
-        "height": 1600,
-        "alt": "Iron Squad hat and polo mockups arranged in rows.",
-        "caption": "Apparel presentation mockups.",
-        "provenance": "Adapted",
-        "approval": "review",
-        "fit": "contain"
-      }
-    ],
-    "publication": "review",
-    "draft": true,
-    "seo": {
-      "title": "Iron Squad — Design & Artwork",
-      "description": "A circular identity brings a group silhouette and distinctive lettering together, with apparel applications shown in a coordinated presentation.",
-      "noIndex": true
-    },
-    "openingDevice": "plate",
-    "opening": {
-      "eyebrow": "Selected work",
-      "title": "Iron Squad",
-      "intro": "A circular identity brings a group silhouette and distinctive lettering together, with apparel applications shown in a coordinated presentation."
-    },
-    "sections": [],
-    "close": {
-      "title": "Make something with character.",
-      "service": "logo-design"
-    },
-    "relatedProjects": [
-      "puck-heads",
-      "hillbilly-flannel"
+      "mnt"
     ]
   },
   {
@@ -1066,7 +1292,7 @@
     "title": "WestCose Illustration",
     "client": "WestCose / Studio work",
     "kind": "plate",
-    "summary": "Automotive and coastal illustration from the studio’s own collection. Expressive lettering, detailed linework and a strong point of view.",
+    "summary": "A WestCose portfolio of coastal posters, lowriders, illustrated characters and commissioned graphics.",
     "role": "Graphic design",
     "deliverables": [
       "Studio illustrations"
@@ -1079,51 +1305,724 @@
     "industry": "studio-work",
     "surface": "#181817",
     "hero": {
-      "src": "/experience/illustrations/illustration-01.webp",
-      "width": 1599,
-      "height": 2000,
-      "alt": "WestCose 1960s Chevrolet pickup illustration in olive green and warm cream.",
-      "caption": "60s Chevy. WestCose studio illustration.",
-      "provenance": "Original",
+      "src": "/api/proof-media/westcose-art-low-tide-high-risk.webp",
+      "smallSrc": "/api/proof-media/westcose-art-low-tide-high-risk-small.webp",
+      "fullSrc": "/api/proof-media/westcose-art-low-tide-high-risk-full.webp",
+      "width": 1280,
+      "height": 1600,
+      "alt": "A woman in sunglasses stands in front of a motel sign and a breaking wave.",
+      "caption": "Low Tide High Risk",
+      "fit": "contain",
+      "inspectDetail": true,
+      "provenance": "Unverified",
       "approval": "review"
     },
-    "gallery": [
-      {
-        "src": "/experience/illustrations/illustration-03.webp",
-        "width": 1600,
-        "height": 2000,
-        "alt": "Coastal WestCose collage with a woman, motel sign, waves and palm trees.",
-        "caption": "Low Tide High Risk. WestCose studio illustration.",
-        "provenance": "Original",
-        "approval": "review"
-      }
-    ],
+    "gallery": [],
     "publication": "review",
     "draft": true,
     "seo": {
       "title": "WestCose Illustration — Design & Artwork",
-      "description": "Automotive and coastal illustration from the studio’s own collection. Expressive lettering, detailed linework and a strong point of view.",
+      "description": "A WestCose portfolio of coastal posters, lowriders, illustrated characters and commissioned graphics.",
       "noIndex": true
     },
     "openingDevice": "plate",
     "opening": {
       "eyebrow": "Selected work",
       "title": "WestCose Illustration",
-      "intro": "Automotive and coastal illustration from the studio’s own collection. Expressive lettering, detailed linework and a strong point of view."
+      "intro": "A WestCose portfolio of coastal posters, lowriders, illustrated characters and commissioned graphics."
     },
     "sections": [
+      {
+        "id": "posters",
+        "type": "gallery",
+        "title": "Poster illustrations",
+        "items": [
+          {
+            "title": "Abduction",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-abduction.webp",
+              "smallSrc": "/api/proof-media/westcose-art-abduction-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-abduction-full.webp",
+              "width": 1080,
+              "height": 1350,
+              "alt": "A flying saucer casts a turquoise beam down onto a forest road.",
+              "caption": "Abduction",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Apocalypto",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-apocalypto.webp",
+              "smallSrc": "/api/proof-media/westcose-art-apocalypto-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-apocalypto-full.webp",
+              "width": 1280,
+              "height": 1600,
+              "alt": "An enormous skull looms over a ruined landscape.",
+              "caption": "Apocalypto",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Earthfall",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-earthfall.webp",
+              "smallSrc": "/api/proof-media/westcose-art-earthfall-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-earthfall-full.webp",
+              "width": 1080,
+              "height": 1080,
+              "alt": "A skeleton astronaut sits on a cratered moon beneath tall Earthfall lettering.",
+              "caption": "Earthfall",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Kraken",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-kraken.webp",
+              "smallSrc": "/api/proof-media/westcose-art-kraken-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-kraken-full.webp",
+              "width": 1280,
+              "height": 1600,
+              "alt": "Orange tentacles curl around a lighthouse beneath the West Cose name.",
+              "caption": "Kraken",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Magic Shoes",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-magic-shoes.webp",
+              "smallSrc": "/api/proof-media/westcose-art-magic-shoes-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-magic-shoes-full.webp",
+              "width": 1280,
+              "height": 1600,
+              "alt": "A pair of high-top sneakers stands among mushrooms under red lettering.",
+              "caption": "Magic Shoes",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Mortal Combat",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-mortal-combat.webp",
+              "smallSrc": "/api/proof-media/westcose-art-mortal-combat-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-mortal-combat-full.webp",
+              "width": 1280,
+              "height": 1600,
+              "alt": "A glowing screen lights the face of a dark arcade cabinet.",
+              "caption": "Mortal Combat",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Skull Golf",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-skull-golf.webp",
+              "smallSrc": "/api/proof-media/westcose-art-skull-golf-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-skull-golf-full.webp",
+              "width": 1080,
+              "height": 1350,
+              "alt": "A flaming skull flies beside a putting green and flag.",
+              "caption": "Skull Golf",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Skull Island",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-skull-island.webp",
+              "smallSrc": "/api/proof-media/westcose-art-skull-island-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-skull-island-full.webp",
+              "width": 1280,
+              "height": 1600,
+              "alt": "A skull rises from the sea against the setting sun.",
+              "caption": "Skull Island",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Sunshine & Shadows",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-sunshine-shadows.webp",
+              "smallSrc": "/api/proof-media/westcose-art-sunshine-shadows-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-sunshine-shadows-full.webp",
+              "width": 1080,
+              "height": 1350,
+              "alt": "Sunflowers grow from and around a skull beneath curved script lettering.",
+              "caption": "Sunshine & Shadows",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Surf & Turf",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-surf-turf.webp",
+              "smallSrc": "/api/proof-media/westcose-art-surf-turf-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-surf-turf-full.webp",
+              "width": 1280,
+              "height": 1600,
+              "alt": "A skeleton in sunglasses holds a cocktail beneath arched lettering.",
+              "caption": "Surf & Turf",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Underwater Cose",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-underwater-cose.webp",
+              "smallSrc": "/api/proof-media/westcose-art-underwater-cose-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-underwater-cose-full.webp",
+              "width": 1080,
+              "height": 1350,
+              "alt": "A submerged skull and aquatic plants fill a turquoise West Cose print.",
+              "caption": "Underwater Cose",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          }
+        ]
+      },
+      {
+        "id": "characters",
+        "type": "gallery",
+        "title": "Characters and creatures",
+        "items": [
+          {
+            "title": "Eight Ball",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-eight-ball.webp",
+              "smallSrc": "/api/proof-media/westcose-art-eight-ball-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-eight-ball-full.webp",
+              "width": 1024,
+              "height": 1536,
+              "alt": "Flames curl around a black eight ball on a dark field.",
+              "caption": "Eight Ball",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Clause",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-clause.webp",
+              "smallSrc": "/api/proof-media/westcose-art-clause-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-clause-full.webp",
+              "width": 1280,
+              "height": 1600,
+              "alt": "A red-suited figure holds a money bag beneath Gimme the Loot lettering.",
+              "caption": "Clause",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Crows",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-crows.webp",
+              "smallSrc": "/api/proof-media/westcose-art-crows-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-crows-full.webp",
+              "width": 1080,
+              "height": 1350,
+              "alt": "A dark bird perches above a skull beside a cactus.",
+              "caption": "Crows",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Floatin’",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-floatin.webp",
+              "smallSrc": "/api/proof-media/westcose-art-floatin-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-floatin-full.webp",
+              "width": 1080,
+              "height": 1350,
+              "alt": "A skeleton lounges in a colorful inflatable ring.",
+              "caption": "Floatin’",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Just Vibes",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-just-vibes.webp",
+              "smallSrc": "/api/proof-media/westcose-art-just-vibes-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-just-vibes-full.webp",
+              "width": 1080,
+              "height": 1350,
+              "alt": "A gnome sits on a spotted mushroom against an orange sun.",
+              "caption": "Just Vibes",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Pool Shark character",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-pool-shark-character.webp",
+              "smallSrc": "/api/proof-media/westcose-art-pool-shark-character-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-pool-shark-character-full.webp",
+              "width": 1067,
+              "height": 1600,
+              "alt": "A shark in a green cap lines up a shot with a pool cue.",
+              "caption": "Pool Shark character",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Pool Shark",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-pool-shark.webp",
+              "smallSrc": "/api/proof-media/westcose-art-pool-shark-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-pool-shark-full.webp",
+              "width": 1200,
+              "height": 1600,
+              "alt": "A pool-playing shark fills a vintage championship poster.",
+              "caption": "Pool Shark",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Trash Bandit",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-trash-bandit.webp",
+              "smallSrc": "/api/proof-media/westcose-art-trash-bandit-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-trash-bandit-full.webp",
+              "width": 1280,
+              "height": 1600,
+              "alt": "A raccoon poses with a flashlight amid scraps and a skull.",
+              "caption": "Trash Bandit",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Yeti",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-yeti.webp",
+              "smallSrc": "/api/proof-media/westcose-art-yeti-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-yeti-full.webp",
+              "width": 1280,
+              "height": 1600,
+              "alt": "A blue creature stands among trees beneath Savage by Nature lettering.",
+              "caption": "Yeti",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          }
+        ]
+      },
+      {
+        "id": "automotive",
+        "type": "gallery",
+        "title": "Lowriders",
+        "items": [
+          {
+            "title": "Green Impala",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-green-impala.webp",
+              "smallSrc": "/api/proof-media/westcose-art-green-impala-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-green-impala-full.webp",
+              "width": 1350,
+              "height": 1080,
+              "alt": "A pale green lowrider lifts its front wheels.",
+              "caption": "Green Impala",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Red Impala",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-red-impala.webp",
+              "smallSrc": "/api/proof-media/westcose-art-red-impala-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-red-impala-full.webp",
+              "width": 1350,
+              "height": 1080,
+              "alt": "A red lowrider rises above a partially visible front wheel.",
+              "caption": "Red Impala",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          }
+        ]
+      },
+      {
+        "id": "studio-marks",
+        "type": "gallery",
+        "title": "Studio graphics and lettering",
+        "items": [
+          {
+            "title": "Vintage Sign",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-vintage-sign.webp",
+              "smallSrc": "/api/proof-media/westcose-art-vintage-sign-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-vintage-sign-full.webp",
+              "width": 1270,
+              "height": 1588,
+              "alt": "Stacked sign panels list the studio name and design services.",
+              "caption": "Vintage Sign",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Wavey",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-wavey.webp",
+              "smallSrc": "/api/proof-media/westcose-art-wavey-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-wavey-full.webp",
+              "width": 1280,
+              "height": 1600,
+              "alt": "A curling white wave forms a circular Westcose emblem.",
+              "caption": "Wavey",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Mustang Club script",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-mustang-club-script.webp",
+              "smallSrc": "/api/proof-media/westcose-art-mustang-club-script-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-mustang-club-script-full.webp",
+              "width": 1132,
+              "height": 594,
+              "alt": "Cream WestCose script sits above green Mustang Club lettering.",
+              "caption": "Mustang Club script",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Generated",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Mustang Club",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-mustang-club.webp",
+              "smallSrc": "/api/proof-media/westcose-art-mustang-club-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-mustang-club-full.webp",
+              "width": 1448,
+              "height": 1086,
+              "alt": "A dark green Mustang sits beneath large cream lettering.",
+              "caption": "Mustang Club",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Generated",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Brand Series I",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-brand-series-i.webp",
+              "smallSrc": "/api/proof-media/westcose-art-brand-series-i-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-brand-series-i-full.webp",
+              "width": 1122,
+              "height": 1402,
+              "alt": "A vintage pickup sits below a slanted WestCose signature.",
+              "caption": "Brand Series I",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Generated",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "West Cose or Nothing",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-west-cose-or-nothing.webp",
+              "smallSrc": "/api/proof-media/westcose-art-west-cose-or-nothing-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-west-cose-or-nothing-full.webp",
+              "width": 1402,
+              "height": 1122,
+              "alt": "Distressed curved lettering frames a breaking wave.",
+              "caption": "West Cose or Nothing",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Generated",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Coastal Misfits",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-coastal-misfits.webp",
+              "smallSrc": "/api/proof-media/westcose-art-coastal-misfits-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-coastal-misfits-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "A motel sign and turquoise wave share a small coastal crest.",
+              "caption": "Coastal Misfits",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Generated",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Brand Series II",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-brand-series-ii.webp",
+              "smallSrc": "/api/proof-media/westcose-art-brand-series-ii-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-brand-series-ii-full.webp",
+              "width": 1086,
+              "height": 1448,
+              "alt": "A figure stands by a hot rod under the West Cose Speed Shop sign.",
+              "caption": "Brand Series II",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Generated",
+              "approval": "review"
+            }
+          }
+        ]
+      },
+      {
+        "id": "client-art",
+        "type": "gallery",
+        "title": "Client and collection artwork",
+        "items": [
+          {
+            "title": "Surf Bear",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-surf-bear.webp",
+              "smallSrc": "/api/proof-media/westcose-art-surf-bear-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-surf-bear-full.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "A yellow bear rides a surfboard through a breaking blue wave.",
+              "caption": "Surf Bear",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Bellefield",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-bellefield.webp",
+              "smallSrc": "/api/proof-media/westcose-art-bellefield-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-bellefield-full.webp",
+              "width": 1080,
+              "height": 1080,
+              "alt": "A coiled rattlesnake sits beneath the Bellefield name in a desert landscape.",
+              "caption": "Bellefield",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Line Hawg",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-line-hawg.webp",
+              "smallSrc": "/api/proof-media/westcose-art-line-hawg-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-line-hawg-full.webp",
+              "width": 1080,
+              "height": 1350,
+              "alt": "A lineman in heavy work boots climbs among poles and overhead wires.",
+              "caption": "Line Hawg",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Hillbilly Flannel",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-hillbilly-flannel.webp",
+              "smallSrc": "/api/proof-media/westcose-art-hillbilly-flannel-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-hillbilly-flannel-full.webp",
+              "width": 1600,
+              "height": 900,
+              "alt": "A family of blue, black and cream patches frames a figure in a brimmed hat.",
+              "caption": "Hillbilly Flannel",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "MNT pumpkin",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-mnt-pumpkin.webp",
+              "smallSrc": "/api/proof-media/westcose-art-mnt-pumpkin-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-mnt-pumpkin-full.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "A carved pumpkin takes the shape of a bear head above the MNT initials.",
+              "caption": "MNT pumpkin",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Postal character",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-postal-character.webp",
+              "smallSrc": "/api/proof-media/westcose-art-postal-character-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-postal-character-full.webp",
+              "width": 1080,
+              "height": 1350,
+              "alt": "A uniformed character stands beside a postal delivery vehicle.",
+              "caption": "Postal character",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Puck Heads 02",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-puck-heads-02.webp",
+              "smallSrc": "/api/proof-media/westcose-art-puck-heads-02-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-puck-heads-02-full.webp",
+              "width": 1080,
+              "height": 1080,
+              "alt": "A red-eyed hockey puck mascot lunges forward beneath the Puck Heads name.",
+              "caption": "Puck Heads 02",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Puck Heads 04",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-puck-heads-04.webp",
+              "smallSrc": "/api/proof-media/westcose-art-puck-heads-04-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-puck-heads-04-full.webp",
+              "width": 1080,
+              "height": 1080,
+              "alt": "The hockey mascot faces forward above broken debris beneath a curved wordmark.",
+              "caption": "Puck Heads 04",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Puck Heads 05",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-puck-heads-05.webp",
+              "smallSrc": "/api/proof-media/westcose-art-puck-heads-05-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-puck-heads-05-full.webp",
+              "width": 1080,
+              "height": 1080,
+              "alt": "A hockey puck character holds a stick against a blue circular backdrop.",
+              "caption": "Puck Heads 05",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          },
+          {
+            "title": "Puck Heads 07",
+            "artwork": {
+              "src": "/api/proof-media/westcose-art-puck-heads-07.webp",
+              "smallSrc": "/api/proof-media/westcose-art-puck-heads-07-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-puck-heads-07-full.webp",
+              "width": 1080,
+              "height": 1080,
+              "alt": "A grinning puck head sits above two crossed hockey sticks.",
+              "caption": "Puck Heads 07",
+              "fit": "contain",
+              "inspectDetail": true,
+              "provenance": "Unverified",
+              "approval": "review"
+            }
+          }
+        ]
+      },
       {
         "type": "printStudy",
         "id": "screen-study",
         "title": "The image. The ink. The dots.",
         "description": "A closer look at how a simulated dot pattern changes the reading of an illustration. The original stays one click away.",
         "artwork": {
-          "src": "/experience/illustrations/illustration-02.webp",
+          "src": "/api/proof-media/westcose-art-fire-water.webp",
+          "smallSrc": "/api/proof-media/westcose-art-fire-water-small.webp",
+          "fullSrc": "/api/proof-media/westcose-art-fire-water-full.webp",
           "width": 1080,
           "height": 1350,
-          "alt": "Skeleton riding a motorcycle between orange fire and blue water.",
-          "caption": "Fire Water. WestCose studio illustration.",
-          "provenance": "Original",
+          "alt": "A motorcycle rider cuts between orange flames and blue water.",
+          "caption": "Fire & Water",
+          "fit": "contain",
+          "inspectDetail": true,
+          "provenance": "Unverified",
           "approval": "review"
         }
       }
@@ -1319,75 +2218,6 @@
     }
   },
   {
-    "id": "project-hydrex-co",
-    "type": "project",
-    "slug": "hydrex-co",
-    "title": "Hydrex Co.",
-    "client": "Hydrex Co.",
-    "kind": "plate",
-    "summary": "A blue water-and-flame symbol pairs with a wide wordmark for the pressure-washing identity.",
-    "role": "Identity design",
-    "deliverables": [
-      "Logo artwork",
-      "Identity studies"
-    ],
-    "status": "Selected design presentations",
-    "services": [
-      "logo-design",
-      "brand-identity"
-    ],
-    "industry": "industrial-trade",
-    "surface": "#ece8dc",
-    "hero": {
-      "src": "/api/proof-media/hydrex-co-selected-1.webp",
-      "fullSrc": "/api/proof-media/hydrex-co-selected-1-full.webp",
-      "smallSrc": "/api/proof-media/hydrex-co-selected-1-small.webp",
-      "width": 1600,
-      "height": 1600,
-      "alt": "Hydrex Co. — selected design presentation.",
-      "caption": "Hydrex Co. — selected design presentation.",
-      "provenance": "Unverified",
-      "approval": "review",
-      "fit": "contain"
-    },
-    "gallery": [
-      {
-        "src": "/api/proof-media/hydrex-co-selected-2.webp",
-        "fullSrc": "/api/proof-media/hydrex-co-selected-2-full.webp",
-        "smallSrc": "/api/proof-media/hydrex-co-selected-2-small.webp",
-        "width": 1600,
-        "height": 1600,
-        "alt": "Hydrex Co. — supporting artwork.",
-        "caption": "Hydrex Co. — supporting artwork.",
-        "provenance": "Unverified",
-        "approval": "review",
-        "fit": "contain"
-      }
-    ],
-    "publication": "review",
-    "draft": true,
-    "seo": {
-      "title": "Hydrex Co. — Design & Artwork",
-      "description": "A blue water-and-flame symbol pairs with a wide wordmark for the pressure-washing identity.",
-      "noIndex": true
-    },
-    "openingDevice": "plate",
-    "opening": {
-      "eyebrow": "Hydrex Co. / Selected work",
-      "title": "Hydrex Co.",
-      "intro": "A blue water-and-flame symbol pairs with a wide wordmark for the pressure-washing identity."
-    },
-    "sections": [],
-    "relatedProjects": [
-      "yorba",
-      "conspiracy-cards"
-    ],
-    "close": {
-      "title": "Make your next project recognizable.",
-      "service": "logo-design"
-    }
-  },
-  {
     "id": "project-yorba",
     "type": "project",
     "slug": "yorba",
@@ -1462,8 +2292,7 @@
       }
     ],
     "relatedProjects": [
-      "greenfield",
-      "hydrex-co"
+      "greenfield"
     ],
     "close": {
       "title": "Make your next project recognizable.",
@@ -1486,21 +2315,23 @@
     "status": "Selected design presentations",
     "services": [
       "logo-design",
-      "apparel-merchandise"
+      "apparel-merchandise",
+      "illustration"
     ],
     "industry": "consumer-lifestyle",
     "surface": "#ece8dc",
     "hero": {
-      "src": "/api/proof-media/runnin-rowdy-selected-1.webp",
-      "fullSrc": "/api/proof-media/runnin-rowdy-selected-1-full.webp",
-      "smallSrc": "/api/proof-media/runnin-rowdy-selected-1-small.webp",
-      "width": 1600,
-      "height": 914,
-      "alt": "Runnin’ Rowdy — selected design presentation.",
-      "caption": "Runnin’ Rowdy — selected design presentation.",
+      "src": "/api/proof-media/runnin-rowdy-script.webp",
+      "smallSrc": "/api/proof-media/runnin-rowdy-script-small.webp",
+      "fullSrc": "/api/proof-media/runnin-rowdy-script-full.webp",
+      "width": 1448,
+      "height": 1086,
+      "alt": "Sweeping red and black script finishes with a Made for the Rowdy underline.",
+      "caption": "Runnin’ Rowdy · Script wordmark",
       "provenance": "Unverified",
       "approval": "review",
-      "fit": "contain"
+      "fit": "contain",
+      "inspectDetail": true
     },
     "gallery": [],
     "publication": "review",
@@ -1516,7 +2347,201 @@
       "title": "Runnin’ Rowdy",
       "intro": "Sweeping script and a slanted frame give the Runnin’ Rowdy signature its forward movement."
     },
-    "sections": [],
+    "sections": [
+      {
+        "type": "gallery",
+        "id": "headwear",
+        "title": "Eight marks for headwear",
+        "description": "The hat presentation pairs these lettering and patch concepts with rope caps, truckers and structured snapbacks.",
+        "items": [
+          {
+            "title": "Collegiate wordmark",
+            "artwork": {
+              "src": "/api/proof-media/runnin-rowdy-collegiate.webp",
+              "smallSrc": "/api/proof-media/runnin-rowdy-collegiate-small.webp",
+              "fullSrc": "/api/proof-media/runnin-rowdy-collegiate-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "Black and red slab lettering arches around a small RR monogram.",
+              "caption": "Runnin’ Rowdy · Collegiate wordmark",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Beer Run Crew",
+            "artwork": {
+              "src": "/api/proof-media/runnin-rowdy-beer-run.webp",
+              "smallSrc": "/api/proof-media/runnin-rowdy-beer-run-small.webp",
+              "fullSrc": "/api/proof-media/runnin-rowdy-beer-run-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "A crescent moon and stars sit above cream brush lettering on a black patch.",
+              "caption": "Runnin’ Rowdy · Beer Run Crew",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Desert Club",
+            "artwork": {
+              "src": "/api/proof-media/runnin-rowdy-desert-club.webp",
+              "smallSrc": "/api/proof-media/runnin-rowdy-desert-club-small.webp",
+              "fullSrc": "/api/proof-media/runnin-rowdy-desert-club-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "A cactus and setting sun flank the red RR monogram in an oval.",
+              "caption": "Runnin’ Rowdy · Desert Club",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "RR badge",
+            "artwork": {
+              "src": "/api/proof-media/runnin-rowdy-rr-badge.webp",
+              "smallSrc": "/api/proof-media/runnin-rowdy-rr-badge-small.webp",
+              "fullSrc": "/api/proof-media/runnin-rowdy-rr-badge-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "Stacked red initials fill a tall black shield beneath the club name.",
+              "caption": "Runnin’ Rowdy · RR badge",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Script wordmark",
+            "artwork": {
+              "src": "/api/proof-media/runnin-rowdy-script.webp",
+              "smallSrc": "/api/proof-media/runnin-rowdy-script-small.webp",
+              "fullSrc": "/api/proof-media/runnin-rowdy-script-full.webp",
+              "width": 1448,
+              "height": 1086,
+              "alt": "Sweeping red and black script finishes with a Made for the Rowdy underline.",
+              "caption": "Runnin’ Rowdy · Script wordmark",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "RR shield",
+            "artwork": {
+              "src": "/api/proof-media/runnin-rowdy-rr-shield.webp",
+              "smallSrc": "/api/proof-media/runnin-rowdy-rr-shield-small.webp",
+              "fullSrc": "/api/proof-media/runnin-rowdy-rr-shield-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "A red RR sits above the name inside a six-sided shield.",
+              "caption": "Runnin’ Rowdy · RR shield",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Speed wordmark",
+            "artwork": {
+              "src": "/api/proof-media/runnin-rowdy-speed.webp",
+              "smallSrc": "/api/proof-media/runnin-rowdy-speed-small.webp",
+              "fullSrc": "/api/proof-media/runnin-rowdy-speed-full.webp",
+              "width": 1448,
+              "height": 1086,
+              "alt": "Slanted outlined letters sit above a narrow Lights On, Rules Off baseline.",
+              "caption": "Runnin’ Rowdy · Speed wordmark",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Utility wordmark",
+            "artwork": {
+              "src": "/api/proof-media/runnin-rowdy-utility.webp",
+              "smallSrc": "/api/proof-media/runnin-rowdy-utility-small.webp",
+              "fullSrc": "/api/proof-media/runnin-rowdy-utility-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "Stencil lettering and a central RR sit inside a squared frame.",
+              "caption": "Runnin’ Rowdy · Utility wordmark",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "id": "illustrated-badges",
+        "title": "Illustrated badges",
+        "description": "Dust Club and After Dark take the same off-road theme from daylight into night.",
+        "items": [
+          {
+            "title": "Dust Club",
+            "artwork": {
+              "src": "/api/proof-media/runnin-rowdy-dust-club.webp",
+              "smallSrc": "/api/proof-media/runnin-rowdy-dust-club-small.webp",
+              "fullSrc": "/api/proof-media/runnin-rowdy-dust-club-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "An off-road truck kicks up a cloud of dust beneath the Dust Club lettering.",
+              "caption": "Runnin’ Rowdy · Dust Club",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "After Dark",
+            "artwork": {
+              "src": "/api/proof-media/runnin-rowdy-after-dark.webp",
+              "smallSrc": "/api/proof-media/runnin-rowdy-after-dark-small.webp",
+              "fullSrc": "/api/proof-media/runnin-rowdy-after-dark-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "A road winds through a desert at night beneath a green crescent moon.",
+              "caption": "Runnin’ Rowdy · After Dark",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "media",
+        "id": "signature",
+        "title": "The script signature",
+        "artwork": {
+          "src": "/api/proof-media/runnin-rowdy-selected-1.webp",
+          "fullSrc": "/api/proof-media/runnin-rowdy-selected-1-full.webp",
+          "smallSrc": "/api/proof-media/runnin-rowdy-selected-1-small.webp",
+          "width": 1600,
+          "height": 914,
+          "alt": "Runnin’ Rowdy — selected design presentation.",
+          "caption": "Runnin’ Rowdy — selected design presentation.",
+          "provenance": "Unverified",
+          "approval": "review",
+          "fit": "contain"
+        }
+      }
+    ],
     "relatedProjects": [
       "yorba",
       "conspiracy-cards"
@@ -1542,7 +2567,9 @@
     "status": "Selected design presentations",
     "services": [
       "brand-identity",
-      "packaging-labels"
+      "packaging-labels",
+      "logo-design",
+      "illustration"
     ],
     "industry": "consumer-lifestyle",
     "surface": "#172632",
@@ -1580,6 +2607,222 @@
         "paragraphs": [
           "An eye-and-pyramid emblem, textured lettering and themed packaging connect the Conspiracy Sports Cards collection.",
           "The primary signature combines an illustrated emblem with distinctive lettering. Packaging artwork and a display mockup extend that visual language into the collectible-card setting."
+        ]
+      },
+      {
+        "type": "gallery",
+        "id": "logo-concepts",
+        "title": "Thirteen logo directions",
+        "description": "The same name takes on different roles across the series, from a classified file stamp to an alien collector’s badge.",
+        "items": [
+          {
+            "title": "Tractor beam",
+            "artwork": {
+              "src": "/api/proof-media/conspiracy-cards-idea-01.webp",
+              "smallSrc": "/api/proof-media/conspiracy-cards-idea-01-small.webp",
+              "fullSrc": "/api/proof-media/conspiracy-cards-idea-01-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "A flying saucer lifts a card above dripping green lettering.",
+              "caption": "Conspiracy Cards · Tractor beam",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Orbital seal",
+            "artwork": {
+              "src": "/api/proof-media/conspiracy-cards-idea-02.webp",
+              "smallSrc": "/api/proof-media/conspiracy-cards-idea-02-small.webp",
+              "fullSrc": "/api/proof-media/conspiracy-cards-idea-02-full.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "Cards float around a green tractor beam inside a circular seal.",
+              "caption": "Conspiracy Cards · Orbital seal",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Card collector",
+            "artwork": {
+              "src": "/api/proof-media/conspiracy-cards-idea-03.webp",
+              "smallSrc": "/api/proof-media/conspiracy-cards-idea-03-small.webp",
+              "fullSrc": "/api/proof-media/conspiracy-cards-idea-03-full.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "A green alien holds trading cards above the two-line wordmark.",
+              "caption": "Conspiracy Cards · Card collector",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Night sky",
+            "artwork": {
+              "src": "/api/proof-media/conspiracy-cards-idea-04.webp",
+              "smallSrc": "/api/proof-media/conspiracy-cards-idea-04-small.webp",
+              "fullSrc": "/api/proof-media/conspiracy-cards-idea-04-full.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "A saucer lights up a cluster of cards against a starry sky.",
+              "caption": "Conspiracy Cards · Night sky",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Classified files",
+            "artwork": {
+              "src": "/api/proof-media/conspiracy-cards-idea-05.webp",
+              "smallSrc": "/api/proof-media/conspiracy-cards-idea-05-small.webp",
+              "fullSrc": "/api/proof-media/conspiracy-cards-idea-05-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "Cream and blue lettering sits above a small Classified Files tab.",
+              "caption": "Conspiracy Cards · Classified files",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Intelligence archive",
+            "artwork": {
+              "src": "/api/proof-media/conspiracy-cards-idea-06.webp",
+              "smallSrc": "/api/proof-media/conspiracy-cards-idea-06-small.webp",
+              "fullSrc": "/api/proof-media/conspiracy-cards-idea-06-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "A saucer and an eye in a triangle fill a circular archive seal.",
+              "caption": "Conspiracy Cards · Intelligence archive",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Top secret",
+            "artwork": {
+              "src": "/api/proof-media/conspiracy-cards-idea-07.webp",
+              "smallSrc": "/api/proof-media/conspiracy-cards-idea-07-small.webp",
+              "fullSrc": "/api/proof-media/conspiracy-cards-idea-07-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "File folders and an eye emblem rise behind the blue and cream wordmark.",
+              "caption": "Conspiracy Cards · Top secret",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Orange outline",
+            "artwork": {
+              "src": "/api/proof-media/conspiracy-cards-idea-08.webp",
+              "smallSrc": "/api/proof-media/conspiracy-cards-idea-08-small.webp",
+              "fullSrc": "/api/proof-media/conspiracy-cards-idea-08-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "An orange keyline follows the green lettering and the badge beneath it.",
+              "caption": "Conspiracy Cards · Orange outline",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Green outline",
+            "artwork": {
+              "src": "/api/proof-media/conspiracy-cards-idea-09.webp",
+              "smallSrc": "/api/proof-media/conspiracy-cards-idea-09-small.webp",
+              "fullSrc": "/api/proof-media/conspiracy-cards-idea-09-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "A pale green border wraps the dripping letters and the small baseline text.",
+              "caption": "Conspiracy Cards · Green outline",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Two-line wordmark",
+            "artwork": {
+              "src": "/api/proof-media/conspiracy-cards-idea-10.webp",
+              "smallSrc": "/api/proof-media/conspiracy-cards-idea-10-small.webp",
+              "fullSrc": "/api/proof-media/conspiracy-cards-idea-10-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "The green and cream lettering stands alone on black.",
+              "caption": "Conspiracy Cards · Two-line wordmark",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Card box",
+            "artwork": {
+              "src": "/api/proof-media/conspiracy-cards-idea-11.webp",
+              "smallSrc": "/api/proof-media/conspiracy-cards-idea-11-small.webp",
+              "fullSrc": "/api/proof-media/conspiracy-cards-idea-11-full.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "A saucer beams cards out of an open box inside a round emblem.",
+              "caption": "Conspiracy Cards · Card box",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Area 51",
+            "artwork": {
+              "src": "/api/proof-media/conspiracy-cards-idea-12.webp",
+              "smallSrc": "/api/proof-media/conspiracy-cards-idea-12-small.webp",
+              "fullSrc": "/api/proof-media/conspiracy-cards-idea-12-full.webp",
+              "width": 1254,
+              "height": 1254,
+              "alt": "An Area 51 sign frames a desert scene beneath a hovering saucer.",
+              "caption": "Conspiracy Cards · Area 51",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          },
+          {
+            "title": "Mountain seal",
+            "artwork": {
+              "src": "/api/proof-media/conspiracy-cards-idea-13.webp",
+              "smallSrc": "/api/proof-media/conspiracy-cards-idea-13-small.webp",
+              "fullSrc": "/api/proof-media/conspiracy-cards-idea-13-full.webp",
+              "width": 1600,
+              "height": 1600,
+              "alt": "Mountains frame the trading cards and saucer inside a circular badge.",
+              "caption": "Conspiracy Cards · Mountain seal",
+              "provenance": "Unverified",
+              "approval": "review",
+              "fit": "contain",
+              "inspectDetail": true
+            }
+          }
         ]
       },
       {

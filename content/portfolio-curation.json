@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-14",
-  "dateBasis": "Latest design-file modification in the iCloud client archive; not asserted completion dates. Invoices, references and loose generated exploration files excluded.",
+  "updated": "2026-12-05",
+  "dateBasis": "Latest selected design-file modification in the client archive or OneDrive portfolio; these are not asserted completion dates.",
   "spotlight": [
     "greenfield",
     "hillbilly-flannel",
@@ -19,7 +19,11 @@
   ],
   "excluded": [
     "med-ed-angels",
-    "kw-investigations"
+    "kw-investigations",
+    "fur-fresh",
+    "hydrex-co",
+    "iron-squad",
+    "off-label"
   ],
   "modifiedAt": {
     "greenfield": "2026-11-12T18:06:23.185Z",
@@ -31,7 +35,6 @@
     "nineteenth-hole": "2022-09-01T02:58:55.000Z",
     "kern-energy": "2026-10-13T23:53:05.245Z",
     "lafferty-daniels": "2025-09-12T17:32:22.678Z",
-    "off-label": "2026-08-31T18:49:34.201Z",
     "west-coast-construction": "2026-09-04T02:00:00.301Z",
     "simply-decorated": "2026-10-08T17:21:10.375Z",
     "proformance": "2021-09-03T22:20:32.000Z",
@@ -39,14 +42,11 @@
     "mnt": "2025-08-13T23:08:11.818Z",
     "cal-coast": "2025-10-27T18:09:46.100Z",
     "strands-co": "2026-09-10T22:09:04.429Z",
-    "fur-fresh": "2025-08-01T01:26:32.480Z",
     "puck-heads": "2023-10-26T19:21:37.000Z",
-    "iron-squad": "2024-08-09T19:50:49.000Z",
-    "westcose-illustration": "2026-11-04T22:31:45.000Z",
+    "westcose-illustration": "2026-09-04T02:02:49.561Z",
     "hog": "2024-09-25T18:39:03.000Z",
     "lobos": "2025-03-19T23:44:16.854Z",
     "purple-riot": "2025-05-31T01:02:02.164Z",
-    "hydrex-co": "2025-04-22T23:43:10.839Z",
     "yorba": "2026-06-09T20:23:43.645Z",
     "runnin-rowdy": "2026-09-04T02:08:26.336Z",
     "conspiracy-cards": "2026-09-16T19:58:56.925Z",

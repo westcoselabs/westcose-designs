@@ -7,7 +7,6 @@ const routes = [
   "/portfolio/",
   "/portfolio/kern-energy/",
   "/portfolio/lafferty-daniels/",
-  "/portfolio/off-label/",
   "/portfolio/west-coast-construction/",
   "/services/game-artwork/",
   "/services/packaging-labels/",

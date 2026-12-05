@@ -49,27 +49,6 @@
     "provenance": "Original"
   },
   {
-    "id": "offlabel-hero",
-    "source": "Off Label/Design Files/Hero.jpg",
-    "alt": "Three Off-Label product vial mockups on a white circular display.",
-    "caption": "Off-Label packaging presentation. Product names are shown as design content; this is not product or medical guidance.",
-    "provenance": "Unverified"
-  },
-  {
-    "id": "offlabel-family",
-    "source": "Off Label/1_Bottle Labels/Done/cellular-family.webp",
-    "alt": "Four Off-Label vial mockups with a consistent typographic label system.",
-    "caption": "A family of packaging mockups using a shared label hierarchy.",
-    "provenance": "Adapted"
-  },
-  {
-    "id": "offlabel-vial",
-    "source": "Off Label/Mock Ups/NAD+ 500MG.jpg",
-    "alt": "Amber Off-Label vial mockup showing centered typography and a white label.",
-    "caption": "Single-vial packaging mockup, not a photograph of a verified manufactured product.",
-    "provenance": "Adapted"
-  },
-  {
     "id": "wcc-mark",
     "source": "West Coast Construction/Final/WCC Final-01.jpg",
     "alt": "West Coast Construction logo with a saw-blade monogram and wide wordmark.",
@@ -126,13 +105,6 @@
     "provenance": "Adapted"
   },
   {
-    "id": "nutra-collection",
-    "source": "Nutra Zone/Final Tren Twins/Social Media/Tren Twins-01.jpg",
-    "alt": "Nutra Zone apparel artwork sheet in red, black and white.",
-    "caption": "Nutra Zone collection artwork sheet. Third-party names and imagery require final rights review.",
-    "provenance": "Unverified"
-  },
-  {
     "id": "mnt-surf",
     "source": "MNT/Surf bear/Bear-01.jpg",
     "alt": "Illustrated bear surfing a blue wave against an orange sun.",
@@ -168,13 +140,6 @@
     "provenance": "Original"
   },
   {
-    "id": "furfresh-mark",
-    "source": "Fur Fresh/Final/Fur Fresh-01.png",
-    "alt": "Fur Fresh mobile grooming illustrated dog with brushes and blue bubbles.",
-    "caption": "Fur Fresh illustrated identity.",
-    "provenance": "Unverified"
-  },
-  {
     "id": "puckheads-jersey",
     "source": "Puck Heads/Puck Head Jersey-01.jpg",
     "alt": "Puck Heads hockey jersey mockup in white, gray, red and black.",
@@ -187,19 +152,5 @@
     "alt": "Puck Heads bulldog hockey mascot on a gray camouflage background.",
     "caption": "Mascot presentation artwork.",
     "provenance": "Original"
-  },
-  {
-    "id": "iron-mark",
-    "source": "Iron Squad/Iron Squad/Iron Squad-01.png",
-    "alt": "Circular Iron Squad mark with three figures and black lettering.",
-    "caption": "Iron Squad identity artwork.",
-    "provenance": "Original"
-  },
-  {
-    "id": "iron-apparel",
-    "source": "Iron Squad/Mock Ups-01.jpg",
-    "alt": "Iron Squad hat and polo mockups arranged in rows.",
-    "caption": "Apparel presentation mockups.",
-    "provenance": "Adapted"
   }
 ]
