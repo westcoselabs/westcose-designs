@@ -2,7 +2,7 @@
 
 The smallest useful selection is a specific piece of artwork in a named chapter. For example, “Waterbury polo / repeat tile / Pattern.jpg” tells an editor where an image belongs and what it proves. “Lafferty image 2” loses that connection as soon as the gallery is reordered.
 
-The first pass covers the 31 entries in the Work guide. The source archive stays the master. Website media consists of selected, reproducible derivatives. [31-brand inventory](work.md) · [Machine-readable selections](../../content/showcase-sources.json) · [Existing review-media records](../../content/proof-media-manifest.json)
+The first pass covers the 27 entries in the Work guide. The source archive stays the master. Website media consists of selected, reproducible derivatives. [27-project inventory](work.md) · [Machine-readable selections](../../content/showcase-sources.json) · [Existing review-media records](../../content/proof-media-manifest.json)
 
 ## Source locations
 
@@ -10,6 +10,7 @@ The first pass covers the 31 entries in the Work guide. The source archive stays
 | --- | --- |
 | iCloud Designs | `C:\Users\citry\iCloudDrive\Desktop\Designs`. Use the client folder, then its presentations, editable artwork, final files and mockups. |
 | Studio archive | `WestCoseDesigns\Website` holds seasonal catalog, product and campaign imagery. `WestCoseDesigns\Dead Coast` holds game artwork. `WestCoseDesigns\Headshot` holds portraits. Choose individual files. |
+| OneDrive portfolio | `C:\Users\citry\OneDrive\Desktop\Portfolio` holds the artwork for WestCose Illustration. The exporter uses the `portfolio` root and supports the `WESTCOSE_PORTFOLIO` environment variable. |
 | Fight Club sources | `D:\Projects\game-files` for character working files and `D:\Projects\CITRYN-FIGHT-CLUB\assets` for runtime strips and environments. |
 | World sources | `D:\Projects\westcose-world\public\textures` for shirt and skateboard exports. Use the corresponding model or a matching scene capture to show how a texture fits. |
 | Website and game captures | `D:\Projects\simply-decorated\migration\screenshots` contains a matching desktop/phone pair. `D:\Projects\westcose-labs\public\images\projects\westcose-world` contains documented shirt and pier views. |
@@ -65,7 +66,69 @@ Use these studio-owned assets for the [Brand Identity service](services.md#brand
 
 **Still to source.** Ask Brandon for the approved stacked artwork and the type specification for this identity. Catalog `Logos/WestCose logo Square-01.png` as a horizontal signature on a square canvas.
 
-## Operator reference for the paused prototype
+## Run a client import
+
+From the repository root, use the showcase exporter after installing the project dependencies. The default Designs root is the Windows iCloud location above. On another workstation, set `DESIGNS_ARCHIVE` to the local Designs folder. Download the selected iCloud files locally before exporting.
+
+```powershell
+npm run assets:showcase -- --brand conspiracy-cards
+npm run assets:showcase -- --brand runnin-rowdy
+npm run assets:showcase -- --brand hillbilly-flannel
+npm run assets:showcase -- --brand nutra-zone
+```
+
+To refresh individual pieces, pass their IDs, for example `npm run assets:showcase -- conspiracy-cards-idea-03 runnin-rowdy-dust-club`. The brand command includes every exportable selection registered for that client. Running with no arguments processes the whole showcase inventory and may require the other archive roots. A repeat run checks the source, recipe and output hashes and reports zero exports when the files match. Read any per-asset errors, restore access to the named source, then retry the same selection.
+
+| Client | Selected files in its iCloud folder | How the selection was made |
+| --- | --- | --- |
+| Conspiracy Cards | `ideas (1).png` through `ideas (13).png` | Keep the numbered logo studies in source order. The final identity, display mockup and box graphics already have separate portfolio records. |
+| Runnin’ Rowdy | `emblems (12), (17), (1), (55).png` (four separate PNGs) | Page 3 of `Runnin' Rowdy/Presentation.pdf`, left to right: collegiate wordmark, Beer Run Crew, Desert Club, RR badge. |
+| Runnin’ Rowdy | `emblems (15), (24), (16), (11).png` | Page 4, left to right: script wordmark, RR shield, speed wordmark, utility wordmark. |
+| Runnin’ Rowdy | `emblems (20).png` and `emblems (21).png` | Page 2: Dust Club truck and After Dark desert road, selected for their illustration detail. |
+
+For these Runnin’ Rowdy recipes, `file` points to the main-folder PNG and `reference.file` and `reference.page` identify the visual evidence. The exporter reads the PNG. A top-level `page` instead means render that page of the source PDF. Hat mockups document design concepts. They do not establish which designs went into production.
+
+## Hillbilly Flannel and Nutra Zone
+
+The paths below are relative to the client folder in iCloud Designs. Each selected file has its own record in [showcase-sources.json](../../content/showcase-sources.json).
+
+| Collection | Source and selection | Gallery folder |
+| --- | --- | --- |
+| Hillbilly Flannel ideas | `ideas-01.jpg` through `ideas-06.jpg` in source order | `ideas` |
+| Hillbilly Flannel finals | `Pattern 2.png` for the single hat pattern, plus `Final/Bottle Final.png`, `Final/Bottle No Words.png` and `Final/Last Night Final.png` | `final-artwork` |
+| Nutra Zone logos and apparel | The 14 individual JPGs in `Final Designs` and the garment views in `Mock Ups/Nutra Zone Mock Ups-05.jpg` inside that folder | `final-designs/marks` and `final-designs/mockups` |
+| Tren Twins meet-and-greet | `Final Tren Twins/Social Media`, with six individual `Tren Twins social-03.jpg` through `-08.jpg` graphics and three `Tren Twins social 2-01.png` through `-03.png` transparent shirt mockups | `tren-twins/social` and `tren-twins/mockups` |
+| Death Metal | `Death Metal`, with `Death Metal Social-02.jpg`, `Death Metal Social-04.jpg` and `Death Metal-01.jpg` | `death-metal` |
+
+See [artwork organization](artwork-organization.md) for the output folders, naming rule and page integration.
+
+## Dead Coast and WestCose Illustration
+
+The selected source filenames, titles and output folders are recorded per piece in [showcase-sources.json](../../content/showcase-sources.json). To refresh the collections, run these commands one at a time.
+
+```powershell
+npm run assets:showcase -- --brand westcose-portfolio
+npm run assets:showcase -- --brand westcose-world
+```
+
+The first command reads the 42 selected OneDrive works. The five groups cover characters, posters, automotive artwork, studio marks and client art. The previous portfolio saved in that folder supplies titles where the same work can be identified. The website mockups, backgrounds and additional sizes remain in the source archive.
+
+The second command refreshes the selected iCloud finals and three existing game-repository deck exports. The table gives paths relative to `Designs/WestCoseDesigns/Dead Coast/` and destination folders relative to `content/proof-media/illustration/westcose-world/`. Preserve the source archive's spelling in recipes.
+
+| iCloud source | Gallery folder | Selected pieces |
+| --- | --- | ---: |
+| `boards/Final` | `boards` | 12 |
+| `Perks/Final` | `perk-art` and `perk-icons` | 7 designs and 7 icons |
+| `Posters/Building Artwork/Final` | `building-art` | 7 |
+| `Posters/Branding` | `reclamation-branding` | 9 |
+| `Posters/company prropaganda` | `company-posters` | 6 |
+| `Posters/zombies` | `zombie-posters` | 7 |
+| `Posters/Building Artwork/stickers` | `stickers` | 16 |
+| `Dead Coast Logo` | `logo` | 3 |
+
+Game-ready deck studies live in `boards/runtime`. Existing shirt studies, pier signage, game captures and key art live beside the new galleries in their own folders. Models and video use the existing `content/proof-motion/` library. To refresh a single archive selection without the game checkout, pass its ID, for example `npm run assets:showcase -- dead-coast-logo-seagull-mascot`.
+
+## Exporter details
 
 The local prototype includes a selected-asset exporter, source inventory and private proof-media manifest. The exporter accepts stable asset IDs, reads only the selected sources and writes review derivatives. The file-selection guide above also applies when an editor exports directly from Adobe. [Exporter](../../scripts/prepare-showcase-assets.mjs) · [Layer extraction helper](../../scripts/export-pdf-layers.py)
 

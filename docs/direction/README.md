@@ -9,7 +9,7 @@ These six briefs record the agreed content and interactions. Brandon approved [I
 | Guide | What it settles |
 | --- | --- |
 | Site map and URL decisions (this guide) | Destinations, navigation, retained URLs and retirement decisions. |
-| [Work and the 31-brand inventory](work.md) | Brand cards, the complete scrollable showcase, the phone drawer, four pilot stories and a source plan for every entry. |
+| [Work and the 27-project inventory](work.md) | Brand cards, the complete scrollable showcase, the phone drawer, four pilot stories and a source plan for every entry. |
 | [Services](services.md) | Eight offers with individual entry points, visual demonstrations, deliverables and inquiry actions. |
 | [Studio](studio.md) | Brandon’s résumé, the audience links, the process overview, technical capabilities and external destinations. |
 | [Asset extraction](asset-extraction.md) | How to get from an iCloud or game source to an attributable, reusable piece of website artwork. |
@@ -20,7 +20,7 @@ These six briefs record the agreed content and interactions. Brandon approved [I
 | Destination | Navigation behavior | What visitors find |
 | --- | --- | --- |
 | Home · `/` | WestCose wordmark | Existing homepage experience. The shared header, footer and destination links are the integration points. |
-| Work · `/portfolio/` | Direct link on desktop and phone | Featured work followed by all 31 client and studio entries. Brand, discipline and audience controls operate on this directory. |
+| Work · `/portfolio/` | Direct link on desktop and phone | Featured work followed by all 27 client and studio entries. Brand, discipline and audience controls operate on this directory. |
 | Brand · `/portfolio/[slug]/` | Activate a brand card or follow a direct link | Browsing from Work opens the complete brand story over the directory. Following the URL directly opens that same story as a page. |
 | Services · `/services/` | Dropdown with all eight services and an All services link | Pick an offer by what needs to be made. Use the menu space for the offers and what they cover. |
 | Studio · `/studio/` | Dropdown with About Brandon, Process and Capabilities | Résumé, named client contributions and Who we serve. The From the Studio group links directly to Labs, Shop and World. |

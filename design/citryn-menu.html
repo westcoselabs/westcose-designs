@@ -315,10 +315,9 @@ void main() {
           ['Lafferty Daniels','Identity and apparel','/portfolio/lafferty-daniels/','BaseballCap','sand']]]],
         [['More work', [
           ['WestCose World','A playable coastal town','/portfolio/westcose-world/','GameController','iris'],
-          ['Off Label','Packaging for a product family','/portfolio/off-label/','Package','clay'],
           ['Vested Clothing Co.','Marks for an apparel brand','/portfolio/vested/','TShirt','moss']]]]
       ], foot: [['All work','/portfolio/'],['Our process','/process/']],
-      feature: ['work','World building','WestCose World','A coastal town built for play.','Explore the project','/portfolio/westcose-world/','coast-key-art-v3.webp'] },
+      feature: ['work','World building','WestCose World','A coastal town built for play.','Explore the project','/portfolio/westcose-world/','illustration/westcose-world/key-art/coast-key-art-v3.webp'] },
       { title: 'Services', columns: [
         [['Build the brand', [
           ['Brand identity','Visual systems and brand development','/services/brand-identity/','Shapes','clay'],
@@ -334,7 +333,7 @@ void main() {
           ['Graphics & signage','Wayfinding and environmental graphics','/services/environmental-graphics/','Signpost','slate'],
           ['Design support','Ongoing creative production','/services/design-support/','Stack','iris']]]]
       ], foot: [['All services','/services/'],['Studio capabilities','/capabilities/']],
-      feature: ['services','Poster study','Kern Energy','Hydrogen Recovery campaign concepts.','View the artwork','/portfolio/kern-energy/','kern-poster.webp'] },
+      feature: ['services','Poster study','Kern Energy','Hydrogen Recovery campaign concepts.','View the artwork','/portfolio/kern-energy/','illustration/kern-energy/kern-poster.webp'] },
       { title: 'Studio', columns: [
         [['The studio', [
           ['About WestCose','Meet the design studio','/studio/','HouseLine','moss'],
@@ -345,7 +344,7 @@ void main() {
           ['WestCose Labs','Software, games and experiments','/westcose-labs/','Flask','iris'],
           ['Shop','Apparel and prints · reopening soon','/shop/','Storefront','sand']]]]
       ], foot: [['Contact the studio','/contact-us/'],['Privacy','/privacy-policy/']],
-      feature: ['studio','Studio apparel','From print to play','A shirt graphic carried into WestCose World.','Explore the world','/portfolio/westcose-world/','shirt-art.webp'] },
+      feature: ['studio','Studio apparel','From print to play','A shirt graphic carried into WestCose World.','Explore the world','/portfolio/westcose-world/','illustration/westcose-world/apparel/shirt-art.webp'] },
       { title: 'Industries', columns: [
         [['By sector', [
           ['Education & institutions','Schools and district identities','/industries/education/','GraduationCap','moss'],
@@ -353,7 +352,7 @@ void main() {
         [['Consumer brands', [
           ['Consumer & lifestyle','Apparel, retail and product brands','/industries/consumer-lifestyle/','Storefront','clay']]]]
       ], foot: [['All industries','/industries/'],['Selected work','/portfolio/']],
-      feature: ['industries','District identity','Greenfield','One district with a family of school marks.','View the identity','/portfolio/greenfield/','greenfield-seal.webp'] }
+      feature: ['industries','District identity','Greenfield','One district with a family of school marks.','View the identity','/portfolio/greenfield/','logo-design/greenfield/greenfield-seal.webp'] }
     ];
     const glyphs = JSON.parse(document.querySelector('#icon-set').textContent);
     const icon = (name, cls = '') => '<svg aria-hidden="true" class="icon '+cls+'" viewBox="0 0 256 256" fill="currentColor" data-icon="'+name+'">'+glyphs[name]+'</svg>';
@@ -370,7 +369,7 @@ void main() {
     function feature(section) {
       const [art,stamp,title,detail,cta,href,img] = section.feature;
       const base = '../content/proof-media/';
-      const image = art==='services' ? '<div class="prints"><img src="'+base+'kern-dark.webp" alt=""><img src="'+base+img+'" alt=""></div>' : '<img src="'+base+img+'" alt=""'+(['industries','studio'].includes(art)?' style="object-fit:contain;padding:16px"':'')+'>';
+      const image = art==='services' ? '<div class="prints"><img src="'+base+'illustration/kern-energy/kern-dark.webp" alt=""><img src="'+base+img+'" alt=""></div>' : '<img src="'+base+img+'" alt=""'+(['industries','studio'].includes(art)?' style="object-fit:contain;padding:16px"':'')+'>';
       return '<a class="feature" href="'+href+'" data-art="'+art+'"><div class="art">'+image+'</div><div class="feature-info"><span class="stamp">'+stamp+'</span><h3>'+title+'</h3><p>'+detail+'</p><span class="feature-action"><span>'+cta+'</span>'+icon('ArrowRight','arrow')+'</span></div></a>';
     }
     const footer = s => '<div class="foot">'+s.foot.map(route).join('')+'</div>';

@@ -7,10 +7,11 @@ Phase 11.5 is a retroactive homepage refinement, motion-stabilization, and narra
 The six briefs define the content and interactions for Work, Services, and Studio. Brandon approved [Ink Flow](design/illustration-concepts/01-ink-flow.html) for the Illustration service at `/illustration-design/`. The other page designs await approval.
 
 - [Site map and URL decisions](docs/direction/README.md)
-- [Work showcase and 31-brand inventory](docs/direction/work.md)
+- [Work showcase and 27-project inventory](docs/direction/work.md)
 - [Eight service page briefs](docs/direction/services.md)
 - [Studio résumé, process, and capabilities](docs/direction/studio.md)
 - [Asset extraction from the studio archive](docs/direction/asset-extraction.md)
+- [Where to find and file logo and illustration artwork](docs/direction/artwork-organization.md)
 - [Implementation sequence and acceptance checks](docs/direction/implementation-and-acceptance.md)
 
 ## Requirements
@@ -59,7 +60,7 @@ corepack npm run build
 - Live project-brief delivery requires `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, and `CONTACT_TO_EMAIL`; see `.env.example`.
 - Patch Logo 02 is the served navigation mark. The supplied six-up `W.svg` source is preserved, while its isolated monogram geometry is served as a clean derivative.
 - `Portfolio`, `scenes`, and the original `illustrations` files remain protected source assets except for the two source files explicitly moved into their canonical public locations for Phase 6. Web derivatives live under `public/experience` and `public/brand`.
-- The portfolio contains 31 client and studio projects. Garces remains deferred for attribution review. New project content is private during review.
+- The portfolio contains 27 client and studio projects. Garces remains deferred for attribution review. New project content is private during review.
 
 See [the rollout and review guide](docs/13-westcose-designs-rollout.md) for local URLs, preview protection, validation commands, remaining dependencies and the next gate. Interior proofs are enabled in development; production requires explicitly configured authenticated preview access. Do not enable indexing or deploy the proofs as a completed launch.
 

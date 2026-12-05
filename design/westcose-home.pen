@@ -115790,7 +115790,7 @@
                                       "fill": {
                                         "type": "image",
                                         "enabled": true,
-                                        "url": "../content/proof-media/kern-dark.webp",
+                                        "url": "../content/proof-media/illustration/kern-energy/kern-dark.webp",
                                         "mode": "contain"
                                       },
                                       "width": 138.95,
@@ -115805,7 +115805,7 @@
                                       "fill": {
                                         "type": "image",
                                         "enabled": true,
-                                        "url": "../content/proof-media/kern-poster.webp",
+                                        "url": "../content/proof-media/illustration/kern-energy/kern-poster.webp",
                                         "mode": "contain"
                                       },
                                       "width": 138.95,
@@ -116857,7 +116857,7 @@
                                           "fill": {
                                             "type": "image",
                                             "enabled": true,
-                                            "url": "../content/proof-media/kern-poster.webp",
+                                            "url": "../content/proof-media/illustration/kern-energy/kern-poster.webp",
                                             "mode": "contain"
                                           },
                                           "width": 47.02,
@@ -119436,10 +119436,10 @@
                                       "id": "kNVx9",
                                       "x": 0,
                                       "y": 88.94,
-                                      "name": "Off Label",
+                                      "name": "Conspiracy Cards",
                                       "metadata": {
                                         "type": "navigation",
-                                        "href": "/portfolio/off-label/"
+                                        "href": "/portfolio/conspiracy-cards/"
                                       },
                                       "width": 390.8,
                                       "height": 57,
@@ -119522,9 +119522,9 @@
                                               "id": "ldw1W",
                                               "x": 0,
                                               "y": 0,
-                                              "name": "Off Label",
+                                              "name": "Conspiracy Cards",
                                               "fill": "#252722",
-                                              "content": "Off Label",
+                                              "content": "Conspiracy Cards",
                                               "lineHeight": 1.45,
                                               "fontFamily": "Manrope",
                                               "fontSize": 15,
@@ -119536,9 +119536,9 @@
                                               "id": "ZT9E6",
                                               "x": 0,
                                               "y": 23.75,
-                                              "name": "Packaging for a product family",
+                                              "name": "Card boxes and retail display",
                                               "fill": "#5e635b",
-                                              "content": "Packaging for a product family",
+                                              "content": "Card boxes and retail display",
                                               "lineHeight": 1.45,
                                               "fontFamily": "Manrope",
                                               "fontSize": 12,
@@ -119848,7 +119848,7 @@
                                   "fill": {
                                     "type": "image",
                                     "enabled": true,
-                                    "url": "../content/proof-media/coast-key-art-v3.webp",
+                                    "url": "../content/proof-media/illustration/westcose-world/key-art/coast-key-art-v3.webp",
                                     "mode": "cover"
                                   },
                                   "width": 347.41,
@@ -121504,7 +121504,7 @@
                                   "fill": {
                                     "type": "image",
                                     "enabled": true,
-                                    "url": "../content/proof-media/shirt-art.webp",
+                                    "url": "../content/proof-media/illustration/westcose-world/apparel/shirt-art.webp",
                                     "mode": "contain"
                                   },
                                   "width": 315.41,
@@ -122761,7 +122761,7 @@
                                   "fill": {
                                     "type": "image",
                                     "enabled": true,
-                                    "url": "../content/proof-media/greenfield-seal.webp",
+                                    "url": "../content/proof-media/logo-design/greenfield/greenfield-seal.webp",
                                     "mode": "contain"
                                   },
                                   "width": 315.41,

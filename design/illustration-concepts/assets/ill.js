@@ -9,7 +9,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const desktop = matchMedia("(min-width: 981px)");
 const M = window.WC_MNT || {};
-const PM = "../../content/proof-media/";
+const PM = "../../content/proof-media/illustration/mnt/";
 gsap.registerPlugin(ScrollTrigger);
 
 /* inquiry links: real route on the site, email when opened from disk */

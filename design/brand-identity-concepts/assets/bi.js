@@ -9,7 +9,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const desktop = matchMedia("(min-width: 981px)");
 const LD = window.WC_KIT || window.WC_LD || {}; // concepts 04–06 load WestCose's own kit (westcose.js)
-const PM = "../../content/proof-media/";
+const PM = "../../content/proof-media/logo-design/lafferty-daniels/";
 const IMG = "../images/logo-service/";
 gsap.registerPlugin(ScrollTrigger);
 
