@@ -67,14 +67,18 @@ try {
   const extraProjects = JSON.parse(
     await fs.readFile("content/phase5-projects.json", "utf8"),
   );
+  const mediaManifest = JSON.parse(await fs.readFile("content/proof-media-manifest.json", "utf8"));
   for (const slug of capabilities.projects) {
     const project = [...original.projects, ...extraProjects].find(
       (item) => item.slug === slug,
     );
     if (!project) throw Error(`Missing capabilities project: ${slug}`);
     const src = project.hero.src;
-    if (src.startsWith("/api/proof-media/"))
-      files.push(`content/proof-media/${src.split("/").pop()}`);
+    if (src.startsWith("/api/proof-media/")) {
+      const row = mediaManifest.find(item => item.id + ".webp" === src.split("/").pop());
+      if (!row) throw Error(`Unknown review artwork: ${src}`);
+      files.push(`content/proof-media/${row.file}`);
+    }
     else if (src.startsWith("/") && !src.startsWith("//"))
       files.push(`public${src}`);
     else

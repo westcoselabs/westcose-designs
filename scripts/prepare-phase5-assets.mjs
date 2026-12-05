@@ -21,7 +21,8 @@ for (const asset of selection) {
     ["-full", 2400],
   ]) {
     const id = asset.id + suffix,
-      file = id + ".webp";
+      file = manifest.find(item => item.id === id)?.file ?? id + ".webp";
+    await fs.mkdir(path.dirname(path.join("content/proof-media", file)), { recursive: true });
     let info = await sharp(input)
       .rotate()
       .resize(size, size, { fit: "inside", withoutEnlargement: true })

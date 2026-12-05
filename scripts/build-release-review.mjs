@@ -247,7 +247,7 @@ function walkAssets(value, pointer, document, collected) {
     const records = files.map((src) => {
       const match = /^\/api\/proof-(media|motion)\/([^/]+)$/.exec(src);
       const manifest = match
-        ? media.find((item) => item.file === match[2])
+        ? media.find((item) => item.file.split("/").pop() === match[2])
         : null;
       if (match && !manifest)
         throw Error(`Missing review manifest entry: ${src}`);

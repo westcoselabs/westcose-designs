@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import fixtures from "../content/editorial-fixtures.json";
+import projects from "../content/phase5-projects.json";
+import services from "../content/phase5-services.json";
 import { reviewIdForSource } from "../lib/content/media-registry";
 const ids = new Set<string>();
 function visit(value: unknown) {
@@ -15,7 +17,7 @@ function visit(value: unknown) {
   }
   Object.values(obj).forEach(visit);
 }
-visit(fixtures);
+visit([fixtures, projects, services]);
 fs.writeFileSync(
   "content/review-media-catalog.json",
   JSON.stringify(

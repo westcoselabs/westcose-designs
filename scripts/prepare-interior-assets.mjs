@@ -92,6 +92,11 @@ const sources = [
 ];
 const destination = path.resolve("content/proof-media");
 await fs.mkdir(destination, { recursive: true });
+const existingManifest = JSON.parse(
+  await fs
+    .readFile("content/proof-media-manifest.json", "utf8")
+    .catch(() => "[]"),
+);
 const manifest = [];
 for (const [id, source, provenance] of sources) {
   console.log(`Preparing ${id}`);
@@ -102,7 +107,8 @@ for (const [id, source, provenance] of sources) {
     ["-small", 640],
     ["-full", 2400],
   ]) {
-    const file = `${id}${suffix}.webp`;
+    const file = existingManifest.find(item => item.id === id + suffix)?.file ?? `${id}${suffix}.webp`;
+    await fs.mkdir(path.dirname(path.join(destination, file)), { recursive: true });
     let info = await sharp(input, { density: 180 })
       .rotate()
       .resize(size, size, {
@@ -130,11 +136,6 @@ for (const [id, source, provenance] of sources) {
     });
   }
 }
-const existingManifest = JSON.parse(
-  await fs
-    .readFile("content/proof-media-manifest.json", "utf8")
-    .catch(() => "[]"),
-);
 const selectedIds = new Set(manifest.map((item) => item.id));
 await fs.writeFile(
   "content/proof-media-manifest.json",

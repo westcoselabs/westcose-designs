@@ -13,6 +13,7 @@
     "release:hosted": "node scripts/check-hosted-release.mjs",
     "release:media": "node scripts/promote-approved-media.mjs",
     "assets:phase5": "node scripts/prepare-phase5-assets.mjs",
+    "assets:showcase": "node scripts/prepare-showcase-assets.mjs",
     "pdf:capabilities": "node scripts/build-capabilities-pdf.mjs",
     "capture:phase5": "node scripts/capture-phase5.mjs",
     "capture:phase6": "node scripts/capture-phase6.mjs",

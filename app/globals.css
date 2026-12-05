@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 @import "../styles/tokens.css";
 @import "../styles/base.css";
 @import "../styles/foundations.css";
@@ -19,3 +19,8 @@
 @import "../styles/daylight.css";
 @import "../styles/site-footer.css";
 @import "../styles/mobile-scenes.css";
+
+@source "./";
+@source "../components";
+@source "../lib";
+@source "../content/*.json";

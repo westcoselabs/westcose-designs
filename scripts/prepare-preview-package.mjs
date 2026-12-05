@@ -13,10 +13,11 @@ const directories = [
   "lib",
   "styles",
   "public",
-  "content/proof-media",
   "content/proof-motion",
 ];
 const files = [
+  ...JSON.parse(await fs.readFile("content/proof-media-manifest.json", "utf8"))
+    .map(asset => `content/proof-media/${asset.file}`),
   "package.json",
   "package-lock.json",
   "next.config.ts",

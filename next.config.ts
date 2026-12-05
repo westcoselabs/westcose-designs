@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import proofMedia from "./content/proof-media-manifest.json";
 import { securityHeaders } from "./lib/release/security-headers";
 
 const nextConfig: NextConfig = {
@@ -12,7 +13,7 @@ const nextConfig: NextConfig = {
   },
   outputFileTracingIncludes: {
     "/api/capabilities": ["./output/pdf/westcose-capabilities-review.pdf"],
-    "/api/proof-media/*": ["./content/proof-media/**/*"],
+    "/api/proof-media/*": proofMedia.map(asset => "./content/proof-media/" + asset.file),
     "/api/proof-motion/*": ["./content/proof-motion/**/*"],
   },
   turbopack: {

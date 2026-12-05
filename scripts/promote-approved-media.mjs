@@ -44,7 +44,7 @@ async function prepare(node) {
         throw Error(`Unexpected private media path: ${src}`);
       const [, kind, file] = match;
       const record = (kind === "media" ? media : motion).find(
-        (item) => item.file === file,
+        (item) => path.posix.basename(item.file) === file,
       );
       if (
         !record ||
@@ -52,12 +52,12 @@ async function prepare(node) {
         record.provenance === "Unverified"
       )
         throw Error(`Asset manifest also needs approval: ${file}`);
-      const bytes = await fs.readFile(`content/proof-${kind}/${file}`);
+      const bytes = await fs.readFile(`content/proof-${kind}/${record.file}`);
       const sha256 = crypto.createHash("sha256").update(bytes).digest("hex");
       const publicName = `${path.parse(file).name}-${sha256.slice(0, 12)}${path.extname(file)}`;
       const destination = `public/work-media/${publicName}`;
       planned.set(destination, {
-        source: `content/proof-${kind}/${file}`,
+        source: `content/proof-${kind}/${record.file}`,
         destination,
         sha256,
         bytes,
