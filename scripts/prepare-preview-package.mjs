@@ -18,6 +18,8 @@ const directories = [
 const files = [
   ...JSON.parse(await fs.readFile("content/proof-media-manifest.json", "utf8"))
     .map(asset => `content/proof-media/${asset.file}`),
+  ...JSON.parse(await fs.readFile("lib/content/service-design-media.json", "utf8"))
+    .map(file => `content/proof-media/${file}`),
   "package.json",
   "package-lock.json",
   "next.config.ts",

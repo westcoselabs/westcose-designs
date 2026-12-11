@@ -8,7 +8,6 @@ import { getEditorialContent } from "@/lib/content/editorial";
 import { editorialMetadata } from "@/lib/content/editorial-metadata";
 import { EditorialDocument } from "@/components/interior/editorial-document";
 const legacyServices = {
-  "logo-design": "logo-design",
   "illustration-design": "illustration",
   "website-design": "web-interface",
 } as const;

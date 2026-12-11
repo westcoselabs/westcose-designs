@@ -57,7 +57,7 @@ try {
           execFileSync(process.env.PORTFOLIO_PYTHON || "python", ["scripts/export-pdf-layers.py",source,pdf,JSON.stringify(asset.layers)],{windowsHide:true});
         }
         const prefix=path.join(scratch,"page");
-        execFileSync("pdftoppm",["-f",String(asset.page),"-l",String(asset.page),"-singlefile","-scale-to","2400","-png",pdf,prefix],{windowsHide:true});
+        execFileSync("pdftoppm",["-f",String(asset.page),"-l",String(asset.page),"-singlefile","-scale-to","2400","-png",pdf,prefix],{windowsHide:true,stdio:"inherit"});
         input=await fs.readFile(prefix+".png");
       }
       const ready=[];

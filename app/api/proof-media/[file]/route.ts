@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { interiorPreviewEnabled } from "@/lib/interior/release";
 import manifest from "@/content/proof-media-manifest.json";
+import serviceDesignMedia from "@/lib/content/service-design-media.json";
 
 export const runtime = "nodejs";
 export async function GET(
@@ -11,12 +12,13 @@ export async function GET(
   if (!interiorPreviewEnabled()) return new Response(null, { status: 404 });
   const { file } = await params;
   // Match the manifest, never a caller-controlled filesystem path.
-  const artwork = manifest.find((asset) => asset.id + ".webp" === file);
+  const artwork = manifest.find((asset) => asset.id + ".webp" === file)?.file
+    ?? serviceDesignMedia.find((asset) => path.posix.basename(asset) === file);
   if (!artwork) return new Response(null, { status: 404 });
   try {
     const bytes = await fs.readFile(
       // next.config.ts traces the exact files registered in the manifest.
-      /* turbopackIgnore: true */ path.join(/* turbopackIgnore: true */ process.cwd(), "content/proof-media", artwork.file),
+      /* turbopackIgnore: true */ path.join(/* turbopackIgnore: true */ process.cwd(), "content/proof-media", artwork),
     );
     return new Response(bytes, {
       headers: {
