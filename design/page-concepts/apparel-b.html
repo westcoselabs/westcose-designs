@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apparel &amp; Merch — Concept B · Clothesline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{--gold:#d9a441;--kraft:#c9a273;--sky:#e9e2d2;--accent:var(--gold)}
+body{background:#efe9dc}
+
+/* ===== hero clothesline ===== */
+.hero{height:100svh;min-height:700px;overflow:hidden;color:var(--ink);background:radial-gradient(120% 80% at 70% 0%,#f6f1e6 0%,#ebe3d2 55%,#e2d6bd 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,rgba(160,120,60,.12));pointer-events:none}
+#rope{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.ht{position:absolute;left:var(--gut);bottom:clamp(96px,13vh,150px);z-index:0;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(56px,10.4vw,196px);line-height:.8;letter-spacing:-.015em}
+.ht .ln{display:block;overflow:hidden;padding-bottom:.03em}.ht .ln>span{display:inline-block}
+.ht .ln:nth-child(2){color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hmeta{position:absolute;right:var(--gut);bottom:clamp(30px,5vh,56px);z-index:4;width:min(400px,40vw);display:flex;flex-direction:column;gap:16px}
+.hmeta p{font-size:15.5px;color:#47453f}
+.hmeta .cta-row{gap:10px}
+.hint{color:#7c7568;font-size:10px}
+.g{position:absolute;left:0;top:0;z-index:2;cursor:grab;touch-action:none;perspective:1000px;will-change:transform;-webkit-user-select:none;user-select:none}
+.g:active{cursor:grabbing}
+.g .in{position:relative;width:100%;aspect-ratio:1;transform-style:preserve-3d}
+.g .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.g .face.b{transform:rotateY(180deg)}
+.g img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 22px 18px rgba(60,40,10,.22));pointer-events:none}
+.g .lab{position:absolute;left:50%;bottom:4%;translate:-50% 0;white-space:nowrap;padding:4px 9px;border-radius:999px;background:rgba(12,12,11,.82);color:var(--bone);opacity:0;transition:opacity .25s}
+.g:hover .lab,.g:focus-visible .lab{opacity:1}
+.g:focus-visible{outline:none}.g:focus-visible .in{outline:2px dashed var(--ink);outline-offset:4px;border-radius:12px}
+.pin{position:absolute;left:0;top:0;z-index:3;width:11px;height:30px;margin:-10px 0 0 -5.5px;border-radius:3px;background:linear-gradient(90deg,#b98a55,#d8ae78 45%,#a67645);box-shadow:0 3px 4px rgba(60,40,10,.25);pointer-events:none}
+.pin::after{content:"";position:absolute;left:2px;right:2px;top:12px;height:5px;border-radius:2px;background:#8a8f95}
+@media (max-width:860px){.hmeta{left:var(--gut);width:auto}.ht{bottom:220px}}
+
+/* ===== tech pack ===== */
+.tp{background:#1b1a17}
+.tp-pin{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:96px var(--gut) 36px;gap:22px}
+.tp-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.sheet{position:relative;border-radius:10px;background:#f7f5ef;color:var(--ink);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.4)}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(40,80,120,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(40,80,120,.06) 1px,transparent 1px);background-size:24px 24px}
+.sheet-draw{position:relative;padding:18px;border-right:1.5px solid var(--ink)}
+.sheet-draw svg{width:100%;height:auto;display:block;max-height:58vh}
+.sheet-side{position:relative;display:flex;flex-direction:column}
+.tb{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid var(--ink)}
+.tb div{padding:9px 12px;border-right:1px solid rgba(12,12,11,.2);border-bottom:1px solid rgba(12,12,11,.2)}
+.tb div:nth-child(2n){border-right:0}
+.tb span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#77736a}
+.tb b{font-family:var(--display);font-weight:600;font-size:17px;text-transform:uppercase}
+.specs{list-style:none;flex:1}
+.specs li{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(12,12,11,.14);opacity:.35;transition:opacity .35s,background .35s}
+.specs li.on{opacity:1}.specs li.cur{background:#fff3d6}
+.specs i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font-family:var(--mono);font-size:11px;font-weight:600}
+.specs b{font-family:var(--display);font-weight:600;font-size:18px;text-transform:uppercase;display:block;line-height:1.1}
+.specs p{font-size:13px;color:#55534c;margin-top:2px}
+.specs .m{font-family:var(--mono);font-size:10.5px;color:#b2551d;margin-top:4px;letter-spacing:.04em}
+.approve{position:absolute;right:16px;bottom:14px;rotate:-10deg;border:3px solid #2f7d4b;color:#2f7d4b;padding:5px 12px;border-radius:8px;font-family:var(--display);font-weight:700;font-size:20px;text-transform:uppercase;opacity:0}
+.callout{opacity:0}
+.proofs{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 14px 54px}
+.proofs figure{border-radius:10px;background:#e9e5da;aspect-ratio:1;overflow:hidden;opacity:0;translate:0 20px}
+.proofs img{width:100%;height:100%;object-fit:contain}
+
+/* ===== tape measure ===== */
+.scale{background:#efe9dc;color:var(--ink)}
+.stage{position:relative;border-radius:26px;background:#fffdf7;box-shadow:0 0 0 1px rgba(12,12,11,.08);padding:clamp(18px,3vw,36px);overflow:hidden}
+.art-zone{position:relative;height:clamp(260px,34vw,420px);display:flex;align-items:center;justify-content:center}
+.art-zone img{position:absolute;left:50%;top:50%;translate:-50% -50%;transition:opacity .35s;max-width:none}
+.zone-tag{position:absolute;left:0;top:0;display:flex;gap:8px;flex-wrap:wrap}
+.zone-tag span{padding:5px 10px;border-radius:999px;background:#efe9dc;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#77736a;transition:background .25s,color .25s}
+.zone-tag span.on{background:var(--ink);color:var(--bone)}
+.vers{position:absolute;right:0;top:0;text-align:right}
+.vers b{font-family:var(--display);font-weight:700;font-size:26px;text-transform:uppercase;display:block}
+.vers small{font-size:13px;color:#6a675f;max-width:30ch;display:block}
+.tape{position:relative;height:74px;margin-top:20px;border-radius:6px;background:linear-gradient(#f1c94a,#e0b12f);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12),0 8px 18px rgba(120,90,10,.18);overflow:hidden;cursor:ew-resize;touch-action:none}
+.tape svg{position:absolute;left:0;top:0;height:100%}
+.tape .shade{position:absolute;top:0;bottom:0;right:0;background:rgba(12,12,11,.38);pointer-events:none}
+.tape .hook{position:absolute;top:-6px;bottom:-6px;width:14px;margin-left:-7px;border-radius:4px;background:linear-gradient(90deg,#8d9399,#d8dde2,#8d9399);box-shadow:0 2px 6px rgba(0,0,0,.3);pointer-events:none}
+.tape-read{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:14px;flex-wrap:wrap}
+.tape-read b{font-family:var(--display);font-weight:700;font-size:34px}
+.tape-read .row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ===== swatch book ===== */
+.swatch{background:#eef3f6;color:var(--ink)}
+.sb{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.fan{position:relative;height:min(68vh,600px)}
+.fan::after{content:"";position:absolute;left:50%;bottom:calc(4% + min(24px,2.6vw));width:16px;height:16px;margin:0 0 -8px -8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4f4f4,#8d9399 60%,#5c6166);box-shadow:0 2px 4px rgba(0,0,0,.3);z-index:20;pointer-events:none}
+.chip-card{position:absolute;left:calc(50% - min(120px,22%));bottom:4%;width:min(240px,44%);aspect-ratio:.6;border-radius:12px;background:#fff;box-shadow:0 14px 30px rgba(20,50,70,.18),0 0 0 1px rgba(12,12,11,.06);transform-origin:50% 94%;display:flex;flex-direction:column;overflow:hidden;text-align:left;transition:box-shadow .3s}
+.chip-card .c{flex:1;background:var(--c)}
+.chip-card .c.pat{background:#fff url(../../content/proof-media/logo-design/lafferty-daniels/lafferty-pattern-small.webp) center/180%}
+.chip-card .t{padding:10px 12px 12px}
+.chip-card b{font-family:var(--display);font-weight:600;font-size:17px;text-transform:uppercase;display:block}
+.chip-card span{font-family:var(--mono);font-size:9.5px;color:#77736a;letter-spacing:.06em}
+.chip-card[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink),0 24px 40px rgba(20,50,70,.25)}
+.chip-card.pending{background:transparent;border:2px dashed #9aa8b0;box-shadow:none;cursor:default}
+.chip-card.pending .c{background:repeating-linear-gradient(-45deg,transparent 0 8px,rgba(120,140,150,.14) 8px 9px)}
+.sb-view{position:relative;border-radius:22px;overflow:hidden;background:#fff;aspect-ratio:8/9;box-shadow:0 30px 60px rgba(20,50,70,.15)}
+.sb-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sb-cap{display:flex;justify-content:space-between;gap:16px;margin-top:14px;align-items:baseline}
+.sb-cap b{font-family:var(--display);font-weight:600;font-size:22px;text-transform:uppercase}
+
+/* ===== lookbook ===== */
+.look{background:#121110;overflow:hidden}
+.look-pin{height:100vh;display:flex;flex-direction:column;justify-content:center;gap:28px;padding-top:70px}
+.look-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding:0 var(--gut)}
+.track{display:flex;gap:18px;padding:0 var(--gut);width:max-content;will-change:transform}
+.lk{position:relative;flex:none;height:min(58vh,560px);display:flex;flex-direction:column;gap:10px}
+.lk .im{position:relative;height:100%;border-radius:18px;overflow:hidden;background:#222}
+.lk img{height:100%;width:auto;display:block}
+.lk .k{position:absolute;left:10px;top:10px;padding:5px 9px;border-radius:8px;background:rgba(12,12,11,.8);color:var(--bone);backdrop-filter:blur(6px)}
+.lk .use{position:absolute;right:10px;top:10px;padding:5px 9px;border-radius:8px;background:var(--gold);color:var(--ink)}
+.lk figcaption{display:flex;justify-content:space-between;gap:12px;color:#a9a597;font-size:13px}
+.lk figcaption b{color:var(--bone);font-family:var(--display);font-weight:600;font-size:17px;text-transform:uppercase}
+.season{flex:none;width:min(300px,60vw);height:min(58vh,560px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:30px;border-left:1.5px solid #3a3833;padding-left:22px}
+.season b{font-family:var(--display);font-weight:700;font-size:clamp(54px,6vw,96px);line-height:.85;text-transform:uppercase;color:var(--gold)}
+.season p{color:#a9a597;margin-top:12px;font-size:14.5px}
+.lbar{margin:0 var(--gut);height:2px;background:#2b2a26;border-radius:2px;overflow:hidden}.lbar i{display:block;height:100%;width:0;background:var(--gold)}
+
+/* ===== run size ===== */
+.run{background:#efe9dc;color:var(--ink)}
+.rs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.stops{position:relative;margin:26px 0 8px;padding-top:30px}
+.stops .rail{position:absolute;left:12px;right:12px;top:42px;height:4px;border-radius:4px;background:#d8cfbd}
+.stops .fill{position:absolute;left:12px;top:42px;height:4px;border-radius:4px;background:var(--ink);transition:width .5s var(--ease)}
+.stops .row{position:relative;display:grid;grid-template-columns:repeat(4,1fr)}
+.stops button{display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#77736a;text-align:left}
+.stops button:last-child{align-items:flex-end;text-align:right}
+.stops button i{width:28px;height:28px;border-radius:50%;background:#efe9dc;border:3px solid #d8cfbd;transition:border-color .3s,background .3s}
+.stops button[aria-pressed="true"]{color:var(--ink)}
+.stops button[aria-pressed="true"] i,.stops button.past i{border-color:var(--ink);background:var(--ink)}
+.route{margin-top:26px;padding:22px;border-radius:20px;background:#fffdf7;box-shadow:0 0 0 1px rgba(12,12,11,.08)}
+.route span{color:#77736a}
+.route b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(30px,3vw,46px);text-transform:uppercase;line-height:1;margin:6px 0 10px}
+.route p{color:#47453f;font-size:15px}
+.stack{position:relative;aspect-ratio:1;border-radius:26px;background:#1b1a17;overflow:hidden;display:grid;place-items:center}
+.stack svg{width:84%;height:auto}
+
+/* ===== hang tags ===== */
+.tags{background:#121110}
+.tag-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);padding-top:30px;position:relative}
+.tag-row::before{content:"";position:absolute;left:-4%;right:-4%;top:6px;height:2px;background:#5a5146;border-radius:2px}
+.ht-tag{position:relative;transform-origin:50% -22px;margin-top:20px}
+.ht-tag::before{content:"";position:absolute;left:50%;top:-44px;width:1.5px;height:50px;background:#8a7d6a;translate:-50% 0}
+.ht-tag .card{position:relative;border-radius:14px 14px 10px 10px;background:#cfa979 radial-gradient(120% 90% at 30% 10%,rgba(255,255,255,.25),transparent 60%);color:#2a2014;padding:44px 22px 24px;clip-path:polygon(18% 0,82% 0,100% 12%,100% 100%,0 100%,0 12%);min-height:300px;display:flex;flex-direction:column;gap:10px}
+.ht-tag .card::before{content:"";position:absolute;left:50%;top:16px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#121110;box-shadow:0 0 0 4px #e8d6b8}
+.ht-tag b{font-family:var(--display);font-weight:700;font-size:28px;text-transform:uppercase;line-height:.95}
+.ht-tag p{font-size:14.5px;color:#4a3b26}
+.ht-tag .fmt span{border-color:rgba(42,32,20,.35);color:#2a2014}
+.ht-tag .no{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:#6b5636}
+
+/* ===== CTA ===== */
+.cta{min-height:100vh;display:grid;place-items:center;overflow:hidden;padding:120px var(--gut);text-align:center;background:#0c0c0b}
+.cta canvas{position:absolute;inset:0;width:100%;height:100%}
+.cta-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;max-width:1000px}
+.cta-h{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(60px,10vw,184px);line-height:.84;text-shadow:0 10px 50px rgba(0,0,0,.55)}
+.cta::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 50%,rgba(12,12,11,.55),transparent 75%);pointer-events:none}.cta-in{z-index:1}
+.cta-h em{font-style:normal;color:var(--gold)}
+.cta-in p{color:#d6d1c3;max-width:46ch}
+.cta .btn{height:62px;padding:0 30px}
+.btn-gold{background:var(--gold);color:var(--ink)}.btn-gold:hover{background:var(--bone)}
+
+@media (max-width:980px){
+  .sheet,.sb,.rs,.tag-row{grid-template-columns:1fr}
+  .sheet-draw{border-right:0;border-bottom:1.5px solid var(--ink)}
+  .tp-top{flex-direction:column;align-items:flex-start}
+  .look-pin{height:auto;padding:90px 0}
+  .track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory}.lk{scroll-snap-align:start;height:440px}.season{height:440px}
+}
+</style>
+</head>
+<body data-page="apparel-merchandise" data-concept="b" data-names="Drop Pile|Clothesline" data-tone="light">
+<header class="sh"></header>
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" data-tone="light">
+  <canvas id="rope" aria-hidden="true"></canvas>
+  <h1 class="ht" aria-label="Off the press, on the line.">
+    <span class="ln"><span>Off the press.</span></span>
+    <span class="ln"><span>On the line.</span></span>
+  </h1>
+  <div id="line" role="group" aria-label="WestCose Shop tees on a clothesline. Drag to swing, click or press Enter to flip."></div>
+  
+  <div class="hmeta">
+    <p>Apparel and merch design for brands that want the shirt to outlive the event: placements, proofs, small-batch DTF printing and the images that sell it.</p>
+    <div class="cta-row"><a class="btn btn-solid" data-inquiry="apparel-merchandise" href="#" data-btn>Design an apparel collection</a><a class="btn btn-line" href="https://shop.westcose.com" target="_blank" rel="noopener" data-btn="ext">Shop</a></div>
+    <span class="hint mono">Drag a tee to swing it · click to flip front / back</span>
+  </div>
+</section>
+
+<!-- ============ BRIEF (tech pack) ============ -->
+<section class="tp" id="techpack">
+  <div class="tp-pin">
+    <div class="tp-top">
+      <div><p class="eyebrow mono">01 — The tech pack</p><h2 class="h2" data-split>Every placement,<br><em>written down.</em></h2></div>
+      <p class="lede" style="max-width:44ch">Start with the artwork, garment, placements, fabric colors, quantities and print method. They end up on one sheet like this — and the proof is approved against it.</p>
+    </div>
+    <div class="sheet" id="sheet">
+      <div class="sheet-draw">
+        <svg viewBox="0 0 1000 520" id="flats" aria-label="Technical flat drawing of a tee, front and back, with numbered placements">
+          <defs>
+            <path id="teeF" d="M120 40 C140 60 260 60 280 40 L352 72 L396 160 L334 186 L324 170 L324 430 L76 430 L76 170 L66 186 L4 160 L48 72 Z"/>
+            <clipPath id="backCrop"><rect x="120" y="92" width="160" height="300" rx="4"/></clipPath>
+            <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b2551d"/></marker>
+          </defs>
+          <text x="250" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="2" fill="#77736a">FRONT</text>
+          <text x="750" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="2" fill="#77736a">BACK</text>
+          <g transform="translate(50 50)" fill="#1c1c1b" stroke="#0c0c0b" stroke-width="2" stroke-linejoin="round">
+            <use href="#teeF"/><path d="M140 44 C160 80 240 80 260 44" fill="none"/><path d="M76 418H324M14 176L62 156M386 176L338 156" fill="none" stroke="#6b6b68" stroke-dasharray="4 4" stroke-width="1"/>
+            <image href="../../content/proof-media/apparel/westcose-shop/summer-2025/artwork/westcose-summer-2025-surf-turf-chest-art.webp" x="232" y="96" width="56" height="56" stroke="none"/>
+          </g>
+          <g transform="translate(550 50)" fill="#1c1c1b" stroke="#0c0c0b" stroke-width="2" stroke-linejoin="round">
+            <use href="#teeF"/><path d="M140 46 C160 58 240 58 260 46" fill="none"/><path d="M76 418H324M14 176L62 156M386 176L338 156" fill="none" stroke="#6b6b68" stroke-dasharray="4 4" stroke-width="1"/>
+            <rect x="120" y="92" width="160" height="300" rx="4" fill="#141414" stroke="none"/>
+            <image href="../../content/proof-media/apparel/westcose-shop/summer-2025/mockups/westcose-summer-2025-surf-turf-back-small.webp" x="-39.3" y="15.6" width="463" height="463" clip-path="url(#backCrop)" stroke="none"/>
+            <rect x="166" y="52" width="68" height="22" rx="3" fill="none" stroke="#c9c4b6" stroke-dasharray="3 3" stroke-width="1.2"/>
+          </g>
+          <!-- callouts -->
+          <g class="callout" data-c="1" font-family="JetBrains Mono, monospace" font-size="12" fill="#b2551d">
+            <path d="M330 150H420" stroke="#b2551d" stroke-width="1.5" fill="none" class="ld"/>
+            <path d="M282 136H338" stroke="#b2551d" stroke-width="1.3" marker-start="url(#ar)" marker-end="url(#ar)" fill="none" transform="translate(0 -12)"/>
+            <circle cx="436" cy="150" r="13" fill="#0c0c0b"/><text x="436" y="154" text-anchor="middle" fill="#ece8dc" font-size="11">1</text>
+            <text x="310" y="116" text-anchor="middle">3.5 in</text>
+          </g>
+          <g class="callout" data-c="2" font-family="JetBrains Mono, monospace" font-size="12" fill="#b2551d">
+            <path d="M670 132H684V452H670" stroke="#b2551d" stroke-width="1.3" fill="none"/>
+            <path d="M670 134H830" stroke="#b2551d" stroke-width="1.3" marker-start="url(#ar)" marker-end="url(#ar)" fill="none" transform="translate(0 -14)"/>
+            <text x="750" y="112" text-anchor="middle">11 in</text>
+            <path d="M830 250H930" stroke="#b2551d" stroke-width="1.5" fill="none"/>
+            <circle cx="946" cy="250" r="13" fill="#0c0c0b"/><text x="946" y="254" text-anchor="middle" fill="#ece8dc" font-size="11">2</text>
+          </g>
+          <g class="callout" data-c="3" font-family="JetBrains Mono, monospace" font-size="12" fill="#b2551d">
+            <path d="M784 113L870 70H920" stroke="#b2551d" stroke-width="1.5" fill="none"/>
+            <circle cx="936" cy="70" r="13" fill="#0c0c0b"/><text x="936" y="74" text-anchor="middle" fill="#ece8dc" font-size="11">3</text>
+          </g>
+          <g class="callout" data-c="4" font-family="JetBrains Mono, monospace" font-size="12" fill="#b2551d">
+            <path d="M120 380L60 470H40" stroke="#b2551d" stroke-width="1.5" fill="none"/>
+            <circle cx="26" cy="470" r="13" fill="#0c0c0b"/><text x="26" y="474" text-anchor="middle" fill="#ece8dc" font-size="11">4</text>
+            <g transform="translate(80 470)"><rect width="22" height="22" rx="4" fill="#141414"/><rect x="28" width="22" height="22" rx="4" fill="#ece8dc" stroke="#0c0c0b" stroke-width="1"/><text x="58" y="15" fill="#55534c">BLACK BLANK · REVERSED ART</text></g>
+          </g>
+        </svg>
+      </div>
+      <div class="sheet-side">
+        <div class="tb"><div><span>Style</span><b>Surf &amp; Turf tee</b></div><div><span>Season</span><b>Summer 2025</b></div><div><span>Client</span><b>WestCose Shop</b></div><div><span>Sheet</span><b>Example</b></div></div>
+        <ol class="specs" id="specs">
+          <li><i>1</i><div><b>Front · left chest</b><p>Small Surf &amp; Turf mark on the wearer’s left.</p><div class="m">≈ 3.5 in wide · typical</div></div></li>
+          <li><i>2</i><div><b>Back · full print</b><p>The main illustration, centered below the collar.</p><div class="m">≈ 11 in wide · typical</div></div></li>
+          <li><i>3</i><div><b>Neck label</b><p>Optional printed label inside the back neck.</p><div class="m">Confirmed per job</div></div></li>
+          <li><i>4</i><div><b>Blank &amp; art version</b><p>Black tee, so the art is the reversed version. Light blanks get their own.</p><div class="m">Proofed on the actual blank</div></div></li>
+        </ol>
+        <span class="approve">Proof approved</span>
+      </div>
+    </div>
+    <p class="src demo">Example sheet built from the Summer 2025 Surf &amp; Turf mockups · sizes are typical and set per garment on the proof</p>
+  </div>
+</section>
+
+<!-- ============ TAPE MEASURE ============ -->
+<section class="scale sec light" id="scale" data-tone="light">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">02 — Measure twice</p><h2 class="h2" data-split>Pull the tape.<br>Watch the mark change.</h2></div>
+    <p class="lede d">Chest, back and cap ask for different sizes, and a lockup that reads at eleven inches can turn to mush at two. Drag the tape to resize the WestCose mark at true proportion.</p>
+  </div>
+  <div class="stage">
+    <div class="art-zone" id="artZone">
+      <div class="zone-tag" id="zones"><span data-z="1.5,2.5">Sleeve / cap side</span><span data-z="2.5,4.5">Left chest · cap front</span><span data-z="4.5,9">Pocket-to-center</span><span data-z="9,12.5">Full front · full back</span></div>
+      <div class="vers" id="vers"><b>Script lockup</b><small>Wide enough for the full script.</small></div>
+      <img id="artS" src="../brand-identity-concepts/assets/wc/script.svg" alt="WestCose script lockup">
+      <img id="artM" src="../brand-identity-concepts/assets/wc/mono.svg" alt="WestCose monogram" style="opacity:0">
+    </div>
+    <div class="tape" id="tape" role="slider" tabindex="0" aria-label="Print width in inches" aria-valuemin="1.5" aria-valuemax="12" aria-valuenow="3.5">
+      <svg id="tapeSvg" preserveAspectRatio="none"></svg>
+      <div class="shade" id="shade"></div><div class="hook" id="hook"></div>
+    </div>
+    <div class="tape-read">
+      <div><b id="inch">3.5 in</b> <span class="mono" style="color:#77736a">print width</span></div>
+      <div class="row" id="jump"><button class="chip" data-w="2">Cap side</button><button class="chip" data-w="3.5">Left chest</button><button class="chip" data-w="4">Cap front</button><button class="chip" data-w="11">Full back</button></div>
+    </div>
+    <p class="src demo" style="margin-top:12px">Typical print widths · actual sizes are set per garment and printer</p>
+  </div>
+</section>
+
+<!-- ============ SWATCH BOOK ============ -->
+<section class="swatch sec light" id="colorways" data-tone="light">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">03 — Colorways · Lafferty Daniels</p><h2 class="h2" data-split>One blue,<br>a whole collection.</h2></div>
+    <p class="lede d">Waterbury’s flag repeat lands on a polo, and its Pantone blue carries into the cap range. Fan the swatch book: each chip opens the piece that uses it.</p>
+  </div>
+  <div class="sb">
+    <div class="fan" id="fan">
+      <button class="chip-card" data-img="lafferty-polo" data-pos="50% 50%" data-t="Polo + cap flat" data-n="Pantone P 120-1 C and White, as specified on the sheet" style="--c:#9dc6d4"><span class="c"></span><span class="t"><b>P 120-1 C</b><span>Waterbury blue</span></span></button>
+      <button class="chip-card" data-img="lafferty-pattern" data-pos="50% 50%" data-t="Flag repeat" data-n="The Waterbury flag tiled for an all-over print"><span class="c pat"></span><span class="t"><b>Flag repeat</b><span>All-over pattern</span></span></button>
+      <button class="chip-card" data-img="lafferty-hats" data-pos="100% 50%" data-t="White crowns" data-n="Scripts and patches checked on the white crown" style="--c:#ffffff"><span class="c" style="box-shadow:inset 0 -1px 0 #ddd"></span><span class="t"><b>White</b><span>Crown + polo body</span></span></button>
+      <button class="chip-card" data-img="lafferty-hats" data-pos="0% 50%" data-t="Black crowns" data-n="The same marks reversed for the black crown" style="--c:#151515"><span class="c"></span><span class="t"><b>Black</b><span>Crown</span></span></button>
+      <div class="chip-card pending" aria-disabled="true"><span class="c"></span><span class="t"><b>Summer 2024</b><span>Polo colorway sheet · to add</span></span></div>
+    </div>
+    <div>
+      <div class="sb-view"><img id="sbImg" src="../../content/proof-media/logo-design/lafferty-daniels/lafferty-polo.webp" alt="Lafferty Daniels polo and cap flat"></div>
+      <div class="sb-cap"><b id="sbT">Polo + cap flat</b><span class="src mock" id="sbN">Pantone P 120-1 C and White, as specified on the sheet</span></div>
+      <p class="mono" style="font-size:10px;color:#77736a;margin-top:8px">Chip colors are screen references · the Pantone callout is the spec</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOOKBOOK ============ -->
+<section class="look" id="lookbook">
+  <div class="look-pin">
+    <div class="look-head">
+      <div><p class="eyebrow mono">04 — Lookbook · WestCose Shop</p><h2 class="h2" data-split>Shot for<br>where it sells.</h2></div>
+      <p class="lede" style="max-width:42ch">Each image is labelled for what it is and where it works best: listings, social posts or ads.</p>
+    </div>
+    <div class="track" id="track"></div>
+    <div class="lbar"><i id="lbar"></i></div>
+  </div>
+</section>
+
+<!-- ============ RUN SIZE ============ -->
+<section class="run sec light" id="run" data-tone="light">
+  <div class="rs">
+    <div>
+      <p class="eyebrow mono">05 — How many?</p>
+      <h2 class="h2" data-split>The run size<br>picks the route.</h2>
+      <p class="lede d" style="margin-top:18px">The studio runs a small direct-to-film operation for samples and short runs, and handles garment sourcing with access to bulk tee ordering for bigger ones.</p>
+      <div class="stops" id="stops"><span class="rail"></span><span class="fill" id="fill"></span>
+        <div class="row"><button aria-pressed="true" data-i="0"><i></i>Samples</button><button aria-pressed="false" data-i="1"><i></i>Small run</button><button aria-pressed="false" data-i="2"><i></i>Team / event</button><button aria-pressed="false" data-i="3"><i></i>Bulk / retail</button></div></div>
+      <div class="route" id="route"><span class="mono">Route</span><b>In-house DTF</b><p>Pressed in the studio so you can hold one before anything else runs.</p></div>
+      <p class="src demo" style="margin-top:12px">Quantities and production scope are confirmed per job</p>
+    </div>
+    <div class="stack" id="stack"><svg viewBox="0 0 400 400" id="stackSvg" aria-hidden="true"></svg></div>
+  </div>
+</section>
+
+<!-- ============ HANDOFF (hang tags) ============ -->
+<section class="tags sec" id="handoff">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">06 — What you receive</p><h2 class="h2" data-split>Tagged and<br>ready to go.</h2></div>
+    <p class="lede">Exactly what’s on the tags, agreed in the quote before work starts.</p>
+  </div>
+  <div class="tag-row" id="tagRow">
+    <div class="ht-tag"><div class="card"><span class="no">TAG 01</span><b>Print artwork</b><p>Sized for each agreed placement, in the versions each blank needs.</p><div class="fmt"><span>Per placement</span><span>Dark + light versions</span></div></div></div>
+    <div class="ht-tag"><div class="card"><span class="no">TAG 02</span><b>Proofs</b><p>Garment or pattern proofs to approve before anything is printed.</p><div class="fmt"><span>Garment proof</span><span>Pattern proof</span></div></div></div>
+    <div class="ht-tag"><div class="card"><span class="no">TAG 03</span><b>Product images</b><p>The presentation or advertising images included in your quote.</p><div class="fmt"><span>Listings</span><span>Social</span><span>Ads</span></div></div></div>
+  </div>
+</section>
+
+<section class="sec light" style="padding-top:clamp(60px,7vw,110px)" data-tone="light">
+  <div class="faq">
+    <div><p class="eyebrow mono" style="margin-bottom:18px">07 — Questions</p><h2 class="h2">Before<br>we print.</h2></div>
+    <div>
+      <details><summary>Do you print, or only design?<i></i></summary><p>Both. Samples and small runs can be printed in-house with DTF; bigger orders go through garment sourcing and bulk ordering. The quote confirms which.</p></details>
+      <details><summary>Will one file work on every blank?<i></i></summary><p>Rarely. Dark and light blanks usually need different versions, and small placements often need a simplified one.</p></details>
+      <details><summary>Can you match our brand colors?<i></i></summary><p>Bring your color references. Ink and thread colors are proofed on the actual blank before a run.</p></details>
+      <details><summary>Do I need product photos?<i></i></summary><p>Only if you want them. Mockups, flat lays and seasonal images can be added to the quote.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="start">
+  <canvas id="aur" aria-hidden="true"></canvas>
+  <div class="cta-in">
+    <p class="eyebrow mono" style="justify-content:center">Apparel &amp; Merch</p>
+    <h2 class="cta-h">Put your brand<br><em>on the line.</em></h2>
+    <p>Send the artwork, the blanks you like and roughly how many. You’ll get placements, proofs and a print plan back.</p>
+    <div class="cta-row" style="justify-content:center"><a class="btn btn-gold" data-inquiry="apparel-merchandise" href="#" data-btn>Design an apparel collection</a><a class="btn btn-line glass" href="https://shop.westcose.com" target="_blank" rel="noopener" data-btn="ext">WestCose Shop</a></div>
+  </div>
+</section>
+</main>
+<footer class="sf" data-tape="Design an apparel collection|Tech packs|Proofs|DTF in-house|Bulk ordering|Lookbooks"></footer>
+
+<script src="assets/libs.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(() => {
+const { $, $$, clamp, lerp, reduce, desktop, rise, splitReveal, magnets, aurora } = WC;
+const AP = WC.PM + "apparel/westcose-shop/", LD = WC.PM + "logo-design/lafferty-daniels/";
+document.documentElement.style.setProperty("--accent", "#d9a441");
+
+/* ================= clothesline ================= */
+(() => {
+  const hero = $("#top"), cv = $("#rope"), ctx = cv.getContext("2d"), line = $("#line");
+  const M = (s, n) => AP + s + "/mockups/westcose-" + s + "-" + n + "-small.webp";
+  const ALL = [
+    { n: "Surf & Turf", s: "Summer 2025", f: M("summer-2025", "surf-turf-front"), b: M("summer-2025", "surf-turf-back") },
+    { n: "WestCose Designs", s: "Summer 2026", f: M("summer-2026", "westcose-designs-front"), b: M("summer-2026", "westcose-designs-back") },
+    { n: "Low Tide, High Risk", s: "Summer 2026", f: null, b: M("summer-2026", "low-tide-high-risk-back") },
+    { n: "WestCose or Nothing", s: "Summer 2026", f: M("summer-2026", "westcose-or-nothing-front"), b: M("summer-2026", "westcose-or-nothing-back") },
+    { n: "Motel", s: "Summer 2026", f: M("summer-2026", "motel-front"), b: null }];
+  let W, H, N = 56, P = [], L, gw, G = [], drag = null, t = 0, run = true, mouse = { x: -1e3, y: 0, vx: 0 };
+  const build = () => {
+    W = hero.clientWidth; H = hero.clientHeight; const dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const y0 = clamp(H * .14, 100, 136), x0 = -40, x1 = W + 40; L = (x1 - x0) / (N - 1) * 1.007;
+    P = Array.from({ length: N }, (_, i) => { const x = x0 + (x1 - x0) * i / (N - 1); return { x, y: y0, px: x, py: y0, m: 1, fix: i === 0 || i === N - 1 }; });
+    const list = W < 760 ? [ALL[0], ALL[1], ALL[3]] : ALL;
+    gw = clamp(W / (list.length + 1.7), 140, 250);
+    line.innerHTML = ""; G = [];
+    list.forEach((d, k) => {
+      const cx = W * (k + .5) / list.length + (k % 2 ? 10 : -10), toI = x => Math.round((x - x0) / (x1 - x0) * (N - 1));
+      const ia = toI(cx - gw * .2), ib = toI(cx + gw * .2);
+      P[ia].m = P[ib].m = 6;
+      const el = document.createElement("div"); el.className = "g"; el.tabIndex = 0; el.setAttribute("role", "button");
+      const front = d.f || d.b, back = d.f && d.b ? d.b : null;
+      el.setAttribute("aria-label", `${d.n} tee, ${d.s}${back ? ". Press to flip front and back." : ""}`);
+      el.style.width = gw + "px";
+      el.innerHTML = `<div class="in"><div class="face"><img src="${front}" alt=""></div>${back ? `<div class="face b"><img src="${back}" alt=""></div>` : ""}</div><span class="lab mono">${d.n} · ${back ? "front" : d.f ? "front" : "back"}</span>`;
+      const pa = document.createElement("span"), pb = document.createElement("span"); pa.className = pb.className = "pin";
+      line.append(el, pa, pb);
+      const g = { el, inn: $(".in", el), lab: $(".lab", el), ia, ib, pa, pb, sw: 0, mx: 0, flip: 0, d, back };
+      G.push(g);
+      const flip = () => { if (!g.back) { gsap.fromTo(g.inn, { rotationY: 0 }, { rotationY: 14, yoyo: true, repeat: 1, duration: .18 }); return; }
+        g.flip ^= 1; gsap.to(g.inn, { rotationY: g.flip * 180, duration: reduce ? 0 : .8, ease: "back.out(1.4)" }); g.lab.textContent = `${d.n} · ${g.flip ? "back" : "front"}`; };
+      el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+      el.addEventListener("pointerdown", e => { e.preventDefault(); el.setPointerCapture(e.pointerId); const r = hero.getBoundingClientRect();
+        drag = { g, sx: e.clientX, sy: e.clientY, moved: 0, oa: [P[ia].x - (e.clientX - r.left), P[ia].y - (e.clientY - r.top)], ob: [P[ib].x - (e.clientX - r.left), P[ib].y - (e.clientY - r.top)], x: e.clientX - r.left, y: e.clientY - r.top }; run = true; });
+      el.addEventListener("pointermove", e => { if (!drag || drag.g !== g) return; const r = hero.getBoundingClientRect(); drag.x = e.clientX - r.left; drag.y = clamp(e.clientY - r.top, 40, H * .78); drag.moved = Math.max(drag.moved, Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy)); });
+      const up = () => { if (!drag || drag.g !== g) return; if (drag.moved < 6) flip(); drag = null; };
+      el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+    });
+    for (let i = 0; i < 240; i++) step(0);
+  };
+  const step = dt => {
+    t += dt;
+    for (let i = 0; i < N; i++) { const p = P[i]; if (p.fix) continue;
+      const vx = (p.x - p.px) * .985, vy = (p.y - p.py) * .985; p.px = p.x; p.py = p.y;
+      let wind = reduce ? 0 : Math.sin(t * .9 + i * .23) * .025 + Math.sin(t * .31 + i * .05) * .02;
+      const dx = p.x - mouse.x; if (Math.abs(dx) < 140 && Math.abs(p.y - mouse.y) < 260) wind += mouse.vx * .012 * (1 - Math.abs(dx) / 140);
+      p.x += vx + wind; p.y += vy + .32 * (p.m > 1 ? 1.8 : 1); }
+    mouse.vx *= .9;
+    if (drag) { const { g } = drag; P[g.ia].x = drag.x + drag.oa[0]; P[g.ia].y = drag.y + drag.oa[1]; P[g.ib].x = drag.x + drag.ob[0]; P[g.ib].y = drag.y + drag.ob[1]; }
+    for (let k = 0; k < 40; k++) for (let i = 0; i < N - 1; i++) {
+      const a = P[i], b = P[i + 1], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, diff = (d - L) / d;
+      const la = a.fix || (drag && (i === drag.g.ia || i === drag.g.ib)), lb = b.fix || (drag && (i + 1 === drag.g.ia || i + 1 === drag.g.ib));
+      if (la && lb) continue; const ka = la ? 0 : lb ? 1 : .5, kb = lb ? 0 : la ? 1 : .5;
+      a.x += dx * diff * ka; a.y += dy * diff * ka; b.x -= dx * diff * kb; b.y -= dy * diff * kb; }
+  };
+  const render = () => {
+    ctx.clearRect(0, 0, W, H);
+    const path = off => { ctx.beginPath(); ctx.moveTo(P[0].x, P[0].y + off); for (let i = 1; i < N - 1; i++) { const mx = (P[i].x + P[i + 1].x) / 2, my = (P[i].y + P[i + 1].y) / 2 + off; ctx.quadraticCurveTo(P[i].x, P[i].y + off, mx, my); } ctx.lineTo(P[N - 1].x, P[N - 1].y + off); };
+    path(14); ctx.strokeStyle = "rgba(80,55,20,.10)"; ctx.lineWidth = 4; ctx.stroke();
+    path(0); ctx.strokeStyle = "#4a3f33"; ctx.lineWidth = 2.2; ctx.stroke();
+    G.forEach(g => { const a = P[g.ia], b = P[g.ib], ang = Math.atan2(b.y - a.y, b.x - a.x), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      const vx = mx - g.mx; g.mx = mx; g.sw = lerp(g.sw, clamp(-vx * 1.6, -16, 16), .08);
+      g.el.style.transformOrigin = "50% 8%";
+      g.el.style.transform = `translate(${mx - gw / 2}px,${my - gw * .08}px) rotate(${ang}rad) skewX(${g.sw}deg)`;
+      g.pa.style.transform = `translate(${a.x}px,${a.y}px) rotate(${ang}rad)`; g.pb.style.transform = `translate(${b.x}px,${b.y}px) rotate(${ang}rad)`; });
+  };
+  hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(), x = e.clientX - r.left; mouse.vx = clamp(x - mouse.x, -40, 40); mouse.x = x; mouse.y = e.clientY - r.top; run = true; });
+  hero.addEventListener("pointerleave", () => { mouse.x = -1e3; });
+  let vis = true; new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(hero);
+  let last = performance.now();
+  const loop = now => { const dt = Math.min(.05, (now - last) / 1000); last = now; if (vis && run) { step(dt); render(); if (reduce && !drag) run = false; } requestAnimationFrame(loop); };
+  build(); render(); requestAnimationFrame(loop);
+  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { build(); render(); }, 150); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (reduce) return;
+    gsap.from(".ht .ln>span", { yPercent: 110, duration: 1.2, stagger: .12, ease: "expo.out" });
+    gsap.from(".hmeta > *, .hint", { y: 20, autoAlpha: 0, duration: .8, stagger: .08, ease: "power3.out", delay: .35 });
+    // drop the tees onto the line
+    G.forEach((g, k) => { [g.ia, g.ib].forEach(i => { P[i].y -= 160 + k * 30; P[i].py = P[i].y + 6; }); }); });
+})();
+
+/* ================= tech pack ================= */
+(() => {
+  const cs = $$(".callout"), lis = $$("#specs li"), ap = $(".approve");
+  const set = p => { const n = Math.floor(clamp(p, 0, .999) * 5); cs.forEach((c, i) => c.style.opacity = i < n ? 1 : 0); lis.forEach((l, i) => { l.classList.toggle("on", i < n); l.classList.toggle("cur", i === n - 1 && n < 5); }); ap.style.opacity = n >= 5 ? 1 : 0; ap.style.scale = n >= 5 ? 1 : 1.6; };
+  ap.style.transition = "opacity .3s, scale .35s cubic-bezier(.3,1.6,.5,1)";
+  cs.forEach(c => $$("path", c).forEach(p => { const l = p.getTotalLength ? p.getTotalLength() : 200; p.style.strokeDasharray = l; p.style.strokeDashoffset = 0; }));
+  if (desktop.matches && !reduce) ScrollTrigger.create({ trigger: "#techpack", start: "top top", end: "+=220%", pin: ".tp-pin", scrub: true, onUpdate: s => set(s.progress) });
+  else set(1);
+  lis.forEach((l, i) => l.addEventListener("mouseenter", () => { if (!l.classList.contains("on")) return; gsap.fromTo(cs[i], { scale: 1.04, transformOrigin: "50% 50%" }, { scale: 1, duration: .4 }); }));
+})();
+
+/* ================= tape measure ================= */
+(() => {
+  const tape = $("#tape"), svg = $("#tapeSvg"), shade = $("#shade"), hook = $("#hook"), zone = $("#artZone"), S = $("#artS"), Mo = $("#artM"), vers = $("#vers");
+  const MIN = 1.5, MAX = 12; let w = 3.5, ppi = 60;
+  const draw = () => { const TW = tape.clientWidth; ppi = TW / 13; svg.setAttribute("viewBox", `0 0 ${TW} 74`); svg.setAttribute("width", TW);
+    let s = ""; for (let q = 0; q <= 13 * 8; q++) { const x = q * ppi / 8, h = q % 8 === 0 ? 34 : q % 4 === 0 ? 24 : q % 2 === 0 ? 16 : 10; s += `<path d="M${x} 0V${h}" stroke="#1a1712" stroke-width="${q % 8 ? 1 : 1.6}"/>`; if (q % 8 === 0 && q) s += `<text x="${x - 4}" y="56" text-anchor="end" font-family="Oswald, sans-serif" font-weight="600" font-size="20" fill="${q % 96 ? "#1a1712" : "#b3261e"}">${q / 8}</text>`; }
+    svg.innerHTML = s; set(w, false); };
+  const set = (v, anim = true) => { w = clamp(Math.round(v * 4) / 4, MIN, MAX); const x = w * ppi; shade.style.left = x + "px"; hook.style.left = x + "px";
+    $("#inch").textContent = w.toFixed(w % 1 ? 2 : 0).replace(/0$/, "").replace(/\.$/, "") + " in"; tape.setAttribute("aria-valuenow", w);
+    const zoneW = zone.clientWidth, scale = Math.min(1, (zoneW * .92) / (MAX * ppi)), px = w * ppi * scale;
+    const mono = w < 3;
+    S.style.width = px + "px"; Mo.style.width = Math.min(px, zone.clientHeight * .8 * 481 / 500) + "px"; S.style.opacity = mono ? 0 : 1; Mo.style.opacity = mono ? 1 : 0;
+    $("b", vers).textContent = mono ? "Monogram" : "Script lockup"; $("small", vers).textContent = mono ? "Under about 3 in the script’s thin strokes are too fine to hold, so the monogram takes over." : "Wide enough for the full script and its thin strokes.";
+    $$("#zones span").forEach(z => { const [a, b] = z.dataset.z.split(",").map(Number); z.classList.toggle("on", w >= a && w < b); });
+    $$("#jump .chip").forEach(c => c.setAttribute("aria-pressed", +c.dataset.w === w)); };
+  const fromE = e => { const r = tape.getBoundingClientRect(); set((e.clientX - r.left) / ppi); };
+  let down = false;
+  tape.addEventListener("pointerdown", e => { down = true; tape.setPointerCapture(e.pointerId); fromE(e); });
+  tape.addEventListener("pointermove", e => down && fromE(e)); tape.addEventListener("pointerup", () => down = false);
+  tape.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowUp") { set(w + .25); e.preventDefault(); } if (e.key === "ArrowLeft" || e.key === "ArrowDown") { set(w - .25); e.preventDefault(); } });
+  $("#jump").addEventListener("click", e => { const b = e.target.closest("[data-w]"); if (!b) return; const o = { v: w }; gsap.to(o, { v: +b.dataset.w, duration: reduce ? 0 : .7, ease: "power3.inOut", onUpdate: () => set(o.v) }); });
+  draw(); addEventListener("resize", draw);
+  ScrollTrigger.create({ trigger: "#scale .stage", start: "top 65%", once: true, onEnter: () => { if (reduce) return; const o = { v: 1.5 }; gsap.to(o, { v: 11, duration: 2.4, ease: "power2.inOut", onUpdate: () => set(o.v), onComplete: () => { const p = { v: 11 }; gsap.to(p, { v: 3.5, duration: 1.2, delay: .5, ease: "power3.inOut", onUpdate: () => set(p.v) }); } }); } });
+})();
+
+/* ================= swatch book ================= */
+(() => {
+  const cards = $$("#fan .chip-card"), img = $("#sbImg"); const n = cards.length;
+  const open = () => cards.forEach((c, i) => gsap.to(c, { rotation: -30 + i * 15, x: 0, duration: reduce ? 0 : 1, ease: "back.out(1.3)", delay: reduce ? 0 : i * .06 }));
+  gsap.set(cards, { rotation: -4, x: 0 }); cards.forEach((c, i) => c.style.zIndex = i + 1);
+  ScrollTrigger.create({ trigger: "#fan", start: "top 70%", once: true, onEnter: open });
+  const pick = c => { if (c.classList.contains("pending")) return; cards.forEach(x => x.setAttribute && x.matches("button") && x.setAttribute("aria-pressed", x === c));
+    cards.forEach((x, i) => gsap.to(x, { y: x === c ? -40 : 0, duration: .4, ease: "power3.out" }));
+    gsap.to(img, { autoAlpha: 0, duration: .18, onComplete: () => { img.src = LD + c.dataset.img + ".webp"; img.style.objectPosition = c.dataset.pos; img.alt = c.dataset.t; img.onload = () => gsap.to(img, { autoAlpha: 1, duration: .3 }); } });
+    $("#sbT").textContent = c.dataset.t; $("#sbN").textContent = c.dataset.n; };
+  $("#fan").addEventListener("click", e => { const c = e.target.closest(".chip-card"); if (c) pick(c); });
+  cards[0].setAttribute("aria-pressed", "true");
+})();
+
+/* ================= lookbook ================= */
+(() => {
+  const C = AP, A = (s, f) => `${C}${s}/${f}.webp`;
+  const S25 = [["campaign", "westcose-summer-2025-surf-turf-campaign", "Surf & Turf", "Campaign graphic", "Story ad"], ["campaign", "westcose-summer-2025-sunshine-shadows-surfboard", "Sunshine & Shadows", "Seasonal image", "Social post"], ["campaign", "westcose-summer-2025-surf-turf-deck", "Surf & Turf", "Seasonal image", "Social post"], ["mockups", "westcose-summer-2025-sunshine-shadows-flat-lay", "Sunshine & Shadows", "Flat lay", "Listing"], ["mockups", "westcose-summer-2025-brown-hoodie", "Patch hoodie", "Mockup", "Listing"], ["mockups", "westcose-summer-2025-black-zip-patch", "Patch zip", "Mockup", "Listing"]];
+  const S26 = [["campaign", "westcose-summer-2026-low-tide-high-risk-motel", "Low Tide, High Risk", "Seasonal image", "Social post"], ["campaign", "westcose-summer-2026-westcose-designs-night", "WestCose Designs", "Seasonal image", "Social post"], ["campaign", "westcose-summer-2026-westcose-or-nothing-storefront", "WestCose or Nothing", "Seasonal image", "Ad"], ["campaign", "westcose-summer-2026-westcose-designs-studio", "WestCose Designs", "Seasonal image", "Social post"], ["campaign", "westcose-summer-2026-low-tide-high-risk-room", "Low Tide, High Risk", "Seasonal image", "Ad"], ["mockups", "westcose-summer-2026-westcose-designs-sign-flat-lay", "WestCose Designs", "Flat lay", "Listing"], ["mockups", "westcose-summer-2026-motel-front-flat-lay", "Motel", "Flat lay", "Listing"]];
+  const card = s => ([dir, f, n, k, u]) => `<figure class="lk"><div class="im"><img src="${A(s + "/" + dir, f + "-small")}" alt="${n} — ${k.toLowerCase()}" loading="lazy"><span class="k mono">${k}</span><span class="use mono">${u}</span></div><figcaption><b>${n}</b><span>${s.replace("summer-", "Summer ")}</span></figcaption></figure>`;
+  $("#track").innerHTML = `<div class="season"><b>Summer<br>2025</b><p>Surf &amp; Turf, Sunshine &amp; Shadows and the patch pieces.</p></div>` + S25.map(card("summer-2025")).join("") +
+    `<div class="season"><b>Summer<br>2026</b><p>Night scenes, motels and the storefront — built for social and ads.</p></div>` + S26.map(card("summer-2026")).join("");
+  const track = $("#track");
+  if (desktop.matches && !reduce) {
+    const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+    gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: "#lookbook", start: "top top", end: () => "+=" + dist(), pin: ".look-pin", scrub: .5, invalidateOnRefresh: true, onUpdate: s => $("#lbar").style.width = s.progress * 100 + "%" } });
+    $$("img", track).forEach(i => i.addEventListener("load", () => ScrollTrigger.refresh(), { once: true }));
+  }
+})();
+
+/* ================= run size ================= */
+(() => {
+  const R = [["In-house DTF", "Pressed in the studio so you can hold one before anything else runs.", 1], ["In-house DTF", "The studio’s small direct-to-film operation handles short runs.", 6], ["Confirmed per job", "In-house DTF or sourced production, depending on garments, colors and timing.", 15], ["Bulk ordering", "Garment sourcing and access to bulk tee ordering. Scope is confirmed per job.", 36]];
+  const svg = $("#stackSvg"), btns = $$("#stops button"), fill = $("#fill");
+  const tee = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M30 0 C34 6 66 6 70 0 L92 8 L100 30 L84 34 L82 30 L82 92 L18 92 L18 30 L16 34 L0 30 L8 8 Z" fill="${c}" stroke="#0c0c0b" stroke-width="2"/><path d="M36 2 C42 12 58 12 64 2" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/></g>`;
+  const cols = ["#ece8dc", "#d9a441", "#141414", "#6b6b68", "#c7b48e"];
+  const set = i => { btns.forEach((b, j) => { b.setAttribute("aria-pressed", j === i); b.classList.toggle("past", j < i); });
+    fill.style.width = `calc(${i / 3} * (100% - 24px))`;
+    const [h, p, n] = R[i], r = $("#route"); $("b", r).textContent = h; $("p", r).textContent = p;
+    const per = Math.ceil(Math.sqrt(n)), s = Math.min(1.9, 3.2 / per); let out = "";
+    for (let k = 0; k < n; k++) { const cx = k % per, cy = Math.floor(k / per); out += tee(200 - per * 52 * s + cx * 104 * s + 2 * s, 200 - Math.ceil(n / per) * 50 * s + cy * 100 * s, s, cols[k % cols.length]); }
+    svg.innerHTML = out; if (!reduce) gsap.from(svg.children, { scale: 0, transformOrigin: "50% 50%", autoAlpha: 0, duration: .4, stagger: .02, ease: "back.out(2)" }); };
+  btns.forEach((b, i) => b.addEventListener("click", () => set(i))); set(0);
+})();
+
+/* ================= hang tags ================= */
+(() => {
+  const tags = $$(".ht-tag");
+  if (!reduce) tags.forEach((t, i) => { gsap.fromTo(t, { rotation: (i - 1) * 2 - 3 }, { rotation: (i - 1) * 2 + 3, duration: 2.6 + i * .3, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    t.addEventListener("pointerenter", () => gsap.fromTo(t, { rotation: "+=18" }, { rotation: 0, duration: 1.6, ease: "elastic.out(1,.3)" })); });
+  ScrollTrigger.create({ trigger: "#tagRow", start: "top 75%", once: true, onEnter: () => !reduce && gsap.from(tags, { y: -120, autoAlpha: 0, duration: 1, stagger: .12, ease: "bounce.out" }) });
+})();
+
+/* ================= CTA ================= */
+aurora($("#aur"), ["#0c0c0b", "#4a2f0b", "#d9a441", "#161512"], { speed: .22, angle: 35, dim: .6, scale: .5 });
+splitReveal(); rise(); magnets(".cta .btn,.hmeta .btn");
+})();
+</script>
+</body>
+</html>

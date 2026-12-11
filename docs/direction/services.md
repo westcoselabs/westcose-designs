@@ -1,8 +1,8 @@
 # Services · eight page briefs
 
-A visitor choosing a service should understand the starting point, the creative decisions they will participate in, and the files or applications they will receive. The index at `/services/` introduces each offer in those terms. Each detail page follows one meaningful process. Work holds the full client collections.
+A visitor choosing a service should understand the starting point, the creative decisions they will participate in, and the files or applications they will receive. Each detail page follows one meaningful process. Work holds the full client collections. The Services index pairs a finished example with a direct action for each offer. [Services index brief](services-index.md)
 
-Use a service-specific brief at `/start-a-project/?service=[slug]`. Web Design also has a primary path into the WestCose Labs portfolio. Pricing, timing and a specific number of revisions belong in the individual quote unless Brandon publishes an agreed package term.
+Use `/start-a-project/?service=[slug]` for service inquiries on WestCose Designs. Web Design leads to the separate WestCose Labs portfolio and its contact page. Pricing, timing and a specific number of revisions belong in the individual quote unless Brandon publishes an agreed package term. [Start a Project brief](start-a-project.md)
 
 ## Logo Design
 
@@ -53,58 +53,42 @@ Use MNT’s Golfing Bear throughout. The Illustrator source contains the golfer�
 
 **Page** `/website-design/` · **Inquiry** `web-interface`
 
-Introduce WestCose Labs as Brandon’s website design and development practice. Ask what a visitor needs to accomplish, what content already exists, and what the business needs to maintain. Explain how that brief becomes page structure, responsive designs and a working site.
+Open on Simply Decorated by Riley at desktop and phone widths. Show how the three service cards become a smaller phone dock and where clients can reach Riley in each view. Then bring visitors to WestCose Labs for deeper case studies on websites, original software and game development. [Web Design page brief](web-design.md)
 
-Use one website example. Trendsautocollision.com has desktop and phone captures of the same homepage in its project repository. Show the same content at the two widths and identify one observable change in layout or navigation. Credit the underlying client photography. The full website portfolio, technical detail and route to Brandon’s GitHub belong at Labs.
-
-**Handoff.** A scoped responsive website and a practical content handoff. Primary action **View website projects at WestCose Labs**. Secondary action **Discuss a website** goes to the preselected project brief. [Labs portfolio](https://westcoselabs.com/projects)
+**Handoff.** A scoped responsive website and a practical content handoff. **Visit WestCose Labs** opens the Projects index. **Discuss a website** opens Labs’ contact page. [Labs portfolio](https://westcoselabs.com/projects) · [Labs contact](https://westcoselabs.com/contact)
 
 ## Game Artwork
 
 **Page** `/services/game-artwork/` · **Inquiry** `game-artwork`
 
-Ask for the game or engine, target asset dimensions, animation list, meshes or UV templates, and an example of the target scene. Show two production sequences that connect Brandon’s illustration skills with his implementation work.
+Open with a portfolio version of the in-game WestCose Shop Loadout. Let visitors choose a board and shirt, flip the skater from front to back, and preview the pair. Use a game capture to show how the same choices are equipped in WestCose World. Follow the chosen gear into the twelve deck designs, shirt texture study, wall artwork, stickers and in-world identities. Connect all seven zombie perk designs to their simplified icons and a real HUD view. [Game Artwork page brief](game-artwork.md)
 
-| Sequence | Artwork and explanation |
-| --- | --- |
-| 2D character | Follow Tom’s working run strip from the game-files archive into CITRYN Fight Club’s runtime sheet and an actual side-view match. Explain frame spacing, baseline, transparent edges and how the movement reads at play size. Keep the frame strip and the running character identifiable as the same asset. |
-| 3D clothing and props | Follow the same shirt graphic from flat artwork through the shirt atlas and onto the character in World. Identify where the mesh UVs place the graphic. Use the Dead Coast deck source, exported texture and silhouette preview to explain orientation and crop. The pier sign can show a prop from drawing through assembly into the scene. |
+**Handoff.** Agreed UI and HUD assets, sprite frames and sheets, mesh-specific texture exports, dimensions and placement references, and a runtime proof where available. Keep the artwork, modeling, adaptations and third-party contributions credited. Close with **Discuss game artwork** and a secondary **Play WestCose World**. [Playable world](https://world.westcose.com)
 
-**Handoff.** Agreed sprite frames and sheets, mesh-specific texture exports, dimensions and placement references, and a runtime proof where available. Keep the artwork, modeling, adaptations and third-party contributions credited. Close with **Discuss game artwork** and a secondary **Visit WestCose World**. [Playable world](https://world.westcose.com)
-
-Sources and location of assets
-3d Dead Coast world
-"C:\Users\citry\iCloudDrive\Desktop\Designs\WestCoseDesigns\Dead Coast" "D:\Projects\westcose-world\assets"
-
-2d side scroll game
-"D:\Projects\game-files" "D:\Projects\CITRYN-FIGHT-CLUB"
+The [asset extraction guide](asset-extraction.md) records the Dead Coast and CITRYN source locations and selected files.
 
 ## Apparel & Merch
 
 **Page** `/services/apparel-merchandise/` · **Inquiry** `apparel-merchandise`
 
-Start with the logo or illustration, garment type, placement, fabric colors, quantities and print method. Show how a mark changes between chest, back and cap, and how contrast and line weight change with the blank. Explain garment sourcing, access to bulk tee ordering, and the studio’s small in-house direct-to-film printing operation. Confirm quantities and production scope per job.
+Lead with merch people will keep using and bring over the homepage’s featured apparel section. Expand the front and back mixer into a case study with visible original art, applied mockups, placement proofs and print-ready files. Show the range across tees, sweatshirts, caps, patches, stickers and patterned apparel. Use the Waterbury repeat and coordinated cap to show how one identity adapts across a collection. [Apparel & Merch page brief](apparel-merch.md)
 
-Follow the Waterbury flag repeat onto the Lafferty Daniels polo and cap. Use the Summer 2024 polo sheet as a separate collection to demonstrate colorways. Then use WestCose Shop’s front/back flat lay, hat mockup and seasonal image to show what a client can use for product listings, social posts and advertising. Identify whether each image is a mockup, flat lay or photograph.
-
-**Handoff.** Print artwork sized for each agreed placement, garment or pattern proofs, and the product presentation or advertising images included in the quote. Close with **Design an apparel collection** and provide a Shop link for context. [WestCose Shop](https://shop.westcose.com)
+**Handoff.** Agreed original artwork, sized print files and screen-print color separations where required, placement and color proofs, and scoped product or launch imagery. Explain the in-house DTF option and bulk tee sourcing where production is discussed. Close with **Design a merch collection** and link to the Shop for context. [WestCose Shop](https://shop.westcose.com)
 
 ## Packaging & Labels
 
 **Page** `/services/packaging-labels/` · **Inquiry** `packaging-labels`
 
-Open with blank, annotated technical studies. Use a label to explain finished dimensions, trim, bleed, safety margin and corner radius. Use an unfolded carton to show panels, cut lines, scores, folds and glue areas. Ask for the printer’s supplied template, substrate, dimensions, printing method and required copy. The printer’s specifications govern actual production measurements.
+Lead with a finished carton and label mockup from one named studio study. Open the carton into a matching annotated dieline, show a close label trim comparison, then reveal the dimensioned proof and preflight detail. Use the printer’s actual template, substrate, dimensions and output requirements on commissioned projects. [Packaging & Labels page brief](packaging-labels.md)
 
-Follow the file through setup, color specification and preflight. Identify RGB and HEX as digital references. Choose the required CMYK profile or specified Pantone spot ink with the printer, then verify the proof on the intended stock. Show technical lines on the correct plates and explain resolution, links, fonts, overprint and the requested PDF preset. Use blank demonstrations throughout this service. Actual client packaging stays in Work.
-
-**Handoff.** A dimensioned approval proof, checked production PDF and agreed source files. Use the closing action **Need help setting up your print and packaging files?** It opens the packaging inquiry.
+**Handoff.** A dimensioned approval proof, checked production PDF and agreed source files. **Start a packaging project** opens the packaging inquiry.
 
 ## Business Cards, Flyers & Signs
 
 **Page** `/services/print-design/` · **Inquiry** `print-design`
 
-Present this as an original design and print-preparation service. Ask for the logo, message, copy, finished sizes, quantities, stock, printer specs and approximate sign viewing distance. Carry one coordinated example through a business card, flyer and sign. Show how reading distance changes type size, hierarchy and the amount of information. Where appropriate show front and back, full-size proof, trim and finishing instructions.
+Show the same Open Studio message across a sign, flyer and card. Let visitors compare how someone reads each at a different distance. Follow the study with selected real work, then show approval proofs and vendor files. [Business Cards, Flyers & Signs page brief](print-design.md)
 
-**Handoff.** A designed layout and approval proof for each agreed piece, followed by vendor-ready PDFs with bleed, color settings and finishing notes. Close with **Prepare my printed materials**. Link to Packaging & Labels for dielines and more specialized preflight. Remove Campaign Design, Design Support, and Graphics & Signage from the services index, menus and new inquiries. Keep the corresponding historical work in its client showcase.
+**Handoff.** A designed layout and approval proof for each agreed piece, followed by vendor-ready PDFs with bleed, color settings and finishing notes. **Start a print project** opens the print inquiry. Link to Packaging & Labels for dielines and specialized preflight. Keep historical campaign and signage work in the relevant client showcases.
 
 [Site map and URL decisions](README.md) · [Source selection and export](asset-extraction.md)

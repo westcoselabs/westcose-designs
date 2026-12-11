@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Cards, Flyers &amp; Signs — Concept A · Step Back</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{--g:#233a32;--c:#f1eacd;--p:#f19964;--accent:#f19964}
+body{background:#f3efe4}
+
+/* ===== hero ===== */
+.hero{height:100svh;min-height:700px;overflow:hidden;color:var(--ink);background:#f3efe4}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 80% 10%,#fbf8f0,transparent 70%);pointer-events:none}
+.crop{position:absolute;width:38px;height:38px;border-color:#b9b29c;pointer-events:none}
+.crop.tl{left:22px;top:84px;border-left:1px solid;border-top:1px solid}.crop.tr{right:22px;top:84px;border-right:1px solid;border-top:1px solid}
+.crop.bl{left:22px;bottom:22px;border-left:1px solid;border-bottom:1px solid}.crop.br{right:22px;bottom:22px;border-right:1px solid;border-bottom:1px solid}
+.reg{position:absolute;right:70px;top:120px;width:34px;height:34px;border-radius:50%;border:1px solid #b9b29c;pointer-events:none}
+.reg::before,.reg::after{content:"";position:absolute;background:#b9b29c}.reg::before{left:50%;top:-8px;bottom:-8px;width:1px}.reg::after{top:50%;left:-8px;right:-8px;height:1px}
+.h-in{position:relative;z-index:1;padding:calc(92px + 4vh) var(--gut) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:start;pointer-events:none}
+.h-in>*{pointer-events:auto}
+.hero h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(56px,10vw,190px);line-height:.82;letter-spacing:-.01em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.03em}.hero h1 .ln>span{display:inline-block}
+.hero h1 .ln:nth-child(2){padding-left:.9em;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero h1 .ln:nth-child(3){padding-left:1.8em;color:var(--g)}
+.h-side{max-width:330px;display:flex;flex-direction:column;gap:16px;padding-top:14px}
+.h-side p{font-size:15.5px;color:#4a4537}
+.hint{color:#8a8370}
+@media (max-width:900px){.h-in{grid-template-columns:1fr}.h-side{display:none}}
+
+/* ===== order form ===== */
+.order{background:var(--g);color:var(--c)}
+.order .eyebrow::before{background:var(--p)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;border-top:2px solid var(--c)}
+.fld{display:grid;grid-template-columns:34px 170px 1fr;gap:14px;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(241,234,205,.2)}
+.fld i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--p)}
+.fld b{font-family:var(--display);font-weight:600;font-size:20px;text-transform:uppercase}
+.fld span{font-family:var(--mono);font-size:12.5px;color:#d9e2d9;min-height:1.3em}
+.fld span::after{content:"";display:inline-block;width:7px;height:13px;margin-left:2px;background:var(--p);vertical-align:-2px;opacity:0}
+.fld.typing span::after{opacity:1;animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.order .ex{margin-top:16px;color:#a9b8ad}
+
+/* ===== step back ===== */
+.sb{background:#ece6d6;color:var(--ink)}
+.sb-pin{height:100vh;display:flex;flex-direction:column;padding:92px var(--gut) 26px;gap:16px}
+.sb-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.dist{position:relative;height:58px;flex:none}
+.dist svg{width:100%;height:100%;overflow:visible}
+.walker{position:absolute;top:-6px;width:30px;margin-left:-15px;transition:none}
+.walker svg{width:30px;height:48px}
+.dread{display:flex;align-items:baseline;gap:14px}
+.dread b{font-family:var(--display);font-weight:700;font-size:clamp(40px,4.4vw,72px);line-height:.9}
+.dread span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6a675f}
+.trio{flex:1;min-height:0;display:grid;grid-template-columns:1.15fr .9fr .95fr;gap:clamp(16px,3vw,48px);align-items:center}
+.slot{display:flex;flex-direction:column;align-items:center;gap:12px;height:100%;justify-content:center;min-height:0}
+.slot .wrap{box-shadow:0 18px 36px rgba(40,30,10,.22);transform-origin:50% 100%}
+.slot.card .wrap{width:100%}.slot.flyer .wrap{height:min(52vh,500px);aspect-ratio:8.5/11}.slot.sign .wrap{height:min(56vh,540px);aspect-ratio:24/36}
+.slot .cap{display:flex;gap:10px;align-items:baseline;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6a675f}
+.slot .cap b{font-family:var(--display);font-size:18px;color:var(--ink);letter-spacing:0}
+.slot .cap em{font-style:normal;padding:3px 8px;border-radius:999px;background:var(--ink);color:var(--bone)}
+.sb-note{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#6a675f;font-size:13px}
+
+/* ===== proof bench ===== */
+.bench{background:#f3efe4;color:var(--ink)}
+.tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.pb-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(20px,3vw,48px);align-items:start}
+.desk{position:relative;border-radius:22px;background:#e1dccb;background-image:radial-gradient(rgba(0,0,0,.06) 1px,transparent 1.2px);background-size:12px 12px;min-height:560px;display:grid;place-items:center;overflow:hidden;padding:40px}
+.pane{display:none;width:100%;justify-items:center}.pane.on{display:grid}
+.proof{position:relative;padding:var(--bl);background:transparent}
+.proof .bleed{position:absolute;inset:0;background:var(--bg);opacity:.55}
+.proof .bleed::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.18) 0 4px,transparent 4px 9px)}
+.proof .pc{position:relative;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.proof .safe{position:absolute;inset:calc(var(--bl) + var(--sf));border:1.5px dashed rgba(70,200,150,.9);border-radius:2px;pointer-events:none}
+.proof .cm{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.marks-off .bleed,.marks-off .safe,.marks-off .cm{opacity:0}
+.flip{perspective:1600px}
+.flip .in{position:relative;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.flip.back .in{transform:rotateY(180deg)}
+.flip .face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .face.b{position:absolute;inset:0;transform:rotateY(180deg)}
+.notes{display:flex;flex-direction:column;gap:12px}
+.ntab{display:none}.ntab.on{display:block}
+.spec{list-style:none;display:grid;border-top:1.5px solid var(--ink)}
+.spec li{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid rgba(12,12,11,.12);font-size:14.5px}
+.spec li span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#77736a;padding-top:3px}
+.ctls{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.hier [data-pt]{outline:2px solid var(--hc);outline-offset:3px;border-radius:2px;position:relative}
+.squint .pc{filter:blur(3.2px)}
+.lv{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.lv span{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#55534c}
+.lv i{width:12px;height:12px;border-radius:3px;background:var(--hc)}
+.grom{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:radial-gradient(circle,#ece8dc 0 30%,#8d9399 32% 70%,#5c6166 72%);box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.hem{position:absolute;border:1.5px dashed rgba(241,153,100,.95);pointer-events:none}
+.callout{position:absolute;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink);background:#fffdf7;padding:5px 8px;border-radius:6px;box-shadow:0 4px 10px rgba(0,0,0,.12);white-space:nowrap}
+
+/* ===== gallery ===== */
+.gal{background:#171615}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.mas{columns:4 240px;column-gap:16px}
+.mas figure{break-inside:avoid;margin-bottom:16px;border-radius:14px;overflow:hidden;background:#222;cursor:zoom-in;position:relative}
+.mas figure img{width:100%;height:auto;transition:transform .5s var(--ease)}
+.mas figure:hover img{transform:scale(1.03)}
+.mas figcaption{position:absolute;left:10px;bottom:10px;padding:5px 9px;border-radius:8px;background:rgba(12,12,11,.82);color:var(--bone);font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.lb{position:fixed;inset:0;z-index:200;background:rgba(8,8,7,.92);display:grid;place-items:center;padding:4vh 4vw;opacity:0;pointer-events:none;transition:opacity .3s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-height:88vh;max-width:90vw;width:auto;border-radius:10px}
+.lb button{position:absolute;right:24px;top:20px;color:var(--bone);font-family:var(--mono);font-size:12px}
+
+/* ===== CTA ===== */
+.cta{min-height:100vh;display:grid;place-items:center;overflow:hidden;padding:120px var(--gut);text-align:center;background:#0c0c0b}
+.cta canvas{position:absolute;inset:0;width:100%;height:100%}
+.cta-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;max-width:1000px}
+.cta-h{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(56px,9vw,170px);line-height:.85;text-shadow:0 10px 40px rgba(0,0,0,.4)}
+.cta-h em{font-style:normal;color:var(--p)}
+.cta-in p{color:#e7e2d2;max-width:46ch}
+.cta .btn{height:62px;padding:0 30px}
+.btn-p{background:var(--p);color:var(--ink)}.btn-p:hover{background:var(--bone)}
+
+@media (max-width:980px){
+  .form{grid-template-columns:1fr}.fld{grid-template-columns:30px 1fr}.fld span{grid-column:2}
+  .pb-g{grid-template-columns:1fr}.sb-pin{height:auto}.trio{grid-template-columns:1fr;gap:30px}
+  .slot.flyer .wrap,.slot.sign .wrap{height:420px}
+}
+</style>
+</head>
+<body data-page="print-design" data-concept="a" data-names="Step Back|Pin Board" data-tone="light">
+<header class="sh"></header>
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" data-tone="light">
+  <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span><span class="reg"></span>
+  <div class="h-in">
+    <h1 aria-label="Cards. Flyers. Signs.">
+      <span class="ln"><span>Cards.</span></span>
+      <span class="ln"><span>Flyers.</span></span>
+      <span class="ln"><span>Signs.</span></span>
+    </h1>
+    <div class="h-side">
+      <p>Original layouts for business cards, flyers and signs, prepared for your printer with bleed, color settings and finishing notes.</p>
+      <div class="cta-row"><a class="btn btn-ink" data-inquiry="print-design" href="#" data-btn>Prepare my printed materials</a></div>
+      <span class="hint mono">Drag the prints · click the table to drop more</span>
+    </div>
+  </div>
+  <div class="pile" id="pile" aria-label="Printed pieces: cards, flyer, sign, postcard, sticker. Drag and throw them."></div>
+</section>
+
+<!-- ============ ORDER FORM ============ -->
+<section class="order sec" id="brief">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">01 — Bring these</p><h2 class="h2" data-split>Eight answers<br>before the layout.</h2></div>
+    <p class="lede" style="color:#c9d4cb">Filled in here for one example — a studio open house carried through a card, a flyer and a sign.</p>
+  </div>
+  <div class="form" id="form">
+    <div class="fld"><i>01</i><b>Logo</b><span data-t="WestCose script + monogram, vector files"></span></div>
+    <div class="fld"><i>02</i><b>Message</b><span data-t="Open Studio — meet the designer"></span></div>
+    <div class="fld"><i>03</i><b>Copy</b><span data-t="Date, time, place, services, contact details"></span></div>
+    <div class="fld"><i>04</i><b>Finished sizes</b><span data-t="3.5 × 2 in · 8.5 × 11 in · 24 × 36 in"></span></div>
+    <div class="fld"><i>05</i><b>Quantities</b><span data-t="Per piece, so pricing and stock line up"></span></div>
+    <div class="fld"><i>06</i><b>Stock</b><span data-t="Card stock, flyer paper, sign material"></span></div>
+    <div class="fld"><i>07</i><b>Printer specs</b><span data-t="Template, bleed, color mode, file format"></span></div>
+    <div class="fld"><i>08</i><b>Viewing distance</b><span data-t="Sign read from roughly 25 ft away"></span></div>
+  </div>
+  <p class="src demo ex">Example brief · an illustrative studio event, not a scheduled one</p>
+</section>
+
+<!-- ============ STEP BACK ============ -->
+<section class="sb" id="stepback" data-tone="light">
+  <div class="sb-pin">
+    <div class="sb-top">
+      <div><p class="eyebrow mono">02 — Reading distance</p><h2 class="h2" style="font-size:clamp(34px,4vw,64px)" data-split>Step back.<br>See what survives.</h2></div>
+      <div class="dread"><b id="dft">2 ft</b><span id="dlab">Handing over a card</span></div>
+    </div>
+    <div class="dist"><svg id="ruler" preserveAspectRatio="none" aria-hidden="true"></svg><div class="walker" id="walker"><svg viewBox="0 0 30 48" aria-hidden="true"><circle cx="15" cy="7" r="5.5" fill="#0c0c0b"/><path d="M15 14V30M15 18L6 26M15 18L24 24M15 30L8 46M15 30L22 46" stroke="#0c0c0b" stroke-width="4" stroke-linecap="round" fill="none"/></svg></div></div>
+    <div class="trio">
+      <div class="slot card"><div class="wrap" id="sCard"></div><div class="cap"><b>Card</b>3.5 × 2 in<em id="nCard">7/7</em></div></div>
+      <div class="slot flyer"><div class="wrap" id="sFlyer"></div><div class="cap"><b>Flyer</b>8.5 × 11 in<em id="nFlyer">8/8</em></div></div>
+      <div class="slot sign"><div class="wrap" id="sSign"></div><div class="cap"><b>Sign</b>24 × 36 in<em id="nSign">5/5</em></div></div>
+    </div>
+    <div class="sb-note"><span>The card keeps every detail. The flyer leads with one headline. The sign drops all but the event, the time and an arrow.</span><span class="src demo">Simulation · rule-of-thumb legibility, pieces not shown to scale</span></div>
+  </div>
+</section>
+
+<!-- ============ PROOF BENCH ============ -->
+<section class="bench sec light" id="proofs" data-tone="light">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">03 — Full-size proofs</p><h2 class="h2" data-split>Fronts, backs,<br>trims and finishes.</h2></div>
+    <p class="lede d">Every piece gets an approval proof with trim, bleed and safe area marked, and finishing instructions the printer can follow without guessing.</p>
+  </div>
+  <div class="tabs" id="tabs"><button class="chip" aria-pressed="true" data-t="card">Business card</button><button class="chip" aria-pressed="false" data-t="flyer">Flyer</button><button class="chip" aria-pressed="false" data-t="sign">Sign</button></div>
+  <div class="pb-g">
+    <div class="desk" id="desk">
+      <div class="pane on" data-t="card"><div class="flip" id="flip"><div class="in">
+        <div class="face" id="pfF"></div><div class="face b" id="pfB"></div></div></div></div>
+      <div class="pane" data-t="flyer"><div id="pfFly"></div></div>
+      <div class="pane" data-t="sign"><div id="pfSign" style="position:relative"></div></div>
+    </div>
+    <div class="notes">
+      <div class="ntab on" data-t="card">
+        <ul class="spec"><li><span>Finished</span>3.5 × 2 in, two-sided</li><li><span>Bleed</span>0.125 in on every edge</li><li><span>Safe area</span>0.125 in inside the trim</li><li><span>Stock</span>As quoted by your printer</li><li><span>Finishing</span>Trim to size · corners per quote</li></ul>
+        <div class="ctls"><button class="btn btn-ink" id="flipB" data-btn>Flip to back</button><button class="chip" id="marksB" aria-pressed="true">Proof marks</button><button class="chip" id="actB" aria-pressed="false">Actual size*</button></div>
+        <p class="src demo">*At 100% zoom on a standard display · values are examples</p>
+      </div>
+      <div class="ntab" data-t="flyer">
+        <ul class="spec"><li><span>Finished</span>8.5 × 11 in, one-sided</li><li><span>Bleed</span>0.125 in on every edge</li><li><span>Hierarchy</span>Headline · date · details · contact</li><li><span>Color</span>Set to the printer’s color settings</li></ul>
+        <div class="ctls"><button class="chip" id="hierB" aria-pressed="false">Show hierarchy</button><button class="chip" id="squintB" aria-pressed="false">Squint test</button></div>
+        <div class="lv"><span style="--hc:#f19964"><i></i>1 · Headline</span><span style="--hc:#4fc3f7"><i></i>2 · Date &amp; offer</span><span style="--hc:#a5d66f"><i></i>3 · Details</span><span style="--hc:#c9a0ff"><i></i>4 · Fine print</span></div>
+      </div>
+      <div class="ntab" data-t="sign">
+        <ul class="spec"><li><span>Finished</span>24 × 36 in banner</li><li><span>Finishing</span>Hemmed edges · grommets at the corners</li><li><span>Safe area</span>Copy clear of hem and grommets</li><li><span>Material</span>Confirmed with the sign vendor</li></ul>
+        <p class="src demo" style="margin-top:12px">Example finishing notes · the sign vendor’s spec governs</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gal sec" id="work">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">04 — From the studio</p><h2 class="h2" data-split>Printed and<br>put to work.</h2></div>
+    <p class="lede">Flyers, banners, window graphics and cards from WestCose stationery boards. Click any board to see it larger.</p>
+  </div>
+  <div class="filters" id="filters"><button class="chip" aria-pressed="true" data-f="all">All</button><button class="chip" aria-pressed="false" data-f="business-cards">Cards</button><button class="chip" aria-pressed="false" data-f="flyers">Flyers</button><button class="chip" aria-pressed="false" data-f="signs">Signs &amp; banners</button></div>
+  <div class="mas" id="mas"></div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged board"><button id="lbX">Close ✕</button><img id="lbImg" alt=""></div>
+
+<!-- ============ HANDOFF ============ -->
+<section class="sec light" data-tone="light" id="handoff">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">05 — What you receive</p><h2 class="h2">Proof first.<br>Then press-ready.</h2></div>
+    <p class="lede d">Agreed in the quote, piece by piece.</p>
+  </div>
+  <div class="hand" style="--cols:3">
+    <div><b>Layout + approval proof</b><p>A designed layout and an approval proof for each agreed piece — card, flyer, sign or all three.</p><div class="fmt"><span>Proof PDF</span><span>Front + back</span></div></div>
+    <div><b>Vendor-ready PDFs</b><p>Exported with bleed, the printer’s color settings and finishing notes, after you approve.</p><div class="fmt"><span>Print PDF</span><span>Bleed</span><span>Finishing notes</span></div></div>
+    <div><b>Need dielines?</b><p>Labels, cartons and specialized preflight live on Packaging &amp; Labels.</p><a class="mono" data-page-link="packaging-labels" href="#" style="margin-top:auto;border-bottom:1px solid currentColor;align-self:flex-start;padding-bottom:3px">Packaging &amp; Labels →</a></div>
+  </div>
+  <div class="faq" style="margin-top:clamp(60px,8vw,120px)">
+    <div><p class="eyebrow mono" style="margin-bottom:18px">06 — Questions</p><h2 class="h2">Before<br>it prints.</h2></div>
+    <div>
+      <details><summary>Do you print, or prepare files?<i></i></summary><p>This service is original design and print preparation: layouts, proofs and vendor-ready PDFs for the printer or sign maker you choose.</p></details>
+      <details><summary>Can the card, flyer and sign match?<i></i></summary><p>That’s the point of designing them together. The message stays the same while type size and detail change with reading distance.</p></details>
+      <details><summary>What if I don’t know the viewing distance?<i></i></summary><p>Describe where the sign goes — a storefront window, a booth, a roadside — and it can be estimated from that.</p></details>
+      <details><summary>Will I see a full-size proof?<i></i></summary><p>Yes. Each piece gets an approval proof with trim and finishing marked before anything is sent to print.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="start">
+  <canvas id="aur" aria-hidden="true"></canvas>
+  <div class="cta-in">
+    <p class="eyebrow mono" style="justify-content:center">Business Cards, Flyers &amp; Signs</p>
+    <h2 class="cta-h">Readable<br>from <em>any</em><br>distance.</h2>
+    <p>Send the message, the sizes and where it will be seen. You’ll get coordinated layouts and proofs, then vendor-ready files.</p>
+    <div class="cta-row" style="justify-content:center"><a class="btn btn-p" data-inquiry="print-design" href="#" data-btn>Prepare my printed materials</a><a class="btn btn-line glass" data-page-link="packaging-labels" href="#">Packaging &amp; Labels</a></div>
+  </div>
+</section>
+</main>
+<footer class="sf" data-tape="Prepare my printed materials|Business cards|Flyers|Signs|Banners|Proofs|Vendor-ready PDFs"></footer>
+
+<script src="assets/libs.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/print-pieces.js"></script>
+<script>
+(() => {
+const { $, $$, clamp, lerp, reduce, desktop, rise, splitReveal, magnets, pile, aurora } = WC;
+const PP = WC_PRINT.pieces, ST = WC.PM + "print-design/westcose-stationery/";
+document.documentElement.style.setProperty("--accent", "#f19964");
+const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
+
+/* ================= hero pile ================= */
+(() => {
+  const defs = [
+    { html: PP.cardFront(), w: 1.35, ratio: 2 / 3.5, k: .36, label: "Business card front" },
+    { html: PP.flyer(), w: 1.05, ratio: 11 / 8.5, k: .44, label: "Flyer" },
+    { src: ST + "business-cards/westcose-stationery-plastic-card-red-small.webp", w: 1.3, die: false, k: .36, label: "WestCose plastic card" },
+    { html: PP.sticker(), w: .7, ratio: 1, k: .5, label: "Sticker" },
+    { html: PP.sign(), w: .95, ratio: 1.5, k: .44, label: "Sign" },
+    { html: PP.cardBack(), w: 1.35, ratio: 2 / 3.5, k: .36, label: "Business card back" },
+    { html: PP.postcard(), w: 1.3, ratio: 4 / 6, k: .38, label: "Postcard" },
+    { src: ST + "business-cards/westcose-stationery-plastic-card-blue-small.webp", w: .9, die: false, k: .4, label: "WestCose plastic card" }];
+  pile($("#pile"), defs, { count: 14, section: ".hero" });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (reduce) return;
+    gsap.from(".hero h1 .ln>span", { yPercent: 110, duration: 1.2, stagger: .1, ease: "expo.out" });
+    gsap.from(".h-side > *", { y: 20, autoAlpha: 0, duration: .8, stagger: .08, ease: "power3.out", delay: .35 }); });
+})();
+
+/* ================= order form typing ================= */
+(() => { const F = $$("#form .fld");
+  const type = () => { let t = 0; F.forEach((f, i) => { const s = $("span", f), txt = s.dataset.t; if (reduce) { s.textContent = txt; return; }
+    setTimeout(() => { f.classList.add("typing"); let k = 0; const iv = setInterval(() => { s.textContent = txt.slice(0, ++k); if (k >= txt.length) { clearInterval(iv); f.classList.remove("typing"); } }, 22); }, t); t += txt.length * 22 + 120; }); };
+  ScrollTrigger.create({ trigger: "#form", start: "top 70%", once: true, onEnter: type }); })();
+
+/* ================= step back ================= */
+(() => {
+  $("#sCard").innerHTML = PP.cardFront(); $("#sFlyer").innerHTML = PP.flyer(); $("#sSign").innerHTML = PP.sign();
+  const groups = [["#sCard", "#nCard"], ["#sFlyer", "#nFlyer"], ["#sSign", "#nSign"]].map(([w, n]) => ({ els: $$("[data-pt]", $(w)), n: $(n), wrap: $(w) }));
+  const T = 4.6, D0 = 1.5, D1 = 45, dOf = p => D0 * Math.pow(D1 / D0, p);
+  const ruler = $("#ruler"), walker = $("#walker");
+  const drawRuler = () => { const w = ruler.clientWidth || 1000; ruler.setAttribute("viewBox", `0 0 ${w} 58`); let s = `<path d="M0 50H${w}" stroke="#0c0c0b"/>`;
+    [2, 3, 5, 10, 15, 25, 40].forEach(ft => { const x = Math.log(ft / D0) / Math.log(D1 / D0) * w; s += `<path d="M${x} 42V58" stroke="#0c0c0b"/><text x="${x + 4}" y="40" font-family="JetBrains Mono" font-size="10" fill="#6a675f">${ft} ft</text>`; });
+    ruler.innerHTML = s; };
+  const set = p => { const d = dOf(p); $("#dft").textContent = (d < 10 ? d.toFixed(1) : Math.round(d)) + " ft";
+    $("#dlab").textContent = d < 3.2 ? "Handing over a card" : d < 10 ? "Reading a flyer on a board" : d < 32 ? "Seeing a sign from the sidewalk" : "Driving past";
+    walker.style.left = (p * 100) + "%";
+    groups.forEach(g => { let ok = 0; g.els.forEach(e => { const r = +e.dataset.pt / d; if (r >= T) { ok++; e.style.filter = "none"; e.style.opacity = 1; } else { e.style.filter = `blur(${clamp((T / r - 1) * 1.6, .6, 6).toFixed(2)}px)`; e.style.opacity = .5; } });
+      g.n.textContent = `${ok}/${g.els.length} readable`; g.n.style.background = ok ? "#0c0c0b" : "#b3261e"; g.wrap.style.transform = `scale(${lerp(1, .82, p)})`; }); };
+  drawRuler(); addEventListener("resize", drawRuler);
+  if (desktop.matches && !reduce) ScrollTrigger.create({ trigger: "#stepback", start: "top top", end: "+=220%", pin: ".sb-pin", scrub: .5, onUpdate: s => set(s.progress) });
+  else { const r = document.createElement("input"); r.type = "range"; r.min = 0; r.max = 1; r.step = .01; r.value = 0; r.setAttribute("aria-label", "Viewing distance"); r.style.width = "100%"; $(".dist").after(r); r.addEventListener("input", () => set(+r.value)); }
+  set(0);
+})();
+
+/* ================= proof bench ================= */
+(() => {
+  const cm = `<svg class="cm" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>`;
+  const proof = (html, bg, bl, sf) => `<div class="proof" style="--bl:${bl};--sf:${sf};--bg:${bg}"><span class="bleed"></span>${html}<span class="safe"></span><svg class="cm" aria-hidden="true" style="left:calc(var(--bl) * -1.6);top:calc(var(--bl) * -1.6);width:calc(100% + var(--bl) * 3.2);height:calc(100% + var(--bl) * 3.2)"></svg></div>`;
+  // crop marks drawn in px after layout
+  const marks = () => $$(".proof .cm").forEach(svg => { const r = svg.getBoundingClientRect(), pr = svg.parentElement, cs = getComputedStyle(pr), bl = parseFloat(cs.paddingLeft), W = svg.clientWidth, H = svg.clientHeight, o = bl * 1.6, x0 = o + bl, y0 = o + bl, x1 = W - o - bl, y1 = H - o - bl, L = Math.max(10, bl * 1.2);
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = `<g stroke="#0c0c0b" stroke-width="1">${[[x0, y0], [x1, y0], [x0, y1], [x1, y1]].map(([x, y]) => `<path d="M${x} ${y < H / 2 ? 0 : H}V${y < H / 2 ? y - bl - 2 : y + bl + 2}M${x < W / 2 ? 0 : W} ${y}H${x < W / 2 ? x - bl - 2 : x + bl + 2}"/>`).join("")}</g>`; });
+  const S = 1.6; let scale = S;
+  const cardW = () => `calc(${3.5 * scale}in)`;
+  const renderCard = () => { $("#pfF").innerHTML = proof(PP.cardFront(), "#233a32", `${.125 * scale}in`, `${.125 * scale}in`); $("#pfB").innerHTML = proof(PP.cardBack(), "#f1eacd", `${.125 * scale}in`, `${.125 * scale}in`);
+    $$("#flip .pc").forEach(p => p.style.width = cardW()); requestAnimationFrame(marks); };
+  renderCard();
+  $("#pfFly").innerHTML = proof(PP.flyer(), "#233a32", "16px", "16px"); $("#pfFly .pc").style.height = "min(62vh,560px)"; $("#pfFly .pc").style.aspectRatio = "8.5/11";
+  $("#pfSign").innerHTML = proof(PP.sign(), "#233a32", "12px", "26px"); $("#pfSign .pc").style.height = "min(62vh,560px)";
+  // sign finishing: grommets + hem
+  const sp = $("#pfSign .proof"); const hem = document.createElement("span"); hem.className = "hem"; hem.style.cssText = "inset:calc(12px + 3.5%)"; sp.appendChild(hem);
+  [[0, 0], [1, 0], [0, 1], [1, 1], [0, .5], [1, .5]].forEach(([x, y]) => { const g = document.createElement("span"); g.className = "grom"; g.style.left = `calc(12px + ${x} * (100% - 24px) + ${x ? -1 : 1} * 2.4%)`; g.style.top = `calc(12px + ${y} * (100% - 24px) + ${y === 0 ? 1.6 : y === 1 ? -1.6 : 0}%)`; sp.appendChild(g); });
+  [["Hem", "left:calc(100% + 18px);top:8%"], ["Grommet", "left:calc(100% + 18px);top:48%"], ["Safe area", "left:calc(100% + 18px);top:80%"]].forEach(([t, s]) => { const c = document.createElement("span"); c.className = "callout"; c.style.cssText = s; c.textContent = t; sp.appendChild(c); });
+  requestAnimationFrame(marks);
+  // tabs
+  $("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (!b) return; $$("#tabs [data-t]").forEach(x => x.setAttribute("aria-pressed", x === b)); const t = b.dataset.t;
+    $$(".pane,.ntab").forEach(p => p.classList.toggle("on", p.dataset.t === t)); requestAnimationFrame(marks); if (!reduce) gsap.from(`.pane[data-t="${t}"]`, { y: 24, autoAlpha: 0, duration: .5, ease: "power3.out" }); });
+  $("#flipB").addEventListener("click", e => { const f = $("#flip"); f.classList.toggle("back"); $("span", e.currentTarget) ? 0 : 0; e.currentTarget.firstChild.textContent = f.classList.contains("back") ? "Flip to front" : "Flip to back"; });
+  $("#marksB").addEventListener("click", e => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", on); $("#desk").classList.toggle("marks-off", !on); });
+  $("#actB").addEventListener("click", e => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", on); scale = on ? 1 : S; const back = $("#flip").classList.contains("back"); renderCard(); $("#flip").classList.toggle("back", back); });
+  const lvl = pt => pt >= 100 ? "#f19964" : pt >= 22 ? "#4fc3f7" : pt >= 12 ? "#a5d66f" : "#c9a0ff";
+  $$("#pfFly [data-pt]").forEach(e => e.style.setProperty("--hc", lvl(+e.dataset.pt)));
+  $("#hierB").addEventListener("click", e => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", on); $("#pfFly").classList.toggle("hier", on); });
+  $("#squintB").addEventListener("click", e => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", on); $("#pfFly").classList.toggle("squint", on); });
+  addEventListener("resize", () => requestAnimationFrame(marks));
+  ScrollTrigger.create({ trigger: "#desk", start: "top 60%", once: true, onEnter: () => { if (reduce) return; setTimeout(() => $("#flipB").click(), 900); setTimeout(() => $("#flipB").click(), 2600); } });
+})();
+
+/* ================= gallery ================= */
+(() => {
+  const items = [["business-cards", "plastic-card-red", "Plastic card · red"], ["business-cards", "plastic-card-blue", "Plastic card · blue"], ["flyers", "home-services-flyer", "Flyer"], ["signs", "industrial-safety-display", "Trade-show display"], ["flyers", "invisalign-flyer", "Flyer"], ["flyers", "kitchen-remodel-flyer", "Flyer"], ["signs", "eagle-window-graphics", "Window graphics"], ["flyers", "london-photo-flyer", "Flyer"], ["signs", "green-information-banners", "Banners"], ["flyers", "moving-sale-flyer", "Flyer"], ["flyers", "open-house-flyer", "Flyer"], ["signs", "real-estate-banners", "Banners"], ["flyers", "painstop-flyer", "Flyer"]];
+  $("#mas").innerHTML = items.map(([c, f, l]) => `<figure data-c="${c}" data-full="${ST}${c}/westcose-stationery-${f}.webp"><img src="${ST}${c}/westcose-stationery-${f}-small.webp" alt="${l} — WestCose stationery board" loading="lazy"><figcaption>${l}</figcaption></figure>`).join("");
+  $("#filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; $$("#filters [data-f]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    $$("#mas figure").forEach(f => f.style.display = b.dataset.f === "all" || f.dataset.c === b.dataset.f ? "" : "none"); ScrollTrigger.refresh(); });
+  const lb = $("#lb"), li = $("#lbImg");
+  $("#mas").addEventListener("click", e => { const f = e.target.closest("figure"); if (!f) return; li.src = f.dataset.full; li.alt = $("img", f).alt; lb.classList.add("on"); WC.lenis && WC.lenis.stop(); });
+  const close = () => { lb.classList.remove("on"); WC.lenis && WC.lenis.start(); };
+  $("#lbX").addEventListener("click", close); lb.addEventListener("click", e => { if (e.target === lb) close(); }); addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  $$("#mas img").forEach(i => i.addEventListener("load", () => ScrollTrigger.refresh(), { once: true }));
+})();
+
+/* ================= CTA ================= */
+aurora($("#aur"), ["#0c0c0b", "#233a32", "#f19964", "#122019"], { speed: .2, angle: 30, dim: .55, scale: .5 });
+splitReveal(); rise(); magnets(".cta .btn,.h-side .btn");
+})();
+</script>
+</body>
+</html>

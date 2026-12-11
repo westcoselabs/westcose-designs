@@ -128,6 +128,33 @@ The second command refreshes the selected iCloud finals and three existing game-
 
 Game-ready deck studies live in `boards/runtime`. Existing shirt studies, pier signage, game captures and key art live beside the new galleries in their own folders. Models and video use the existing `content/proof-motion/` library. To refresh a single archive selection without the game checkout, pass its ID, for example `npm run assets:showcase -- dead-coast-logo-seagull-mascot`.
 
+## WestCose summer apparel
+
+The sources are `WestCoseDesigns/Website/Summer 2025` and `WestCoseDesigns/Website/Summer 2026` under iCloud Designs. Run `npm run assets:showcase -- --brand westcose-shop` to refresh the seasonal selections. Each source filename and output folder is recorded in [showcase-sources.json](../../content/showcase-sources.json).
+
+| Season | Imports | Library |
+| --- | --- | --- |
+| 2025 | 1 stand-alone chest graphic, 6 garment mockups and 4 styled views. Reuse `shop-flat` for the off-white front and back flat lay also found in the 2024 archive. | [Summer 2025](../../content/proof-media/apparel/westcose-shop/summer-2025/) |
+| 2026 | 6 transparent front and back mockups, 3 styled flat lays and 5 campaign views. Reuse the WestCose Illustration artwork for the stand-alone Low Tide High Risk design. | [Summer 2026](../../content/proof-media/apparel/westcose-shop/summer-2026/) |
+
+Use `westcose-art-sunshine-shadows` and `westcose-art-surf-turf` for the stand-alone 2025 illustrations and `westcose-art-low-tide-high-risk` for the 2026 illustration. The summer folders also contain Illustrator masters and alternate exports. The six numbered 2026 WebPs correspond to the homepage apparel mockups in `public/experience/apparel/`.
+
+## Stationery and client artwork
+
+Use `npm run assets:showcase -- --brand westcose-stationery` to refresh the print selection. The flyer pages are 2, 3, 4, 6, 18, 22 and 30 of `Corporate Designs.pdf`. The signs use pages 8, 15 and 20 of that PDF and page 4 of `Presentation.pdf`. Both PDFs live in `WestCoseDesigns/Website/Stationary Portfolio`. The two plastic business card fronts come from `WestCoseDesigns/Promotional`.
+
+| Brand for the exporter | Selected artwork | Library |
+| --- | --- | --- |
+| `bellefield` | Final desert illustration, Mojave badge and a shirt presentation from `Bellefield` | [Bellefield](../../content/proof-media/illustration/bellefield/) |
+| `blue-collar` | Three final Country Club marks and two alternate lockups from `Blue Collar` | [Blue Collar](../../content/proof-media/logo-design/blue-collar/) |
+| `burgersfield` | Final lowrider composition, two individual cars, chest lockup and sign render from `Burgersfield` | [Burgersfield](../../content/proof-media/illustration/burgersfield/) |
+| `finish-fx` | Four Babies pieces, four Snake Gun pieces and two Van views from their respective folders in `Finish FX` | [Finish FX](../../content/proof-media/illustration/finish-fx/) |
+| `getting-fishy` | `Getting Fishy/get/Bluefin 2 final.jpg` | [Getting Fishy](../../content/proof-media/illustration/getting-fishy/) |
+| `glove-up` | The transparent boxer and framed boxer in `Glove Up/Final` | [Glove Up](../../content/proof-media/illustration/glove-up/) |
+| `gutter-raised` | Living in Sin graphics, character art and a garment mockup sheet from `Gutter Raised` | [Gutter Raised](../../content/proof-media/illustration/gutter-raised/) |
+
+Refresh a client with `npm run assets:showcase -- --brand <brand>`. The [source inventory](../../content/showcase-sources.json) lists the exact filenames, page numbers and destination folders.
+
 ## Exporter details
 
 The local prototype includes a selected-asset exporter, source inventory and private proof-media manifest. The exporter accepts stable asset IDs, reads only the selected sources and writes review derivatives. The file-selection guide above also applies when an editor exports directly from Adobe. [Exporter](../../scripts/prepare-showcase-assets.mjs) · [Layer extraction helper](../../scripts/export-pdf-layers.py)

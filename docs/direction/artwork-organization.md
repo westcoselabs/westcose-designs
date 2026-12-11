@@ -1,17 +1,21 @@
-# Where logo and illustration artwork lives
+# Where logo, illustration, apparel and print artwork lives
 
 Start in the [logo design library](../../content/proof-media/logo-design/) or the [illustration library](../../content/proof-media/illustration/). Each folder inside identifies a client or studio collection. These are the website’s private review images. The same image can appear on several pages.
 
 | Looking for | Location |
 | --- | --- |
 | Logo concepts, lettering, identity systems and their applications | [Logo design → client](../../content/proof-media/logo-design/) |
+| Blue Collar Country Club marks and alternate lockups | [Blue Collar](../../content/proof-media/logo-design/blue-collar/) |
 | Runnin’ Rowdy headwear designs and illustrated badges | [Runnin’ Rowdy](../../content/proof-media/logo-design/runnin-rowdy/). The illustrated badges share the client’s logo folder and sit in `illustrated-badges`. |
 | Hillbilly Flannel ideas and finished graphics | [Hillbilly Flannel](../../content/proof-media/logo-design/hillbilly-flannel/), with `ideas` and `final-artwork`. |
 | Nutra Zone’s three engagements | [Nutra Zone](../../content/proof-media/logo-design/nutra-zone/), with `final-designs`, `tren-twins` and `death-metal`. |
 | Illustration, characters, patterns and illustrated scenes | [Illustration → client](../../content/proof-media/illustration/) |
+| Finish FX illustrations, mockups and vehicle wrap | [Finish FX](../../content/proof-media/illustration/finish-fx/), with `babies`, `snake-gun` and `van`. |
 | WestCose Illustration on the portfolio and Illustration service pages | [WestCose portfolio](../../content/proof-media/illustration/westcose-portfolio/), grouped into `characters`, `posters`, `automotive`, `studio-marks` and `client-art`. The page URL is `/portfolio/westcose-illustration/`. |
 | Dead Coast game artwork, including its logo and wall graphics | [Dead Coast / WestCose World](../../content/proof-media/illustration/westcose-world/). The page URL is `/portfolio/westcose-world/`. See the [source-to-folder map](asset-extraction.md#dead-coast-and-westcose-illustration). |
 | WestCose shop products and apparel campaign photography | [Studio apparel](../../content/proof-media/apparel/westcose-shop/) |
+| WestCose seasonal T-shirt artwork, garment mockups and styled views | [Summer 2025](../../content/proof-media/apparel/westcose-shop/summer-2025/) and [Summer 2026](../../content/proof-media/apparel/westcose-shop/summer-2026/). Use `artwork` for stand-alone graphics, `mockups` for product views and `campaign` for styled views. |
+| Business cards, flyers, banners and signage | [WestCose stationery](../../content/proof-media/print-design/westcose-stationery/), with `business-cards`, `flyers` and `signs`. |
 | Website screen captures, print studies and portraits | [Web interface](../../content/proof-media/web-interface/), [Print design](../../content/proof-media/print-design/) and [Editorial](../../content/proof-media/editorial/) |
 | The exact iCloud filename, PDF page or Illustrator layer for a showcase import | [Source selections](../../content/showcase-sources.json) |
 | A served image’s actual file, dimensions, source hash and review status | [Review media manifest](../../content/proof-media-manifest.json) |

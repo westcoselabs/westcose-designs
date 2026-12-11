@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Brandon — Concept A · Portrait</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{--accent:#ec5b2a}
+
+/* ===== hero: the portrait in film ===== */
+.hero{height:100svh;min-height:700px;overflow:hidden;background:#050505}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero canvas.nogl{background:url("../../content/proof-media/editorial/studio/portraits/studio-headshot.webp") 78% 50%/auto 100% no-repeat #050505}
+.h-in{position:absolute;left:var(--gut);bottom:clamp(40px,8vh,90px);z-index:2;max-width:min(720px,56vw)}
+.hero h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(70px,10.5vw,200px);line-height:.82;letter-spacing:-.01em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.03em}.hero h1 .ln>span{display:inline-block}
+.hero h1 .ln:nth-child(2){color:transparent;-webkit-text-stroke:2px var(--bone)}
+.intro{font-size:clamp(18px,1.6vw,24px);line-height:1.4;color:#e6e1d4;margin:26px 0 22px;max-width:34ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.facts span{padding:7px 12px;border-radius:999px;border:1px solid var(--line2);font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);backdrop-filter:blur(6px)}
+.cap{position:absolute;right:var(--gut);bottom:28px;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:#7d796f}
+
+/* ===== résumé: a ledger ===== */
+.res{padding:clamp(100px,11vw,170px) var(--gut) clamp(80px,9vw,140px)}
+.ledger{list-style:none;border-top:1px solid var(--bone)}
+.lr{position:relative;display:grid;grid-template-columns:70px minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;padding:clamp(22px,2.6vw,36px) 0;border-bottom:1px solid var(--line2);overflow:hidden}
+.lr::before{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleY(0);transform-origin:50% 100%;transition:transform .55s var(--ease);z-index:0}
+.lr:hover::before{transform:scaleY(1)}
+.lr>*{position:relative;z-index:1;transition:color .35s}
+.lr:hover>*{color:var(--ink)}
+.lr i{font-style:normal;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--muted)}
+.lr b{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(34px,4.4vw,74px);line-height:.9}
+.lr p{font-size:16px;color:var(--soft);max-width:38ch}
+.lr p em{display:block;font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.lr:hover p em{color:var(--ink)}
+.lr a{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.lr:hover a{border-color:var(--ink)}
+.lr a svg{width:14px;height:14px}
+.res .cta-row{margin-top:40px}
+
+/* ===== selected contributions: horizontal ===== */
+.contrib{overflow:hidden}
+.c-head{padding:clamp(80px,9vw,130px) var(--gut) 34px}
+.track{display:flex;gap:16px;padding:0 var(--gut) clamp(70px,8vw,110px);width:max-content}
+.cc{position:relative;flex:none;width:min(560px,78vw);height:min(68svh,620px);border-radius:30px;overflow:hidden;background:var(--bg);color:var(--fg,var(--ink));display:grid;grid-template-rows:minmax(0,1fr) auto}
+.cc .im{display:grid;place-items:center;overflow:hidden;min-height:0}
+.cc .im img{width:82%;height:82%;object-fit:contain;transition:transform 1s var(--ease)}
+.cc .im.cover img{width:100%;height:100%;object-fit:cover}
+.cc:hover .im img{transform:scale(1.04)}
+.cc .tx{padding:20px 22px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:end;background:linear-gradient(0deg,var(--bg) 70%,transparent)}
+.cc h3{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(28px,2.6vw,42px);line-height:.92}
+.cc p{grid-column:1;font-size:14.5px;opacity:.8}
+.cc .go{grid-column:2;grid-row:1/3;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:currentColor}
+.cc .go svg{width:18px;height:18px;color:var(--bg);transform:rotate(-45deg);transition:transform .4s var(--ease)}
+.cc:hover .go svg{transform:rotate(0)}
+.cc .kind{position:absolute;top:18px;left:18px;padding:5px 10px;border-radius:999px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(12,12,11,.75);color:var(--bone)}
+.cc.own .kind{background:var(--accent);color:var(--ink)}
+.cc.own{outline:2px dashed rgba(236,91,42,.6);outline-offset:-10px}
+.cc.dk{--fg:var(--bone)}
+
+/* ===== who we serve ===== */
+.who{padding:clamp(90px,10vw,150px) var(--gut)}
+.aud{list-style:none;border-top:1px solid var(--ink)}
+.aud a{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line-d2);overflow:hidden}
+.aud b{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(30px,3.4vw,58px);line-height:.92;transition:transform .5s var(--ease)}
+.aud a:hover b{transform:translateX(14px)}
+.aud p{color:#55534c;font-size:15px}
+.aud .ex{display:flex;gap:6px;justify-content:flex-end}
+.aud .ex img{width:64px;height:64px;border-radius:14px;object-fit:contain;background:var(--b);padding:5px;transition:transform .45s var(--ease)}
+.aud a:hover .ex img{transform:translateY(-6px) rotate(-4deg)}
+.aud a:hover .ex img:nth-child(2){transform:translateY(-3px) rotate(5deg)}
+.aud .arr{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+
+/* ===== from the studio ===== */
+.fts{padding:clamp(90px,10vw,150px) var(--gut)}
+.ext{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ext a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:460px;border-radius:28px;overflow:hidden;padding:24px;color:var(--bone);isolation:isolate}
+.ext img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.ext a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,8,7,.92) 10%,rgba(8,8,7,.1) 70%)}
+.ext a:hover img{transform:scale(1.06)}
+.ext b{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(32px,3vw,48px);line-height:.92;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.ext b svg{width:28px;height:28px;flex:none;transform:rotate(-45deg);transition:transform .4s var(--ease)}
+.ext a:hover b svg{transform:rotate(-45deg) translateX(6px)}
+.ext span{font-size:15px;color:#d8d3c6;margin-top:8px}
+.ext em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+
+/* ===== CTA ===== */
+.cta{position:relative;min-height:72svh;display:grid;place-items:center;text-align:center;overflow:hidden}
+.cta canvas{position:absolute;inset:0;width:100%;height:100%}
+.cta-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:24px;padding:110px var(--gut)}
+.cta .cta-row{justify-content:center}
+
+@media (max-width:980px){
+  .h-in{max-width:none;right:var(--gut)}
+  .lr{grid-template-columns:44px minmax(0,1fr)}.lr p,.lr a{grid-column:2}
+  .aud a{grid-template-columns:1fr}.aud .ex{justify-content:flex-start}
+  .ext{grid-template-columns:1fr}.ext a{min-height:320px}
+}
+@media (max-width:760px){.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050505 34%,transparent 75%);z-index:1}}
+</style>
+</head>
+<body data-page="studio" data-concept="a" data-names="Portrait|In his words" data-tone="dark">
+<header class="sh"></header>
+
+<main>
+<section class="hero" id="top" data-tone="dark">
+  <canvas id="film" aria-hidden="true"></canvas>
+  <div class="h-in">
+    <p class="eyebrow mono" data-intro>About Brandon · Studio</p>
+    <h1 class="h1" style="margin-top:22px"><span class="ln"><span>Brandon</span></span><span class="ln"><span>Francis</span></span></h1>
+    <p class="intro" data-intro>I’m Brandon Francis, a designer and illustrator in Bakersfield. I build identities, draw for apparel and print, and develop websites and game artwork.</p>
+    <div class="facts" data-intro><span>Bakersfield, CA</span><span>Designer &amp; illustrator</span><span>Founder · WestCose Designs</span></div>
+    <div class="cta-row" data-intro><a class="btn btn-accent" data-page-link="work" data-btn>Explore the work</a><a class="btn btn-line" data-page-link="start-a-project" data-btn>Start a project</a></div>
+  </div>
+  <p class="cap">Photograph · studio headshot, review portrait</p>
+</section>
+
+<section class="res" id="experience" data-tone="dark" aria-labelledby="xH">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">Experience</p><h2 class="h2" id="xH" data-split>Who’s doing <em>the work</em></h2></div>
+    <p class="lede">The short version. Every project is designed and prepared by me — from the first sketch to the file your printer, developer or game engine opens.</p>
+  </div>
+  <ol class="ledger" data-rise="kids">
+    <li class="lr"><i>01</i><b>WestCose Designs</b><p><em>Founder</em>Identities, illustration, apparel, print, websites and game artwork — and the studio’s own shop and playable world.</p><a data-page-link="work">See the work ${ARW}</a></li>
+    <li class="lr"><i>02</i><b>Citryn Marketing Agency</b><p><em>Websites &amp; marketing</em>Websites and the marketing materials around them.</p><a data-page-link="web-design">Web Design ${ARW}</a></li>
+    <li class="lr"><i>03</i><b>Incognito Designz</b><p><em>Apparel design</em>Apparel design for clothing brands and sports teams.</p><a data-page-link="apparel-merchandise">Apparel &amp; Merch ${ARW}</a></li>
+    <li class="lr"><i>04</i><b>Bakersfield College</b><p><em>Education</em>Digital Arts degree.</p><a data-page-link="capabilities">Capabilities ${ARW}</a></li>
+  </ol>
+  <div class="cta-row"><a class="btn btn-solid" data-page-link="work" data-btn>Explore the work</a><a class="btn btn-line" data-page-link="start-a-project" data-btn>Start a project</a></div>
+</section>
+
+<section class="contrib light" id="clients" data-tone="light" aria-labelledby="cH">
+  <div class="c-head sec-head" style="margin-bottom:0">
+    <div><p class="eyebrow mono">Selected contributions</p><h2 class="h2" id="cH" data-split>What I <em>made for them</em></h2></div>
+    <p class="lede">Four clients and one studio project, each with the part I carried. Every card opens the full brand story in Work.</p>
+  </div>
+  <div class="track" id="track"></div>
+</section>
+
+<section class="who light" id="who" data-tone="light" aria-labelledby="wH" style="border-top:1px solid var(--line-d)">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">Who we serve</p><h2 class="h2" id="wH" data-split>Six kinds <em>of client</em></h2></div>
+    <p class="lede">Each line opens the matching brands in Work. One brand can belong to more than one — and corporate identity means organisations commissioning a coordinated identity.</p>
+  </div>
+  <ul class="aud" id="aud"></ul>
+</section>
+
+<section class="fts" id="from-the-studio" data-tone="dark" aria-labelledby="fH">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">From the Studio</p><h2 class="h2" id="fH" data-split>Three places <em>off this site</em></h2></div>
+    <p class="lede">Each opens in a new tab. The labels say where you’re going.</p>
+  </div>
+  <div class="ext" data-rise="kids">
+    <a href="https://westcoselabs.com" target="_blank" rel="noopener"><img src="assets/labs/westcose-labs-os-cover.webp" alt="" loading="lazy"><em>westcoselabs.com</em><b>WestCose Labs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b><span>Web development, projects and GitHub.</span></a>
+    <a href="https://shop.westcose.com" target="_blank" rel="noopener"><img src="../../content/proof-media/apparel/westcose-shop/summer-2026/campaign/westcose-summer-2026-westcose-or-nothing-storefront.webp" alt="" loading="lazy"><em>shop.westcose.com</em><b>WestCose Shop <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b><span>Studio apparel and products.</span></a>
+    <a href="https://world.westcose.com" target="_blank" rel="noopener"><img src="../../content/proof-media/illustration/westcose-world/key-art/coast-key-art-v3.webp" alt="" loading="lazy"><em>world.westcose.com</em><b>WestCose World <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b><span>The playable game — the artwork in context.</span></a>
+  </div>
+</section>
+
+<section class="cta" id="start" data-tone="dark">
+  <canvas id="aur" aria-hidden="true"></canvas>
+  <div class="cta-in">
+    <p class="eyebrow mono">Work with me</p>
+    <h2 class="h2" data-split>Got something <em>to make?</em></h2>
+    <div class="cta-row"><a class="btn btn-accent" data-page-link="start-a-project" data-btn>Start a project</a><a class="btn btn-line" data-page-link="process" data-btn>How it works</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="sf" data-tape="Brandon Francis|Designer & illustrator|Bakersfield, CA|WestCose Designs"></footer>
+
+<script src="assets/libs.js"></script>
+<script src="assets/media/headshot.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/brands.js"></script>
+<script>
+(() => {
+const { $, $$, PM, reduce, heroIntro, splitReveal, rise, magnets, film, aurora, href, ARW } = WC;
+const B = Object.fromEntries(WC_BRANDS.map(b => [b.s, b])), sm = f => PM + f + "-small.webp", md = f => PM + f + ".webp";
+$$(".lr a").forEach(a => a.innerHTML = a.innerHTML.replace("${ARW}", ARW));
+WC.$$("[data-page-link]").forEach(a => a.href = href(a.dataset.pageLink));
+const story = s => `${href("work")}?story=${s}`;
+
+/* hero: the portrait through film leaks */
+const M = window.WC_MEDIA || {};
+const fitHero = () => innerWidth < 761 ? { fit: 1.05, shift: 0 } : { fit: Math.max(1, innerWidth / innerHeight * .9), shift: .19 };
+if (M.headshot) film($("#film"), M.headshot.src, { c1: "#ff5a1e", c2: "#ffb070", intensity: .45, seed: 3.3, bg: "#050505", dark: .08, ...fitHero() });
+else $("#film").classList.add("nogl");
+heroIntro($("#top"));
+if (!reduce) gsap.to(".h-in", { yPercent: -18, autoAlpha: .2, ease: "none", scrollTrigger: { trigger: "#top", start: "top top", end: "bottom top", scrub: true } });
+
+/* selected contributions — the five rows from the Studio brief */
+const C = [
+  ["greenfield", "District identity development and a related family of school marks.", "#eef0ea"],
+  ["lafferty-daniels", "Identity assets, golf pattern design and apparel presentations.", "#e2ddcf"],
+  ["mnt", "Character illustration and garment artwork across several themed pieces.", "#101a1b"],
+  ["simply-decorated", "Identity, printed communications and website design.", "#e7e5dc"],
+  ["westcose-world", "Studio-owned artwork, apparel textures, signs and their preparation for the game.", "#0f1716"]
+];
+const dark = h => { const n = parseInt(h.slice(1), 16); return ((n >> 16 & 255) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11) < 110; };
+$("#track").innerHTML = C.map(([s, d, bg], i) => { const b = B[s], own = !!b.own, img = s === "simply-decorated" ? "web-interface/simply-decorated/captures/riley-desktop" : b.cover.f;
+  return `<a class="cc ${own ? "own" : ""} ${dark(bg) ? "dk" : ""}" href="${story(s)}" style="--bg:${bg}">
+    <span class="kind">${own ? "Studio-owned project" : "Client · 0" + (i + 1)}</span>
+    <div class="im ${s === "westcose-world" || s === "simply-decorated" ? "cover" : ""}"><img src="${md(img)}" alt="${b.t}" loading="lazy"></div>
+    <div class="tx"><h3>${b.t}</h3><p>${d}</p><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div></a>`; }).join("");
+gsap.matchMedia().add("(min-width: 761px) and (prefers-reduced-motion: no-preference)", () => {
+  const tr = $("#track"), dist = () => tr.scrollWidth - innerWidth;
+  gsap.to(tr, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: "#clients", start: "top top", end: () => "+=" + dist(), scrub: .6, pin: true, invalidateOnRefresh: true } });
+});
+
+/* who we serve — labels and starting examples from studio.md */
+const W = [["streetwear", "Streetwear brands", "Vested Clothing Co. and 86’D", ["vested", "eightysixd"]],
+  ["golf", "Golf brands", "Lafferty Daniels and 19th Hole", ["lafferty-daniels", "nineteenth-hole"]],
+  ["lifestyle", "Lifestyle brands", "Strands California", ["strands-co"]],
+  ["corporate", "Corporate identity", "West Coast Construction’s coordinated identity", ["west-coast-construction"]],
+  ["industrial-trade", "Industrial & trade", "Kern Energy, Lobos Construction and Boss Plumbing", ["kern-energy", "lobos", "boss-plumbing"]],
+  ["education", "School districts & institutions", "Greenfield Union School District", ["greenfield"]]];
+$("#aud").innerHTML = W.map(([k, t, ex, ss]) => `<li><a href="${href("work")}?audience=${k}#all"><b>${t}</b><p>${ex}</p>
+  <span class="ex">${ss.map(s => `<img src="${sm(B[s].cover.f)}" alt="" loading="lazy" style="--b:${B[s].bg}">`).join("")}<span class="arr">&nbsp;See the work →</span></span></a></li>`).join("");
+if (!reduce) gsap.from("#aud li", { y: 30, autoAlpha: 0, duration: .8, stagger: .07, ease: "power3.out", scrollTrigger: { trigger: "#aud", start: "top 80%" } });
+
+aurora($("#aur"), ["#0c0c0b", "#3a1608", "#ec5b2a", "#14100c"], { speed: .2, angle: 40, dim: .5, scale: .5 });
+splitReveal(); rise(); magnets(".cta .btn,.h-in .btn");
+})();
+</script>
+</body>
+</html>

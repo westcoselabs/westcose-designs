@@ -1,19 +1,57 @@
-# Work · the brand archive
+# Work · finished pieces and the decisions behind them
 
-A visitor should be able to open a brand, examine the work closely, and return to the exact spot where they found it. A client receiving a link should be able to read the same work independently. One brand record supplies both experiences. The interaction reference is the family-sheet section of [Under the glass](../../design/logo-concepts/d-loupe.html#work).
+**Page** `/portfolio/` · **Brand stories** `/portfolio/[slug]/`
 
-## Landing page and shared brand story
+Lead with work someone would stop to look at. Then let them see what Brandon did, what changed during design, and how they could commission something similar. A visitor who already knows a brand or service should be able to reach it directly.
 
-1. **Featured work.** Lead with artwork from Greenfield, Lafferty Daniels, MNT and WestCose World. These four demonstrate different kinds of depth. Give each featured card a brand name and a short description of Brandon’s contribution.
-2. **All brands.** Include all 27 entries below the features. Support brand, discipline and audience filters with shareable filter state and a clear way to reset. Show the six audience labels defined in Studio. Keep studio-owned work identifiable. Use confirmed dates where known. Archive modification times are useful for curation and do not establish a completion year.
-3. **Inside a brand.** Open on a finished piece, brand name, brief and Brandon’s role. Organize subsequent artwork by actual engagement, collection or season. Give each chapter a stable anchor. Place its own concepts, revisions, finals and applications together. A one-sentence caption earns its place by identifying what changed or explaining how a design was used.
-4. **Close.** Keep an identifiable return control available throughout. Preserve the original card, filters, keyboard focus and scroll position.
+## What the mockups leave out
+
+| Mockup | Carry forward | Change for the next pass |
+| --- | --- | --- |
+| [A · Every brand, opened up](../../design/page-concepts/work-a.html) | Artwork-forward covers, four featured stories and links to specific chapters. | Give one project the opening frame and show a finished application immediately. Let each featured cover tell visitors what they’ll see inside. |
+| [B · The work, brand by brand](../../design/page-concepts/work-b.html) | Visible market filters, brand search, client and studio labels, and the return to the same row. | Put the strongest artwork before the archive controls. Use featured stories and a quick route to all work in the opening, with the filterable index one section down. |
+
+## Page sequence
+
+### 1. Open on a finished piece people can picture using
+
+Lead with **MNT’s Golfing Bear**. Give the full illustration room next to its matching shirt mockup, with a caption that credits Brandon’s illustration and apparel artwork. Use **See the Golfing Bear story** as the direct link to the case and **Browse all work** to take visitors to the archive. The other featured stories can sit beside or immediately beneath the lead and open their own chapters. Each has a specific reason to click.
+
+> **Design in use.** See the illustration on the shirt, the identity across a school district, and the art players choose inside a game.
+
+| Featured proof | What the visitor can open |
+| --- | --- |
+| **MNT** | The drawing and color layers, then the final illustration on a shirt. |
+| **Greenfield** | A finished district seal and the rounds that shaped it, alongside related school marks. |
+| **Lafferty Daniels** | The Waterbury pattern and the different jobs the repeat and signature do on a polo and cap. |
+| **WestCose World** | The game’s original artwork in the skater Loadout, on a board, and in a playable scene. Identify it as a studio project. |
+
+### 2. Find work like yours
+
+Include all 27 entries in the existing curated archive, with artwork, project name and a specific contribution on each cover. Let visitors filter by brand, discipline or audience and see the active choices, match count and reset at the results. Use the six Studio audience labels. Give direct audience links a clear landing state in the filtered directory. Keep client work and studio work identifiable. Preview covers and visible names serve browsing on every device. The design can add a compact list if the full archive is harder to scan on phones.
+
+Retain shareable filters, using the current `service` query key for discipline and preserving established audience, brand and legacy industry links. Build the count from the available projects. Honor the curation order and exclusions, and use confirmed dates for any visible dates. The export or archive modification timestamp can guide curation. [Audience links](studio.md#who-we-serve) · [Curation records](../../content/portfolio-curation.json)
+
+### 3. Let the project carry the inquiry
+
+Inside a brand story, open on the finished piece and a concise brief and role. Group work by actual engagement, collection or season. Follow a visible decision from the early material to the applied design and give each chapter a stable anchor. Keep a compact way to jump to the artwork, development and applications that are actually present. Use a caption to explain what changed or how a piece was used.
+
+Put a contextual action near the finished application. On MNT, **Start an illustration project** opens `/start-a-project/?service=illustration&project=mnt` with Illustration selected and MNT available as a removable reference. On Lafferty’s Waterbury chapter, **Start an apparel project** carries Apparel & Merch and the Lafferty story. Use a general **Start a project** link when a brand spans several disciplines and the chapter provides no clear match. At the bottom of the directory, offer **Start a project** for someone ready to reach out and **Explore services** for someone choosing a deliverable. [Start a Project brief](start-a-project.md) · [Services index brief](services-index.md)
+
+## Viewer and return behavior
+
+Keep an identifiable return control within stories entered from Work. Preserve the original card, filters, keyboard focus and scroll position. Use the same content for the overlay and the standalone, shareable story. The family-sheet section of Under the Glass is the detail interaction reference. [Under the Glass](../../design/logo-concepts/d-loupe.html#work)
 
 On desktop the complete story scrolls inside a wide, centered dialog. On a phone it opens at roughly 70% of the available height. Drag the handle up or choose **Expand** to fill the screen. Drag down or choose **Collapse** to return to the shorter height. Swipes in the artwork scroll the story. Changing drawer height preserves the chapter and reading position. Close works at both sizes.
 
 Give dense concept sheets, linework, patterns and texture maps an explicit **Inspect detail** control. A pointer can move the magnifier. Touch and keyboard users can inspect the same detail without hovering or dragging the drawer. Keep the full composition available for context. Fetch the larger image on request. A failed detail image should leave the ordinary image and story readable.
 
 All cards link to the canonical brand URL. Back closes the viewer, Forward reopens it, and refresh or a new tab renders the standalone story. A URL with a chapter fragment lands at that chapter. Ordinary links and server-rendered content support visitors browsing with JavaScript disabled. The directory needs covers and card information on first load. The selected brand supplies its own chapters and larger assets when opened.
+
+## Evidence for the next design pass
+
+- Verify that the featured cover, caption and chapter refer to the same engagement, and that renders and mockups are labeled accurately. Use the prepared project artwork and let the latest approved curation supply the remaining directory.
+- Follow the Golf filter to Waterbury, open and close the phone drawer, and verify that focus returns to the same cover. Open that same story as a direct link and check that its brief action reaches the correct inquiry with the intended reference.
 
 ## Four pilot stories
 

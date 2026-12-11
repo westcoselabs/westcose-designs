@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Artwork — Concept A · Pipeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{--teal:#0f4446;--teal-2:#0a2f31;--teal-3:#072224;--dc-yellow:#f3d22b;--dc-red:#de3b2c;--dc-cream:#f3e7cf;--accent:var(--dc-yellow);--hand:"Permanent Marker",cursive}
+body{background:var(--teal-3)}
+.marker{font-family:var(--hand);text-transform:uppercase;letter-spacing:.02em}
+
+/* ===== hero: dive from key art into the running storefront ===== */
+.hero{height:100svh;min-height:640px;overflow:hidden;background:var(--teal)}
+.dive{position:absolute;inset:0}
+.dive img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dive .ka{transform-origin:51% 69.5%;will-change:transform}
+.dive .sf{opacity:0;will-change:transform,opacity}
+.dive::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,34,36,.86) 0%,rgba(7,34,36,.55) 34%,rgba(7,34,36,0) 62%),linear-gradient(0deg,rgba(7,34,36,.7),transparent 30%);pointer-events:none}
+.hud{position:absolute;inset:86px var(--gut) 28px;pointer-events:none;z-index:2;color:rgba(243,231,207,.75)}
+.hud i{position:absolute;width:26px;height:26px;border:2px solid var(--dc-yellow)}
+.hud i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.hud i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.hud i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.hud i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.hud .read{position:absolute;right:38px;top:6px;text-align:right;display:grid;gap:4px}
+.hud .read b{color:var(--dc-yellow);font-weight:600}
+.reticle{position:absolute;left:51%;top:69.5%;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:1.5px dashed rgba(243,210,43,.8);z-index:2;pointer-events:none}
+.reticle::before,.reticle::after{content:"";position:absolute;background:var(--dc-yellow)}
+.reticle::before{left:50%;top:-12px;bottom:-12px;width:1.5px;margin-left:-.75px;clip-path:polygon(0 0,100% 0,100% 18%,0 18%,0 82%,100% 82%,100% 100%,0 100%)}
+.reticle::after{top:50%;left:-12px;right:-12px;height:1.5px;margin-top:-.75px;clip-path:polygon(0 0,18% 0,18% 100%,0 100%,0 0,82% 0,100% 0,100% 100%,82% 100%)}
+.reticle span{position:absolute;left:calc(100% + 14px);top:50%;translate:0 -50%;white-space:nowrap;padding:5px 9px;border-radius:6px;background:var(--dc-yellow);color:var(--ink)}
+.hero-copy{position:absolute;left:var(--gut);bottom:clamp(40px,8vh,90px);z-index:3;display:flex;flex-direction:column;gap:22px;max-width:min(720px,92vw)}
+.hero-copy .eyebrow{color:var(--dc-cream)}
+.hero-copy .lede{color:#d8d2c2}
+.hero .h1 em{font-style:normal;color:var(--dc-yellow)}
+.hero-end{position:absolute;right:var(--gut);bottom:clamp(40px,8vh,90px);z-index:3;max-width:360px;opacity:0;display:flex;flex-direction:column;gap:12px;padding:18px 20px;border-radius:18px}
+.hero-end b{font-family:var(--display);font-size:24px;font-weight:600;text-transform:uppercase;line-height:1.05}
+.hero-end p{font-size:14px;color:#d8d2c2}
+.btn-y{background:var(--dc-yellow);color:var(--ink)}
+.btn-y:hover{background:var(--dc-cream)}
+
+/* ===== brief: a start-menu loadout ===== */
+.brief{background:var(--teal-3);background-image:radial-gradient(80% 60% at 80% 20%,rgba(15,68,70,.7),transparent 70%)}
+.menu{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,48px);align-items:stretch}
+.menu-list{display:flex;flex-direction:column;gap:10px}
+.mrow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 16px;border-radius:6px;background:rgba(12,24,25,.82);border:1px solid rgba(243,231,207,.08);text-align:left;transition:background .2s,color .2s,transform .3s var(--ease);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+.mrow svg{width:26px;height:26px}
+.mrow b{display:block;font-family:var(--display);font-weight:700;font-style:italic;font-size:clamp(20px,1.9vw,26px);text-transform:uppercase;line-height:1}
+.mrow small{display:block;color:#9aa6a2;font-size:13px;margin-top:3px}
+.mrow .k{font-family:var(--mono);font-size:10px;color:#6f7d79}
+.mrow:hover{transform:translateX(6px)}
+.mrow[aria-selected="true"]{background:var(--dc-yellow);color:var(--ink);border-color:transparent}
+.mrow[aria-selected="true"] small,.mrow[aria-selected="true"] .k{color:rgba(12,12,11,.7)}
+.menu-keys{display:flex;gap:18px;color:#7f8c88;margin-top:10px}
+.menu-keys kbd{font-family:var(--mono);font-size:10px;padding:3px 7px;border-radius:5px;border:1px solid rgba(243,231,207,.25);margin-right:6px}
+.mpanel{position:relative;border-radius:18px;padding:clamp(20px,2.6vw,34px);background:linear-gradient(160deg,#12302f,#0b1d1e);border:1px solid rgba(243,231,207,.1);overflow:hidden;min-height:420px;display:flex;flex-direction:column;gap:16px}
+.mpanel .big{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(34px,3.6vw,58px);line-height:.92}
+.mpanel p{color:#c4cdc8;max-width:46ch}
+.mpanel .ex{margin-top:auto;display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;padding:14px;border-radius:14px;background:rgba(0,0,0,.25)}
+.mpanel .ex img{width:120px;height:90px;object-fit:cover;border-radius:10px;background:#0a1a1b}
+.mpanel .ex p{font-size:13.5px;color:#a9b5b0}
+.mpanel .scrib{position:absolute;right:18px;top:14px;color:var(--dc-cream);font-size:18px;rotate:6deg;opacity:.85}
+.mpanel .swap{animation:none}
+
+/* ===== shirt pipeline: flat art → atlas → in-game ===== */
+.pipe{background:var(--dc-cream);color:var(--ink)}
+.pipe-pin{min-height:100vh;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,70px);align-items:center;padding:110px var(--gut) 50px}
+.pipe .eyebrow{color:#6a5f4b;margin-bottom:16px}
+.pipe .eyebrow::before{background:var(--dc-red)}
+.pipe .h2 em{color:var(--dc-red)}
+.steps{list-style:none;margin-top:28px;display:grid}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:14px 0;border-top:1.5px solid rgba(12,12,11,.14);color:#8a8170;cursor:pointer;transition:color .3s}
+.steps li:last-child{border-bottom:1.5px solid rgba(12,12,11,.14)}
+.steps li i{font-style:normal;font-family:var(--mono);font-size:11px;font-weight:600;padding-top:6px}
+.steps li b{display:block;font-family:var(--display);font-weight:600;font-size:22px;text-transform:uppercase;line-height:1.1}
+.steps li p{font-size:14.5px;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s var(--ease),opacity .35s}
+.steps li .src{display:block;margin-top:6px}
+.steps li.on{color:var(--ink)}
+.steps li.on i{color:var(--dc-red)}
+.steps li.on p{max-height:200px;opacity:1}
+.stage{position:relative;aspect-ratio:1;width:min(100%,74vh);justify-self:center;border-radius:22px;overflow:hidden;background:#d9ccb1;box-shadow:0 40px 80px rgba(60,40,10,.22)}
+.stage>*{position:absolute}
+.stage .atlas{inset:0;width:100%;height:100%;opacity:0}
+.stage .uv{inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.stage .flat{left:22%;top:8%;width:56%;aspect-ratio:791/1024;transform-origin:50% 50%;filter:drop-shadow(0 20px 30px rgba(60,40,10,.3));will-change:transform}
+.stage .flat img{width:100%;height:100%}
+.stage .game{inset:0;opacity:0;background:#e8e2d3;display:grid;place-items:center}
+.stage .game img{height:100%;width:auto;max-width:none}
+.stage .tag{left:14px;top:14px;z-index:4;padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--dc-cream)}
+.stage .call{z-index:4;opacity:0;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:var(--dc-yellow);color:var(--ink);white-space:nowrap;font-size:10px}
+.stage .call::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dc-red)}
+.flipnote{display:flex;gap:10px;align-items:flex-start;margin-top:20px;padding:14px 16px;border-radius:14px;background:rgba(222,59,44,.08);border:1px dashed rgba(222,59,44,.5);font-size:14px;color:#4b3d2e}
+.flipnote b{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dc-red);white-space:nowrap;padding-top:2px}
+
+/* ===== deck: source → texture → silhouette ===== */
+.deck{background:#111b1b}
+.deck-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,36px);perspective:1400px}
+.dk{display:flex;flex-direction:column;gap:14px;align-items:center}
+.dk .frame{position:relative;height:min(64vh,620px);aspect-ratio:1/2;display:grid;place-items:center;border-radius:18px;background:repeating-conic-gradient(#1b2626 0 25%,#162020 0 50%) 0 0/22px 22px;box-shadow:inset 0 0 0 1px rgba(243,231,207,.08);transform-style:preserve-3d}
+.dk .frame img{max-height:92%;max-width:92%;object-fit:contain;transition:transform .5s var(--ease)}
+.dk .ov{position:absolute;inset:4%;pointer-events:none;opacity:0;transition:opacity .35s}
+.deck.show-crop .ov.crop,.deck.show-ori .ov.ori{opacity:1}
+.dk .cap{text-align:center}
+.dk .cap b{display:block;font-family:var(--display);font-weight:600;font-size:22px;text-transform:uppercase}
+.dk .cap span{color:#9aa6a2;font-size:13.5px;display:block;max-width:30ch;margin:4px auto 0}
+.deck-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.arrow-n{font-family:var(--mono);font-size:10px;letter-spacing:.1em;fill:var(--dc-yellow)}
+
+/* ===== pier: horizontal build ===== */
+.pier{background:var(--teal-2);overflow:hidden}
+.pier-pin{height:100vh;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,34px);padding:96px 0 30px}
+.pier-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding:0 var(--gut)}
+.pier-head .h2{font-size:clamp(40px,5vw,86px)}
+.ptrack{display:flex;gap:clamp(16px,2vw,28px);padding:0 var(--gut);width:max-content;will-change:transform;align-items:flex-end}
+.pf{flex:none;display:flex;flex-direction:column;gap:10px}
+.pf .im{height:min(46vh,430px);border-radius:16px;overflow:hidden;background:#5b6066;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.pf .im img{height:100%;width:auto;max-width:none}
+.pf .im.art{background:#f4f1ea}
+.pf .lab{display:flex;gap:10px;align-items:baseline}
+.pf .lab i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--dc-yellow)}
+.pf .lab b{font-family:var(--display);font-size:22px;font-weight:600;text-transform:uppercase}
+.pf p{color:#a9b5b0;font-size:13.5px;max-width:42ch}
+.load{margin:0 var(--gut);display:flex;align-items:center;gap:16px}
+.load .bar{flex:1;height:14px;border-radius:3px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(243,231,207,.15);overflow:hidden;padding:2px}
+.load .bar span{display:block;height:100%;border-radius:2px;background:repeating-linear-gradient(-45deg,var(--dc-yellow) 0 10px,#e2bd16 10px 20px);transform:scaleX(0);transform-origin:left}
+.load b{font-family:var(--mono);font-size:11px;color:var(--dc-yellow);min-width:110px;text-align:right}
+
+/* ===== library: the world's artwork ===== */
+.lib{background:var(--teal-3)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tabs .chip b{font-weight:600;opacity:.6}
+.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.slot{position:relative;aspect-ratio:1;border-radius:10px;background:linear-gradient(160deg,#173434,#0d2122);border:1px solid rgba(243,231,207,.1);display:grid;place-items:center;overflow:hidden;transition:border-color .2s,transform .3s var(--ease)}
+.slot img{width:84%;height:84%;object-fit:contain;transition:transform .4s var(--ease);filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.slot.cover img{width:100%;height:100%;object-fit:cover;filter:none}
+.slot:hover{border-color:var(--dc-yellow);transform:translateY(-3px)}
+.slot:hover img{transform:scale(1.06)}
+.slot .q{position:absolute;left:7px;top:7px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;padding:3px 6px;border-radius:4px;background:rgba(0,0,0,.55);color:#cfd8d4}
+.slot .nm{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dc-cream);background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);opacity:0;transition:opacity .2s}
+.slot:hover .nm,.slot:focus-visible .nm{opacity:1}
+.lb{position:fixed;inset:0;z-index:97;display:grid;place-items:center;background:rgba(5,16,17,.86);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;padding:80px var(--gut) 40px}
+.lb.open{opacity:1;visibility:visible;transition:opacity .3s}
+.lb-in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:30px;align-items:center;max-width:1200px;width:100%}
+.lb-in .im{max-height:76vh;display:grid;place-items:center}
+.lb-in .im img{max-height:76vh;width:auto;border-radius:12px}
+.lb-in b{font-family:var(--display);font-weight:700;font-size:clamp(28px,3vw,44px);text-transform:uppercase;line-height:.95;display:block;margin:10px 0 12px}
+.lb-in p{color:#c4cdc8}
+.lb-x{position:absolute;right:24px;top:84px;width:48px;height:48px;border-radius:50%;background:var(--dc-cream);color:var(--ink);font-size:22px}
+
+/* ===== handoff + credits ===== */
+.handoff{background:var(--dc-cream);color:var(--ink)}
+.handoff .hand>div{background:#fffaf0;border-color:rgba(12,12,11,.1)}
+.handoff .hand p{color:#55534c}
+.handoff .hand .vis{height:120px;border-radius:12px;background:#0f3335;display:grid;place-items:center;overflow:hidden}
+.handoff .hand .vis img{max-height:100%}
+.credits{margin-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:18px 22px;border-radius:18px;background:var(--ink);color:var(--dc-cream)}
+.credits ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13.5px;color:#c9c3b3}
+.credits li b{color:var(--dc-yellow);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-right:6px}
+.faqw{background:var(--dc-cream);color:var(--ink);padding-top:0}
+
+/* ===== CTA: film leak over the key art ===== */
+.cta{min-height:100vh;display:grid;place-items:center;overflow:hidden;padding:120px var(--gut);text-align:center;background:var(--teal-3)}
+.cta canvas{position:absolute;inset:0;width:100%;height:100%}
+.cta-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;max-width:1000px}
+.cta-h{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(62px,11vw,200px);line-height:.82;letter-spacing:-.01em;text-shadow:0 10px 40px rgba(0,0,0,.5)}
+.cta-h span{display:block}
+.cta-h .marker{font-size:.42em;color:var(--dc-yellow);rotate:-4deg;display:inline-block;text-shadow:none;margin:.1em 0 .2em}
+.cta-in p{color:#e6e0d2;max-width:48ch;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.cta .btn{height:64px;padding:0 32px;font-size:13px}
+.blink{animation:blink 1.1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+
+@media (max-width:980px){
+  .menu,.pipe-pin,.lb-in{grid-template-columns:1fr}
+  .pipe-pin{min-height:auto;padding-top:100px}
+  .deck-row{grid-template-columns:1fr;gap:30px}
+  .dk .frame{height:auto;width:min(70vw,300px)}
+  .hero-end{display:none}
+  .pier-pin{height:auto;padding:90px 0 50px}
+  .ptrack{overflow-x:auto;width:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+  .pf{scroll-snap-align:start}
+  .pf .im{height:44vw;min-height:200px}
+  .credits{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.blink{animation:none}}
+</style>
+</head>
+<body data-page="game-artwork" data-concept="a" data-names="Pipeline|Inventory">
+<header class="sh"></header>
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" aria-label="Game Artwork">
+  <div class="dive" aria-hidden="true">
+    <img class="ka" src="../../content/proof-media/illustration/westcose-world/key-art/coast-key-art-v3.webp" alt="">
+    <img class="sf" src="../../content/proof-media/illustration/westcose-world/game-captures/shop-front.webp" alt="">
+  </div>
+  <div class="hud mono" aria-hidden="true"><i></i><i></i><i></i><i></i>
+    <div class="read"><span>WestCose World · Dead Coast</span><span>View <b id="hudView">Key art</b></span><span>Zoom <b id="hudZoom">×1.0</b></span></div>
+  </div>
+  <div class="reticle mono" aria-hidden="true"><span>WestCose shop</span></div>
+  <div class="hero-copy">
+    <p class="eyebrow mono" data-intro>Game Artwork · Illustration &amp; digital</p>
+    <h1 class="h1"><span class="ln"><span>Artwork</span></span><span class="ln"><span>that ships</span></span><span class="ln"><span><em>in the game.</em></span></span></h1>
+    <p class="lede" data-intro>Sprite frames, mesh textures and props, drawn by an illustrator and checked inside a running world. Scroll to fly from the key art down to the shop you can walk into.</p>
+    <div class="cta-row" data-intro><a class="btn btn-y" href="https://world.westcose.com" target="_blank" rel="noopener" data-btn="ext">Play WestCose World</a><a class="btn btn-line" href="#brief">How it works</a></div>
+  </div>
+  <div class="hero-end glass">
+    <span class="mono" style="color:var(--dc-yellow)">Same building · in the game</span>
+    <b>The key art is a promise. The shop is where it’s kept.</b>
+    <p>Signage, apparel and posters on this storefront were drawn as flat artwork first, then fitted to the models.</p>
+    <span class="src render">WestCose World, shop front</span>
+  </div>
+</section>
+
+<!-- ============ BRIEF ============ -->
+<section class="brief sec" id="brief">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">01 — Load the brief</p><h2 class="h2" data-split>Five things<br>to bring.</h2></div>
+    <p class="lede">Game art lives or dies on specifications. Send these with your first message and the artwork is drawn for the slot it has to fill. Use the arrow keys, like the game’s own menu.</p>
+  </div>
+  <div class="menu">
+    <div>
+      <div class="menu-list" role="listbox" aria-label="What to send" id="menuList"></div>
+      <div class="menu-keys mono" aria-hidden="true"><span><kbd>↑↓</kbd>Choose</span><span><kbd>Enter</kbd>Select</span></div>
+    </div>
+    <div class="mpanel" id="mpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ SHIRT PIPELINE ============ -->
+<section class="pipe" id="shirt" data-tone="light">
+  <div class="pipe-pin">
+    <div>
+      <p class="eyebrow mono">02 — 3D clothing</p>
+      <h2 class="h2" data-split>One graphic.<br><em>Three places</em><br>it has to work.</h2>
+      <ol class="steps" id="steps">
+        <li class="on" data-s="0"><i>01</i><div><b>Flat artwork</b><p>The shirt graphic as drawn: a full composition at print resolution, with nothing about the mesh yet.</p><span class="src">Dead Coast shirt artwork</span></div></li>
+        <li data-s="1"><i>02</i><div><b>Shirt atlas</b><p>The graphic is placed on the shirt’s texture atlas where the mesh UVs put the back panel. The chest print gets its own smaller island.</p><span class="src">Exported shirt texture</span></div></li>
+        <li data-s="2"><i>03</i><div><b>On the character</b><p>The texture wraps the model. Checked at play distance: does the face read, does the lettering survive, is the print centred between the shoulders?</p><span class="src render">WestCose World, dressed character</span></div></li>
+      </ol>
+      <div class="flipnote"><b>Orientation</b><span>The back graphic is stored upside down in the atlas. The UV layout decides that, not taste — so placement is checked on the model, never on the flat file.</span></div>
+    </div>
+    <div class="stage" id="stage">
+      <span class="tag mono" id="stageTag">01 · Flat artwork</span>
+      <img class="atlas" src="../../content/proof-media/illustration/westcose-world/apparel/shirt-atlas.webp" alt="Shirt texture atlas with the back graphic placed upside down and a small chest print">
+      <svg class="uv" viewBox="0 0 1600 1600" aria-hidden="true">
+        <defs><pattern id="uvg" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#f3d22b" stroke-opacity=".28" stroke-width="2"/></pattern></defs>
+        <rect width="1600" height="1600" fill="url(#uvg)"/>
+        <rect class="uvbox" x="940" y="600" width="456" height="744" rx="6" fill="none" stroke="#f3d22b" stroke-width="6" stroke-dasharray="22 14"/>
+        <rect class="uvbox" x="472" y="1026" width="192" height="184" rx="6" fill="none" stroke="#de3b2c" stroke-width="6" stroke-dasharray="22 14"/>
+        <text x="40" y="1570" font-family="JetBrains Mono, monospace" font-size="34" fill="#f3d22b" letter-spacing="4">UV 0,0</text>
+        <text x="1560" y="64" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="34" fill="#f3d22b" letter-spacing="4">1,1</text>
+      </svg>
+      <div class="flat" id="flat"><img src="../../content/proof-media/illustration/westcose-world/apparel/shirt-art.webp" alt="Flat shirt artwork: a woman in sunglasses over a coastal collage with WEST COSE lettering"></div>
+      <div class="game" id="game"><img src="../../content/proof-media/illustration/westcose-world/apparel/shirt-game.webp" alt="The character in WestCose World wearing the shirt, back graphic visible"></div>
+      <span class="call mono" id="callBack" style="left:59%;top:33%">Back panel</span>
+      <span class="call mono" id="callChest" style="left:20%;top:72%">Chest island</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DECK ============ -->
+<section class="deck sec" id="deck">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">03 — Props</p><h2 class="h2" data-split>Same deck.<br>Read three ways.</h2></div>
+    <p class="lede">A skateboard graphic is drawn tall and flat, exported onto a texture the model can sample, then checked against the deck’s silhouette. Turn on the overlays to see what gets cropped and which way is up.</p>
+  </div>
+  <div class="deck-tools"><button class="chip" aria-pressed="false" id="tCrop">Show crop</button><button class="chip" aria-pressed="false" id="tOri">Show orientation</button></div>
+  <div class="deck-row" id="deckRow">
+    <div class="dk"><div class="frame"><img src="../../content/proof-media/illustration/westcose-world/boards/runtime/deck-flat.webp" alt="Dead Coast seagull deck graphic, source artwork"><svg class="ov ori" viewBox="0 0 100 200" preserveAspectRatio="none"><path d="M50 30V8M42 16l8-8 8 8" stroke="#f3d22b" stroke-width="1.4" fill="none"/></svg></div>
+      <div class="cap"><b>Source art</b><span>Drawn to the deck’s proportions, nose at the top.</span><span class="src">Dead Coast deck source</span></div></div>
+    <div class="dk"><div class="frame"><img src="../../content/proof-media/illustration/westcose-world/boards/runtime/deck-map.webp" alt="The exported deck texture with padding around the graphic"><svg class="ov crop" viewBox="0 0 100 200" preserveAspectRatio="none"><rect x="21" y="7" width="58" height="186" rx="29" fill="none" stroke="#de3b2c" stroke-width="1.2" stroke-dasharray="4 3"/></svg><svg class="ov ori" viewBox="0 0 100 200" preserveAspectRatio="none"><path d="M50 30V8M42 16l8-8 8 8" stroke="#f3d22b" stroke-width="1.4" fill="none"/></svg></div>
+      <div class="cap"><b>Exported texture</b><span>Padded so filtering at the edges never pulls in a seam.</span><span class="src">Exported texture</span></div></div>
+    <div class="dk"><div class="frame"><img src="../../content/proof-media/illustration/westcose-world/boards/runtime/deck-preview.webp" alt="Silhouette preview: the graphic cropped to the deck shape"><svg class="ov crop" viewBox="0 0 100 200" preserveAspectRatio="none"><rect x="9" y="5" width="82" height="190" rx="40" fill="none" stroke="#de3b2c" stroke-width="1.2" stroke-dasharray="4 3"/></svg><svg class="ov ori" viewBox="0 0 100 200" preserveAspectRatio="none"><path d="M50 30V8M42 16l8-8 8 8" stroke="#f3d22b" stroke-width="1.4" fill="none"/></svg></div>
+      <div class="cap"><b>Silhouette preview</b><span>The rounded nose and tail take the corners — keep lettering clear of them.</span><span class="src">Silhouette preview</span></div></div>
+  </div>
+</section>
+
+<!-- ============ PIER ============ -->
+<section class="pier" id="pier">
+  <div class="pier-pin">
+    <div class="pier-head">
+      <div><p class="eyebrow mono" style="margin-bottom:14px">04 — From drawing to boardwalk</p><h2 class="h2" data-split>Build the pier sign.</h2></div>
+      <p class="lede">The entrance sign starts as flat lettering. Each frame is a real checkpoint from the World build, with who made what.</p>
+    </div>
+    <div class="ptrack" id="ptrack">
+      <div class="pf"><div class="im art"><img src="../../content/proof-media/illustration/westcose-world/pier-sign/pier-artwork.webp" alt="Dead Coast Pier entrance sign artwork"></div><div class="lab"><i>01</i><b>Artwork</b></div><p>The arch and relief lettering, drawn by Brandon as flat artwork.</p></div>
+      <div class="pf"><div class="im"><img src="../../content/proof-media/illustration/westcose-world/pier-sign/pier-raw.webp" alt="Raw generated sign model in grey"></div><div class="lab"><i>02</i><b>Raw model</b></div><p>Sign top generated from the artwork (Tripo H3.1, via Higgsfield). Credited as generated.</p></div>
+      <div class="pf"><div class="im"><img src="../../content/proof-media/illustration/westcose-world/pier-sign/pier-model.webp" alt="Cleaned sign model"></div><div class="lab"><i>03</i><b>Model prep</b></div><p>Fitted to the existing pier and reduced for the browser.</p></div>
+      <div class="pf"><div class="im"><img src="../../content/proof-media/illustration/westcose-world/pier-sign/pier-assembled.webp" alt="Sign assembled with posts and braces"></div><div class="lab"><i>04</i><b>Assembly</b></div><p>Posts, braces, fittings and bases authored in Blender.</p></div>
+      <div class="pf"><div class="im"><img src="../../content/proof-media/illustration/westcose-world/pier-sign/pier-game.webp" alt="The finished sign over the pier boardwalk in WestCose World"></div><div class="lab"><i>05</i><b>In the scene</b></div><p>Sea-green enamel, cream lettering, lamps lit by the world’s own lighting.</p><span class="src render">WestCose World, boardwalk</span></div>
+    </div>
+    <div class="load"><div class="bar"><span id="loadBar"></span></div><b class="mono" id="loadTxt">Building · 1/5</b></div>
+  </div>
+</section>
+
+<!-- ============ LIBRARY ============ -->
+<section class="lib sec" id="library">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">05 — The world’s inventory</p><h2 class="h2" data-split>Every surface<br>needed art.</h2></div>
+    <p class="lede">Decks, perk cards and their tiny icons, graffiti, company branding, propaganda posters and stickers — all drawn for Dead Coast. Pick a tab, open any slot to read it up close.</p>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="inv" id="inv"></div>
+</section>
+
+<!-- ============ HANDOFF ============ -->
+<section class="handoff sec" id="handoff" data-tone="light">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">06 — What you receive</p><h2 class="h2" data-split>Files the engine<br>can actually use.</h2></div>
+    <p class="lede d">Every export is named for the asset it belongs to and comes with the reference you need to place it.</p>
+  </div>
+  <div class="hand" data-rise="kids">
+    <div><div class="vis"><img src="../../content/proof-media/illustration/westcose-world/perk-icons/dead-coast-perk-icons-skate-shoes.webp" alt="" style="height:96px"></div><b>Sprite frames &amp; sheets</b><p>Agreed frames with a fixed baseline and clean transparent edges, packed into the sheet your engine expects.</p><div class="fmt"><span>PNG</span><span>Sheet + JSON</span></div></div>
+    <div><div class="vis"><img src="../../content/proof-media/illustration/westcose-world/apparel/shirt-atlas-small.webp" alt="" style="height:120px"></div><b>Mesh texture exports</b><p>Textures made for a specific mesh and its UVs — the shirt atlas, the deck map — at the size you specify.</p><div class="fmt"><span>PNG</span><span>WebP</span><span>Source PSD</span></div></div>
+    <div><div class="vis"><img src="../../content/proof-media/illustration/westcose-world/boards/runtime/deck-preview-small.webp" alt="" style="height:110px"></div><b>Dimensions &amp; placement</b><p>Sizes, crop guides and orientation notes, so the next person can place or replace the art.</p><div class="fmt"><span>PDF</span><span>Notes</span></div></div>
+    <div><div class="vis"><img src="../../content/proof-media/illustration/westcose-world/pier-sign/pier-game-small.webp" alt="" style="height:120px;width:100%;object-fit:cover"></div><b>Runtime proof</b><p>Where the project allows it, a capture of the asset in the running scene at play distance.</p><div class="fmt"><span>Capture</span><span>Video</span></div></div>
+  </div>
+  <div class="credits"><span class="mono" style="color:var(--dc-yellow)">Credits stay attached</span>
+    <ul><li><b>Artwork</b>Brandon Francis</li><li><b>Modeling</b>Authored, generated or adapted — labelled per asset</li><li><b>Third-party</b>Named with its licence</li></ul></div>
+</section>
+
+<section class="faqw sec" data-tone="light">
+  <div class="faq">
+    <div><p class="eyebrow mono" style="margin-bottom:18px">07 — Questions</p><h2 class="h2">Before<br>you send<br>files.</h2></div>
+    <div>
+      <details><summary>Do you model, or only draw?<i></i></summary><p>The service is the artwork and its preparation for your mesh or sprite system. Where a model was generated or adapted for WestCose World, that’s credited separately — the same goes for your project.</p></details>
+      <details><summary>Which engines?<i></i></summary><p>Tell me the engine and the texture or sprite format it expects. The exports follow your specification; WestCose World itself runs in the browser.</p></details>
+      <details><summary>Can you work from our UV template?<i></i></summary><p>Yes — that’s the preferred starting point. Send the UV layout or the mesh, and an example of the target scene so the art is judged at play distance.</p></details>
+      <details><summary>Do you animate sprites?<i></i></summary><p>Send the animation list. Frames are drawn to a shared baseline and spacing so the movement reads at play size, then packed into a sheet.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="start">
+  <canvas id="leak" aria-hidden="true"></canvas>
+  <div class="cta-in">
+    <p class="eyebrow mono" style="justify-content:center;color:var(--dc-cream)">WestCose World · playable in your browser</p>
+    <h2 class="cta-h"><span>Walk around</span><span>the artwork.</span><span class="marker">it’s all in there</span></h2>
+    <p>Every piece on this page is waiting on the coast — the shop, the pier, the decks on the wall. Open the world and see it at play distance.</p>
+    <a class="btn btn-y" href="https://world.westcose.com" target="_blank" rel="noopener" data-btn="ext"><span class="blink">▸</span>&nbsp;Play WestCose World</a>
+    <a class="mono" href="https://world.westcose.com" target="_blank" rel="noopener" style="color:#d8d2c2;border-bottom:1px solid rgba(243,231,207,.4);padding-bottom:3px">world.westcose.com</a>
+  </div>
+</section>
+</main>
+<footer class="sf" data-tape="Play WestCose World|Sprites|Textures|Props|Decks|Posters|Perk icons|Signage"></footer>
+
+<script src="assets/libs.js" data-plugins="Flip"></script>
+<script src="assets/site.js"></script>
+<script src="assets/media/keyArt.js"></script>
+<script>
+(() => {
+const { $, $$, clamp, reduce, desktop, rise, splitReveal, magnets, loupe, heroIntro, film } = WC;
+const WW = WC.PM + "illustration/westcose-world/";
+document.documentElement.style.setProperty("--accent", "#f3d22b");
+
+/* ---------- hero: fly into the shop ---------- */
+heroIntro($(".hero"));
+(() => {
+  const ka = $(".dive .ka"), sf = $(".dive .sf"), ret = $(".reticle"), z = $("#hudZoom"), v = $("#hudView");
+  if (reduce) { gsap.set(ret, { autoAlpha: 0 }); return; }
+  gsap.to(ret, { rotate: 90, duration: 6, repeat: -1, ease: "none" });
+  const tl = gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "+=170%", scrub: .6, pin: true,
+    onUpdate: s => { const k = 1 + Math.min(s.progress / .62, 1) * 3.6; z.textContent = "×" + k.toFixed(1); v.textContent = s.progress > .62 ? "In-game" : "Key art"; } } });
+  tl.to(".hero-copy", { y: -60, autoAlpha: 0, duration: .3, ease: "power2.in" }, 0)
+    .to(ka, { scale: 4.6, duration: .7, ease: "power2.in" }, 0)
+    .to(ret, { scale: 3.2, autoAlpha: 0, duration: .45, ease: "power2.in" }, .1)
+    .fromTo(sf, { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1, duration: .35, ease: "power2.out" }, .55)
+    .to(".hero-end", { autoAlpha: 1, y: 0, duration: .2 }, .78)
+    .to({}, { duration: .1 });
+})();
+
+/* ---------- brief: game-menu loadout ---------- */
+(() => {
+  const icon = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const ITEMS = [
+    { t: "Game or engine", s: "Where the art will run", i: icon('<rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3M15 12h.01M17 14h.01"/>'),
+      big: "Name the engine first.", p: "The engine decides texture formats, size limits, how transparency is handled and how sprites are packed. A browser world and a console game need different exports from the same drawing.",
+      ex: ["game-captures/start-small.webp", "WestCose World runs in the browser — its exports are sized for that."] },
+    { t: "Target dimensions", s: "Pixel sizes for every asset", i: icon('<path d="M4 20V4M4 20h16M8 16l8-8M13 8h3v3"/>'),
+      big: "Size before style.", p: "Send the pixel dimensions for each texture, sprite frame or icon. Art is drawn above that size and exported down, then checked where it’s smallest — like a perk icon in the HUD.",
+      ex: ["perk-icons/dead-coast-perk-icons-life-ring-small.webp", "Perk icons are drawn large and must still read when they shrink into the interface."] },
+    { t: "Animation list", s: "Every move a sprite needs", i: icon('<path d="M5 18c2-6 4-9 7-9s3 4 7 1"/><circle cx="7" cy="7" r="2"/><path d="M14 5h5M16 3v4"/>'),
+      big: "List every move.", p: "Idle, walk, run, hit — with frame counts if you have them. Frames share a baseline and spacing so the motion reads at play size and the character never drifts.",
+      ex: ["perk-art/dead-coast-perk-art-kick-push-small.webp", "Motion is planned per action, then packed into a sheet."] },
+    { t: "Meshes or UV templates", s: "The surface the art wraps", i: icon('<path d="M12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/>'),
+      big: "Send the UVs.", p: "A UV template or the mesh itself tells me where seams fall and which way is up. The shirt below is the proof: the back graphic sits upside down in its atlas because the UVs say so.",
+      ex: ["apparel/shirt-atlas-small.webp", "The World shirt atlas — the graphic placed where the mesh expects it."] },
+    { t: "Target scene", s: "Where it will be seen", i: icon('<path d="M3 20h18M5 20V10l7-5 7 5v10"/><path d="M10 20v-5h4v5"/>'),
+      big: "Show me the scene.", p: "A capture of the place the asset will live sets the palette, lighting, viewing distance and how much detail survives. The art is judged there, not on a white artboard.",
+      ex: ["pier-sign/pier-game-small.webp", "The pier sign, judged from the boardwalk where players see it."] }
+  ];
+  const list = $("#menuList"), panel = $("#mpanel"); let cur = 0;
+  list.innerHTML = ITEMS.map((it, i) => `<button class="mrow" role="option" aria-selected="${i === 0}" data-i="${i}">${it.i}<span><b>${it.t}</b><small>${it.s}</small></span><span class="k">0${i + 1}</span></button>`).join("");
+  const show = i => {
+    cur = (i + ITEMS.length) % ITEMS.length; const it = ITEMS[cur];
+    $$(".mrow", list).forEach((b, j) => b.setAttribute("aria-selected", j === cur));
+    panel.innerHTML = `<span class="mono" style="color:var(--dc-yellow)">Slot 0${cur + 1} / 05</span><div class="big">${it.big}</div><p>${it.p}</p>
+      <div class="ex"><img src="${WW + it.ex[0]}" alt=""><p><span class="mono" style="color:var(--dc-cream);display:block;margin-bottom:4px">From WestCose World</span>${it.ex[1]}</p></div><span class="scrib marker">send this!</span>`;
+    if (!reduce) gsap.from(panel.children, { y: 14, autoAlpha: 0, duration: .45, stagger: .05, ease: "power3.out" });
+  };
+  list.addEventListener("click", e => { const b = e.target.closest(".mrow"); b && show(+b.dataset.i); });
+  list.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); show(cur + (e.key === "ArrowDown" ? 1 : -1)); $$(".mrow", list)[cur].focus(); } });
+  show(0);
+})();
+
+/* ---------- shirt: flat art flies into the atlas, then onto the character ---------- */
+(() => {
+  const stage = $("#stage"), flat = $("#flat"), tag = $("#stageTag"), lis = $$("#steps li");
+  const labels = ["01 · Flat artwork", "02 · Shirt atlas", "03 · On the character"];
+  let tl;
+  const build = () => {
+    const S = stage.clientWidth, k = S / 1600;
+    const target = { x: 940 * k, y: 600 * k, w: 456 * k, h: 744 * k };
+    const fr = { x: flat.offsetLeft, y: flat.offsetTop, w: flat.offsetWidth, h: flat.offsetHeight };
+    const sx = target.w / fr.w, sy = target.h / fr.h;
+    tl && tl.kill();
+    gsap.set(flat, { clearProps: "transform" });
+    tl = gsap.timeline({ paused: true })
+      .to(flat, { duration: .2 }, 0)
+      .to(".stage .atlas", { autoAlpha: 1, duration: .12 }, .26)
+      .to(".stage .uv", { autoAlpha: 1, duration: .12 }, .3)
+      .to(flat, { x: target.x + target.w / 2 - (fr.x + fr.w / 2), y: target.y + target.h / 2 - (fr.y + fr.h / 2), scaleX: sx, scaleY: -sy, duration: .22, ease: "power2.inOut" }, .3)
+      .to(flat, { autoAlpha: 0, duration: .06 }, .52)
+      .to("#callBack,#callChest", { autoAlpha: 1, duration: .06, stagger: .03 }, .5)
+      .to("#callBack,#callChest", { autoAlpha: 0, duration: .05 }, .66)
+      .to("#game", { autoAlpha: 1, duration: .12 }, .68)
+      .fromTo("#game img", { scale: 1.25, yPercent: 8 }, { scale: 1, yPercent: 0, duration: .25, ease: "power2.out" }, .68)
+      .to({}, { duration: .07 });
+  };
+  const setStep = i => { lis.forEach((l, j) => l.classList.toggle("on", j === i)); tag.textContent = labels[i]; };
+  build(); addEventListener("resize", () => { const p = tl.progress(); build(); tl.progress(p); });
+  const stepOf = p => p < .3 ? 0 : p < .66 ? 1 : 2;
+  if (desktop.matches && !reduce) {
+    ScrollTrigger.create({ trigger: "#shirt", start: "top top", end: "+=220%", pin: ".pipe-pin", scrub: .6,
+      onUpdate: s => { tl.progress(s.progress); setStep(stepOf(s.progress)); } });
+    lis.forEach((l, i) => l.addEventListener("click", () => { const st = ScrollTrigger.getAll().find(t => t.pin === $(".pipe-pin")); st && WC.lenis && WC.lenis.scrollTo(st.start + (st.end - st.start) * [.1, .45, .9][i]); }));
+  } else {
+    lis.forEach((l, i) => l.addEventListener("click", () => { gsap.to(tl, { progress: [0, .5, 1][i], duration: reduce ? 0 : 1.1, ease: "power2.inOut" }); setStep(i); }));
+  }
+})();
+
+/* ---------- deck: dealt in 3D, overlays ---------- */
+(() => {
+  const deck = $("#deck");
+  [["#tCrop", "show-crop"], ["#tOri", "show-ori"]].forEach(([b, c]) => $(b).addEventListener("click", e => { const on = deck.classList.toggle(c); e.currentTarget.setAttribute("aria-pressed", on); }));
+  if (!reduce) gsap.from("#deckRow .frame", { rotateY: -70, rotateX: 18, y: 120, autoAlpha: 0, transformOrigin: "50% 100%", stagger: .14, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: "#deckRow", start: "top 80%" } });
+  ScrollTrigger.create({ trigger: "#deckRow", start: "top 40%", once: true, onEnter: () => setTimeout(() => { $("#tCrop").click(); setTimeout(() => $("#tOri").click(), 700); }, 400) });
+  if (WC.fine.matches && !reduce) $$("#deckRow .frame").forEach(f => {
+    const im = $("img", f);
+    f.addEventListener("pointermove", e => { const r = f.getBoundingClientRect(); im.style.transform = `perspective(700px) rotateY(${((e.clientX - r.left) / r.width - .5) * 22}deg) rotateX(${-((e.clientY - r.top) / r.height - .5) * 14}deg)`; });
+    f.addEventListener("pointerleave", () => im.style.transform = "");
+  });
+})();
+
+/* ---------- pier: horizontal build track ---------- */
+(() => {
+  const tr = $("#ptrack"), bar = $("#loadBar"), txt = $("#loadTxt");
+  if (!desktop.matches || reduce) { gsap.set(bar, { scaleX: 1 }); txt.textContent = "Built · 5/5"; return; }
+  const dist = () => Math.max(0, tr.scrollWidth - innerWidth);
+  gsap.to(tr, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: "#pier", start: "top top", end: () => "+=" + (dist() + innerHeight * .4), pin: ".pier-pin", scrub: .6, invalidateOnRefresh: true,
+    onUpdate: s => { gsap.set(bar, { scaleX: s.progress }); txt.textContent = (s.progress > .98 ? "Built · " : "Building · ") + Math.min(5, 1 + Math.floor(s.progress * 5)) + "/5"; } } });
+})();
+
+/* ---------- library inventory ---------- */
+(() => {
+  const n = (folder, list, cover) => list.map(([f, t]) => ({ src: WW + folder + "/" + f + ".webp", t, cover }));
+  const CATS = [
+    ["Decks", n("boards", [["dead-coast-boards-seagull-mascot", "Seagull Mascot"], ["dead-coast-boards-coastal-crest", "Coastal Crest"], ["dead-coast-boards-world-in-red", "World in Red"], ["dead-coast-boards-motel-sunset", "Motel Sunset"], ["dead-coast-boards-never-nothing", "Never Nothing"], ["dead-coast-boards-fish-skeleton", "Fish Skeleton"], ["dead-coast-boards-wave-rider", "Wave Rider"], ["dead-coast-boards-keep-out", "Keep Out"], ["dead-coast-boards-skeleton-at-sea", "Skeleton at Sea"], ["dead-coast-boards-coastal-club", "Coastal Club"], ["dead-coast-boards-coastline-map", "Coastline Map"], ["dead-coast-boards-skateboard-collage", "Skateboard Collage"]])],
+    ["Perk art", n("perk-art", [["dead-coast-perk-art-trigger-happy", "Trigger Happy"], ["dead-coast-perk-art-lifeline", "Lifeline"], ["dead-coast-perk-art-quick-rack", "Quick Rack"], ["dead-coast-perk-art-kick-push", "Kick Push"], ["dead-coast-perk-art-thick-skull", "Thick Skull"], ["dead-coast-perk-art-pelican-pouch", "Pelican Pouch"], ["dead-coast-perk-art-deadeye-drip", "Deadeye Drip"]], true)],
+    ["Perk icons", n("perk-icons", [["dead-coast-perk-icons-skate-shoes", "Skate Shoes"], ["dead-coast-perk-icons-life-ring", "Life Ring"], ["dead-coast-perk-icons-quick-reload", "Quick Reload"], ["dead-coast-perk-icons-diving-helmet", "Diving Helmet"], ["dead-coast-perk-icons-pelican-pouch", "Pelican Pouch"], ["dead-coast-perk-icons-automatic-fire", "Automatic Fire"], ["dead-coast-perk-icons-deadeye", "Deadeye"]])],
+    ["Building art", n("building-art", [["dead-coast-building-art-gallery-wall", "Gallery Wall"], ["dead-coast-building-art-graffiti-stencil", "Graffiti Stencil"], ["dead-coast-building-art-westcose-graffiti", "WestCose Graffiti"], ["dead-coast-building-art-graffiti-collage", "Graffiti Collage"], ["dead-coast-building-art-westcose-or-nothing", "WestCose or Nothing"], ["dead-coast-building-art-shop-banner", "Shop Banner"], ["dead-coast-building-art-studio-collage", "Studio Collage"]], true)],
+    ["Reclamation", n("reclamation-branding", [["dead-coast-reclamation-branding-horizontal-signature", "Horizontal Signature"], ["dead-coast-reclamation-branding-stacked-signature", "Stacked Signature"], ["dead-coast-reclamation-branding-authority-badge", "Authority Badge"], ["dead-coast-reclamation-branding-authority-sign", "Authority Sign"], ["dead-coast-reclamation-branding-plant-access", "Plant Access"], ["dead-coast-reclamation-branding-process-area", "Process Area"], ["dead-coast-reclamation-branding-process-control", "Process Control"], ["dead-coast-reclamation-branding-reclamation-center", "Reclamation Center"], ["dead-coast-reclamation-branding-plant-stencil", "Plant Stencil"]])],
+    ["Company posters", n("company-posters", [["dead-coast-company-posters-every-drop-deserves-a-second-chance", "Every Drop Deserves a Second Chance"], ["dead-coast-company-posters-keep-the-coast-clean", "Keep the Coast Clean"], ["dead-coast-company-posters-making-waves", "Making Waves"], ["dead-coast-company-posters-nothing-goes-to-waste-clean-water", "Nothing Goes to Waste · Clean Water"], ["dead-coast-company-posters-nothing-goes-to-waste-treatment-plant", "Nothing Goes to Waste · Treatment Plant"], ["dead-coast-company-posters-we-do-the-dirty-work", "We Do the Dirty Work"]], true)],
+    ["Zombie posters", n("zombie-posters", [["dead-coast-zombie-posters-good-dogs-bad-water", "Good Dogs, Bad Water"], ["dead-coast-zombie-posters-night-shift-worker", "Night Shift Worker"], ["dead-coast-zombie-posters-nothing-goes-to-waste-outfall", "Nothing Goes to Waste · Outfall"], ["dead-coast-zombie-posters-nothing-goes-to-waste-operator", "Nothing Goes to Waste · Operator"], ["dead-coast-zombie-posters-quarantine-division", "Quarantine Division"], ["dead-coast-zombie-posters-surf-skate-zombie", "Surf Skate Zombie"], ["dead-coast-zombie-posters-the-night-shift", "The Night Shift"]], true)],
+    ["Stickers", n("stickers", [["dead-coast-stickers-diving-gull", "Diving Gull"], ["dead-coast-stickers-dead-coast-lettering", "Dead Coast Lettering"], ["dead-coast-stickers-fish-chips", "Fish & Chips"], ["dead-coast-stickers-gullty-as-charged", "Gullty as Charged"], ["dead-coast-stickers-local-menace", "Local Menace"], ["dead-coast-stickers-beware-of-the-locals", "Beware of the Locals"], ["dead-coast-stickers-fishbones", "Fishbones"], ["dead-coast-stickers-pier-pressure", "Pier Pressure"], ["dead-coast-stickers-spilled-drink", "Spilled Drink"], ["dead-coast-stickers-gull-with-a-can", "Gull with a Can"], ["dead-coast-stickers-beach-chair", "Beach Chair"], ["dead-coast-stickers-drunk-seagull-social-club", "Drunk Seagull Social Club"], ["dead-coast-stickers-off-duty", "Off Duty"], ["dead-coast-stickers-dead-coast-pier", "Dead Coast Pier"], ["dead-coast-stickers-cooler-raid", "Cooler Raid"], ["dead-coast-stickers-gull-in-sunglasses", "Gull in Sunglasses"]])],
+    ["Game identity", n("logo", [["dead-coast-logo-seagull-mascot", "Seagull Mascot"], ["dead-coast-logo-dead-coast-mascot-lockup", "Mascot Lockup"], ["dead-coast-logo-wooden-signpost", "Wooden Signpost"]])]
+  ];
+  const all = CATS.flatMap(([c, items]) => items.map(it => ({ ...it, c })));
+  const tabs = $("#tabs"), inv = $("#inv");
+  tabs.innerHTML = `<button class="chip" role="tab" aria-selected="true" data-c="*">All <b>${all.length}</b></button>` + CATS.map(([c, i]) => `<button class="chip" role="tab" aria-selected="false" data-c="${c}">${c} <b>${i.length}</b></button>`).join("");
+  inv.innerHTML = all.map((it, i) => `<button class="slot${it.cover ? " cover" : ""}" data-c="${it.c}" data-i="${i}" aria-label="${it.t}, ${it.c}"><img loading="lazy" src="${it.src.replace(".webp", "-small.webp")}" alt=""><span class="q">${it.c}</span><span class="nm">${it.t}</span></button>`).join("");
+  tabs.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    $$(".chip", tabs).forEach(x => x.setAttribute("aria-selected", x === b));
+    const st = window.Flip && !reduce ? Flip.getState(".slot") : null;
+    $$(".slot", inv).forEach(s => s.style.display = b.dataset.c === "*" || s.dataset.c === b.dataset.c ? "" : "none");
+    st && Flip.from(st, { duration: .55, ease: "power3.inOut", stagger: .01, absolute: true, onEnter: el => gsap.fromTo(el, { autoAlpha: 0, scale: .8 }, { autoAlpha: 1, scale: 1, duration: .4 }), onLeave: el => gsap.to(el, { autoAlpha: 0, scale: .8, duration: .3 }) });
+    ScrollTrigger.refresh();
+  });
+  /* lightbox with loupe */
+  const lb = document.createElement("div"); lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Artwork detail");
+  lb.innerHTML = `<button class="lb-x" aria-label="Close">×</button><div class="lb-in"><div class="im"><img alt=""></div><div><span class="mono" style="color:var(--dc-yellow)"></span><b></b><p>Drawn for Dead Coast / WestCose World. Hover the artwork to inspect the linework.</p><p class="src" style="margin-top:10px">content/proof-media/illustration/westcose-world</p></div></div>`;
+  document.body.appendChild(lb);
+  let last = null;
+  const close = () => { lb.classList.remove("open"); WC.lenis && WC.lenis.start(); last && last.focus(); };
+  inv.addEventListener("click", e => {
+    const s = e.target.closest(".slot"); if (!s) return; last = s; const it = all[+s.dataset.i];
+    const im = $(".im img", lb); im.src = it.src; im.alt = it.t; im.dataset.loupe = it.src.replace(".webp", "-full.webp"); im.dataset.loupeBg = "#0b2224";
+    $(".lb-in .mono", lb).textContent = it.c; $(".lb-in b", lb).textContent = it.t;
+    lb.classList.add("open"); WC.lenis && WC.lenis.stop(); $(".lb-x", lb).focus();
+  });
+  lb.addEventListener("click", e => { if (e.target === lb || e.target.closest(".lb-x")) close(); });
+  addEventListener("keydown", e => e.key === "Escape" && lb.classList.contains("open") && close());
+  if (!reduce) gsap.from(".slot", { y: 30, autoAlpha: 0, duration: .6, stagger: { each: .015, from: "start" }, ease: "power3.out", scrollTrigger: { trigger: inv, start: "top 85%" } });
+})();
+
+/* ---------- CTA: film-leak over the key art ---------- */
+const M = window.WC_MEDIA || {};
+if (M.keyArt) film($("#leak"), M.keyArt.src, { c1: "#ff6a2b", c2: "#f3d22b", intensity: .75, seed: 3.2, bg: "#072224", fit: 1, dark: .35 });
+
+splitReveal(); rise(); magnets(".cta .btn,.hero .btn"); loupe();
+})();
+</script>
+</body>
+</html>

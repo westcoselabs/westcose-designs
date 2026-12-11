@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All services — Concept A · Stage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{--accent:#ec5b2a}
+
+/* ===== hero: the eight offers as a type poster ===== */
+.hero{min-height:100svh;padding:120px var(--gut) 50px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.h-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.h-top h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(46px,5.4vw,96px);line-height:.88}
+.h-top h1 .ln{display:block;overflow:hidden;padding-bottom:.03em}.h-top h1 .ln>span{display:inline-block}
+.h-top .lede{max-width:40ch}
+.poster{position:relative;z-index:1;display:grid;gap:clamp(10px,1.6vw,22px)}
+.prow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:baseline;border-top:1px solid var(--line2);padding-top:12px}
+.prow>span{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.prow div{display:flex;flex-wrap:wrap;gap:0 .45em;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(32px,4.5vw,82px);line-height:.98}
+.pw{color:transparent;-webkit-text-stroke:1.3px rgba(236,232,220,.72);transition:color .3s,-webkit-text-stroke-color .3s;white-space:nowrap}
+.pw:hover,.pw:focus-visible,.pw.on{color:var(--bone);-webkit-text-stroke-color:var(--bone)}
+.pw sup{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;vertical-align:top;margin-left:4px;-webkit-text-stroke:0;color:var(--muted)}
+.prow div i{font-style:normal;color:var(--muted);-webkit-text-stroke:0;font-weight:500}
+.float{position:fixed;left:0;top:0;width:300px;height:220px;margin:-110px 0 0 30px;border-radius:20px;overflow:hidden;pointer-events:none;z-index:40;opacity:0;scale:.7;transition:opacity .25s,scale .4s var(--ease);background:var(--fb,#222);box-shadow:0 30px 70px rgba(0,0,0,.5);display:grid;place-items:center}
+.float.on{opacity:1;scale:1}
+.float img{width:86%;height:86%;object-fit:contain}
+.float b{position:absolute;left:12px;bottom:10px;right:12px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--ff,#fff);text-transform:none;font-weight:500;line-height:1.35}
+
+/* ===== the stage ===== */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,4vw,70px);padding:0 var(--gut)}
+.st-media{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:96px 0 30px}
+.frame{position:relative;width:100%;height:100%;max-height:760px;border-radius:30px;overflow:hidden;background:#151614}
+.layer{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);clip-path:inset(100% 0 0 0);transition:clip-path .9s var(--ease-io)}
+.layer.on{clip-path:inset(0 0 0 0);z-index:2}.layer.was{clip-path:inset(0 0 0 0);z-index:1}
+.layer .m1{width:74%;height:72%;object-fit:contain;transform:scale(1.06);transition:transform 1.4s var(--ease)}
+.layer.on .m1{transform:none}
+.layer .m2{position:absolute;right:22px;bottom:22px;width:30%;max-height:42%;object-fit:contain;border-radius:14px;background:rgba(255,255,255,.08);padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:translateY(30px) rotate(4deg);opacity:0;transition:transform 1s var(--ease) .25s,opacity .6s .25s}
+.layer.on .m2{transform:rotate(4deg);opacity:1}
+.layer.cover .m1{width:100%;height:100%;object-fit:cover}
+.layer .tag{position:absolute;left:20px;top:20px;display:flex;gap:6px}
+.layer .tag span{padding:5px 10px;border-radius:999px;background:rgba(12,12,11,.7);color:var(--bone);font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(8px)}
+.ctr{position:absolute;left:22px;bottom:18px;z-index:3;font-family:var(--display);font-weight:700;font-size:72px;line-height:.8;color:var(--bone);mix-blend-mode:difference}
+.ctr small{font-size:24px;opacity:.6}
+.dots{position:absolute;right:16px;top:50%;translate:0 -50%;z-index:3;display:flex;flex-direction:column;gap:8px}
+.dots a{width:9px;height:9px;border-radius:50%;background:rgba(236,232,220,.35);transition:background .3s,transform .3s}
+.dots a.on{background:var(--accent);transform:scale(1.4)}
+.st-list{padding:clamp(80px,10vh,140px) 0 120px}
+.grp{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:40px 0 10px;display:flex;align-items:center;gap:12px}
+.grp::after{content:"";flex:1;height:1px;background:var(--line2)}
+.blk{min-height:86svh;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:40px 0;border-bottom:1px solid var(--line)}
+.blk .n{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--accent)}
+.blk h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(44px,4.8vw,84px);line-height:.88}
+.blk .one{font-size:clamp(17px,1.4vw,21px);color:var(--soft);max-width:36ch}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.trio>div{border-radius:18px;padding:16px;background:var(--ink-2);border:1px solid var(--line)}
+.trio h3{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.trio h3 i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--accent);color:var(--ink);font-size:9px}
+.trio ul{list-style:none;display:grid;gap:7px;font-size:14px;color:#cfcabd;line-height:1.35}
+.trio li::before{content:"–  ";color:var(--muted)}
+.blk .cta-row .btn{height:48px}
+.blk .inl{display:none}
+.blk .ext-note{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted)}
+
+/* ===== how they connect ===== */
+.mix{padding:clamp(90px,10vw,150px) var(--gut)}
+.combos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.combo{border-radius:24px;padding:22px;background:var(--white);border:1px solid var(--line-d);display:flex;flex-direction:column;gap:14px;min-height:270px}
+.combo .chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.combo .chain a{padding:7px 12px;border-radius:999px;background:var(--ink);color:var(--bone);font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase}
+.combo .chain a:hover{background:var(--accent);color:var(--ink)}
+.combo .chain i{font-style:normal;color:#8a8577}
+.combo b{font-family:var(--display);font-weight:600;font-size:26px;text-transform:uppercase;line-height:1}
+.combo p{color:#55534c;font-size:14.5px}
+.combo .src{margin-top:auto}
+
+/* ===== CTA ===== */
+.cta{position:relative;min-height:84svh;display:grid;place-items:center;overflow:hidden;text-align:center}
+.cta canvas{position:absolute;inset:0;width:100%;height:100%}
+.cta-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:24px;padding:120px var(--gut)}
+.cta .cta-row{justify-content:center}
+
+@media (max-width:980px){
+  .stage{grid-template-columns:1fr}.st-media{display:none}
+  .blk{min-height:0}.blk .inl{display:grid;place-items:center;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:var(--bg)}
+  .blk .inl img{width:78%;height:78%;object-fit:contain}.blk .inl.cover img{width:100%;height:100%;object-fit:cover}
+  .trio{grid-template-columns:1fr}
+  .combos{grid-template-columns:1fr}
+  .prow{grid-template-columns:1fr;gap:6px}
+}
+</style>
+</head>
+<body data-page="services" data-concept="a" data-names="Stage|Finder" data-tone="dark">
+<header class="sh"></header>
+
+<main>
+<section class="hero" id="top" data-tone="dark">
+  <canvas id="aurH" aria-hidden="true"></canvas>
+  <div class="h-top">
+    <div>
+      <p class="eyebrow mono" data-intro style="margin-bottom:20px">All services · eight offers</p>
+      <h1 class="h1"><span class="ln"><span>What needs</span></span><span class="ln"><span>making?</span></span></h1>
+    </div>
+    <p class="lede" data-intro>Pick the thing you need made. Each offer below says what to bring, which decisions you’ll make with me, and exactly what you get back.</p>
+  </div>
+  <nav class="poster" id="poster" aria-label="The eight services"></nav>
+</section>
+
+<section class="stage" id="services" data-tone="dark" aria-label="Each service">
+  <div class="st-media" aria-hidden="true"><div class="frame" id="frame"><p class="ctr" id="ctr">01<small>/08</small></p><div class="dots" id="dots"></div></div></div>
+  <div class="st-list" id="list"></div>
+</section>
+
+<section class="mix light" id="mix" data-tone="light">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">How they connect</p><h2 class="h2" data-split>Most projects <em>use two</em></h2></div>
+    <p class="lede">Services hand off to each other. These are the common chains — each link opens that service’s page.</p>
+  </div>
+  <div class="combos" data-rise="kids">
+    <div class="combo"><div class="chain"><a data-page-link="logo-design">Logo</a><i>→</i><a data-page-link="brand-identity">Brand kit</a><i>→</i><a data-page-link="apparel-merchandise">Apparel</a></div>
+      <b>A new brand</b><p>The final mark comes first. The kit decides which version goes on a dark cap or a light shirt, then the garments get proofed.</p><p class="src">Example · Lafferty Daniels</p></div>
+    <div class="combo"><div class="chain"><a data-page-link="illustration">Illustration</a><i>→</i><a data-page-link="apparel-merchandise">Apparel</a></div>
+      <b>A shirt graphic</b><p>The drawing is sized for the shirt back from the start, then checked on the blank for contrast and line weight.</p><p class="src">Example · MNT Golfing Bear</p></div>
+    <div class="combo"><div class="chain"><a data-page-link="illustration">Illustration</a><i>→</i><a data-page-link="game-artwork">Game art</a></div>
+      <b>Art for a game</b><p>Flat artwork becomes a texture atlas, mapped onto a mesh and checked in the running scene.</p><p class="src">Example · WestCose World</p></div>
+    <div class="combo"><div class="chain"><a data-page-link="logo-design">Logo</a><i>→</i><a data-page-link="print-design">Cards, flyers & signs</a></div>
+      <b>Opening a shop</b><p>One layout carried from a business card to a flyer to a sign read from across the lot.</p><p class="src">Example · Open Studio demonstration</p></div>
+    <div class="combo"><div class="chain"><a data-page-link="brand-identity">Brand kit</a><i>→</i><a data-page-link="packaging-labels">Packaging</a></div>
+      <b>A product line</b><p>The kit supplies the marks and colours; the printer’s template supplies the dieline and specs.</p><p class="src">Example · blank technical study</p></div>
+    <div class="combo"><div class="chain"><a data-page-link="logo-design">Logo</a><i>→</i><a href="https://westcoselabs.com" target="_blank" rel="noopener">Website ↗</a></div>
+      <b>Getting online</b><p>The mark and colours go to WestCose Labs, where the site is designed at desktop and phone widths and built.</p><p class="src">Example · Trends Auto Collision</p></div>
+  </div>
+</section>
+
+<section class="cta" id="start" data-tone="dark">
+  <canvas id="liq" aria-hidden="true"></canvas>
+  <div class="cta-in">
+    <p class="eyebrow mono">Not sure which one?</p>
+    <h2 class="h2" data-split>Send the <em>general brief</em></h2>
+    <p class="lede">Describe what you’re trying to make in a sentence or two. I’ll tell you which service fits — or which two.</p>
+    <div class="cta-row"><a class="btn btn-accent" data-page-link="start-a-project" data-btn>Start a project</a><a class="btn btn-line" data-page-link="work" data-btn>See the work</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="sf"></footer>
+<div class="float" id="float" aria-hidden="true"><img alt=""><b></b></div>
+
+<script src="assets/libs.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/services.js"></script>
+<script>
+(() => {
+const { $, $$, reduce, heroIntro, splitReveal, rise, magnets, aurora, liquid, inquiry, href, ARW, EXT } = WC;
+const { list: S, src, GROUPS } = WC_SVC;
+const coverish = s => s.k === "web-design" || s.k === "game-artwork";
+
+/* ================= poster ================= */
+$("#poster").innerHTML = GROUPS.map(g => `<div class="prow"><span>${g}</span><div>${S.filter(s => s.g === g).map((s, i, a) =>
+  `<a class="pw" href="#svc-${s.k}" data-k="${s.k}">${s.short || s.t}<sup>0${S.indexOf(s) + 1}</sup></a>${i < a.length - 1 ? "<i>/</i>" : ""}`).join("")}</div></div>`).join("");
+heroIntro($("#top"));
+if (!reduce) gsap.from(".prow", { y: 40, autoAlpha: 0, duration: 1.1, stagger: .12, ease: "expo.out", delay: .35 });
+aurora($("#aurH"), ["#0c0c0b", "#1b1410", "#3a1b0e", "#0c0c0b"], { speed: .12, angle: 20, dim: .6, scale: .4 });
+/* hovering a word floats its artwork */
+(() => { const fl = $("#float"), im = $("img", fl), cap = $("b", fl); if (!WC.fine.matches) return;
+  const qx = gsap.quickTo(fl, "x", { duration: .5, ease: "power3" }), qy = gsap.quickTo(fl, "y", { duration: .5, ease: "power3" });
+  $("#poster").addEventListener("pointermove", e => { const w = e.target.closest(".pw"); if (!w) { fl.classList.remove("on"); return; }
+    const s = WC_SVC.by[w.dataset.k]; if (fl.dataset.k !== s.k) { fl.dataset.k = s.k; im.src = src(s, "img", s.svg || s.raw ? "" : "-small"); cap.textContent = s.one; fl.style.setProperty("--fb", s.bg); fl.style.setProperty("--ff", s.fg); }
+    fl.classList.add("on"); qx(e.clientX); qy(e.clientY); });
+  $("#poster").addEventListener("pointerleave", () => fl.classList.remove("on"));
+})();
+
+/* ================= stage + list ================= */
+(() => {
+  let html = "", g = "";
+  S.forEach((s, i) => {
+    if (s.g !== g) { g = s.g; html += `<p class="grp">${g}</p>`; }
+    const primary = s.k === "web-design"
+      ? `<a class="btn btn-accent" href="${s.ext}" target="_blank" rel="noopener">${s.extT} ${EXT}</a><a class="btn btn-line" href="${inquiry(s.inq)}">${s.cta} ${ARW}</a>`
+      : s.k === "game-artwork"
+      ? `<a class="btn btn-accent" href="${s.ext}" target="_blank" rel="noopener">${s.extT} ${EXT}</a><a class="btn btn-line" href="${inquiry(s.inq)}">${s.cta} ${ARW}</a>`
+      : `<a class="btn btn-accent" href="${inquiry(s.inq)}">${s.k === "packaging-labels" ? "Set up my files" : s.cta} ${ARW}</a><a class="btn btn-line" href="${s.path()}">${s.pathT} ${ARW}</a>`;
+    html += `<article class="blk" id="svc-${s.k}" data-i="${i}" aria-labelledby="t-${s.k}">
+      <div class="inl ${coverish(s) ? "cover" : ""}" style="--bg:${s.bg}"><img src="${src(s, "img")}" alt="" loading="lazy"></div>
+      <span class="n">0${i + 1} · ${s.g}</span><h2 id="t-${s.k}">${s.t}</h2><p class="one">${s.one}</p>
+      <div class="trio"><div><h3><i>1</i>You bring</h3><ul>${s.bring.map(x => `<li>${x}</li>`).join("")}</ul></div>
+        <div><h3><i>2</i>You decide</h3><ul>${s.decide.map(x => `<li>${x}</li>`).join("")}</ul></div>
+        <div><h3><i>3</i>You receive</h3><ul>${s.receive.map(x => `<li>${x}</li>`).join("")}</ul></div></div>
+      <div class="cta-row">${primary}</div>
+      ${s.k === "web-design" ? `<p class="ext-note">Website projects, technical detail and GitHub live at westcoselabs.com · <a href="${s.path === undefined ? "#" : WC.href("web-design")}" style="text-decoration:underline">How a site gets built</a></p>` : ""}
+      ${s.k === "game-artwork" ? `<p class="ext-note">Play the world the artwork was made for at world.westcose.com · <a href="${s.path()}" style="text-decoration:underline">${s.pathT}</a></p>` : ""}
+      ${s.k === "packaging-labels" ? `<p class="ext-note">${s.cta} · <a href="${s.path()}" style="text-decoration:underline">${s.pathT}</a></p>` : ""}
+    </article>`;
+  });
+  $("#list").innerHTML = html;
+  $("#frame").insertAdjacentHTML("afterbegin", S.map((s, i) => `<div class="layer ${coverish(s) && !s.svg ? "" : ""} ${i === 0 ? "on" : ""}" data-i="${i}" style="--bg:${s.bg}">
+      <img class="m1" src="${src(s, "img")}" alt="" loading="${i < 2 ? "eager" : "lazy"}"><img class="m2" src="${src(s, "img2", s.svg || s.raw ? "" : "-small")}" alt="" loading="lazy">
+      <div class="tag"><span>${s.g}</span><span>${s.proof}</span></div></div>`).join(""));
+  $("#dots").innerHTML = S.map((s, i) => `<a href="#svc-${s.k}" class="${i ? "" : "on"}" aria-label="${s.t}"></a>`).join("");
+  const layers = $$("#frame .layer"), dots = $$("#dots a"); let cur = 0;
+  const show = i => { if (i === cur) return; layers.forEach((l, k) => { l.classList.toggle("was", k === cur); l.classList.toggle("on", k === i); });
+    dots.forEach((d, k) => d.classList.toggle("on", k === i)); $("#ctr").innerHTML = `0${i + 1}<small>/08</small>`;
+    $$(".pw").forEach(w => w.classList.toggle("on", w.dataset.k === S[i].k)); cur = i; };
+  $$(".blk").forEach(b => ScrollTrigger.create({ trigger: b, start: "top 55%", end: "bottom 55%", onToggle: st => st.isActive && show(+b.dataset.i) }));
+  if (!reduce) $$(".blk").forEach(b => gsap.from(b.querySelectorAll(".n,h2,.one,.trio>div,.cta-row"), { y: 40, autoAlpha: 0, duration: .9, stagger: .06, ease: "power3.out", scrollTrigger: { trigger: b, start: "top 72%" } }));
+})();
+
+liquid($("#liq"), { base: "#0c0c0b", cold: "#2a1d14", warm: "#6b2a12", hot: "#ec5b2a", seam: .32 });
+splitReveal(); rise(); magnets(".cta .btn");
+})();
+</script>
+</body>
+</html>

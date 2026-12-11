@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Design — Concept A · Breakpoint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* WestCose Labs "Dusk" tokens (from westcose-labs/DESIGN.md) meeting WestCose bone */
+:root{--d0:#181B21;--d1:#1C1F25;--d2:#242831;--d3:#2A2F39;--d4:#303A49;--blue:#4F9CFF;--blue-2:#66AEFF;--cyan:#45D3E6;--t1:#F2F4F7;--t2:#A8AFBB;--t3:#7B8492;--bd:#39404C;--accent:var(--blue)}
+body{background:var(--d1);color:var(--t1)}
+.wd{font-family:var(--sans);font-weight:700;letter-spacing:-.045em;line-height:.98;text-transform:none}
+.h1.wd{font-size:clamp(46px,5.6vw,104px)}
+.h2.wd{font-size:clamp(40px,5vw,86px);line-height:1}
+.h2.wd em{color:var(--cyan)}
+.lede{color:var(--t2)}
+.eyebrow{color:var(--t3)}
+.btn-b{background:var(--blue);color:#07111F}
+.btn-b:hover{background:var(--t1)}
+.btn-g{box-shadow:inset 0 0 0 1.5px var(--bd);color:var(--t1)}
+.btn-g:hover{background:var(--d3)}
+.cap{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--t3)}
+.cap b{color:var(--cyan);font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-right:6px}
+
+/* ===== hero: drag the browser down to a phone ===== */
+.hero{min-height:100svh;padding:104px var(--gut) 36px;display:flex;flex-direction:column;align-items:center;gap:18px;overflow:hidden;background:radial-gradient(70% 60% at 50% 100%,rgba(79,156,255,.18),transparent 70%),var(--d1)}
+.hero-top{width:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px;align-items:end}
+.hero-top .eyebrow{margin-bottom:18px}
+.hero-top .cta-row{margin-top:20px}
+.ruler{position:relative;width:min(1180px,100%);height:34px;color:var(--t3)}
+.ruler .track{position:absolute;left:0;right:0;top:22px;height:1px;background:var(--bd)}
+.ruler .bp{position:absolute;top:0;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;transition:color .25s}
+.ruler .bp::after{content:"";width:1px;height:10px;background:currentColor}
+.ruler .bp.hit{color:var(--cyan)}
+.ruler .now{position:absolute;top:16px;height:13px;border-left:2px solid var(--blue);border-right:2px solid var(--blue);background:rgba(79,156,255,.14);border-radius:2px;left:50%;translate:-50% 0;pointer-events:none}
+.stagewrap{position:relative;width:100%;display:flex;justify-content:center}
+.bw{position:relative;width:var(--w,1180px);max-width:100%;height:min(50vh,540px);border-radius:16px;background:var(--d0);box-shadow:0 0 0 1px var(--bd),0 50px 100px rgba(0,0,0,.55);display:flex;flex-direction:column;overflow:hidden;transition:border-radius .5s var(--ease)}
+.bw.phone{border-radius:40px;box-shadow:0 0 0 1px var(--bd),0 0 0 9px #0d0f13,0 0 0 10px #3a404c,0 50px 100px rgba(0,0,0,.55)}
+.bar{flex:none;height:40px;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--d2);border-bottom:1px solid var(--bd);transition:height .4s var(--ease),opacity .3s}
+.bar .dots{display:flex;gap:6px}.bar .dots i{width:10px;height:10px;border-radius:50%;background:#3a404c}
+.bar .url{flex:1;height:24px;border-radius:999px;background:var(--d0);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10.5px;color:var(--t2);white-space:nowrap;overflow:hidden}
+.bw.phone .bar{height:34px;background:#000;border:0}
+.bw.phone .bar .dots,.bw.phone .bar .url{opacity:0}
+.bw.phone .bar::after{content:"";position:absolute;left:50%;top:9px;width:86px;height:22px;margin-left:-43px;border-radius:12px;background:#000;box-shadow:0 0 0 1px #1a1c20}
+.vp{position:relative;flex:1;overflow:hidden;background:#111}
+.vp img{position:absolute;left:0;top:0;width:100%;height:auto;transition:opacity .35s}
+.vp .mob{opacity:0}
+.bw.phone .vp .mob{opacity:1}.bw.phone .vp .desk{opacity:0}
+.vp .flash{position:absolute;inset:0;background:var(--cyan);opacity:0;pointer-events:none;mix-blend-mode:overlay}
+.grip{position:absolute;top:50%;width:18px;height:76px;margin-top:-38px;border-radius:9px;background:var(--d3);box-shadow:inset 0 0 0 1px var(--bd);cursor:ew-resize;display:grid;place-items:center;touch-action:none;z-index:3}
+.grip::before{content:"";width:2px;height:28px;border-left:2px solid var(--t3);border-right:2px solid var(--t3);box-sizing:content-box;padding:0 2px}
+.grip.r{right:-24px}.grip.l{left:-24px}
+.grip:hover,.grip:focus-visible{background:var(--blue)}
+.readout{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;color:var(--t2)}
+.readout b{font-family:var(--mono);font-size:22px;color:var(--t1);font-weight:600;min-width:5ch;display:inline-block;text-align:right}
+.readout .lay{padding:5px 10px;border-radius:999px;background:var(--d3);color:var(--cyan)}
+
+/* ===== brief → sitemap ===== */
+.brief{background:var(--d0)}
+.brief-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,70px);align-items:center}
+.qs{display:grid;gap:12px}
+.q{padding:20px 22px;border-radius:18px;background:var(--d2);border:1px solid var(--bd);display:grid;grid-template-columns:38px 1fr;gap:12px}
+.q i{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(79,156,255,.15);color:var(--blue);font-family:var(--mono);font-size:11px;font-weight:600}
+.q b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.q span{display:block;color:var(--t2);font-size:14.5px;margin-top:4px}
+.map{position:relative;border-radius:22px;background:var(--d1);border:1px solid var(--bd);padding:18px;background-image:radial-gradient(circle at 1px 1px,rgba(168,175,187,.12) 1px,transparent 0);background-size:22px 22px}
+.map svg{width:100%;height:auto;overflow:visible}
+.map .ln{fill:none;stroke:var(--bd);stroke-width:2}
+.map .ln.hot{stroke:var(--blue)}
+.map .nd rect{fill:var(--d2);stroke:var(--bd);stroke-width:1.5}
+.map .nd.root rect{fill:var(--blue);stroke:none}
+.map .nd.cta rect{fill:#c8312b;stroke:none}
+.map .nd text{font-family:Manrope,sans-serif;font-size:13px;font-weight:700;fill:var(--t1);letter-spacing:-.01em}
+.map .nd.root text{fill:#07111F}
+.map .nd .sm{font-family:"JetBrains Mono",monospace;font-size:8.5px;font-weight:500;fill:var(--t3);letter-spacing:.08em}
+
+/* ===== wireframe → working site ===== */
+.build{background:var(--d1)}
+.build-pin{min-height:100vh;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px);align-items:center;padding:110px var(--gut) 50px}
+.phases{list-style:none;display:grid;margin-top:28px}
+.phases li{padding:14px 0;border-top:1px solid var(--bd);color:var(--t3);transition:color .3s}
+.phases li:last-child{border-bottom:1px solid var(--bd)}
+.phases li b{display:flex;gap:12px;align-items:baseline;font-size:21px;font-weight:700;letter-spacing:-.02em}
+.phases li b i{font-style:normal;font-family:var(--mono);font-size:11px;font-weight:600}
+.phases li p{font-size:14.5px;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s var(--ease),opacity .35s}
+.phases li.on{color:var(--t1)}.phases li.on i{color:var(--blue)}.phases li.on p{max-height:160px;opacity:1;color:var(--t2)}
+.frameW{position:relative}
+.screen{position:relative;aspect-ratio:1440/1000;border-radius:14px;overflow:hidden;background:#0b0c0e;box-shadow:0 0 0 1px var(--bd),0 40px 90px rgba(0,0,0,.5)}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 100% 0)}
+.screen svg{position:absolute;inset:0;width:100%;height:100%}
+.wf rect,.wf line,.wf path{fill:none;stroke:var(--cyan);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.wf .fillb{fill:rgba(69,211,230,.08)}
+.wf text{font-family:"JetBrains Mono",monospace;font-size:13px;fill:var(--cyan);letter-spacing:.1em}
+.scan{position:absolute;left:0;right:0;height:2px;top:0;background:var(--cyan);box-shadow:0 0 18px 4px rgba(69,211,230,.6);opacity:0}
+.minip{position:absolute;right:-3%;bottom:-8%;width:24%;aspect-ratio:390/844;border-radius:22px;overflow:hidden;box-shadow:0 0 0 6px #0d0f13,0 0 0 7px #3a404c,0 30px 60px rgba(0,0,0,.6);opacity:0;transform:translateY(40px)}
+.minip img{width:100%;height:100%;object-fit:cover}
+
+/* ===== spot the change ===== */
+.change{background:var(--d0)}
+.pair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(16px,3vw,44px);align-items:start;position:relative}
+.pair figure{position:relative;display:flex;flex-direction:column;gap:10px}
+.pair .shot{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--bd)}
+.pair .shot.ph{border-radius:26px}
+.pair .shot img{width:100%;height:auto}
+.hl{position:absolute;border:2px solid var(--cyan);border-radius:10px;background:rgba(69,211,230,.12);box-shadow:0 0 0 9999px rgba(7,10,14,.0);opacity:0;transition:opacity .35s,box-shadow .5s}
+.change.k-nav .hl.nav,.change.k-act .hl.act{opacity:1;box-shadow:0 0 0 9999px rgba(7,10,14,.55)}
+.hl::after{content:attr(data-l);position:absolute;left:0;top:calc(100% + 6px);white-space:nowrap;font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:4px 8px;border-radius:6px;background:var(--cyan);color:#07111F}
+.toggles{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.toggles .chip[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan);color:#07111F}
+.explain{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.explain>div{padding:18px;border-radius:16px;background:var(--d2);border:1px solid var(--bd)}
+.explain b{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
+.explain p{color:var(--t2);font-size:14.5px}
+
+/* ===== Labs shelf ===== */
+.shelf{background:var(--d1);overflow:hidden}
+.shelf-pin{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4vh,40px);padding:100px 0 40px}
+.shelf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding:0 var(--gut)}
+.strack{display:flex;gap:22px;padding:0 var(--gut);width:max-content;will-change:transform}
+.pc{flex:none;width:min(560px,78vw);display:flex;flex-direction:column;gap:14px;perspective:1200px}
+.pc .dev{position:relative;aspect-ratio:1.44;border-radius:14px;background:var(--d2);box-shadow:0 0 0 1px var(--bd),0 30px 60px rgba(0,0,0,.4);transition:transform .6s var(--ease);transform-style:preserve-3d}
+.pc .dev>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:14px}
+.pc .dev .ph{position:absolute;right:-4%;bottom:-6%;width:21%;aspect-ratio:390/844;border-radius:16px;overflow:hidden;box-shadow:0 0 0 4px #0d0f13,0 0 0 5px #3a404c,0 20px 40px rgba(0,0,0,.6);transform:translateZ(40px)}
+.pc .dev .ph img{width:100%;height:100%;object-fit:cover}
+.pc:hover .dev{transform:rotateY(-8deg) rotateX(4deg)}
+.pc .meta{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.pc .meta b{display:block;font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.pc .meta span{display:block;color:var(--t2);font-size:14px;margin-top:4px;max-width:40ch}
+.pc .meta .tag{flex:none;padding:5px 10px;border-radius:999px;background:var(--d3);color:var(--cyan);font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.pc .go{display:inline-flex;gap:8px;align-items:center;color:var(--blue);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.pc .go svg{width:14px;height:14px;transform:rotate(-45deg)}
+
+/* ===== handoff ===== */
+.handoff{background:var(--d0)}
+.handoff .hand>div{background:var(--d2);border-color:var(--bd)}
+.handoff .hand b{font-family:var(--sans);font-weight:700;text-transform:none;letter-spacing:-.025em;font-size:22px}
+.handoff .hand p{color:var(--t2)}
+.handoff .fmt span{border-color:var(--bd);color:var(--t2)}
+.handoff .vis{height:110px;border-radius:12px;background:var(--d1);display:grid;place-items:center;overflow:hidden}
+.handoff .faq{margin-top:clamp(60px,8vw,110px)}
+.handoff .faq details{border-color:var(--bd)}
+.handoff .faq summary{font-family:var(--sans);font-weight:700;text-transform:none;letter-spacing:-.02em}
+.handoff .faq details p{color:var(--t2)}
+
+/* ===== CTA ===== */
+.cta{min-height:100vh;display:grid;place-items:center;overflow:hidden;padding:120px var(--gut);text-align:center}
+.cta canvas{position:absolute;inset:0;width:100%;height:100%}
+.cta-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;max-width:1000px}
+.cta-h{font-family:var(--sans);font-weight:800;letter-spacing:-.055em;font-size:clamp(56px,9.4vw,170px);line-height:.9}
+.cta-h em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--t1)}
+.cta-in p{color:#d9dee6;max-width:50ch}
+.cta .btn{height:62px;padding:0 30px}
+.labsmark{display:inline-flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--t2)}
+.labsmark img{width:30px;height:30px;border-radius:8px}
+
+@media (max-width:980px){
+  .hero-top,.brief-grid,.build-pin,.explain{grid-template-columns:1fr}
+  .build-pin{min-height:auto}
+  .pair{grid-template-columns:2.4fr 1fr}
+  .shelf-pin{min-height:auto}
+  .strack{overflow-x:auto;width:auto;scroll-snap-type:x mandatory;padding-bottom:14px}.pc{scroll-snap-align:start}
+  .grip.r{right:-12px}.grip.l{left:-12px}
+}
+</style>
+</head>
+<body data-page="web-design" data-concept="a" data-names="Breakpoint|Labs OS">
+<header class="sh"></header>
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-top">
+    <div>
+      <p class="eyebrow mono" data-intro>Web Design · built at WestCose Labs</p>
+      <h1 class="h1 wd"><span class="ln"><span>A website that</span></span><span class="ln"><span>holds its shape.</span></span></h1>
+    </div>
+    <div>
+      <p class="lede" data-intro>WestCose Labs is where I design and develop websites. Drag the edge of the browser: one design, planned for every screen it will meet.</p>
+      <div class="cta-row" data-intro><a class="btn btn-b" href="https://westcoselabs.com/projects" target="_blank" rel="noopener" data-btn="ext">View projects at WestCose Labs</a><a class="btn btn-g" href="https://westcoselabs.com/contact" target="_blank" rel="noopener">Discuss a website</a></div>
+    </div>
+  </div>
+  <div class="ruler" id="ruler" aria-hidden="true"><div class="track"></div><div class="now" id="rnow"></div></div>
+  <div class="stagewrap">
+    <div class="bw" id="bw">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">trends-frontend-eight.vercel.app</span></div>
+      <div class="vp"><img class="desk" src="assets/labs/trends-collision-desktop.webp" alt="Trends Collision Center redesign preview at desktop width"><img class="mob" src="assets/labs/trends-collision-mobile.webp" alt="The same homepage at phone width"><div class="flash"></div></div>
+      <button class="grip l" aria-label="Resize browser (left edge)"></button><button class="grip r" aria-label="Resize browser. Use the arrow keys to change the width."></button>
+    </div>
+  </div>
+  <div class="readout mono"><span>Viewport <b id="vw">1440</b> px</span><span class="lay" id="lay">Desktop layout</span><span class="cap"><b>Capture</b>Trends Collision Center redesign preview · the live site has a different layout</span></div>
+</section>
+
+<!-- ============ BRIEF → SITEMAP ============ -->
+<section class="brief sec" id="brief">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">01 — Start with the visitor</p><h2 class="h2 wd" data-split>Three questions<br>become a <em>map.</em></h2></div>
+    <p class="lede">Before anything is drawn, the brief answers what people come to do, what content already exists and what the business can keep up to date. The answers decide the pages.</p>
+  </div>
+  <div class="brief-grid">
+    <div class="qs" data-rise="kids">
+      <div class="q"><i>Q1</i><div><b>What does a visitor need to get done?</b><span>For a collision center: understand the repair, find the right service, start a repair.</span></div></div>
+      <div class="q"><i>Q2</i><div><b>What content already exists?</b><span>Logo, photography, service descriptions — and what still has to be written.</span></div></div>
+      <div class="q"><i>Q3</i><div><b>What will the business maintain?</b><span>Who updates hours, services and photos, and how often. The build follows that answer.</span></div></div>
+    </div>
+    <div class="map">
+      <svg viewBox="0 0 760 420" id="sitemap" role="img" aria-label="Sitemap: Home leads to Services with five service pages, About us, Contact us and Start a repair">
+        <g class="lines">
+          <path class="ln" d="M380 70V110H110V150"/><path class="ln" d="M380 110H310V150"/><path class="ln" d="M380 110H490V150"/><path class="ln" d="M380 110H660V150"/>
+          <path class="ln" d="M110 196V232M110 232H40V262M110 232V262M110 232H180V262M60 296V330M60 330V350M160 296V330V350"/>
+        </g>
+        <g class="nd root" transform="translate(320 26)"><rect width="120" height="44" rx="12"/><text x="60" y="27" text-anchor="middle">Home</text></g>
+        <g class="nd" transform="translate(50 150)"><rect width="120" height="46" rx="12"/><text x="60" y="22" text-anchor="middle">Services</text><text class="sm" x="60" y="36" text-anchor="middle">MENU</text></g>
+        <g class="nd" transform="translate(250 150)"><rect width="120" height="46" rx="12"/><text x="60" y="28" text-anchor="middle">About us</text></g>
+        <g class="nd" transform="translate(430 150)"><rect width="120" height="46" rx="12"/><text x="60" y="28" text-anchor="middle">Contact us</text></g>
+        <g class="nd cta" transform="translate(600 150)"><rect width="130" height="46" rx="23"/><text x="65" y="28" text-anchor="middle">Start a repair</text></g>
+        <g class="nd" transform="translate(0 262)"><rect width="84" height="34" rx="9"/><text x="42" y="21" text-anchor="middle" font-size="11">Collision</text></g>
+        <g class="nd" transform="translate(68 262)" style="display:none"></g>
+        <g class="nd" transform="translate(70 262)"><rect width="84" height="34" rx="9" transform="translate(4 0)"/><text x="46" y="21" text-anchor="middle" font-size="11">Mechanical</text></g>
+        <g class="nd" transform="translate(140 262)"><rect width="84" height="34" rx="9" transform="translate(8 0)"/><text x="50" y="21" text-anchor="middle" font-size="11">Tires</text></g>
+        <g class="nd" transform="translate(18 350)"><rect width="84" height="34" rx="9"/><text x="42" y="21" text-anchor="middle" font-size="11">Towing</text></g>
+        <g class="nd" transform="translate(118 350)"><rect width="84" height="34" rx="9"/><text x="42" y="21" text-anchor="middle" font-size="11">Roadside</text></g>
+        <g class="nd" transform="translate(260 262)"><rect width="470" height="122" rx="14" style="fill:rgba(79,156,255,.06);stroke:rgba(79,156,255,.35);stroke-dasharray:6 5"/><text class="sm" x="20" y="28">PAGE RULES FROM THE BRIEF</text>
+          <text x="20" y="56" font-size="12" style="font-weight:600;fill:#A8AFBB">· Every page ends in one clear next step: start a repair</text>
+          <text x="20" y="80" font-size="12" style="font-weight:600;fill:#A8AFBB">· Services read as distinct topics, one page each</text>
+          <text x="20" y="104" font-size="12" style="font-weight:600;fill:#A8AFBB">· Phone and reduced-motion layouts keep it readable</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WIREFRAME → SITE ============ -->
+<section class="build" id="build">
+  <div class="build-pin">
+    <div>
+      <p class="eyebrow mono">02 — Structure, design, build</p>
+      <h2 class="h2 wd" data-split>Boxes first.<br>Then the <em>real thing.</em></h2>
+      <ol class="phases" id="phases">
+        <li class="on"><b><i>01</i>Page structure</b><p>The map becomes a layout: where the logo, message, actions and navigation sit, before colour or photography.</p></li>
+        <li><b><i>02</i>Responsive design</b><p>Designs for the widths that matter, with decisions about what folds, stacks or hides when the screen narrows.</p></li>
+        <li><b><i>03</i>Working site</b><p>Built and tested in real browsers — desktop, phone and reduced motion — then handed over with notes on keeping it current.</p></li>
+      </ol>
+    </div>
+    <div class="frameW">
+      <div class="screen" id="screen">
+        <img src="assets/labs/trends-collision-desktop.webp" alt="Trends Collision Center redesign preview homepage">
+        <svg class="wf" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="24" y="14" width="160" height="40" rx="4"/><line x1="860" y1="34" x2="1100" y2="34"/><rect class="fillb" x="1240" y="14" width="140" height="44" rx="4"/>
+          <line x1="0" y1="76" x2="1440" y2="76" opacity=".4"/>
+          <rect x="665" y="190" width="110" height="180" rx="6"/>
+          <rect class="fillb" x="520" y="410" width="400" height="120" rx="6"/><rect class="fillb" x="250" y="560" width="940" height="130" rx="6"/>
+          <rect x="578" y="718" width="140" height="48" rx="4"/><rect x="730" y="718" width="130" height="48" rx="4"/>
+          <line x1="30" y1="940" x2="1410" y2="940" opacity=".4"/>
+          <text x="26" y="100">NAV</text><text x="668" y="182">LOGO</text><text x="524" y="402">HEADLINE</text><text x="580" y="710">ACTIONS</text>
+        </svg>
+        <div class="scan" id="scan"></div>
+      </div>
+      <div class="minip" id="minip"><img src="assets/labs/trends-collision-mobile.webp" alt="Phone capture of the same page"></div>
+      <p class="cap" style="margin-top:14px"><b>Capture</b>Trends Collision Center redesign preview, 2026 · photography and brand assets belong to the client</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPOT THE CHANGE ============ -->
+<section class="change sec k-nav" id="change">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">03 — Same content, two widths</p><h2 class="h2 wd" data-split>Spot what<br>the phone <em>changes.</em></h2></div>
+    <p class="lede">Nothing is removed for phones — it’s reorganised for a thumb. Pick a difference to highlight it on both captures.</p>
+  </div>
+  <div class="toggles"><button class="chip" aria-pressed="true" data-k="k-nav">Navigation</button><button class="chip" aria-pressed="false" data-k="k-act">Hero actions</button></div>
+  <div class="pair">
+    <figure><div class="shot"><img src="assets/labs/trends-collision-desktop.webp" alt="Desktop capture"><span class="hl nav" data-l="5 links + Start a repair" style="left:59%;top:.4%;width:39.5%;height:4.6%"></span><span class="hl act" data-l="Side by side" style="left:39%;top:70.5%;width:22%;height:6.6%"></span></div><figcaption class="cap"><b>1440 px</b>Desktop</figcaption></figure>
+    <figure><div class="shot ph"><img src="assets/labs/trends-collision-mobile.webp" alt="Phone capture"><span class="hl nav" data-l="One Menu" style="left:74%;top:1.2%;width:23%;height:4.6%"></span><span class="hl act" data-l="Stacked, full width" style="left:11%;top:62%;width:78%;height:16.5%"></span></div><figcaption class="cap"><b>390 px</b>Phone</figcaption></figure>
+  </div>
+  <div class="explain">
+    <div><b>Navigation folds into Menu</b><p>Home, Services, About us and Contact us collapse behind one button, so the logo and the page’s message keep the top of the screen.</p></div>
+    <div><b>Actions stack for a thumb</b><p>“Start a repair” and “Our process” go from a side-by-side pair to full-width buttons — the primary action stays first.</p></div>
+  </div>
+</section>
+
+<!-- ============ LABS SHELF ============ -->
+<section class="shelf" id="labs">
+  <div class="shelf-pin">
+    <div class="shelf-head">
+      <div><p class="eyebrow mono" style="margin-bottom:16px">04 — The full portfolio lives at Labs</p><h2 class="h2 wd" data-split>More sites.<br>More detail.</h2></div>
+      <p class="lede">Case studies, live links, technical notes and the route to GitHub are at WestCose Labs. A few from the shelf:</p>
+    </div>
+    <div class="strack" id="strack"></div>
+  </div>
+</section>
+
+<!-- ============ HANDOFF ============ -->
+<section class="handoff sec" id="handoff">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">05 — What you receive</p><h2 class="h2 wd" data-split>A site you can<br><em>keep running.</em></h2></div>
+    <p class="lede">A scoped responsive website and a practical content handoff. Scope, timing and price are set in your quote.</p>
+  </div>
+  <div class="hand" data-rise="kids">
+    <div><div class="vis"><svg viewBox="0 0 120 70" width="120"><rect x="45" y="4" width="30" height="12" rx="3" fill="#4F9CFF"/><path d="M60 16v10M20 26h80M20 26v10M60 26v10M100 26v10" stroke="#39404C" stroke-width="2" fill="none"/><rect x="6" y="36" width="28" height="10" rx="3" fill="#303A49"/><rect x="46" y="36" width="28" height="10" rx="3" fill="#303A49"/><rect x="86" y="36" width="28" height="10" rx="3" fill="#c8312b"/></svg></div><b>Page structure</b><p>The sitemap and what each page has to do, agreed before design.</p><div class="fmt"><span>Sitemap</span><span>Content list</span></div></div>
+    <div><div class="vis"><img src="assets/labs/trends-collision-desktop.webp" alt="" style="height:80px;border-radius:6px"><img src="assets/labs/trends-collision-mobile.webp" alt="" style="height:80px;border-radius:8px;margin-left:8px"></div><b>Responsive designs</b><p>Desktop and phone layouts reviewed before the build.</p><div class="fmt"><span>Desktop</span><span>Phone</span></div></div>
+    <div><div class="vis"><span class="mono" style="color:var(--cyan);font-size:12px">$ npm run build ✓</span></div><b>Working website</b><p>Built, checked in real browsers and on phones, launched to your domain.</p><div class="fmt"><span>Next.js</span><span>WordPress</span></div></div>
+    <div><div class="vis"><svg viewBox="0 0 120 70" width="110"><rect x="10" y="6" width="100" height="58" rx="8" fill="#242831" stroke="#39404C"/><path d="M22 22h50M22 34h70M22 46h40" stroke="#A8AFBB" stroke-width="3" stroke-linecap="round"/><circle cx="94" cy="46" r="9" fill="#45D3E6"/></svg></div><b>Content handoff</b><p>Where the text, images and settings live, and how to update them without breaking the layout.</p><div class="fmt"><span>Guide</span><span>Walkthrough</span></div></div>
+  </div>
+  <div class="faq">
+    <div><p class="eyebrow mono" style="margin-bottom:18px">06 — Questions</p><h2 class="h2 wd">Good to<br>know.</h2></div>
+    <div>
+      <details><summary>Where can I see the code?<i></i></summary><p>Technical detail and the route to GitHub are at WestCose Labs, alongside each project’s live link or preview.</p></details>
+      <details><summary>Next.js or WordPress?<i></i></summary><p>Both appear in the Labs portfolio. The choice follows the brief — especially who maintains the content and how often it changes.</p></details>
+      <details><summary>Is the Trends site live like this?<i></i></summary><p>The captures on this page are of the redesign preview. The current trendsautocollision.com has a different layout; Labs labels which projects are live and which are previews.</p></details>
+      <details><summary>Can you design the logo too?<i></i></summary><p>Yes — Logo Design and Brand Identity are WestCose Designs services, and the website can be built on that identity.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="start">
+  <canvas id="aur" aria-hidden="true"></canvas>
+  <div class="cta-in">
+    <span class="labsmark glass"><img src="assets/labs/westcose-labs-os-cover.webp" alt="">WestCose Labs · westcoselabs.com</span>
+    <h2 class="cta-h">Continue<br>at <em>Labs.</em></h2>
+    <p>See every website project with live links and case notes — or start the conversation about yours. Both open at WestCose Labs.</p>
+    <div class="cta-row" style="justify-content:center"><a class="btn btn-b" href="https://westcoselabs.com/projects" target="_blank" rel="noopener" data-btn="ext">View website projects</a><a class="btn btn-g glass" href="https://westcoselabs.com/contact" target="_blank" rel="noopener" data-btn="ext">Discuss a website</a></div>
+  </div>
+</section>
+</main>
+<footer class="sf" data-tape="WestCose Labs|Responsive websites|Next.js|WordPress|Page structure|Content handoff"></footer>
+
+<script src="assets/libs.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(() => {
+const { $, $$, clamp, lerp, reduce, desktop, rise, splitReveal, magnets, heroIntro, aurora } = WC;
+document.documentElement.style.setProperty("--accent", "#4F9CFF");
+heroIntro($(".hero"));
+
+/* ---------- hero: resizable browser ---------- */
+(() => {
+  const bw = $("#bw"), vwEl = $("#vw"), lay = $("#lay"), ruler = $("#ruler"), now = $("#rnow"), flash = $(".flash", bw);
+  const BPS = [390, 768, 1024, 1440];
+  ruler.insertAdjacentHTML("beforeend", BPS.map(b => `<span class="bp" data-b="${b}">${b}</span>`).join(""));
+  const bps = $$(".bp", ruler);
+  let maxW = 1180, minW = 300, w = 0, phone = false, user = false;
+  const measure = () => { maxW = Math.min(1180, bw.parentElement.clientWidth - 40); minW = Math.min(300, maxW); bps.forEach(b => { const s = +b.dataset.b; b.style.left = ((s - 390) / 1050 * 100 * .9 + 5) + "%"; }); };
+  const sim = px => Math.round(390 + (px - minW) / (maxW - minW || 1) * 1050);
+  const set = px => {
+    w = clamp(px, minW, maxW); bw.style.setProperty("--w", w + "px");
+    const s = sim(w); vwEl.textContent = s;
+    now.style.width = ((w / maxW) * 90) + "%";
+    bps.forEach(b => b.classList.toggle("hit", Math.abs(+b.dataset.b - s) < 40));
+    const p = s < 768;
+    if (p !== phone) { phone = p; bw.classList.toggle("phone", p); lay.textContent = p ? "Phone layout" : "Desktop layout"; if (!reduce) gsap.fromTo(flash, { opacity: .5 }, { opacity: 0, duration: .5 }); }
+  };
+  measure(); set(maxW);
+  addEventListener("resize", () => { measure(); set(user ? w : maxW); });
+  $$(".grip", bw).forEach(g => {
+    const dir = g.classList.contains("r") ? 1 : -1; let sx = 0, sw = 0, on = false;
+    g.addEventListener("pointerdown", e => { user = true; on = true; sx = e.clientX; sw = w; g.setPointerCapture(e.pointerId); gsap.killTweensOf(o); });
+    g.addEventListener("pointermove", e => on && set(sw + (e.clientX - sx) * dir * 2));
+    g.addEventListener("pointerup", () => on = false);
+    g.addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); user = true; set(w + (e.key === "ArrowRight" ? 40 : -40) * dir); } });
+  });
+  const o = { v: maxW };
+  if (!reduce) gsap.timeline({ delay: 1.2, onUpdate: () => !user && set(o.v) })
+    .to(o, { v: minW, duration: 2.2, ease: "power2.inOut" }).to(o, { v: maxW, duration: 2, ease: "power2.inOut", delay: 1.1 });
+})();
+
+/* ---------- sitemap draws ---------- */
+(() => {
+  const paths = $$("#sitemap .ln"), nodes = $$("#sitemap .nd");
+  paths.forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = reduce ? 0 : L; });
+  if (reduce) return;
+  gsap.set(nodes, { autoAlpha: 0, scale: .8, transformOrigin: "50% 50%" });
+  const tl = gsap.timeline({ scrollTrigger: { trigger: ".map", start: "top 75%", end: "center 45%", scrub: .8 } });
+  tl.to(nodes[0], { autoAlpha: 1, scale: 1, duration: .2 })
+    .to(paths[0], { strokeDashoffset: 0, duration: .3 }).to([paths[1], paths[2], paths[3]], { strokeDashoffset: 0, duration: .3 }, "<")
+    .to(nodes.slice(1, 5), { autoAlpha: 1, scale: 1, stagger: .06, duration: .2 })
+    .to(paths[4], { strokeDashoffset: 0, duration: .4 })
+    .to(nodes.slice(5), { autoAlpha: 1, scale: 1, stagger: .05, duration: .2 });
+  ScrollTrigger.create({ trigger: ".map", start: "center 45%", onEnter: () => paths.forEach(p => p.classList.add("hot")), onLeaveBack: () => paths.forEach(p => p.classList.remove("hot")) });
+})();
+
+/* ---------- wireframe → working site ---------- */
+(() => {
+  const img = $("#screen img"), wf = $$("#screen .wf rect,#screen .wf line"), txt = $$("#screen .wf text"), scan = $("#scan"), lis = $$("#phases li"), mini = $("#minip");
+  wf.forEach(el => { const L = el.getTotalLength ? el.getTotalLength() : 600; el.style.strokeDasharray = L; el.style.strokeDashoffset = L; });
+  const tl = gsap.timeline({ paused: true })
+    .to(wf, { strokeDashoffset: 0, duration: .3, stagger: .01, ease: "none" }, 0).from(txt, { autoAlpha: 0, duration: .1, stagger: .02 }, .1)
+    .to(scan, { autoAlpha: 1, duration: .02 }, .36).fromTo(scan, { top: "0%" }, { top: "100%", duration: .28, ease: "none" }, .36)
+    .fromTo(img, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: .28, ease: "none" }, .36)
+    .to(".wf", { autoAlpha: .0, duration: .1 }, .6).to(scan, { autoAlpha: 0, duration: .02 }, .64)
+    .to(mini, { autoAlpha: 1, y: 0, duration: .2, ease: "back.out(1.6)" }, .72).to({}, { duration: .08 });
+  const step = p => lis.forEach((l, i) => l.classList.toggle("on", i === (p < .34 ? 0 : p < .68 ? 1 : 2)));
+  if (desktop.matches && !reduce) ScrollTrigger.create({ trigger: "#build", start: "top top", end: "+=200%", pin: ".build-pin", scrub: .6, onUpdate: s => { tl.progress(s.progress); step(s.progress); } });
+  else { tl.progress(1); step(1); }
+})();
+
+/* ---------- spot the change ---------- */
+(() => {
+  const sec = $("#change"), bs = $$(".toggles .chip", sec);
+  bs.forEach(b => b.addEventListener("click", () => { sec.classList.remove("k-nav", "k-act"); sec.classList.add(b.dataset.k); bs.forEach(x => x.setAttribute("aria-pressed", x === b)); }));
+  if (!reduce) gsap.from(".pair figure", { y: 80, autoAlpha: 0, stagger: .15, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".pair", start: "top 80%" } });
+})();
+
+/* ---------- Labs shelf ---------- */
+(() => {
+  const L = "assets/labs/", P = [
+    ["barber-refinery", "Barber Refinery", "A sharp digital home for fresh cuts, memberships and two San Diego County shops.", "Live website", 1],
+    ["first-medical-associates", "First Medical Associates", "Primary and specialized care, organized so patients can find a provider and book.", "Live website", 1],
+    ["simply-decorated", "Simply Decorated by Riley", "A warm, image-led site for interior design, home staging and estate sales.", "Live website", 0],
+    ["estate-sales-bakersfield", "Estate Sales Bakersfield", "Upcoming estate and yard sales across Kern County, searchable by date.", "Web", 1],
+    ["trends-collision", "Trends Collision Center", "A cinematic redesign preview for a Bakersfield collision center.", "Redesign preview", 1],
+    ["westcose-labs-os", "WestCose Labs OS", "The portfolio itself: a desktop OS and a Pocket OS over one accessible document.", "Experimental", 0]];
+  const img = (s, d) => s === "simply-decorated" ? L + "simply-decorated.webp" : s === "westcose-labs-os" ? L + "westcose-labs-os-cover.webp" : L + s + "-" + d + ".webp";
+  $("#strack").innerHTML = P.map(([s, t, d, tag, ph]) => `<a class="pc" href="https://westcoselabs.com/projects/${s}" target="_blank" rel="noopener"><div class="dev"><img loading="lazy" src="${img(s, "desktop")}" alt="${t} website capture">${ph ? `<span class="ph"><img loading="lazy" src="${img(s, "mobile")}" alt=""></span>` : ""}</div>
+    <div class="meta"><div><b>${t}</b><span>${d}</span></div><span class="tag">${tag}</span></div><span class="go">Open at WestCose Labs ${WC.ARW}</span></a>`).join("")
+    + `<a class="pc" href="https://westcoselabs.com/projects" target="_blank" rel="noopener" style="justify-content:center"><div class="dev" style="display:grid;place-items:center;background:linear-gradient(135deg,#242831,#1C1F25)"><span style="font-size:clamp(34px,3.4vw,54px);font-weight:800;letter-spacing:-.05em;text-align:center;line-height:1">All projects<br><span style="color:var(--cyan)">at Labs →</span></span></div></a>`;
+  const tr = $("#strack");
+  if (desktop.matches && !reduce) { const dist = () => Math.max(0, tr.scrollWidth - innerWidth);
+    gsap.to(tr, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: "#labs", start: "top top", end: () => "+=" + dist(), pin: ".shelf-pin", scrub: .6, invalidateOnRefresh: true } }); }
+})();
+
+/* ---------- CTA ---------- */
+aurora($("#aur"), ["#0d1b34", "#4F9CFF", "#45D3E6", "#1C1F25"], { speed: .16, angle: 30, dim: .55 });
+splitReveal(); rise(); magnets(".cta .btn,.hero .btn");
+})();
+</script>
+</body>
+</html>

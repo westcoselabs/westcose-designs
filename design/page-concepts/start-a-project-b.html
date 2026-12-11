@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start a Project — Concept B · Conversation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{--accent:#ec5b2a;--pp:#f1ebdd}
+body{background:var(--pp);color:var(--ink)}
+.light{background:var(--pp)}
+
+/* ===== stage ===== */
+.stage{position:relative;min-height:100svh;display:grid;grid-template-columns:250px minmax(0,1fr) 290px;gap:clamp(28px,4vw,64px);padding:118px var(--gut) 60px;overflow:hidden}
+.prog{position:absolute;left:var(--gut);right:var(--gut);top:96px;height:3px;border-radius:3px;background:rgba(12,12,11,.1)}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:var(--accent);transition:width .6s var(--ease)}
+.wm{position:absolute;right:calc(var(--gut) + 290px);bottom:-.12em;font-family:var(--display);font-weight:700;font-size:clamp(200px,26vw,420px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(12,12,11,.08);pointer-events:none;user-select:none}
+/* transcript */
+.sofar{align-self:start;position:sticky;top:120px;padding-top:22px;max-height:calc(100svh - 140px);overflow:auto;overscroll-behavior:contain}
+.sofar h2{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7a766b;margin-bottom:12px}
+.sofar ul{list-style:none;display:grid;gap:4px}
+.sofar button{width:100%;display:grid;gap:2px;text-align:left;padding:9px 12px;border-radius:12px;transition:background .2s}
+.sofar button:hover,.sofar button:focus-visible{background:rgba(12,12,11,.06)}
+.sofar button[aria-current="step"]{background:var(--white);box-shadow:0 0 0 1px var(--line-d)}
+.sofar small{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#7a766b}
+.sofar span{font-size:14px;font-weight:600;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.sofar .pend span{color:#a9a395;font-weight:500;font-style:italic}
+.sofar details{display:none}
+/* the question */
+.qa{position:relative;z-index:1;align-self:center;min-width:0;padding:30px 0 40px}
+.qn{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:flex;gap:12px;align-items:center}
+.qn .opt{color:#7a766b}
+.qt{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(44px,5.4vw,92px);line-height:.9;margin:16px 0 10px;outline:0;letter-spacing:-.005em}
+.qh{font-size:clamp(15px,1.2vw,18px);color:#57534a;max-width:52ch}
+.inp{margin-top:34px}
+.big{width:100%;border:0;border-bottom:2px solid rgba(12,12,11,.25);background:transparent;padding:8px 0 12px;font-size:clamp(24px,2.4vw,38px);font-weight:500;color:var(--ink);transition:border-color .2s;resize:none;line-height:1.3}
+.big::placeholder{color:#b3ac9c}
+.big:focus{outline:0;border-color:var(--accent)}
+textarea.big{min-height:1.4em;overflow:hidden}
+input[type=date].big{max-width:340px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.opts.svc{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.op{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;min-height:58px;padding:10px 14px 10px 10px;border-radius:14px;background:var(--white);box-shadow:0 0 0 1px var(--line-d);text-align:left;font-size:16px;font-weight:600;transition:box-shadow .2s,background .2s,transform .3s var(--ease)}
+.op:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--ink)}
+.op kbd{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:600;background:#ece6d6;color:#57534a}
+.op[aria-pressed="true"],.op[aria-checked="true"]{background:var(--ink);color:var(--bone);box-shadow:0 0 0 1px var(--ink)}
+.op[aria-pressed="true"] kbd,.op[aria-checked="true"] kbd{background:var(--accent);color:var(--ink)}
+.op small{display:block;font-size:12.5px;font-weight:500;color:#7a766b;margin-top:2px;line-height:1.35}
+.op[aria-checked="true"] small{color:#b9b4a6}
+.op .th{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:9px;overflow:hidden;background:var(--bg)}
+.op .th img{width:100%;height:100%;object-fit:cover}
+.op .th.svg img{object-fit:contain;padding:4px}
+.opts.svc .op{padding-right:56px;min-height:74px}
+.drop{display:grid;gap:6px;justify-items:center;text-align:center;padding:36px 24px;border-radius:20px;border:2px dashed rgba(12,12,11,.25);background:rgba(255,255,255,.4);cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--accent);background:rgba(236,91,42,.06)}
+.drop b{font-size:18px}.drop span{color:#7a766b;font-size:14px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+.fl{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.fl li{font-family:var(--mono);font-size:11px;padding:6px 10px;border-radius:8px;background:var(--white);box-shadow:0 0 0 1px var(--line-d)}
+.fnote{margin-top:10px;font-size:13px;color:#7a766b}
+.msg{margin-top:14px;font-size:14.5px;font-weight:600;color:#c2410c;min-height:1.4em}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:34px;flex-wrap:wrap}
+.ctl .hint{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:#7a766b;margin-left:6px}
+.ctl .hint kbd{font-family:inherit;padding:2px 6px;border-radius:5px;background:var(--white);box-shadow:0 0 0 1px var(--line-d)}
+.bk{height:54px;padding:0 18px;border-radius:999px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#57534a}
+.bk:hover{background:rgba(12,12,11,.06);color:var(--ink)}
+.side-l{margin-top:22px;display:inline-flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-radius:999px;background:var(--white);box-shadow:0 0 0 1px var(--line-d);font-size:14px}
+.side-l a{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:var(--ink);color:var(--bone)}
+.from{margin-top:18px;font-size:14px;color:#57534a}
+.from button{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* review */
+.rev{margin-top:30px;border-radius:20px;background:var(--white);box-shadow:0 0 0 1px var(--line-d),0 24px 50px rgba(60,45,20,.1);padding:8px 22px}
+.rev dl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) auto;align-items:baseline}
+.rev dt,.rev dd{padding:12px 0;border-bottom:1px solid var(--line-d)}
+.rev dt{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#7a766b;padding-right:14px}
+.rev dd{font-weight:600;font-size:15px;word-break:break-word}
+.rev dd.e{color:#b3ac9c;font-weight:500;font-style:italic}
+.rev dd.ed{padding-left:12px}
+.rev dd.ed button{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.rev dl>*:nth-last-child(-n+3){border-bottom:0}
+/* context card */
+.ctx{align-self:start;position:sticky;top:120px;padding-top:22px;z-index:1}
+.ctx .card{border-radius:22px;overflow:hidden;background:var(--white);box-shadow:0 0 0 1px var(--line-d),0 24px 50px rgba(60,45,20,.1)}
+.ctx .im{aspect-ratio:4/3;background:var(--bg,#e9e3d3);display:grid;place-items:center;overflow:hidden}
+.ctx .im img{width:100%;height:100%;object-fit:cover}
+.ctx .im.svg img{object-fit:contain;padding:22px}
+.ctx .bd{padding:18px 18px 20px}
+.ctx h3{font-family:var(--display);font-weight:600;font-size:24px;text-transform:uppercase;line-height:1}
+.ctx p.k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:14px 0 8px}
+.ctx ul{list-style:none;display:grid;gap:7px}
+.ctx li{display:grid;grid-template-columns:14px 1fr;gap:8px;font-size:14px;line-height:1.4;color:#3c3a33}
+.ctx li::before{content:"";width:8px;height:8px;margin-top:6px;border-radius:2px;background:var(--accent)}
+/* ===== envelope ===== */
+.sent{display:grid;justify-items:start;gap:16px}
+.env{position:relative;width:min(440px,86vw);aspect-ratio:440/270;margin:40px 0 10px;perspective:900px}
+.env .back,.env .front,.env .flap{position:absolute;left:0;right:0}
+.env .back{inset:0;border-radius:10px;background:#dccfae;box-shadow:0 30px 60px rgba(60,40,10,.2)}
+.env .letter{position:absolute;left:6%;right:6%;top:6%;height:88%;border-radius:6px;background:var(--white);box-shadow:0 2px 8px rgba(0,0,0,.08);padding:16px 18px;overflow:hidden}
+.env .letter b{display:block;font-family:var(--display);font-size:22px;text-transform:uppercase;line-height:1}
+.env .letter i{display:block;height:6px;border-radius:4px;background:#e5dfd0;margin-top:10px}
+.env .front{inset:0;border-radius:10px;background:#e8dcbc;clip-path:polygon(0 30%,50% 64%,100% 30%,100% 100%,0 100%);z-index:2}
+.env .flap{top:0;height:62%;background:#d3c39c;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transform:rotateX(180deg);z-index:3;backface-visibility:visible}
+.env .pm{position:absolute;right:7%;top:9%;z-index:4;width:96px;height:96px;border-radius:50%;border:2.5px solid #2a4a7a;color:#2a4a7a;display:grid;place-items:center;text-align:center;font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.08em;line-height:1.5;transform:rotate(-12deg);opacity:0}
+.env .pm::after{content:"";position:absolute;left:-90px;top:28px;width:90px;height:40px;background:repeating-linear-gradient(180deg,transparent 0 7px,#2a4a7a 7px 9.5px);-webkit-mask:radial-gradient(60px 18px at 50% 50%,#000,transparent);opacity:.8}
+.env .stm{position:absolute;right:6%;top:7%;z-index:3;width:72px;height:86px;background:var(--accent);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:22px;color:var(--ink);opacity:0;
+  -webkit-mask:radial-gradient(circle 4px at 4px 4px,transparent 98%,#000) -4px -4px/10px 10px;mask:radial-gradient(circle 4px at 4px 4px,transparent 98%,#000) -4px -4px/10px 10px}
+.proto{display:inline-flex;padding:6px 12px;border-radius:8px;background:rgba(12,12,11,.07);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#57534a}
+.sent p{color:#57534a;max-width:52ch}
+/* ===== ways ===== */
+.ways{padding:clamp(60px,7vw,100px) var(--gut);border-top:1px solid var(--line-d)}
+.wl{display:flex;flex-wrap:wrap;gap:10px 34px;align-items:baseline}
+.wl a{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(30px,3.6vw,58px);line-height:1;border-bottom:3px solid transparent;transition:border-color .25s,color .25s}
+.wl a:hover{border-color:var(--accent);color:var(--accent)}
+.wl a small{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;color:#7a766b;margin-left:8px;text-transform:none}
+
+@media (max-width:1180px){.stage{grid-template-columns:220px minmax(0,1fr)}.ctx{display:none}.wm{right:var(--gut)}}
+@media (max-width:860px){
+  .stage{grid-template-columns:1fr;gap:0;padding-top:110px;align-content:start}
+  .sofar{position:static;padding-top:14px}.sofar>h2,.sofar>ul{display:none}
+  .sofar details{display:block;border-radius:14px;background:var(--white);box-shadow:0 0 0 1px var(--line-d)}
+  .sofar summary{padding:12px 14px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  .sofar details ul{display:grid;padding:0 6px 8px}
+  .qa{align-self:start;padding-top:24px}.opts,.opts.svc{grid-template-columns:1fr}
+  .rev dl{grid-template-columns:1fr auto}.rev dt{grid-column:1/-1;border:0;padding-bottom:0}.rev dl>*:nth-last-child(-n+3){border-bottom:1px solid var(--line-d)}.rev dl>*:nth-last-child(-n+2){border-bottom:0}
+  .ctl .hint{display:none}
+}
+</style>
+</head>
+<body data-page="start-a-project" data-concept="b" data-names="Spec Sheet|Conversation" data-tone="light">
+<header class="sh"></header>
+
+<main>
+<section class="stage light" id="brief" data-tone="light" aria-label="Start a project">
+  <h1 class="sr">Start a project</h1>
+  <div class="prog" aria-hidden="true"><i id="progI"></i></div>
+  <div class="wm" id="wm" aria-hidden="true">01</div>
+  <nav class="sofar" aria-label="Your answers so far" data-lenis-prevent>
+    <h2>So far</h2><ul id="sofar"></ul>
+    <details id="sofarM"><summary>Your answers so far</summary><ul id="sofar2"></ul></details>
+  </nav>
+  <div class="qa" id="qa" aria-live="polite"></div>
+  <aside class="ctx" id="ctx" aria-label="About this service"></aside>
+</section>
+
+<section class="ways light" data-tone="light" aria-labelledby="wH">
+  <p class="eyebrow mono" id="wH" style="margin-bottom:22px">Prefer another way in?</p>
+  <div class="wl" id="wl"></div>
+</section>
+</main>
+
+<footer class="sf" data-tape="Logo design|Brand identity|Illustration|Web design|Game artwork|Apparel & merch|Packaging & labels|Cards, flyers & signs"></footer>
+
+<script src="assets/libs.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/services.js"></script>
+<script src="assets/brief.js"></script>
+<script>
+(() => {
+const { $, $$, reduce, href, EXTERNAL } = WC;
+const B = WC_BRIEF, SV = WC_SVC;
+const esc = x => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+// conversational wording for each field (falls back to the brief label)
+const Q = {
+  "logo-design:brand": ["What’s the brand called?"], "logo-design:aud": ["Who is it for?", "Customers, members, students — whoever should recognise it."],
+  "logo-design:uses": ["Where will the mark be used?", "Choose as many as apply."], "logo-design:art": ["Any existing artwork?", "An old logo, sketches or references all help."],
+  "logo-design:keep": ["Anything it has to keep?", "A colour, a symbol, a founding year…"],
+  "brand-identity:logo": ["Send over your approved logo.", "Vector files if you have them."], "brand-identity:first": ["Where will you use it first?", "Choose as many as apply."],
+  "brand-identity:kit": ["What should the kit cover?"],
+  "illustration:idea": ["What’s the idea?", "What should the drawing say or show?"], "illustration:elems": ["What should it combine?", "Characters, objects, lettering, setting."],
+  "illustration:for": ["Where does it go?"], "illustration:dims": ["What are the final dimensions?"],
+  "web-interface:goal": ["What do visitors need to get done?", "Book, buy, call, find a location…"], "web-interface:have": ["What content do you already have?", "Choose as many as apply."],
+  "web-interface:keep": ["What will you maintain yourself?", "Menus, prices, posts, galleries…"],
+  "game-artwork:engine": ["Which game or engine?"], "game-artwork:dims": ["What size are the assets?", "Atlas size, frame size…"], "game-artwork:anim": ["What needs animating?", "Run, idle, attack…"],
+  "game-artwork:uv": ["Do you have meshes or UV templates?"], "game-artwork:scene": ["Got an example of the target scene?", "A link or a screenshot."],
+  "apparel-merchandise:art": ["Send the logo or illustration.", "The artwork going on the garment."], "apparel-merchandise:garm": ["Which garments?", "Choose as many as apply."],
+  "apparel-merchandise:place": ["Where does the print go?", "Choose as many as apply."], "apparel-merchandise:colors": ["What fabric colours?"],
+  "apparel-merchandise:qty": ["Roughly how many?", "Rough numbers per item are fine."], "apparel-merchandise:method": ["How should it be printed?"],
+  "packaging-labels:tmpl": ["Do you have the printer’s template?"], "packaging-labels:sub": ["What will it be printed on?", "White BOPP, kraft, 18 pt board…"],
+  "packaging-labels:dims": ["What are the finished dimensions?"], "packaging-labels:method": ["How will it be printed?", "Digital, flexo, offset…"], "packaging-labels:copy": ["What copy has to be on it?", "Ingredients, warnings, barcodes…"],
+  "print-design:pieces": ["What do you need printed?", "Choose as many as apply."], "print-design:msg": ["What should people read first?"],
+  "print-design:sizes": ["What sizes, and how many?"], "print-design:stock": ["Any stock or printer specs?", "Paper, finish, the printer’s requirements."],
+  "print-design:dist": ["How far away is the sign read?", "Across a counter, across a parking lot…"],
+  "general:what": ["What are you trying to make?", "A rough idea is fine — we’ll work out which service fits."], "general:ref": ["Anything to look at?", "Links, an Instagram, a competitor."],
+  "c:name": ["And your name?"], "c:email": ["Where should the reply go?", "Your email address."], "c:biz": ["Business or organisation?", "Skip if it’s just you."],
+  "c:when": ["Is there a date to hit?", "No pressure — pricing and timing come back in the quote."], "c:notes": ["Anything else?", "Deadlines, constraints, questions…"]
+};
+const WHEN = ["No fixed date", "Within a month", "In 2–3 months", "Pick a date"];
+
+let inq = B.fromURL(), i = 0, steps = [];
+const preset = !!inq;
+const vals = { svc: {}, common: {} };
+const store = st => st.scope === "c" ? vals.common : (vals.svc[inq] = vals.svc[inq] || {});
+const V = () => ({ ...(vals.svc[inq] || {}), ...vals.common });
+const build = () => { steps = [{ t: "svc" }, ...(inq ? B.fields(inq).map(f => ({ t: "f", f, scope: "s" })) : []), ...B.COMMON.map(f => ({ t: "f", f, scope: "c" })), { t: "review" }]; };
+build();
+if (preset) i = 1;
+const qOf = st => Q[(st.scope === "c" ? "c" : inq) + ":" + st.f[1]] || [st.f[2]];
+const val = st => store(st)[st.f[1]];
+const shown = st => B.show(st.f, val(st));
+
+/* ===== rendering ===== */
+const qa = $("#qa");
+const keyOf = (n, letters) => letters ? "ABCDEFGHIJ"[n] : String(n + 1);
+function body(st) {
+  if (st.t === "svc") return `<div class="opts svc" role="radiogroup" aria-label="Service">${B.ALL.map((s, n) => { const t = B.thumb(s);
+    return `<button class="op" role="radio" aria-checked="${s.inq === inq}" data-v="${s.inq}" data-key="${keyOf(n)}" style="--bg:${s.bg}"><kbd>${keyOf(n)}</kbd><span>${s.short || s.t}<small>${s.one}</small></span>${t ? `<span class="th ${s.svg ? "svg" : ""}"><img src="${t}" alt=""></span>` : ""}</button>`; }).join("")}</div>`;
+  if (st.t === "review") { const row = (s2, n) => `<dt>${s2.t === "svc" ? "Service" : s2.f[2]}</dt><dd class="${s2.t === "svc" ? "" : shown(s2) ? "" : "e"}">${s2.t === "svc" ? esc(B.name(inq)) : shown(s2) ? esc(shown(s2)) : "Skipped"}</dd><dd class="ed"><button data-go="${n}" aria-label="Edit ${s2.t === "svc" ? "service" : s2.f[2]}">Edit</button></dd>`;
+    return `<div class="rev"><dl>${steps.slice(0, -1).map(row).join("")}</dl></div>`; }
+  const [ty, k, , p] = st.f, v = val(st);
+  if (k === "when") { const pick = v && !WHEN.slice(0, 3).includes(v);
+    return `<div class="opts" role="radiogroup" aria-label="Target date">${WHEN.map((o, n) => `<button class="op" role="radio" aria-checked="${o === "Pick a date" ? pick : v === o}" data-v="${o}" data-key="${keyOf(n, 1)}"><kbd>${keyOf(n, 1)}</kbd><span>${o}</span></button>`).join("")}</div>
+      <input class="big" type="date" id="inp" aria-label="Target date" ${pick ? `value="${v}"` : "hidden"} style="margin-top:18px">`; }
+  if (ty === "ch" || ty === "one") { const cur = [].concat(v || []);
+    return `<div class="opts" role="${ty === "one" ? "radiogroup" : "group"}" aria-label="${st.f[2]}">${p.map((o, n) => `<button class="op" ${ty === "one" ? `role="radio" aria-checked="${cur.includes(o)}"` : `aria-pressed="${cur.includes(o)}"`} data-v="${o}" data-key="${keyOf(n, 1)}"><kbd>${keyOf(n, 1)}</kbd><span>${o}</span></button>`).join("")}</div>`; }
+  if (ty === "file") return `<label class="drop" for="inp"><input type="file" id="inp" multiple><b>Drop files here or browse</b><span>${p}</span></label><ul class="fl" id="fl">${(v || []).map(x => `<li>${esc(x.name)}</li>`).join("")}</ul><p class="fnote">In this prototype, files stay on your device.</p>`;
+  if (ty === "area") return `<textarea class="big" id="inp" rows="1" placeholder="${p}" aria-label="${st.f[2]}">${v ? esc(v) : ""}</textarea>`;
+  return `<input class="big" id="inp" type="${ty}" placeholder="${ty === "email" ? "you@business.com" : p}" value="${v ? esc(v) : ""}" aria-label="${st.f[2]}" ${ty === "email" ? 'autocomplete="email"' : k === "name" ? 'autocomplete="name"' : k === "biz" ? 'autocomplete="organization"' : ""}>`;
+}
+function render(dir = 1) {
+  const st = steps[i], s = inq && B.byInq[inq], total = steps.length - 1;
+  const [title, help] = st.t === "svc" ? ["Hi. What are we making?", "Pick the closest fit — or “Not sure yet”. Pricing and timing come back in an individual quote."]
+    : st.t === "review" ? ["Here’s your brief.", "Check it over. Anything can be edited."] : qOf(st);
+  const req = st.t === "f" && st.f[4], opt = st.t === "f" && !st.f[4];
+  const sd = st.t === "svc" && inq && B.side(inq);
+  qa.innerHTML = `<p class="qn">${st.t === "review" ? "Review" : st.t === "svc" ? "Start a project" : `Question ${i + 1} of ${total}`}${opt ? `<span class="opt">· Optional</span>` : ""}</p>
+    <h2 class="qt" id="qt" tabindex="-1">${title}</h2>${help ? `<p class="qh">${help}</p>` : ""}
+    ${i === 1 && preset && st.t === "f" ? `<p class="from">You came from <b>${esc(B.name(inq))}</b>. <button type="button" data-go="0">Change</button></p>` : ""}
+    <div class="inp">${body(st)}</div>${sd ? `<p class="side-l">${inq === "web-interface" ? "Websites are built at WestCose Labs." : inq === "game-artwork" ? "See game art running in WestCose World." : "The studio’s own apparel is at WestCose Shop."} <a href="${sd.url}" target="_blank" rel="noopener">${sd.t} ↗</a></p>` : ""}
+    <p class="msg" id="msg" role="alert"></p>
+    <div class="ctl">${i > 0 ? `<button class="bk" type="button" id="back">← Back</button>` : ""}
+      <button class="btn btn-ink" type="button" id="next">${st.t === "review" ? "Send the brief" : opt && !shown(st) ? "Skip" : "OK"}${WC.ARW}</button>
+      ${st.t !== "review" ? `<span class="hint">or press <kbd>Enter ↵</kbd>${st.t === "svc" || (st.t === "f" && /ch|one/.test(st.f[0])) || (st.f && st.f[1] === "when") ? ` · keys <kbd>${st.t === "svc" ? "1–9" : "A–" + "ABCDEFGHIJ"[(st.f[1] === "when" ? WHEN : st.f[3]).length - 1]}</kbd>` : ""}${st.f && st.f[0] === "area" ? " · <kbd>Shift ↵</kbd> new line" : ""}</span>` : ""}</div>`;
+  $("#progI").style.width = (st.t === "review" ? 100 : i / total * 100) + "%";
+  $("#wm").textContent = st.t === "review" ? "✓" : String(i + 1).padStart(2, "0");
+  wire(st); sofar(); ctx();
+  if (!reduce) gsap.fromTo(qa.children, { y: 34 * dir, opacity: 0 }, { y: 0, opacity: 1, duration: .55, stagger: .045, ease: "power3.out", clearProps: "transform,opacity" });
+  const inp = $("#inp", qa); (inp && !inp.hidden && inp.type !== "file" ? inp : $("#qt")).focus({ preventScroll: true });
+  if (inp && inp.tagName === "TEXTAREA") grow(inp);
+}
+const grow = t => { t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; };
+
+/* ===== per-step wiring ===== */
+function wire(st) {
+  const inp = $("#inp", qa);
+  qa.querySelectorAll(".op").forEach(b => b.addEventListener("click", () => choose(st, b)));
+  if (inp) {
+    if (inp.type === "file") { const d = $(".drop", qa);
+      inp.addEventListener("change", () => { store(st)[st.f[1]] = [...inp.files].map(f => ({ name: f.name })); $("#fl").innerHTML = store(st)[st.f[1]].map(x => `<li>${esc(x.name)}</li>`).join(""); updNext(st); });
+      ["dragover", "dragenter"].forEach(ev => d.addEventListener(ev, () => d.classList.add("over"))); ["dragleave", "drop"].forEach(ev => d.addEventListener(ev, () => d.classList.remove("over"))); }
+    else inp.addEventListener("input", () => { store(st)[st.f[1]] = inp.value; if (inp.tagName === "TEXTAREA") grow(inp); $("#msg").textContent = ""; updNext(st); });
+  }
+  $("#next").addEventListener("click", next);
+  $("#back") && $("#back").addEventListener("click", () => go(i - 1, -1));
+  qa.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(+b.dataset.go, -1)));
+}
+const updNext = st => { if (st.t === "f" && !st.f[4]) $("#next").firstChild.textContent = shown(st) ? "OK" : "Skip"; };
+function choose(st, b) {
+  const v = b.dataset.v;
+  if (st.t === "svc") { inq = v; build(); B.setURL(v === "general" ? null : v);
+    qa.querySelectorAll(".op").forEach(x => x.setAttribute("aria-checked", x === b)); ctx(); sofar();
+    if (!reduce) gsap.fromTo(b, { scale: .97 }, { scale: 1, duration: .4, ease: "back.out(3)" });
+    setTimeout(() => go(1, 1), reduce ? 0 : 380); return; }
+  if (st.f[1] === "when") { qa.querySelectorAll(".op").forEach(x => x.setAttribute("aria-checked", x === b)); const d = $("#inp", qa);
+    if (v === "Pick a date") { d.hidden = false; d.focus(); store(st).when = d.value || ""; } else { d.hidden = true; store(st).when = v; setTimeout(next, reduce ? 0 : 320); }
+    updNext(st); return; }
+  if (st.f[0] === "one") { qa.querySelectorAll(".op").forEach(x => x.setAttribute("aria-checked", x === b)); store(st)[st.f[1]] = v; $("#msg").textContent = ""; updNext(st); setTimeout(next, reduce ? 0 : 320); return; }
+  // choose any
+  const cur = new Set([].concat(store(st)[st.f[1]] || [])); cur.has(v) ? cur.delete(v) : cur.add(v);
+  store(st)[st.f[1]] = st.f[3].filter(o => cur.has(o)); b.setAttribute("aria-pressed", cur.has(v)); $("#msg").textContent = ""; updNext(st);
+}
+function next() {
+  const st = steps[i];
+  if (st.t === "svc" && !inq) return fail("Pick one to continue — “Not sure yet” is fine.");
+  if (st.t === "review") return send();
+  if (st.t === "f") { if (st.f[4] && !shown(st)) return fail("This one’s needed to start the brief.");
+    if (st.f[0] === "email" && B.badEmail(val(st))) return fail("That email address doesn’t look right."); }
+  go(i + 1, 1);
+}
+function fail(m) { $("#msg").textContent = m; if (!reduce) gsap.fromTo(".inp", { x: 0 }, { keyframes: { x: [-10, 8, -5, 3, 0] }, duration: .4 }); const inp = $("#inp", qa); inp && inp.focus(); }
+function go(n, dir) { n = Math.max(0, Math.min(steps.length - 1, n)); if (n === i && qa.children.length) return;
+  const out = () => { i = n; render(dir); };
+  if (reduce) return out();
+  gsap.to(qa.children, { y: -24 * dir, opacity: 0, duration: .22, stagger: .02, ease: "power2.in", onComplete: out });
+  if (scrollY > 40) WC.lenis ? WC.lenis.scrollTo(0, { duration: .6 }) : scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* keyboard: Enter continues, number/letter keys pick options */
+document.addEventListener("keydown", e => {
+  if (!qa.contains(document.activeElement) && document.activeElement !== document.body) return;
+  const t = e.target, typing = /INPUT|TEXTAREA/.test(t.tagName);
+  if (e.key === "Enter" && !e.shiftKey && !e.metaKey && !e.ctrlKey && !e.altKey) { if ((t.tagName === "BUTTON" && !t.classList.contains("op")) || t.tagName === "A" || t.type === "file") return; e.preventDefault(); next(); return; }
+  if (typing || e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1) return;
+  const b = qa.querySelector(`.op[data-key="${e.key.toUpperCase()}"]`); if (b) { e.preventDefault(); b.click(); b.focus(); }
+});
+
+/* ===== transcript ===== */
+function sofar() {
+  const items = steps.slice(0, -1).map((st, n) => { const lab = st.t === "svc" ? "Service" : st.f[2], v = st.t === "svc" ? (inq ? B.name(inq) : "") : shown(st);
+    if (n > i && !v) return ""; return `<li class="${v ? "" : "pend"}"><button data-go="${n}" ${n === i ? 'aria-current="step"' : ""}><small>${lab}</small><span>${v ? esc(v) : n === i ? "Answering…" : "Skipped"}</span></button></li>`; }).join("");
+  $("#sofar").innerHTML = items; $("#sofar2").innerHTML = items;
+  $("#sofarM summary").textContent = `Your answers so far · ${steps.slice(0, -1).filter((st, n) => st.t === "svc" ? inq : shown(st)).length}`;
+}
+$(".sofar").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(+b.dataset.go, +b.dataset.go > i ? 1 : -1); });
+
+/* ===== context card ===== */
+function ctx() {
+  const s = inq && B.byInq[inq], c = $("#ctx");
+  if (!s || s.k === "general") { c.innerHTML = `<div class="card"><div class="bd"><p class="k" style="margin-top:0">${s ? "Not sure yet is fine" : "Eight kinds of work"}</p><h3>${s ? "We’ll find the fit" : "What the studio makes"}</h3>
+      <ul style="margin-top:14px">${SV.list.map(x => `<li>${x.short || x.t}</li>`).join("")}</ul></div></div>`; return; }
+  const big = SV.src(s, "img", s.svg || s.raw ? "" : "-small");
+  c.innerHTML = `<div class="card"><div class="im ${s.svg ? "svg" : ""}" style="--bg:${s.bg}"><img src="${big}" alt=""></div><div class="bd"><h3>${s.short || s.t}</h3><p class="k">What you’ll receive</p><ul>${s.receive.map(x => `<li>${x}</li>`).join("")}</ul>
+    <p class="k">How it runs</p><a href="${typeof s.path === "function" ? s.path() : "#"}" ${/^https?:/.test(typeof s.path === "function" ? s.path() : "") ? 'target="_blank" rel="noopener"' : ""} style="font-size:14px;font-weight:600;border-bottom:1.5px solid var(--accent)">${s.pathT} →</a></div></div>`;
+  if (!reduce) gsap.fromTo(c.firstChild, { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .5, ease: "power3.out" });
+}
+
+/* ===== send: fold the brief into an envelope ===== */
+function send() {
+  const v = V(), s = B.byInq[inq], first = (v.name || "").trim().split(/\s+/)[0], day = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).toUpperCase();
+  $("#progI").style.width = "100%"; $("#wm").textContent = "✓";
+  const sd = B.side(inq);
+  qa.innerHTML = `<div class="sent"><p class="qn">Brief ready · ${esc(s.short || s.t)}</p>
+    <div class="env" aria-hidden="true"><div class="back"></div><div class="letter"><b>${esc(s.short || s.t)}</b><i style="width:80%"></i><i style="width:64%"></i><i style="width:72%"></i><i style="width:40%"></i></div>
+      <div class="front"></div><div class="flap"></div><div class="stm">WC</div><div class="pm">BAKERSFIELD<br>CA<br>${day}</div></div>
+    <h2 class="qt" id="qt" tabindex="-1">On its way, ${esc(first)}.</h2><span class="proto">Prototype — nothing was sent</span>
+    <p>On the live site the brief goes straight to the studio, and you’ll hear back with questions or an individual quote. Want it in your own outbox too? It opens as an email.</p>
+    <div class="ctl" style="margin-top:14px"><a class="btn btn-accent" href="${B.mailto(inq, v)}">Open it as an email${WC.ARW}</a><button class="bk" type="button" id="again">Edit the brief</button>
+      ${sd ? `<a class="btn btn-line" href="${sd.url}" target="_blank" rel="noopener">${sd.t}${WC.EXT}</a>` : ""}<a class="bk" href="${href("process")}" style="display:inline-flex;align-items:center">How a project runs →</a></div></div>`;
+  $("#qt").focus({ preventScroll: true });
+  if (scrollY > 40) WC.lenis ? WC.lenis.scrollTo(0, { duration: .6 }) : scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  $("#again").addEventListener("click", () => { i = steps.length - 1; render(-1); });
+  const E = sel => $(".env " + sel, qa);
+  if (reduce) { gsap.set(E(".flap"), { rotateX: 0 }); gsap.set([E(".pm"), E(".stm")], { opacity: 1 }); gsap.set(E(".letter"), { y: "8%" }); return; }
+  gsap.timeline()
+    .from(".sent > :not(.env)", { y: 24, opacity: 0, duration: .5, stagger: .05, ease: "power3.out" }, .9)
+    .fromTo(E(".letter"), { y: "-70%" }, { y: "8%", duration: .7, ease: "power2.inOut" }, 0)
+    .to(E(".flap"), { rotateX: 0, duration: .55, ease: "power2.inOut" }, .65)
+    .set(E(".flap"), { zIndex: 4 }, .9)
+    .to(E(".stm"), { opacity: 1, duration: .01 }, 1.1).from(E(".stm"), { scale: 1.6, rotate: 12, duration: .35, ease: "back.out(2)" }, 1.1)
+    .to(E(".pm"), { opacity: .9, duration: .01 }, 1.35).from(E(".pm"), { scale: 1.8, duration: .3, ease: "power4.out" }, 1.35)
+    .to(".env", { rotate: -3, x: 8, duration: .6, ease: "power2.out" }, 1.5);
+  sofar();
+}
+
+/* ===== other ways in ===== */
+$("#wl").innerHTML = [[`mailto:${B.EMAIL}`, "Email", B.EMAIL], ...Object.values(EXTERNAL).map(x => [x.url, x.t.replace("WestCose ", ""), x.url.replace("https://", "") + " ↗"])]
+  .map(([u, t, d]) => `<a href="${u}" ${u.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${t}<small>${d}</small></a>`).join("");
+
+render(1);
+})();
+</script>
+</body>
+</html>

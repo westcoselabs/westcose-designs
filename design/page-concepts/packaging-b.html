@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packaging &amp; Labels — Concept B · Label Wall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{--liner:#efe5c9;--red:#e0573a;--safe:#1f7a63;--accent:#e0573a}
+body{background:var(--liner)}
+.liner{background-color:var(--liner);background-image:repeating-linear-gradient(-28deg,transparent 0 64px,rgba(150,110,40,.07) 64px 65px),radial-gradient(rgba(120,90,30,.08) 1px,transparent 1.2px);background-size:auto,14px 14px}
+
+/* ===== hero ===== */
+.hero{height:100svh;min-height:700px;overflow:hidden;color:var(--ink)}
+.hero::before{content:"RELEASE LINER · RELEASE LINER · RELEASE LINER · RELEASE LINER · RELEASE LINER · RELEASE LINER · RELEASE LINER · RELEASE LINER";position:absolute;left:-2%;right:-2%;top:46%;font-family:var(--mono);font-size:11px;letter-spacing:.4em;color:rgba(120,90,30,.22);white-space:nowrap;overflow:hidden;rotate:-4deg}
+.h-in{position:relative;z-index:1;padding:calc(96px + 3vh) var(--gut) 0;display:flex;justify-content:space-between;align-items:flex-start;gap:30px;pointer-events:none}
+.h-in>*{pointer-events:auto}
+.hero h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(56px,10.4vw,196px);line-height:.82;letter-spacing:-.01em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.03em}.hero h1 .ln>span{display:inline-block}
+.hero h1 em{font-style:normal;color:var(--red)}
+.h-side{max-width:340px;display:flex;flex-direction:column;gap:16px;padding-top:12px}
+.h-side p{font-size:15.5px;color:#4a4537}
+.hero .hint{color:#857b62}
+.pb .pbx svg{width:100%;height:100%;overflow:visible}
+.spec{position:absolute;right:var(--gut);bottom:28px;z-index:6;width:min(340px,80vw);padding:16px 18px;border-radius:16px;background:var(--ink);color:var(--bone);box-shadow:0 20px 40px rgba(0,0,0,.25);transform:translateY(140%);transition:transform .5s var(--ease)}
+.spec.on{transform:none}
+.spec b{font-family:var(--display);font-weight:700;font-size:24px;text-transform:uppercase;display:block;margin-bottom:8px}
+.spec dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-family:var(--mono);font-size:11.5px}
+.spec dt{color:#9a968a}.spec dd{color:var(--bone)}
+.spec small{display:block;margin-top:10px;color:#8e8a7e;font-size:11px}
+.spec button{position:absolute;right:12px;top:12px;color:#9a968a;font-family:var(--mono);font-size:11px}
+
+/* ===== builder ===== */
+.build{background:#fbf8ef;color:var(--ink)}
+.bd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(20px,3vw,44px);align-items:start}
+.bd-view{border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(12,12,11,.08),0 30px 60px rgba(60,45,10,.08);overflow:hidden}
+.bd-view svg{display:block;width:100%;height:auto}
+.bd-ctl{display:flex;flex-direction:column;gap:12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:999px;background:#efe9da}
+.seg button{height:38px;border-radius:999px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6a675f}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bone)}
+.field{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(12,12,11,.08)}
+.field span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#6a675f}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:30px;height:30px;border-radius:50%;background:#efe9da;font-weight:700}
+.step output{min-width:78px;text-align:center;font-family:var(--display);font-weight:600;font-size:20px}
+.field.off{opacity:.4;pointer-events:none}
+.docsize{padding:18px;border-radius:16px;background:var(--ink);color:var(--bone)}
+.docsize span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9a968a}
+.docsize b{display:block;font-family:var(--display);font-weight:700;font-size:34px;margin:4px 0}
+.docsize p{color:#b9b5a8;font-size:13.5px}
+
+/* ===== rolls ===== */
+.rolls{background:var(--liner);color:var(--ink)}
+.rl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,2vw,26px);align-items:start}
+.roll{display:flex;flex-direction:column;align-items:center}
+.reel{position:relative;width:min(150px,90%);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#fdfbf4 0 3px,#ece6d4 3px 4px);box-shadow:0 14px 26px rgba(80,60,20,.2),inset 0 0 0 2px rgba(0,0,0,.05);z-index:2}
+.reel::after{content:"";position:absolute;inset:34%;border-radius:50%;background:#b98d55;box-shadow:inset 0 0 0 6px #a57a45,inset 0 4px 10px rgba(0,0,0,.35)}
+.reel i{position:absolute;inset:44%;border-radius:50%;background:var(--liner);z-index:1}
+.tape{width:min(132px,82%);margin-top:-14px;background:#f6edd2;border-radius:0 0 8px 8px;box-shadow:0 10px 20px rgba(80,60,20,.12);overflow:hidden;height:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 10px;position:relative}
+.tape .lb{flex:none;width:100%;aspect-ratio:1.6;margin-top:22px;border-radius:9px;background:#fff;box-shadow:0 0 0 1.5px rgba(12,12,11,.85),0 2px 0 rgba(0,0,0,.05);display:grid;place-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--red)}
+.tape b{font-family:var(--display);font-weight:600;font-size:clamp(16px,1.5vw,21px);text-transform:uppercase;text-align:center;line-height:1.05}
+.tape p{font-size:13px;color:#5a5240;text-align:center}
+.tape .lb.ghost{background:transparent;box-shadow:0 0 0 1.5px rgba(12,12,11,.18);color:transparent}
+.governs{margin-top:34px;display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;background:#fff8e6;box-shadow:0 0 0 1px rgba(120,90,30,.15);font-size:15px;color:#4a4537}
+.governs b{color:var(--ink)}
+
+/* ===== plotter ===== */
+.plot{background:#151613}
+.pt-pin{height:100vh;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(20px,4vw,56px);align-items:center;padding:96px var(--gut) 40px}
+.table{position:relative;border-radius:22px;background:#23251f;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px;padding:clamp(14px,2vw,26px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.table svg{width:100%;height:auto;display:block;max-height:70vh;overflow:visible}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.counts div{padding:14px;border-radius:14px;background:#1e201b;border:1px solid var(--line)}
+.counts span{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.counts span i{width:18px;border-top:2.5px solid var(--c)}.counts span i.d{border-top-style:dashed}
+.counts b{display:block;font-family:var(--display);font-weight:700;font-size:34px;margin-top:4px}
+.panel-hit{fill:transparent;cursor:help;transition:fill .2s}
+.panel-hit:hover{fill:rgba(224,87,58,.1)}
+.pname{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:1.5px;fill:#5f5a49;opacity:0}
+
+/* ===== output preview ===== */
+.out{background:#fbf8ef;color:var(--ink)}
+.win{border-radius:18px;overflow:hidden;background:#20211d;box-shadow:0 40px 80px rgba(40,30,10,.25);color:var(--bone)}
+.win-h{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#2a2b26;font-family:var(--mono);font-size:11px;color:#a5a294}
+.win-h i{width:11px;height:11px;border-radius:50%;background:#4a4b44}
+.win-b{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr)}
+.pv{position:relative;display:grid;place-items:center;padding:clamp(20px,4vw,54px);background:#3a3b35;min-height:420px}
+.pv .paper{position:relative;width:100%;max-width:640px;aspect-ratio:2;border-radius:16px;background:var(--stock,#fff);box-shadow:0 18px 36px rgba(0,0,0,.35);overflow:hidden;transition:background .4s}
+.pv .paper.clear{background:repeating-conic-gradient(#d9d9d9 0 25%,#f2f2f2 0 50%) 0 0/22px 22px}
+.pv .paper svg{position:absolute;inset:0;width:100%;height:100%}
+.pv .paper svg g{transition:opacity .3s}
+.pv .note{position:absolute;left:16px;bottom:14px;right:16px;font-family:var(--mono);font-size:10.5px;color:#d9d6c8;letter-spacing:.04em;min-height:1em}
+.seps{padding:16px;border-left:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:12px;font-size:13px}
+.seps h6{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#8e8b7f}
+.sep{display:grid;grid-template-columns:20px 16px 1fr auto;gap:10px;align-items:center;padding:7px 8px;border-radius:8px;cursor:pointer}
+.sep:hover{background:rgba(255,255,255,.05)}
+.sep input{accent-color:var(--red)}
+.sep i{width:14px;height:14px;border-radius:3px;background:var(--c)}
+.sep small{font-family:var(--mono);font-size:10px;color:#8e8b7f}
+.seps select{width:100%;height:36px;border-radius:8px;background:#2c2d28;color:var(--bone);border:1px solid rgba(255,255,255,.12);padding:0 10px;font-family:var(--mono);font-size:11px}
+.cref{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.cref div{padding:16px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(12,12,11,.08)}
+.cref span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#77736a}
+.cref b{display:block;font-family:var(--display);font-weight:600;font-size:20px;text-transform:uppercase;margin:4px 0}
+.cref p{font-size:13.5px;color:#55534c}
+
+/* ===== receipt preflight ===== */
+.rc{background:var(--liner);color:var(--ink)}
+.rc-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.printer{position:relative;width:min(420px,100%);justify-self:center;height:620px;display:flex;flex-direction:column;justify-content:flex-end}
+.printer .body{position:relative;z-index:2;height:86px;border-radius:18px 18px 10px 10px;background:linear-gradient(#2b2c27,#1a1b17);box-shadow:0 20px 30px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.printer .body span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#9a968a}
+.printer .body i{width:10px;height:10px;border-radius:50%;background:#3a3b35}
+.printer .body i.on{background:#6fe0a4;box-shadow:0 0 10px #6fe0a4}
+.printer .slot{position:absolute;left:10%;right:10%;bottom:78px;height:8px;border-radius:4px;background:#0c0c0b;z-index:3}
+.paperwrap{position:relative;z-index:4;margin:0 13% -4px;height:0;overflow:hidden;flex:none}
+.receipt{position:absolute;left:0;right:0;top:12px;background:#fffefa;padding:22px 20px 34px;font-family:var(--mono);font-size:12px;line-height:1.85;color:#26251f;box-shadow:0 10px 20px rgba(0,0,0,.08)}
+.receipt::before{content:"";position:absolute;left:0;right:0;top:-8px;height:16px;background:radial-gradient(circle at 8px 0,transparent 7px,#fffefa 7.5px) 0 0/16px 16px repeat-x;rotate:180deg}
+.receipt .r{display:flex;justify-content:space-between;gap:10px}
+.receipt .r span:last-child{font-weight:600}
+.receipt .fx{color:var(--safe)}
+.receipt hr{border:0;border-top:1px dashed #b5b1a2;margin:8px 0}
+.receipt .big{font-family:var(--display);font-weight:700;font-size:26px;text-align:center;letter-spacing:.02em;margin-top:6px}
+.rc .ask li i{color:var(--red)}
+
+/* ===== CTA ===== */
+.cta{min-height:100vh;display:grid;place-items:center;overflow:hidden;padding:120px var(--gut);text-align:center;background:#0c0c0b}
+.cta canvas{position:absolute;inset:0;width:100%;height:100%}
+.cta-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;max-width:1050px}
+.cta-h{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(46px,7vw,124px);line-height:.88}
+.cta-h em{font-style:normal;color:#ffb39f}
+.cta-in p{color:#d6d1c3;max-width:48ch}
+.cta .btn{height:62px;padding:0 30px}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--bone);color:var(--ink)}
+
+@media (max-width:980px){
+  .h-in{flex-direction:column}.bd,.pt-pin,.rc-g,.win-b{grid-template-columns:1fr}.rl{grid-template-columns:repeat(2,1fr)}.cref{grid-template-columns:1fr 1fr}
+  .pt-pin{height:auto}.seps{border-left:0;border-top:1px solid rgba(255,255,255,.07)}
+}
+</style>
+</head>
+<body data-page="packaging-labels" data-concept="b" data-names="Dieline|Label Wall" data-tone="light">
+<header class="sh"></header>
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero liner" id="top" data-tone="light">
+  <div class="h-in">
+    <h1 aria-label="Every shape has a spec.">
+      <span class="ln"><span>Every shape</span></span>
+      <span class="ln"><span>has a <em>spec.</em></span></span>
+    </h1>
+    <div class="h-side">
+      <p>Labels, cartons and packaging inserts set up on your printer’s template: trim, bleed, safe area and corner radius right before anything is proofed.</p>
+      <div class="cta-row"><a class="btn btn-ink" data-inquiry="packaging-labels" href="#" data-btn>Set up my files</a></div>
+      <span class="hint mono">Drag the blanks · tap one for its spec</span>
+    </div>
+  </div>
+  <div class="pile" id="pile" aria-label="Blank die-cut label shapes with bleed, trim and safe lines. Drag them, tap for specs."></div>
+  <div class="spec" id="spec" role="status" aria-live="polite"><button id="specX" aria-label="Close spec">✕</button><b id="specT">Circle</b><dl id="specD"></dl><small>Example values · your printer’s template governs</small></div>
+</section>
+
+<!-- ============ SPEC BUILDER ============ -->
+<section class="build sec light" id="builder" data-tone="light">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">01 — Spec builder</p><h2 class="h2" data-split>Build the spec<br>before the art.</h2></div>
+    <p class="lede d">Pick a shape and a finished size. The drawing redraws trim, bleed, safe area and radius — and tells you the document size to set up, bleed included.</p>
+  </div>
+  <div class="bd">
+    <div class="bd-view"><svg viewBox="0 0 800 470" id="bsvg" aria-label="Live label drawing with dimensions"></svg></div>
+    <div class="bd-ctl">
+      <div class="seg" id="shape"><button aria-pressed="true" data-v="rect">Rectangle</button><button aria-pressed="false" data-v="circle">Circle</button><button aria-pressed="false" data-v="oval">Oval</button></div>
+      <div class="field"><span>Finished width</span><div class="step" data-k="w"><button aria-label="Narrower">−</button><output>4.000 in</output><button aria-label="Wider">+</button></div></div>
+      <div class="field" id="fH"><span>Finished height</span><div class="step" data-k="h"><button aria-label="Shorter">−</button><output>2.000 in</output><button aria-label="Taller">+</button></div></div>
+      <div class="field" id="fR"><span>Corner radius</span><div class="step" data-k="r"><button aria-label="Smaller radius">−</button><output>0.125 in</output><button aria-label="Larger radius">+</button></div></div>
+      <div class="field"><span>Bleed</span><div class="step" data-k="b"><button aria-label="Less bleed">−</button><output>0.125 in</output><button aria-label="More bleed">+</button></div></div>
+      <div class="field"><span>Safe area</span><div class="step" data-k="s"><button aria-label="Less margin">−</button><output>0.125 in</output><button aria-label="More margin">+</button></div></div>
+      <div class="docsize"><span>Set the document to</span><b id="doc">4.250 × 2.250 in</b><p id="docP">Finished size plus bleed on every side. Keep copy inside 3.750 × 1.750 in.</p></div>
+      <p class="src demo">Demonstration · enter the values from your printer’s template</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROLLS (ask) ============ -->
+<section class="rolls sec liner light" id="brief" data-tone="light">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">02 — What to send</p><h2 class="h2" data-split>Five rolls of<br>paperwork.</h2></div>
+    <p class="lede d">Ask your printer for these first. They decide every measurement in the file, so setup starts from facts instead of guesses.</p>
+  </div>
+  <div class="rl" id="rl">
+    <div class="roll"><div class="reel"><i></i></div><div class="tape"><span class="lb">01</span><b>Printer’s template</b><p>The supplied dieline or label template at full size.</p><span class="lb ghost"></span></div></div>
+    <div class="roll"><div class="reel"><i></i></div><div class="tape"><span class="lb">02</span><b>Substrate</b><p>Label stock, film or board, and any finish.</p><span class="lb ghost"></span></div></div>
+    <div class="roll"><div class="reel"><i></i></div><div class="tape"><span class="lb">03</span><b>Dimensions</b><p>Finished size, panels and corner radius.</p><span class="lb ghost"></span></div></div>
+    <div class="roll"><div class="reel"><i></i></div><div class="tape"><span class="lb">04</span><b>Printing method</b><p>How it’s printed, and which spot inks are available.</p><span class="lb ghost"></span></div></div>
+    <div class="roll"><div class="reel"><i></i></div><div class="tape"><span class="lb">05</span><b>Required copy</b><p>Names, contents, barcodes — everything that must appear.</p><span class="lb ghost"></span></div></div>
+  </div>
+  <div class="governs"><span class="mono" style="color:var(--red)">NOTE</span><span><b>The printer’s specifications govern</b> the actual production measurements. Everything on this page is a blank demonstration.</span></div>
+</section>
+
+<!-- ============ PLOTTER ============ -->
+<section class="plot" id="plotter">
+  <div class="pt-pin">
+    <div>
+      <p class="eyebrow mono">03 — Carton dieline</p>
+      <h2 class="h2" data-split>Cut, score,<br>fold, glue.</h2>
+      <p class="lede" style="margin-top:16px;max-width:40ch">An unfolded carton is a map of instructions. Watch the cutter run it: the knife follows the outline, the scoring wheel presses every fold, and the glue area is marked for the folder-gluer.</p>
+      <div class="counts">
+        <div><span><i style="--c:#e0573a"></i>Cut</span><b id="cC">0</b></div>
+        <div><span><i class="d" style="--c:#4fcf9e"></i>Scores</span><b id="cS">0</b></div>
+        <div><span><i style="--c:#e7c25a;border-top-width:8px"></i>Glue</span><b id="cG">0</b></div>
+      </div>
+      <p class="src demo" style="margin-top:14px">Illustrative tuck-end carton · hover a panel to name it</p>
+    </div>
+    <div class="table"><svg viewBox="-40 -170 650 580" id="psvg" aria-label="Carton dieline being cut and scored"></svg></div>
+  </div>
+</section>
+
+<!-- ============ OUTPUT PREVIEW ============ -->
+<section class="out sec light" id="color" data-tone="light">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">04 — Color &amp; plates</p><h2 class="h2" data-split>Preview the press,<br>plate by plate.</h2></div>
+    <p class="lede d">Switch separations on and off the way a production check does, and swap the stock. Technical lines sit on their own named spot plate so they never print.</p>
+  </div>
+  <div class="win">
+    <div class="win-h"><i></i><i></i><i></i><span style="margin-left:8px">Output preview · blank-label-4x2.pdf</span></div>
+    <div class="win-b">
+      <div class="pv"><div class="paper" id="paper">
+        <svg viewBox="0 0 400 200" aria-label="Blank label artwork preview">
+          <g data-p="c" style="mix-blend-mode:multiply"><path d="M0 150 C80 120 170 180 260 146 S380 130 400 136 V200 H0Z" fill="#00a3e0"/></g>
+          <g data-p="m" style="mix-blend-mode:multiply"><rect x="0" y="30" width="400" height="22" fill="#e4007c"/></g>
+          <g data-p="y" style="mix-blend-mode:multiply"><rect x="0" y="30" width="400" height="22" fill="#ffe100"/><path d="M0 150 C80 120 170 180 260 146 S380 130 400 136 V200 H0Z" fill="#ffe100"/></g>
+          <g data-p="k" style="mix-blend-mode:multiply"><text x="30" y="108" font-family="Oswald, sans-serif" font-weight="700" font-size="34" fill="#111">PRODUCT NAME</text><text x="30" y="130" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1" fill="#111">DESCRIPTOR · NET CONTENTS</text></g>
+          <g data-p="s" style="mix-blend-mode:multiply"><circle cx="330" cy="98" r="30" fill="none" stroke="#c99a2e" stroke-width="5"/><circle cx="330" cy="98" r="18" fill="#c99a2e"/></g>
+          <g data-p="w" opacity="0"><rect x="0" y="0" width="400" height="200" rx="14" fill="#fff" opacity=".9"/></g>
+          <g data-p="d"><rect x="3" y="3" width="394" height="194" rx="14" fill="none" stroke="#e0573a" stroke-width="2.4" stroke-dasharray="9 6"/></g>
+        </svg>
+      </div><span class="note mono" id="note">All plates shown · coated white stock</span></div>
+      <div class="seps" id="seps">
+        <h6>Separations</h6>
+        <label class="sep"><input type="checkbox" checked data-p="c"><i style="--c:#00a3e0"></i><span>Cyan</span><small>Process</small></label>
+        <label class="sep"><input type="checkbox" checked data-p="m"><i style="--c:#e4007c"></i><span>Magenta</span><small>Process</small></label>
+        <label class="sep"><input type="checkbox" checked data-p="y"><i style="--c:#ffe100"></i><span>Yellow</span><small>Process</small></label>
+        <label class="sep"><input type="checkbox" checked data-p="k"><i style="--c:#111;box-shadow:inset 0 0 0 1px #555"></i><span>Black</span><small>Process</small></label>
+        <label class="sep"><input type="checkbox" checked data-p="s"><i style="--c:#c99a2e"></i><span>Spot ink</span><small>Named by printer</small></label>
+        <label class="sep"><input type="checkbox" checked data-p="d"><i style="--c:#e0573a"></i><span>Dieline</span><small>Overprint · no print</small></label>
+        <h6 style="margin-top:6px">Stock</h6>
+        <select id="stock" aria-label="Stock"><option value="#ffffff">Coated white</option><option value="#f1ece0">Uncoated white</option><option value="#c8a373">Kraft</option><option value="clear">Clear film</option></select>
+        <button class="chip" id="pressOnly" style="color:var(--bone);border-color:rgba(255,255,255,.2)">Hide what doesn’t print</button>
+      </div>
+    </div>
+  </div>
+  <div class="cref">
+    <div><span>Screen</span><b>RGB · HEX</b><p>Digital references for agreeing color on screen.</p></div>
+    <div><span>Process</span><b>CMYK</b><p>Built under the profile chosen with your printer.</p></div>
+    <div><span>Spot</span><b>Pantone</b><p>A specified spot ink when a color must stay exact.</p></div>
+    <div><span>Sign-off</span><b>Proof on stock</b><p>Checked on the stock it will actually print on.</p></div>
+  </div>
+  <p class="src demo" style="margin-top:14px">Simulated preview · ink on stock is confirmed with a printed proof</p>
+</section>
+
+<!-- ============ RECEIPT PREFLIGHT ============ -->
+<section class="rc sec liner light" id="preflight" data-tone="light">
+  <div class="rc-g">
+    <div>
+      <p class="eyebrow mono">05 — Preflight &amp; handoff</p>
+      <h2 class="h2" data-split>Printed out,<br>checked off.</h2>
+      <p class="lede d" style="margin:18px 0 26px">Resolution, links, fonts, overprint and the requested PDF preset get checked before the file leaves. Then you receive:</p>
+      <ol class="ask">
+        <li><i>01</i><div><b>Dimensioned approval proof</b><span>Every size and line called out for sign-off.</span></div></li>
+        <li><i>02</i><div><b>Checked production PDF</b><span>Preflighted and exported to the printer’s preset.</span></div></li>
+        <li><i>03</i><div><b>Agreed source files</b><span>The working files agreed in the quote.</span></div></li>
+      </ol>
+    </div>
+    <div class="printer" id="printer">
+      <div class="paperwrap" id="pw"><div class="receipt" id="rcpt">
+        <div style="text-align:center;font-weight:600">WESTCOSE · PREFLIGHT</div>
+        <div style="text-align:center;color:#77736a">blank-label-4x2_production.pdf</div><hr>
+        <div class="r"><span>TRIM 4.000 × 2.000 IN</span><span>OK</span></div>
+        <div class="r"><span>BLEED 0.125 IN</span><span>OK</span></div>
+        <div class="r"><span>IMAGES AT FINAL SIZE</span><span>OK</span></div>
+        <div class="r"><span>LINKS PRESENT</span><span>OK</span></div>
+        <div class="r"><span>FONTS EMBEDDED</span><span>OK</span></div>
+        <div class="r"><span>DIELINE OVERPRINT</span><span class="fx">FIXED</span></div>
+        <div class="r"><span>SPOT NAMES MATCH PRINTER</span><span>OK</span></div>
+        <div class="r"><span>PDF PRESET AS REQUESTED</span><span>OK</span></div><hr>
+        <div class="big">8 / 8 PASSED</div>
+        <div style="text-align:center;color:#77736a">Ready for approval proof · example</div>
+      </div></div>
+      <div class="body"><span>PREFLIGHT · 01</span><span style="display:flex;gap:6px"><i id="led"></i><i></i></span></div>
+      <div class="slot"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" style="background:#fbf8ef" data-tone="light">
+  <div class="faq">
+    <div><p class="eyebrow mono" style="margin-bottom:18px">06 — Questions</p><h2 class="h2">Before<br>it’s printed.</h2></div>
+    <div>
+      <details><summary>Do you make the dieline?<i></i></summary><p>The printer supplies the production template or dieline, and the artwork is built on it so cuts and folds match their equipment.</p></details>
+      <details><summary>Why is bleed needed?<i></i></summary><p>Cutting drifts slightly. Art that runs past the trim keeps bare stock from showing at the edge.</p></details>
+      <details><summary>Can my HEX colors be used for print?<i></i></summary><p>They’re a starting reference. Print color is specified as a CMYK build under the printer’s profile or as a Pantone spot ink, then checked on a proof.</p></details>
+      <details><summary>Where are real packaging examples?<i></i></summary><p>Client packaging lives in Work. This page sticks to blank demonstrations of the setup.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="start">
+  <canvas id="aur" aria-hidden="true"></canvas>
+  <div class="cta-in">
+    <p class="eyebrow mono" style="justify-content:center">Packaging &amp; Labels</p>
+    <h2 class="cta-h">Need help setting up<br>your print and<br><em>packaging files?</em></h2>
+    <p>Send the printer’s template and specs. A dimensioned proof comes first, then the checked production PDF.</p>
+    <div class="cta-row" style="justify-content:center"><a class="btn btn-red" data-inquiry="packaging-labels" href="#" data-btn>Need help setting up your print and packaging files?</a></div>
+  </div>
+</section>
+</main>
+<footer class="sf" data-tape="Need help with packaging files?|Labels|Cartons|Bleed|Spot plates|Preflight|Approval proofs"></footer>
+
+<script src="assets/libs.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(() => {
+const { $, $$, clamp, lerp, reduce, desktop, rise, splitReveal, magnets, pile, aurora } = WC;
+document.documentElement.style.setProperty("--accent", "#e0573a");
+const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
+
+/* ================= hero label pile ================= */
+(() => {
+  const scallop = (n = 18, R = 46, r = 4) => { let d = ""; for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2, x = 50 + Math.cos(a) * R, y = 50 + Math.sin(a) * R; d += i ? `A${r} ${r} 0 0 1 ${x.toFixed(2)} ${y.toFixed(2)}` : `M${x.toFixed(2)} ${y.toFixed(2)}`; } return d + "Z"; };
+  const S = [
+    { n: "Circle", h: 100, shape: `<circle cx="50" cy="50" r="46"/>`, spec: [["Finished", "Ø 2.000 in"], ["Bleed", "0.125 in"], ["Safe", "0.125 in"], ["Radius", "—"]] },
+    { n: "Rounded rectangle", h: 66, shape: `<rect x="4" y="4" width="92" height="58" rx="6"/>`, spec: [["Finished", "3.000 × 2.000 in"], ["Bleed", "0.125 in"], ["Safe", "0.125 in"], ["Radius", "0.125 in"]] },
+    { n: "Oval", h: 66, shape: `<ellipse cx="50" cy="33" rx="46" ry="29"/>`, spec: [["Finished", "3.000 × 2.000 in"], ["Bleed", "0.125 in"], ["Safe", "0.125 in"], ["Radius", "—"]] },
+    { n: "Shield", h: 112, shape: `<path d="M8 6H92V48C92 80 70 98 50 108C30 98 8 80 8 48Z"/>`, spec: [["Finished", "2.000 × 2.250 in"], ["Bleed", "0.125 in"], ["Safe", "0.1875 in"], ["Corners", "Custom die"]] },
+    { n: "Neck collar", h: 50, shape: `<path d="M4 10Q50-6 96 10L90 44Q50 30 10 44Z"/>`, spec: [["Finished", "From template"], ["Bleed", "0.125 in"], ["Safe", "0.125 in"], ["Shape", "Curved band"]] },
+    { n: "Hang tag", h: 175, shape: `<path d="M22 4H78L96 22V171H4V22Z"/><circle cx="50" cy="24" r="6" class="hole"/>`, spec: [["Finished", "2.000 × 3.500 in"], ["Bleed", "0.125 in"], ["Safe", "0.125 in"], ["Hole", "Per die"]] },
+    { n: "Scalloped seal", h: 100, shape: `<path d="${scallop()}"/>`, spec: [["Finished", "Ø 2.000 in"], ["Bleed", "0.125 in"], ["Safe", "0.1875 in"], ["Edge", "Scalloped die"]] },
+    { n: "Arch", h: 134, shape: `<path d="M4 130V50A46 46 0 0 1 96 50V130Z"/>`, spec: [["Finished", "2.000 × 2.900 in"], ["Bleed", "0.125 in"], ["Safe", "0.125 in"], ["Top", "Full radius"]] },
+    { n: "Wrap label", h: 34, shape: `<rect x="3" y="3" width="94" height="28" rx="3"/>`, spec: [["Finished", "From container"], ["Bleed", "0.125 in"], ["Safe", "0.125 in"], ["Overlap", "Per printer"]] }];
+  const svg = s => { const cx = 50, cy = s.h / 2, sc = s.h < 40 ? .74 : .82;
+    return `<svg viewBox="-8 -8 116 ${s.h + 16}"><g fill="none" stroke="rgba(224,87,58,.32)" stroke-width="10" vector-effect="non-scaling-stroke">${s.shape}</g>
+      <g fill="#fffefa" stroke="#0c0c0b" stroke-width="1.6" vector-effect="non-scaling-stroke">${s.shape}</g>
+      <g fill="none" stroke="#1f7a63" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke" transform="translate(${cx} ${cy}) scale(${sc}) translate(${-cx} ${-cy})">${s.shape.replace(/<circle cx="50" cy="24" r="6" class="hole"\/>/, "")}</g>
+      ${s.shape.includes("hole") ? `<circle cx="50" cy="24" r="6" fill="var(--liner)" stroke="#0c0c0b" stroke-width="1.6" vector-effect="non-scaling-stroke"/>` : ""}
+      <text x="50" y="${cy + 3}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="${s.h < 40 ? 6 : 7}" letter-spacing="1" fill="#9b937c">${s.n.toUpperCase()}</text></svg>`; };
+  const spec = $("#spec");
+  const show = s => { $("#specT").textContent = s.n; $("#specD").innerHTML = s.spec.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join(""); spec.classList.add("on"); };
+  $("#specX").addEventListener("click", () => spec.classList.remove("on"));
+  const defs = S.map(s => ({ html: svg(s), w: s.h > 150 ? .75 : s.h < 40 ? 1.9 : s.h < 70 ? 1.35 : 1, ratio: (s.h + 16) / 116, label: s.n, k: s.h < 40 ? .2 : s.h < 70 ? .34 : .44, onTap: () => show(s) }));
+  pile($("#pile"), defs, { count: 16, section: ".hero", base: () => clamp(innerWidth * .12, 100, 200) }).ready.then(() => setTimeout(() => { if (scrollY < innerHeight * .5) show(S[1]); }, 1800));
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (reduce) return;
+    gsap.from(".hero h1 .ln>span", { yPercent: 110, duration: 1.2, stagger: .1, ease: "expo.out" });
+    gsap.from(".h-side > *", { y: 20, autoAlpha: 0, duration: .8, stagger: .08, ease: "power3.out", delay: .35 }); });
+})();
+
+/* ================= spec builder ================= */
+(() => {
+  const svg = $("#bsvg"), V = { shape: "rect", w: 4, h: 2, r: .125, b: .125, s: .125 };
+  const LIM = { w: [1, 6], h: [.75, 4], r: [0, 1], b: [0, .25], s: [.0625, .375] }, STEP = { w: .25, h: .25, r: .0625, b: .0625, s: .0625 };
+  const f = v => v.toFixed(3) + " in";
+  const draw = () => {
+    if (V.shape === "circle") V.h = V.w;
+    const ppi = Math.min(480 / (V.w + 2 * V.b), 300 / (V.h + 2 * V.b)), cx = 380, cy = 220, W = V.w * ppi, H = V.h * ppi, B = V.b * ppi, Sf = V.s * ppi, R = Math.min(V.r * ppi, W / 2, H / 2);
+    const x = cx - W / 2, y = cy - H / 2;
+    const shp = (inset, cls) => { if (V.shape === "rect") { const rr = Math.max(0, R - inset); return `<rect x="${x + inset}" y="${y + inset}" width="${W - 2 * inset}" height="${H - 2 * inset}" rx="${rr}" ${cls}/>`; }
+      return `<ellipse cx="${cx}" cy="${cy}" rx="${W / 2 - inset}" ry="${H / 2 - inset}" ${cls}/>`; };
+    const grid = `<defs><pattern id="bg" width="${ppi / 4}" height="${ppi / 4}" patternUnits="userSpaceOnUse" x="${x}" y="${y}"><path d="M${ppi / 4} 0H0V${ppi / 4}" fill="none" stroke="#f0ece1"/></pattern></defs><rect width="800" height="470" fill="url(#bg)"/>`;
+    let s = grid + (V.b ? shp(-B, `fill="rgba(224,87,58,.14)" stroke="#e0573a" stroke-width="1.5"`) : "") + shp(0, `fill="#fff" stroke="#0c0c0b" stroke-width="2"`) + shp(Sf, `fill="none" stroke="#1f7a63" stroke-width="1.6" stroke-dasharray="7 5"`);
+    s += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2" fill="#b3ad9a">COPY STAYS IN HERE</text>`;
+    const dy = y + H + B + 26, dx = x - B - 26;
+    s += `<g stroke="#3b3a35" fill="none"><path d="M${x} ${dy - 7}V${dy + 7}M${x + W} ${dy - 7}V${dy + 7}M${x} ${dy}H${x + W}"/><path d="M${dx - 7} ${y}H${dx + 7}M${dx - 7} ${y + H}H${dx + 7}M${dx} ${y}V${y + H}"/></g>
+      <g font-family="JetBrains Mono, monospace" font-size="11" fill="#3b3a35"><text x="${cx}" y="${dy + 22}" text-anchor="middle">${f(V.w)} finished</text><text x="${dx - 12}" y="${cy}" text-anchor="middle" transform="rotate(-90 ${dx - 12} ${cy})">${f(V.h)}</text>
+      ${V.b ? `<text x="${x + W + B + 10}" y="${y - B - 6}" fill="#e0573a">bleed ${f(V.b)}</text>` : `<text x="${x + W + 10}" y="${y - 8}" fill="#e0573a">no bleed</text>`}
+      <text x="${x + W - Sf - 4}" y="${y + H - Sf - 8}" text-anchor="end" fill="#1f7a63">safe ${f(V.s)}</text>
+      ${V.shape === "rect" ? `<path d="M${x + R * .3} ${y + R * .3}L${x - 40} ${y - 30}" stroke="#0c0c0b"/><text x="${x - 44}" y="${y - 36}" text-anchor="end">${V.r ? "r " + f(V.r) : "square"}</text>` : ""}</g>`;
+    svg.innerHTML = s;
+    $$(".step").forEach(st => $("output", st).textContent = f(V[st.dataset.k]));
+    $("#fH").classList.toggle("off", V.shape === "circle"); $("#fR").classList.toggle("off", V.shape !== "rect");
+    $("#doc").textContent = `${(V.w + 2 * V.b).toFixed(3)} × ${(V.h + 2 * V.b).toFixed(3)} in`;
+    $("#docP").textContent = `Finished size plus ${V.b ? f(V.b) + " bleed on every side" : "no bleed — art must stop short of the edge"}. Keep copy inside ${(V.w - 2 * V.s).toFixed(3)} × ${(V.h - 2 * V.s).toFixed(3)} in.`; };
+  $$(".step").forEach(st => { const k = st.dataset.k, [mi, ma] = LIM[k]; const [dn, up] = $$("button", st);
+    dn.addEventListener("click", () => { V[k] = clamp(+(V[k] - STEP[k]).toFixed(4), mi, ma); draw(); }); up.addEventListener("click", () => { V[k] = clamp(+(V[k] + STEP[k]).toFixed(4), mi, ma); draw(); }); });
+  $("#shape").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (!b) return; $$("#shape button").forEach(x => x.setAttribute("aria-pressed", x === b)); V.shape = b.dataset.v; if (V.shape !== "circle" && V.h === V.w) V.h = Math.max(.75, V.w / 2); draw(); });
+  draw();
+})();
+
+/* ================= rolls ================= */
+(() => { const tapes = $$("#rl .tape"), reels = $$("#rl .reel");
+  const open = () => tapes.forEach((t, i) => { gsap.to(t, { height: 290, duration: reduce ? 0 : 1.1, delay: reduce ? 0 : i * .14, ease: "power2.out" }); if (!reduce) gsap.to(reels[i], { rotation: -540, duration: 1.1, delay: i * .14, ease: "power2.out" }); });
+  ScrollTrigger.create({ trigger: "#rl", start: "top 72%", once: true, onEnter: open }); })();
+
+/* ================= plotter ================= */
+(() => {
+  const svg = $("#psvg");
+  const CUT = "M0 0H170V-46.5L195-62H262L270 0V-100V-118Q270-130 282-130H428Q440-130 440-118V-100V0V-46.5L465-62H532L540 0V8L566 18V222L540 232V240L532 302H465L440 286.5V240H270L262 302H195L170 286.5V240V340V358Q170 370 158 370H12Q0 370 0 358V340V240Z";
+  const FOLDS = ["M170 0V240", "M270 0V240", "M440 0V240", "M540 0V240", "M170 0H270", "M270 0H440", "M440 0H540", "M170 240H270", "M440 240H540", "M0 240H170", "M270 -100H440", "M0 340H170"];
+  const PANELS = [["Front", "M0 0H170V240H0Z", 85, 120], ["Side", "M170 0H270V240H170Z", 220, 120], ["Back", "M270 0H440V240H270Z", 355, 120], ["Side", "M440 0H540V240H440Z", 490, 120], ["Top", "M270-100H440V0H270Z", 355, -50], ["Tuck", "M270-130H440V-100H270Z", 355, -112], ["Bottom", "M0 240H170V340H0Z", 85, 290], ["Tuck", "M0 340H170V370H0Z", 85, 357], ["Dust flap", "M170 0V-46L195-62H262L270 0Z", 220, -28], ["Dust flap", "M440 0V-46L465-62H532L540 0Z", 490, -28], ["Dust flap", "M170 240H270L262 302H195L170 286Z", 220, 272], ["Dust flap", "M440 240H540L532 302H465L440 286Z", 490, 272], ["Glue flap", "M540 8L566 18V222L540 232Z", 553, 120]];
+  svg.innerHTML = `<defs><pattern id="hh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="2.4" height="6" fill="#e7c25a"/></pattern></defs>
+    <rect x="-24" y="-152" width="614" height="544" rx="6" fill="#f2ecdc"/>
+    <path id="gl" d="M540 8L566 18V222L540 232Z" fill="url(#hh)" opacity="0"/>
+    <path id="cp" d="${CUT}" fill="none" stroke="#e0573a" stroke-width="2.4" stroke-linejoin="round"/>
+    <g id="fd" fill="none" stroke="#2fa77c" stroke-width="1.8" stroke-dasharray="6 4">${FOLDS.map(d => `<path d="${d}" opacity="0"/>`).join("")}</g>
+    <g id="pn">${PANELS.map(([n, d, x, y]) => `<path class="panel-hit" d="${d}"><title>${n}</title></path><text class="pname" x="${x}" y="${y}" text-anchor="middle">${n.toUpperCase()}</text>`).join("")}</g>
+    <g id="gantry"><rect x="-40" y="-8" width="650" height="16" rx="4" fill="#3a3c35" opacity=".9"/><g id="carriage"><rect x="-16" y="-18" width="32" height="36" rx="6" fill="#55584f"/><circle r="6" fill="#e0573a" id="tip"/></g></g>`;
+  const cp = $("#cp"), L = cp.getTotalLength(), folds = $$("#fd path"), gantry = $("#gantry"), carriage = $("#carriage"), tip = $("#tip"), gl = $("#gl"), names = $$(".pname", svg);
+  cp.style.strokeDasharray = L;
+  const head = (x, y) => { gantry.setAttribute("transform", `translate(0 ${y})`); carriage.setAttribute("transform", `translate(${x} 0)`); };
+  const set = p => {
+    const c = seg(p, .02, .48); cp.style.strokeDashoffset = L * (1 - c);
+    let hx = 0, hy = 0; if (c < 1) { const q = cp.getPointAtLength(L * c); hx = q.x; hy = q.y; tip.setAttribute("fill", "#e0573a"); }
+    const s = seg(p, .5, .82), nf = s * FOLDS.length;
+    folds.forEach((f, i) => { const k = clamp(nf - i, 0, 1); f.setAttribute("opacity", k > 0 ? 1 : 0); const l = f.getTotalLength(); f.style.strokeDasharray = k < 1 ? `${l * k} ${l}` : "6 4"; if (c >= 1 && k > 0 && k < 1) { const q = f.getPointAtLength(l * k); hx = q.x; hy = q.y; tip.setAttribute("fill", "#2fa77c"); } });
+    if (c >= 1 && s >= 1) { hx = lerp(553, 640, seg(p, .9, 1)); hy = 120; tip.setAttribute("fill", "#e7c25a"); } else if (c >= 1 && s <= 0) { hx = 0; hy = 0; }
+    head(hx, hy);
+    gl.setAttribute("opacity", seg(p, .82, .9)); names.forEach(n => n.style.opacity = seg(p, .9, 1));
+    $("#cC").textContent = c >= 1 ? "1 path" : c > 0 ? Math.round(c * 100) + "%" : "0"; $("#cS").textContent = Math.floor(clamp(nf, 0, FOLDS.length)); $("#cG").textContent = p > .86 ? "1 area" : "0"; };
+  if (desktop.matches && !reduce) ScrollTrigger.create({ trigger: "#plotter", start: "top top", end: "+=200%", pin: ".pt-pin", scrub: .5, onUpdate: s => set(s.progress) });
+  else ScrollTrigger.create({ trigger: "#plotter", start: "top 60%", once: true, onEnter: () => { const o = { p: 0 }; gsap.to(o, { p: 1, duration: reduce ? 0 : 6, ease: "none", onUpdate: () => set(o.p) }); } });
+  set(0);
+})();
+
+/* ================= output preview ================= */
+(() => {
+  const paper = $("#paper"), note = $("#note"), stock = $("#stock"); let pressOnly = false;
+  const desc = () => { const off = $$("#seps input").filter(i => !i.checked).map(i => i.closest(".sep").querySelector("span").textContent);
+    const st = stock.options[stock.selectedIndex].text.toLowerCase();
+    note.textContent = (off.length ? "Hidden: " + off.join(", ") : "All plates shown") + " · " + st + (stock.value === "clear" ? " — clear film usually needs a white underprint; confirm with the printer" : ""); };
+  $("#seps").addEventListener("change", e => { const i = e.target.closest("input[data-p]"); if (i) $(`#paper g[data-p="${i.dataset.p}"]`).style.opacity = i.checked ? 1 : 0; if (e.target === stock) { const v = stock.value; paper.classList.toggle("clear", v === "clear"); paper.style.setProperty("--stock", v === "clear" ? "transparent" : v); $(`#paper g[data-p="w"]`).setAttribute("opacity", v === "clear" ? .55 : 0); } desc(); });
+  $("#pressOnly").addEventListener("click", e => { pressOnly = !pressOnly; const d = $(`#seps input[data-p="d"]`); d.checked = !pressOnly; $(`#paper g[data-p="d"]`).style.opacity = pressOnly ? 0 : 1; e.currentTarget.textContent = pressOnly ? "Show technical lines" : "Hide what doesn’t print"; desc(); });
+  // tour once
+  ScrollTrigger.create({ trigger: ".win", start: "top 60%", once: true, onEnter: () => { if (reduce) return; const ids = ["c", "m", "y", "k", "s"]; ids.forEach((p, i) => { setTimeout(() => { const inp = $(`#seps input[data-p="${p}"]`); inp.checked = false; inp.dispatchEvent(new Event("change", { bubbles: true })); }, 700 + i * 350); setTimeout(() => { const inp = $(`#seps input[data-p="${p}"]`); inp.checked = true; inp.dispatchEvent(new Event("change", { bubbles: true })); }, 2600 + i * 250); }); } });
+})();
+
+/* ================= receipt ================= */
+(() => { const pw = $("#pw"), rc = $("#rcpt"), led = $("#led");
+  const run = () => { const H = rc.offsetHeight + 12; led.classList.add("on");
+    if (reduce) { pw.style.height = H + "px"; return; }
+    const lines = $$(":scope > *", rc).length, o = { h: 0 };
+    gsap.to(o, { h: H, duration: lines * .22, ease: "steps(" + lines + ")", onUpdate: () => pw.style.height = o.h + "px", onComplete: () => { led.classList.remove("on"); gsap.fromTo("#printer", { y: 0 }, { y: 2, yoyo: true, repeat: 3, duration: .05 }); } }); };
+  ScrollTrigger.create({ trigger: "#printer", start: "top 65%", once: true, onEnter: run }); })();
+
+/* ================= CTA ================= */
+aurora($("#aur"), ["#0c0c0b", "#7a2414", "#e0573a", "#1f7a63"], { speed: .2, angle: 30, dim: .6, scale: .5 });
+splitReveal(); rise(); magnets(".cta .btn,.h-side .btn");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Brandon — Concept B · In his words</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{--accent:#d9502a;--pp:#f3eee2;--rule:rgba(60,90,140,.12)}
+body{background:var(--pp);color:var(--ink)}
+.paper{background:var(--pp);background-image:repeating-linear-gradient(0deg,transparent 0 35px,var(--rule) 35px 36px)}
+
+/* ===== hero: a polaroid and a hello ===== */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,90px);align-items:center;padding:120px var(--gut) 70px;overflow:hidden}
+.hero::before{content:"";position:absolute;left:calc(var(--gut) + 54px);top:0;bottom:0;width:1px;background:rgba(217,80,42,.35)}
+.pola-w{perspective:1000px;display:grid;place-items:center}
+.pola{position:relative;width:min(440px,80%);padding:16px 16px 70px;background:#fffdf8;border-radius:4px;box-shadow:0 2px 0 #e9e3d4,0 30px 60px rgba(40,30,15,.22),0 6px 14px rgba(40,30,15,.12);transform:rotate(-4deg);transform-style:preserve-3d;cursor:grab;touch-action:none}
+.pola img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#111;filter:contrast(1.04)}
+.pola figcaption{position:absolute;left:18px;right:18px;bottom:20px;display:flex;justify-content:space-between;align-items:baseline;font-family:var(--display);font-weight:600;font-size:26px;text-transform:uppercase}
+.pola figcaption small{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;color:#8a8577}
+.tape{position:absolute;top:-14px;left:50%;width:120px;height:32px;translate:-50% 0;rotate:3deg;background:rgba(232,220,190,.75);box-shadow:0 1px 2px rgba(0,0,0,.08);backdrop-filter:blur(1px)}
+.glare{position:absolute;inset:16px 16px 70px;pointer-events:none;background:radial-gradient(60% 50% at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.28),transparent 60%);mix-blend-mode:screen}
+.hi .mono{color:var(--accent)}
+.hi h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(52px,6.3vw,118px);line-height:.84;margin:18px 0 26px}
+.hi h1 .ln{display:block;overflow:hidden;padding-bottom:.03em}.hi h1 .ln>span{display:inline-block}
+.hi h1 em{font-style:normal;color:var(--accent)}
+.say{font-size:clamp(19px,1.7vw,26px);line-height:1.42;max-width:32ch;min-height:5.7em;color:#2c2a25}
+.say .c{display:inline-block;width:2px;height:1em;background:var(--accent);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hi .cta-row{margin-top:26px}
+
+/* ===== Q&A ===== */
+.qa{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(20px,4vw,70px);padding:0 var(--gut);border-top:1px solid var(--line-d2)}
+.toc{position:sticky;top:110px;align-self:start;padding:60px 0;list-style:none;display:grid;gap:4px;counter-reset:q}
+.toc a{display:flex;gap:10px;padding:8px 10px;border-radius:10px;font-size:13.5px;color:#6a665c;line-height:1.3;transition:background .2s,color .2s}
+.toc a::before{counter-increment:q;content:"Q" counter(q);font-family:var(--mono);font-size:10px;font-weight:600;padding-top:2px;color:#a29d90}
+.toc a.on{background:var(--ink);color:var(--bone)}.toc a.on::before{color:var(--accent)}
+.q{padding:clamp(70px,9vw,130px) 0;border-bottom:1px solid var(--line-d2)}
+.q>h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(40px,5vw,86px);line-height:.88;max-width:15ch;margin-bottom:clamp(26px,3vw,44px)}
+.q>h2 i{font-style:normal;color:var(--accent);margin-right:.18em}
+.a{font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:#33312b;max-width:58ch}
+.a+.a{margin-top:14px}
+
+/* résumé badges */
+.badges{position:relative;height:440px;margin-top:40px}
+.bd{position:absolute;left:0;top:0;width:min(400px,86%);height:250px;border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:var(--bg);color:var(--fg);box-shadow:0 20px 50px rgba(40,30,15,.18);transform-origin:20% 120%}
+.bd .top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.bd .hole{width:46px;height:9px;border-radius:9px;background:rgba(0,0,0,.25)}
+.bd b{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(30px,3vw,44px);line-height:.9}
+.bd p{font-size:14.5px;opacity:.85}
+.bd em{font-style:normal;display:inline-block;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.16);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+
+/* contributions: pinned snapshots */
+.snaps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:20px}
+.sn{grid-column:span 2;background:#fffdf8;padding:12px 12px 16px;border-radius:4px;box-shadow:0 18px 40px rgba(40,30,15,.14);transform:rotate(var(--r));transition:transform .5s var(--ease),box-shadow .5s;display:flex;flex-direction:column;gap:12px}
+.sn:nth-child(4){grid-column:2/span 2}
+.sn:hover{transform:rotate(0) translateY(-8px);box-shadow:0 30px 60px rgba(40,30,15,.2)}
+.sn .im{aspect-ratio:1;background:var(--bg);display:grid;place-items:center;overflow:hidden}
+.sn .im img{width:84%;height:84%;object-fit:contain}.sn .im.cover img{width:100%;height:100%;object-fit:cover}
+.sn b{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:22px;line-height:1}
+.sn p{font-size:13.5px;color:#55534c}
+.sn span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.sn.own{background:#0f1716;color:var(--bone);outline:2px dashed var(--accent);outline-offset:-6px}
+.sn.own p{color:#b9c4bd}
+
+/* who we serve: the dial */
+.dialw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;margin-top:10px}
+.dial{position:relative;width:min(460px,100%);aspect-ratio:1;justify-self:center}
+.dial svg{width:100%;height:100%;overflow:visible}
+.seg{cursor:pointer;outline:none}
+.seg path{fill:#e7e0cf;stroke:var(--pp);stroke-width:4;transition:fill .3s}
+.seg text{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;fill:#4a473f;pointer-events:none}
+.seg:hover path{fill:#dcd2b9}
+.seg:focus-visible path{stroke:var(--accent)}
+.seg.on path{fill:var(--ink)}.seg.on text{fill:var(--bone)}
+.hub{position:absolute;inset:27%;border-radius:50%;background:var(--white);box-shadow:inset 0 0 0 1px var(--line-d),0 14px 40px rgba(40,30,15,.12);display:grid;place-items:center;text-align:center;padding:14px}
+.hub b{display:block;font-family:var(--display);font-weight:700;font-size:64px;line-height:.9}
+.hub span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#6a665c}
+.dpan h3{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(32px,3.4vw,54px);line-height:.9}
+.dpan p{margin:14px 0 18px;color:#4a473f;max-width:40ch}
+.dpan .ex{display:flex;gap:8px;margin-bottom:22px}
+.dpan .ex img{width:96px;height:96px;border-radius:16px;object-fit:contain;padding:8px;background:var(--b);box-shadow:0 10px 24px rgba(40,30,15,.14)}
+
+/* production + elsewhere */
+.prod{list-style:none;display:grid;margin-top:10px;border-top:1px solid var(--ink)}
+.prod a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line-d2);transition:padding .35s var(--ease)}
+.prod a:hover{padding-left:12px}
+.prod b{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:clamp(22px,2.2vw,32px);line-height:1}
+.prod span{display:block;font-size:14px;color:#55534c;margin-top:4px}
+.prod i{font-style:normal;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.tix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
+.tix a{position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:20px 20px 18px;border-radius:18px;background:var(--ink);color:var(--bone);min-height:230px;
+  -webkit-mask:radial-gradient(circle 12px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;transition:transform .4s var(--ease)}
+.tix a:hover{transform:translateY(-6px) rotate(-1deg)}
+.tix a::after{content:"";position:absolute;left:18px;right:18px;top:62%;border-top:1.5px dashed rgba(236,232,220,.3)}
+.tix em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.tix b{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:34px;line-height:.92}
+.tix span{font-size:13.5px;color:#b9b4a7;padding-top:16px}
+
+/* CTA */
+.cta{position:relative;min-height:74svh;display:grid;place-items:center;overflow:hidden;color:var(--bone);text-align:center}
+.cta canvas{position:absolute;inset:0;width:100%;height:100%}
+.cta-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:110px var(--gut)}
+.cta .cta-row{justify-content:center}
+.sig{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:.02em;color:#e6dfcf}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding-top:110px}.hero::before{display:none}
+  .qa{grid-template-columns:1fr}.toc{display:none}
+  .snaps{grid-template-columns:1fr 1fr}.sn,.sn:nth-child(4){grid-column:auto}
+  .dialw{grid-template-columns:1fr}
+  .tix{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body data-page="studio" data-concept="b" data-names="Portrait|In his words" data-tone="light">
+<header class="sh"></header>
+
+<main>
+<section class="hero paper" id="top" data-tone="light">
+  <div class="pola-w"><figure class="pola" id="pola"><span class="tape" aria-hidden="true"></span>
+    <img src="../../content/proof-media/editorial/studio/portraits/studio-headshot.webp" alt="Brandon Francis, studio headshot" width="1600" height="1600">
+    <span class="glare" aria-hidden="true"></span><figcaption>Brandon Francis <small>Bakersfield, CA</small></figcaption></figure></div>
+  <div class="hi">
+    <p class="mono">About Brandon · in his words</p>
+    <h1><span class="ln"><span>Hi —</span></span><span class="ln"><span>I’m <em>Brandon.</em></span></span></h1>
+    <p class="say" id="say" aria-label="I’m Brandon Francis, a designer and illustrator in Bakersfield. I build identities, draw for apparel and print, and develop websites and game artwork."></p>
+    <div class="cta-row"><a class="btn btn-ink" data-page-link="work" data-btn>Explore the work</a><a class="btn btn-line" data-page-link="start-a-project" data-btn>Start a project</a></div>
+  </div>
+</section>
+
+<div class="qa light" style="background:var(--pp)" data-tone="light">
+  <ol class="toc" id="toc" aria-label="Questions">
+    <li><a href="#q-who">Who will do the work?</a></li><li><a href="#q-where">Where have you worked?</a></li><li><a href="#q-made">What have you made for clients?</a></li>
+    <li><a href="#q-serve">Who do you work with?</a></li><li><a href="#q-prod">How far through production?</a></li><li><a href="#q-else">Where else can I see it?</a></li>
+  </ol>
+  <div>
+    <section class="q" id="q-who" data-tone="light"><h2 data-split><i>Q1</i>Who will do the work?</h2>
+      <p class="a">Me. I design and prepare every project myself — the sketches and logo sheets you choose from, and the files that go to your printer, your developer or your game engine.</p>
+      <p class="a">That means the person you brief is the person drawing, proofing and handing off. No passing it down the line.</p></section>
+
+    <section class="q" id="q-where" data-tone="light"><h2 data-split><i>Q2</i>Where have you worked?</h2>
+      <p class="a">Four places, most recent first. (Dates get confirmed before I publish a timeline.)</p>
+      <div class="badges" id="badges">
+        <div class="bd" style="--bg:#d9502a;--fg:#0c0c0b"><div class="top"><span>04 · Education</span><span class="hole"></span></div><div><em>Degree</em><b>Bakersfield College</b><p>Digital Arts.</p></div></div>
+        <div class="bd" style="--bg:#26405a;--fg:#eef3f7"><div class="top"><span>03 · Apparel</span><span class="hole"></span></div><div><em>Apparel design</em><b>Incognito Designz</b><p>Apparel for clothing brands and sports teams.</p></div></div>
+        <div class="bd" style="--bg:#e8dfc8;--fg:#0c0c0b"><div class="top"><span>02 · Agency</span><span class="hole"></span></div><div><em>Websites &amp; marketing</em><b>Citryn Marketing Agency</b><p>Websites and marketing materials.</p></div></div>
+        <div class="bd" style="--bg:#0c0c0b;--fg:#ece8dc"><div class="top"><span>01 · Studio</span><span class="hole" style="background:rgba(255,255,255,.2)"></span></div><div><em>Founder</em><b>WestCose Designs</b><p>Identities, illustration, apparel, print, websites and game art.</p></div></div>
+      </div>
+      <div class="cta-row"><a class="btn btn-ink" data-page-link="work" data-btn>Explore the work</a><a class="btn btn-line" data-page-link="start-a-project" data-btn>Start a project</a></div></section>
+
+    <section class="q" id="q-made" data-tone="light"><h2 data-split><i>Q3</i>What have you made for clients?</h2>
+      <p class="a">Here are four — plus the studio’s own game, which is marked separately. Each one opens the full brand story.</p>
+      <div class="snaps" id="snaps"></div></section>
+
+    <section class="q" id="q-serve" data-tone="light"><h2 data-split><i>Q4</i>Who do you work with?</h2>
+      <p class="a">Six kinds of client. Turn the dial — each one opens the matching brands in Work.</p>
+      <div class="dialw"><div class="dial"><svg viewBox="0 0 400 400" id="dialSvg" role="group" aria-label="Audiences"><g id="ring"></g></svg><div class="hub" aria-hidden="true"><div><b id="hubN">2</b><span id="hubT">brands</span></div></div></div>
+        <div class="dpan" aria-live="polite"><p class="mono" style="color:var(--accent)">Who we serve</p><h3 id="dT"></h3><p id="dP"></p><div class="ex" id="dEx"></div><a class="btn btn-ink" id="dGo" data-btn>See the work</a></div></div></section>
+
+    <section class="q" id="q-prod" data-tone="light"><h2 data-split><i>Q5</i>How far through production can you take it?</h2>
+      <p class="a">Right to the file the next person opens — and sometimes past it.</p>
+      <ul class="prod">
+        <li><a data-page-link="capabilities"><div><b>Print-ready files and small DTF runs</b><span>Supplier-spec preflight, bleed and colour setup, garment placement — and an in-house press for short runs.</span></div><i>Capabilities →</i></a></li>
+        <li><a href="https://westcoselabs.com" target="_blank" rel="noopener"><div><b>Working websites</b><span>Designed at desktop and phone widths and built with Next.js at WestCose Labs.</span></div><i>WestCose Labs ↗</i></a></li>
+        <li><a data-page-link="game-artwork"><div><b>Game-ready textures and sprites</b><span>Aligned frames, texture atlases, mesh placement and in-game checks.</span></div><i>Game Artwork →</i></a></li>
+        <li><a data-page-link="process"><div><b>The four steps, start to handoff</b><span>Brief, explore and select, refine in context, prepare the handoff.</span></div><i>Process →</i></a></li>
+      </ul></section>
+
+    <section class="q" id="q-else" data-tone="light"><h2 data-split><i>Q6</i>Where else can I see it?</h2>
+      <p class="a">Three places off this site, each in a new tab.</p>
+      <div class="tix">
+        <a href="https://westcoselabs.com" target="_blank" rel="noopener"><em>westcoselabs.com ↗</em><b>WestCose Labs</b><span>Web development, projects and GitHub.</span></a>
+        <a href="https://shop.westcose.com" target="_blank" rel="noopener"><em>shop.westcose.com ↗</em><b>WestCose Shop</b><span>Studio apparel and products.</span></a>
+        <a href="https://world.westcose.com" target="_blank" rel="noopener"><em>world.westcose.com ↗</em><b>WestCose World</b><span>The playable game — the artwork in context.</span></a>
+      </div></section>
+  </div>
+</div>
+
+<section class="cta" id="start" data-tone="dark">
+  <canvas id="liq" aria-hidden="true"></canvas>
+  <div class="cta-in">
+    <h2 class="h2" data-split>Your turn — <em>what are we making?</em></h2>
+    <div class="cta-row"><a class="btn btn-accent" data-page-link="start-a-project" data-btn>Start a project</a><a class="btn btn-line" data-page-link="work" data-btn>Explore the work</a></div>
+    <p class="sig">— Brandon</p>
+  </div>
+</section>
+</main>
+
+<footer class="sf" data-tape="Hi|I’m Brandon|Designer & illustrator|Bakersfield, CA"></footer>
+
+<script src="assets/libs.js" data-plugins="Draggable"></script>
+<script src="assets/site.js"></script>
+<script src="assets/brands.js"></script>
+<script>
+(() => {
+const { $, $$, PM, reduce, clamp, splitReveal, rise, magnets, liquid, href } = WC;
+const B = Object.fromEntries(WC_BRANDS.map(b => [b.s, b])), sm = f => PM + f + "-small.webp", md = f => PM + f + ".webp";
+const story = s => `${href("work")}?story=${s}`;
+
+/* hero: type the hello, tilt the polaroid */
+(() => {
+  const txt = $("#say").getAttribute("aria-label"), el = $("#say");
+  const done = () => el.innerHTML = txt + '<span class="c" aria-hidden="true"></span>';
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    if (reduce) return done();
+    gsap.from(".hi h1 .ln>span", { yPercent: 110, duration: 1.2, stagger: .1, ease: "expo.out" });
+    gsap.from("#pola", { y: 80, rotate: -14, autoAlpha: 0, duration: 1.4, ease: "expo.out" });
+    let i = 0; const tick = () => { i += 1 + (Math.random() < .3); el.innerHTML = txt.slice(0, i) + '<span class="c" aria-hidden="true"></span>'; if (i < txt.length) setTimeout(tick, 18 + Math.random() * 28); };
+    setTimeout(tick, 700);
+  });
+  const p = $("#pola"); if (reduce || !WC.fine.matches) return;
+  const rx = gsap.quickTo(p, "rotationX", { duration: .6, ease: "power3" }), ry = gsap.quickTo(p, "rotationY", { duration: .6, ease: "power3" });
+  addEventListener("pointermove", e => { if (scrollY > innerHeight) return; const r = p.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    rx(clamp(-y * 14, -12, 12)); ry(clamp(x * 16, -14, 14)); p.style.setProperty("--gx", (x + .5) * 100 + "%"); p.style.setProperty("--gy", (y + .5) * 100 + "%"); }, { passive: true });
+  // the polaroid can be nudged around the desk
+  if (window.Draggable) Draggable.create(p, { type: "x,y", bounds: ".hero", onRelease() { gsap.to(p, { rotation: -4 + (Math.random() - .5) * 8, duration: .6 }); } });
+})();
+
+/* toc follows the question on screen */
+$$(".q").forEach(q => ScrollTrigger.create({ trigger: q, start: "top 45%", end: "bottom 45%", onToggle: st => st.isActive && $$("#toc a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + q.id)) }));
+
+/* résumé badges fan out */
+(() => { const bds = $$("#badges .bd"), n = bds.length;
+  if (reduce) { bds.forEach((b, i) => gsap.set(b, { x: (n - 1 - i) * 40, y: i * 46, rotation: (i - 1.5) * 3 })); return; }
+  gsap.set(bds, { rotation: i => (i - 1.5) * 2, x: 0, y: i => i * 4 });
+  const tl = gsap.timeline({ scrollTrigger: { trigger: "#badges", start: "top 75%", end: "bottom 45%", scrub: .6 } });
+  bds.forEach((b, i) => tl.to(b, { x: () => (n - 1 - i) * Math.min(150, innerWidth * .09), y: i * 52, rotation: (i - 1.5) * 5, ease: "none" }, 0));
+})();
+
+/* contributions as snapshots */
+const C = [["greenfield", "District identity and a family of school marks.", "#eef0ea"], ["lafferty-daniels", "Identity assets, golf pattern and apparel presentations.", "#e2ddcf"],
+  ["mnt", "Character illustration and garment artwork.", "#101a1b"], ["simply-decorated", "Identity, printed communications and website design.", "#e7e5dc"],
+  ["westcose-world", "Studio-owned artwork, apparel textures and signs, prepared for the game.", "#0f1716"]];
+$("#snaps").innerHTML = C.map(([s, d, bg], i) => { const b = B[s], own = !!b.own;
+  return `<a class="sn ${own ? "own" : ""}" href="${story(s)}" style="--r:${[-2.5, 2, -1.2, 1.8, -2][i]}deg"><div class="im ${own ? "cover" : ""}" style="--bg:${bg}"><img src="${sm(b.cover.f)}" alt="${b.t}" loading="lazy"></div>
+    <span>${own ? "Studio project" : "Client"}</span><b>${b.t}</b><p>${d}</p></a>`; }).join("");
+if (!reduce) gsap.from("#snaps .sn", { y: 60, rotation: 0, autoAlpha: 0, duration: 1, stagger: .08, ease: "expo.out", scrollTrigger: { trigger: "#snaps", start: "top 80%" } });
+
+/* the audience dial */
+(() => {
+  const W = [["streetwear", "Streetwear", "Streetwear brands", "Clothing brands built around their marks — Vested Clothing Co. and 86’D.", ["vested", "eightysixd"]],
+    ["golf", "Golf", "Golf brands", "Golf apparel and clubs — Lafferty Daniels and 19th Hole.", ["lafferty-daniels", "nineteenth-hole"]],
+    ["lifestyle", "Lifestyle", "Lifestyle brands", "Collections with their own vocabulary — Strands California.", ["strands-co"]],
+    ["corporate", "Corporate", "Corporate identity", "Organisations commissioning a coordinated identity — West Coast Construction.", ["west-coast-construction"]],
+    ["industrial-trade", "Industrial", "Industrial & trade", "Trades and industry — Kern Energy, Lobos Construction and Boss Plumbing.", ["kern-energy", "lobos", "boss-plumbing"]],
+    ["education", "Education", "School districts & institutions", "Districts and schools — Greenfield Union School District.", ["greenfield"]]];
+  const C0 = 200, R1 = 192, R0 = 118, P = (a, r) => [C0 + r * Math.cos(a), C0 + r * Math.sin(a)].map(v => v.toFixed(1)).join(" ");
+  const arc = (a0, a1) => `M${P(a0, R1)}A${R1} ${R1} 0 0 1 ${P(a1, R1)}L${P(a1, R0)}A${R0} ${R0} 0 0 0 ${P(a0, R0)}Z`;
+  const step = Math.PI * 2 / 6, gap = .03;
+  $("#ring").innerHTML = W.map(([k, sh], i) => { const a0 = -Math.PI / 2 - step / 2 + i * step + gap, a1 = a0 + step - gap * 2, am = (a0 + a1) / 2, [tx, ty] = P(am, (R0 + R1) / 2).split(" ");
+    return `<g class="seg" data-i="${i}" tabindex="0" role="button" aria-label="${W[i][2]}"><path d="${arc(a0, a1)}"/><text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="middle" transform="rotate(${(am * 180 / Math.PI + 90) % 360 > 90 && (am * 180 / Math.PI + 90) % 360 < 270 ? am * 180 / Math.PI - 90 : am * 180 / Math.PI + 90} ${tx} ${ty})">${sh}</text></g>`; }).join("");
+  let rot = 0, cur = -1;
+  const pick = (i, spin = true) => { if (i === cur) return; const [k, , t, p, ex] = W[i];
+    $$(".seg").forEach(s => s.classList.toggle("on", +s.dataset.i === i));
+    // turn the ring so the chosen slice sits at the top
+    let target = -i * 60; while (target - rot > 180) target -= 360; while (target - rot < -180) target += 360; rot = target;
+    gsap.to("#ring", { rotation: rot, svgOrigin: "200 200", duration: spin && !reduce ? .9 : 0, ease: "power3.inOut" });
+    $("#hubN").textContent = WC_BRANDS.filter(b => b.aud.includes(k)).length; $("#hubT").textContent = "brands in Work";
+    $("#dT").textContent = t; $("#dP").textContent = p;
+    $("#dEx").innerHTML = ex.map(s => `<img src="${sm(B[s].cover.f)}" alt="${B[s].t}" style="--b:${B[s].bg}">`).join("");
+    $("#dGo").href = `${href("work")}?audience=${k}#all`; $("#dGo").firstChild.textContent = `See ${t.toLowerCase()} `;
+    if (!reduce && spin) gsap.from(".dpan>*", { y: 14, autoAlpha: 0, duration: .5, stagger: .04 }); cur = i; };
+  $("#ring").addEventListener("click", e => { const s = e.target.closest(".seg"); if (s) pick(+s.dataset.i); });
+  $("#ring").addEventListener("keydown", e => { const s = e.target.closest(".seg"); if (!s) return;
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(+s.dataset.i); }
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); const n = (cur + 1) % 6; pick(n); $(`.seg[data-i="${n}"]`).focus(); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); const n = (cur + 5) % 6; pick(n); $(`.seg[data-i="${n}"]`).focus(); } });
+  pick(1, false);
+})();
+
+liquid($("#liq"), { base: "#0c0c0b", cold: "#26405a", warm: "#6b2a12", hot: "#d9502a", seam: .3 });
+splitReveal(); rise(); magnets(".cta .btn,.hi .btn");
+})();
+</script>
+</body>
+</html>

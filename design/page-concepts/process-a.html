@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process — Concept A · Four Rooms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{--accent:#ec5b2a;--c1:#ec5b2a;--c2:#e0a63a;--c3:#7fb7a4;--c4:#a99bff}
+
+/* ===== hero ===== */
+.hero{min-height:92svh;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:end;padding:130px var(--gut) 70px;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero>*{position:relative;z-index:1}
+.hero .lede{margin:24px 0 28px}
+.steps4{list-style:none;display:grid;gap:8px;counter-reset:s}
+.steps4 a{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;border-radius:18px;transition:background .25s}
+.steps4 a:hover{background:rgba(236,232,220,.07)}
+.steps4 i{font-style:normal;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--ink);font-family:var(--mono);font-size:12px;font-weight:700}
+.steps4 b{font-family:var(--display);font-weight:600;font-size:24px;text-transform:uppercase;line-height:1}
+.steps4 span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+
+/* ===== the four rooms (pinned, horizontal) ===== */
+.rooms{height:100svh;overflow:hidden;position:relative}
+.rail{display:flex;height:100%;width:400vw}
+.room{position:relative;width:100vw;height:100%;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,70px);align-items:center;padding:110px var(--gut) 60px}
+.room:nth-child(1){background:#14100d}.room:nth-child(2){background:#16130b}.room:nth-child(3){background:#0e1513}.room:nth-child(4){background:#121020}
+.rt .n{font-family:var(--display);font-weight:700;font-size:clamp(90px,11vw,180px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--c)}
+.rt h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(40px,4.6vw,80px);line-height:.9;margin:18px 0 18px}
+.rt p{color:var(--soft);font-size:17px;max-width:42ch}
+.rt .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.rt .chips span{padding:6px 11px;border-radius:999px;border:1px solid var(--line2);font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.prog{position:absolute;left:var(--gut);right:var(--gut);bottom:26px;height:2px;background:var(--line2);z-index:3}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+.prog span{position:absolute;top:-22px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;translate:-50% 0}
+
+/* room 1: the brief fills itself */
+.brief{border-radius:24px;padding:24px;background:#f6f3eb;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45);display:grid;gap:12px;max-width:600px;justify-self:center;width:100%}
+.brief header{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#6a665c;padding-bottom:10px;border-bottom:1px dashed var(--line-d2)}
+.fld{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line-d)}
+.fld b{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#6a665c}
+.fld span{font-size:15.5px;min-height:1.4em}
+.fld span::after{content:"";display:inline-block;width:2px;height:1em;background:var(--c1);vertical-align:-.15em;margin-left:2px;opacity:0}
+.fld.typing span::after{opacity:1;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.files{display:flex;gap:8px;flex-wrap:wrap}
+.files em{font-style:normal;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:#e9e3d4;font-family:var(--mono);font-size:10.5px;opacity:0;transform:translateY(8px)}
+
+/* room 2: directions, one gets picked */
+.dirs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:640px;justify-self:center;width:100%}
+.dir{position:relative;border-radius:20px;overflow:hidden;background:#f6f3eb;aspect-ratio:4/3.3;display:grid;place-items:center;transition:transform .5s var(--ease),opacity .5s,filter .5s}
+.dir img{width:86%;height:80%;object-fit:contain}
+.dir figcaption{position:absolute;left:10px;bottom:10px;padding:4px 9px;border-radius:999px;background:var(--ink);color:var(--bone);font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase}
+.dir .stamp{position:absolute;right:12px;top:12px;width:64px;height:64px;border-radius:50%;border:3px solid var(--c2);color:var(--c2);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:13px;text-transform:uppercase;rotate:-14deg;opacity:0;scale:2.2;background:rgba(246,243,235,.9)}
+.dirs.picked .dir:not(.pick){opacity:.35;filter:grayscale(1);transform:scale(.95)}
+.dirs.picked .dir.pick{transform:scale(1.03);box-shadow:0 0 0 3px var(--c2),0 20px 50px rgba(0,0,0,.4)}
+.dirs.picked .dir.pick .stamp{opacity:1;scale:1;transition:opacity .2s,scale .45s cubic-bezier(.3,1.6,.5,1)}
+
+/* room 3: refine in context */
+.ctx{justify-self:center;width:100%;max-width:640px;display:grid;gap:14px}
+.ctx-stage{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:#0b0f0e}
+.ctx-stage figure{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .5s}
+.ctx-stage figure.on{opacity:1}
+.ctx-stage img{width:100%;height:100%;object-fit:cover}
+.ctx-stage figure.contain img{object-fit:contain;width:88%;height:88%}
+.ctx-stage figcaption{position:absolute;left:14px;bottom:12px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:#d9e6e1;background:rgba(0,0,0,.55);padding:5px 9px;border-radius:999px}
+.ctx .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:999px;background:rgba(236,232,220,.08)}
+.ctx .seg button{height:40px;border-radius:999px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.ctx .seg button[aria-pressed="true"]{background:var(--c3);color:var(--ink)}
+.ruler{position:absolute;left:14px;right:14px;top:12px;height:16px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.7) 0 1px,transparent 1px 12px);opacity:.5;pointer-events:none}
+
+/* room 4: the handoff */
+.tree{justify-self:center;width:100%;max-width:600px;border-radius:22px;background:#0b0a14;border:1px solid rgba(169,155,255,.25);padding:20px;font-family:var(--mono);font-size:13px;line-height:1.9;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.tree header{display:flex;gap:6px;margin-bottom:12px}.tree header i{width:10px;height:10px;border-radius:50%;background:#3a3552}
+.tree ul{list-style:none;padding-left:18px}
+.tree>ul{padding-left:0}
+.tree li{opacity:0;transform:translateX(-10px)}
+.tree .d{color:var(--c4)}
+.tree .f{color:#d6d2c6}
+.tree .ok{color:#7fd6a4;margin-left:8px}
+.tree .note{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(169,155,255,.25);color:#a9a4c4;font-size:11.5px;opacity:0}
+
+/* ===== eight pathways ===== */
+.paths{padding:clamp(90px,10vw,150px) var(--gut)}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pc{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:300px;border-radius:24px;padding:18px;background:var(--bg);color:var(--fg);overflow:hidden;isolation:isolate}
+.pc img{position:absolute;right:-8%;bottom:-6%;width:70%;height:62%;object-fit:contain;z-index:-1;opacity:.95;transition:transform .8s var(--ease)}
+.pc:hover img{transform:scale(1.08) rotate(-3deg)}
+.pc .g{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.pc b{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:28px;line-height:.92;margin-top:8px;display:block}
+.pc span.to{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;max-width:70%;padding:8px 12px;border-radius:14px;background:rgba(12,12,11,.78);color:var(--bone);font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;line-height:1.35;backdrop-filter:blur(6px)}
+
+/* ===== CTA ===== */
+.cta{position:relative;min-height:76svh;display:grid;place-items:center;text-align:center;overflow:hidden}
+.cta canvas{position:absolute;inset:0;width:100%;height:100%}
+.cta-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:24px;padding:110px var(--gut)}
+.cta .cta-row{justify-content:center}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr}
+  .rooms{height:auto}.rail{flex-direction:column;width:auto}.room{width:auto;min-height:100svh;grid-template-columns:1fr;padding:100px var(--gut) 60px}.prog{display:none}
+  .pgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){.pgrid{grid-template-columns:1fr}.fld{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body data-page="process" data-concept="a" data-names="Four Rooms|Route Map" data-tone="dark">
+<header class="sh"></header>
+
+<main>
+<section class="hero" id="top" data-tone="dark">
+  <canvas id="aurH" aria-hidden="true"></canvas>
+  <div>
+    <p class="eyebrow mono" data-intro>Process · how a project runs</p>
+    <h1 class="h1" style="margin-top:22px"><span class="ln"><span>A rough idea</span></span><span class="ln"><span>is enough.</span></span></h1>
+    <p class="lede" data-intro>You don’t need a finished brief to start. Every project — a logo, a shirt, a sign or a game texture — moves through the same four steps.</p>
+    <div class="cta-row" data-intro><a class="btn btn-accent" data-page-link="start-a-project" data-btn>Start with a rough idea</a><a class="btn btn-line" href="#rooms" data-btn>Walk the four steps</a></div>
+  </div>
+  <ol class="steps4" data-intro>
+    <li><a href="#r1" style="--c:var(--c1)"><i>01</i><b>Share the brief</b><span>Goal · files</span></a></li>
+    <li><a href="#r2" style="--c:var(--c2)"><i>02</i><b>Explore and select</b><span>Directions</span></a></li>
+    <li><a href="#r3" style="--c:var(--c3)"><i>03</i><b>Refine in context</b><span>Real scale</span></a></li>
+    <li><a href="#r4" style="--c:var(--c4)"><i>04</i><b>Prepare the handoff</b><span>Files that work</span></a></li>
+  </ol>
+</section>
+
+<section class="rooms" id="rooms" data-tone="dark" aria-label="The four steps">
+  <div class="rail" id="rail">
+    <article class="room" id="r1" style="--c:var(--c1)">
+      <div class="rt"><p class="n">01</p><h2>Share the brief</h2><p>Bring the goal, the audience, where it’s going and any files you already have. For production work, add the printer’s or the game’s specifications.</p>
+        <div class="chips"><span>Goal</span><span>Audience</span><span>Applications</span><span>Existing files</span><span>Printer or game specs</span></div></div>
+      <div class="brief" id="brief"><header><span>Project brief</span><span>Draft</span></header>
+        <div class="fld" data-t="A logo for a new coffee cart, plus crew shirts"><b>Goal</b><span></span></div>
+        <div class="fld" data-t="Morning commuters and weekend markets"><b>Audience</b><span></span></div>
+        <div class="fld" data-t="Cart wrap, cups, left-chest tees"><b>Where it goes</b><span></span></div>
+        <div class="fld" data-t="DTF, 3.5 in left chest"><b>Printer spec</b><span></span></div>
+        <div class="fld"><b>Files</b><div class="files"><em>napkin-sketch.jpg</em><em>menu.pdf</em><em>cart-photo.jpg</em></div></div>
+        <p class="src demo" style="color:#6a665c">An example brief, written for this page</p></div>
+    </article>
+    <article class="room" id="r2" style="--c:var(--c2)">
+      <div class="rt"><p class="n">02</p><h2>Explore and select</h2><p>I present directions in the medium that suits the service — logo sheets, illustration sketches, layouts or garment proofs. You point at what carries forward.</p>
+        <div class="chips"><span>Logo sheets</span><span>Sketches</span><span>Layouts</span><span>Garment proofs</span></div></div>
+      <div class="dirs" id="dirs">
+        <figure class="dir"><img src="../../content/proof-media/logo-design/greenfield/gf-early-seal-small.webp" alt="Greenfield circular-seal concept sheet"><figcaption>Logo sheet</figcaption><span class="stamp">Pick</span></figure>
+        <figure class="dir"><img src="../../content/proof-media/illustration/mnt/mnt-linework-small.webp" alt="MNT Golfing Bear linework"><figcaption>Illustration linework</figcaption><span class="stamp">Pick</span></figure>
+        <figure class="dir pick"><img src="../../content/proof-media/logo-design/greenfield/gf-early-shield-small.webp" alt="Greenfield shield concept sheet"><figcaption>Logo sheet</figcaption><span class="stamp">Pick</span></figure>
+        <figure class="dir"><img src="../../content/proof-media/logo-design/lafferty-daniels/lafferty-polo-small.webp" alt="Lafferty Daniels polo proof"><figcaption>Garment proof</figcaption><span class="stamp">Pick</span></figure>
+      </div>
+    </article>
+    <article class="room" id="r3" style="--c:var(--c3)">
+      <div class="rt"><p class="n">03</p><h2>Refine in context</h2><p>The chosen direction gets reviewed at its real scale — on the material, the screen or the mesh it’s meant for — before anything is final.</p>
+        <div class="chips"><span>Real scale</span><span>Real material</span><span>Real screen</span><span>Real mesh</span></div></div>
+      <div class="ctx">
+        <div class="ctx-stage" id="ctxStage">
+          <figure class="on"><img src="../../content/proof-media/illustration/mnt/mnt-tee.webp" alt="MNT Golfing Bear on shirts"><figcaption>On the garment · MNT shirt mockup</figcaption></figure>
+          <figure class="contain" style="background:#0d1b2a"><img src="assets/labs/trends-collision-mobile.webp" alt="Trends Collision homepage on a phone"><figcaption>On the screen · phone width</figcaption></figure>
+          <figure><img src="../../content/proof-media/illustration/westcose-world/apparel/shirt-game.webp" alt="Shirt texture on the character in WestCose World"><figcaption>On the mesh · in-game capture</figcaption></figure>
+          <span class="ruler" aria-hidden="true"></span>
+        </div>
+        <div class="seg" role="group" aria-label="Context"><button aria-pressed="true" data-c="0">Garment</button><button aria-pressed="false" data-c="1">Screen</button><button aria-pressed="false" data-c="2">Mesh</button></div>
+      </div>
+    </article>
+    <article class="room" id="r4" style="--c:var(--c4)">
+      <div class="rt"><p class="n">04</p><h2>Prepare the handoff</h2><p>You get the agreed sources, production outputs and previews — and I check that whoever receives them can actually use them for what they’re meant for.</p>
+        <div class="chips"><span>Sources</span><span>Production files</span><span>Previews</span><span>Checked in use</span></div></div>
+      <div class="tree" id="tree"><header><i></i><i></i><i></i></header>
+        <ul>
+          <li class="d">▾ handoff/</li>
+          <li><ul><li class="d">▾ source/</li><li><ul><li class="f">mark.ai</li><li class="f">mark.svg</li></ul></li>
+            <li class="d">▾ print/</li><li><ul><li class="f">mark-cmyk.pdf<span class="ok">✓ opened in printer preset</span></li><li class="f">left-chest-3.5in.png<span class="ok">✓ 300 ppi, transparent</span></li></ul></li>
+            <li class="d">▾ screen/</li><li><ul><li class="f">mark-rgb.png</li><li class="f">mark-white.png</li></ul></li>
+            <li class="d">▾ previews/</li><li><ul><li class="f">tee-proof.jpg</li><li class="f">cup-proof.jpg</li></ul></li></ul></li>
+        </ul>
+        <p class="note">Example handoff folder — the actual contents follow what each service agreed.</p></div>
+    </article>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="progI"></i><span style="left:12.5%">Brief</span><span style="left:37.5%">Explore</span><span style="left:62.5%">Refine</span><span style="left:87.5%">Handoff</span></div>
+</section>
+
+<section class="paths light" id="services" data-tone="light" aria-labelledby="pH">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">The same four steps, eight ways</p><h2 class="h2" id="pH" data-split>Pick a service, <em>see it run</em></h2></div>
+    <p class="lede">Each card opens the part of that service’s page where the process is shown on real work.</p>
+  </div>
+  <div class="pgrid" id="pgrid" data-rise="kids"></div>
+</section>
+
+<section class="cta" id="start" data-tone="dark">
+  <canvas id="liq" aria-hidden="true"></canvas>
+  <div class="cta-in">
+    <p class="eyebrow mono">Step one is yours</p>
+    <h2 class="h2" data-split>Share <em>the brief</em></h2>
+    <p class="lede">Not sure which service yet? The general brief takes a sentence or two.</p>
+    <div class="cta-row"><a class="btn btn-accent" data-page-link="start-a-project" data-btn>Start a project</a><a class="btn btn-line" data-page-link="services" data-btn>All services</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="sf" data-tape="Share the brief|Explore and select|Refine in context|Prepare the handoff"></footer>
+
+<script src="assets/libs.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/services.js"></script>
+<script>
+(() => {
+const { $, $$, reduce, heroIntro, splitReveal, rise, magnets, aurora, liquid } = WC;
+const { list: S, src } = WC_SVC;
+heroIntro($("#top"));
+aurora($("#aurH"), ["#0c0c0b", "#2a140b", "#16130b", "#121020"], { speed: .14, angle: 15, dim: .55, scale: .4 });
+
+/* ===== the demonstrations, one per room ===== */
+const demo = {
+  r1: () => { const fl = $$("#brief .fld[data-t]"); let d = 0;
+    fl.forEach(f => { const t = f.dataset.t, sp = $("span", f); sp.textContent = "";
+      if (reduce) { sp.textContent = t; return; }
+      setTimeout(() => { f.classList.add("typing"); let i = 0; const k = setInterval(() => { sp.textContent = t.slice(0, ++i); if (i >= t.length) { clearInterval(k); f.classList.remove("typing"); } }, 22); }, d); d += t.length * 22 + 180; });
+    gsap.to("#brief .files em", { autoAlpha: 1, y: 0, duration: .4, stagger: .12, delay: reduce ? 0 : d / 1000 }); },
+  r2: () => { const ds = $("#dirs"); ds.classList.remove("picked"); if (!reduce) gsap.fromTo("#dirs .dir", { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6, stagger: .1 }); setTimeout(() => ds.classList.add("picked"), reduce ? 0 : 1300); },
+  r3: () => {},
+  r4: () => { gsap.to("#tree li", { autoAlpha: 1, x: 0, duration: .35, stagger: .07, ease: "power2.out" }); gsap.to("#tree .note", { autoAlpha: 1, delay: 1.4 }); }
+};
+const played = {};
+const play = id => { if (played[id]) return; played[id] = 1; demo[id](); };
+
+/* room 3 context switch */
+$$(".ctx .seg button").forEach(b => b.addEventListener("click", () => { $$(".ctx .seg button").forEach(x => x.setAttribute("aria-pressed", x === b)); $$("#ctxStage figure").forEach((f, i) => f.classList.toggle("on", i === +b.dataset.c)); }));
+let ctxT = 0; const ctxAuto = () => { if (reduce) return; let i = 0; clearInterval(ctxT); ctxT = setInterval(() => { i = (i + 1) % 3; $$(".ctx .seg button")[i].click(); }, 2600); };
+$(".ctx .seg").addEventListener("pointerdown", () => clearInterval(ctxT));
+
+/* horizontal pin on desktop, stacked rooms on phones */
+const mm = gsap.matchMedia();
+mm.add("(min-width: 981px)", () => {
+  const rail = $("#rail");
+  const tw = gsap.to(rail, { x: () => -(rail.scrollWidth - innerWidth), ease: "none",
+    scrollTrigger: { trigger: "#rooms", start: "top top", end: () => "+=" + (rail.scrollWidth - innerWidth), scrub: .7, pin: true, invalidateOnRefresh: true,
+      snap: reduce ? false : { snapTo: 1 / 3, duration: .6, ease: "power2.inOut", delay: .08 },
+      onUpdate: st => { gsap.set("#progI", { scaleX: st.progress }); const i = Math.round(st.progress * 3); play("r" + (i + 1)); if (i === 2 && !ctxT) ctxAuto(); } } });
+  play("r1");
+  // the hero list jumps to the room inside the pinned track
+  $$(".steps4 a").forEach((a, i) => a.addEventListener("click", e => { e.preventDefault(); const st = tw.scrollTrigger, y = st.start + (st.end - st.start) * (i / 3); WC.lenis ? WC.lenis.scrollTo(y, { duration: 1.4 }) : scrollTo(0, y); }));
+});
+mm.add("(max-width: 980px)", () => { $$(".room").forEach(r => ScrollTrigger.create({ trigger: r, start: "top 60%", once: true, onEnter: () => { play(r.id); if (r.id === "r3") ctxAuto(); } })); });
+
+/* ===== eight pathways ===== */
+$("#pgrid").innerHTML = S.map(s => `<a class="pc" href="${s.path()}" ${s.k === "web-design" ? 'target="_blank" rel="noopener"' : ""} style="--bg:${s.bg};--fg:${s.fg}">
+  <div><span class="g">${s.g}</span><b>${s.short || s.t}</b></div><img src="${src(s, "img", s.svg || s.raw ? "" : "-small")}" alt="" loading="lazy">
+  <span class="to">${s.pathT} ${s.k === "web-design" ? "↗" : "→"}</span></a>`).join("");
+
+liquid($("#liq"), { base: "#0c0c0b", cold: "#121020", warm: "#5a2414", hot: "#ec5b2a", seam: .3 });
+splitReveal(); rise(); magnets(".cta .btn,.hero .btn");
+})();
+</script>
+</body>
+</html>

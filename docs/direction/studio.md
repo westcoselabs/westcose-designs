@@ -1,24 +1,43 @@
-# Studio · Brandon Francis
+# Studio & Capabilities · meet the person, see the work
 
-Studio should answer the hiring question in Brandon’s own voice. Who will do the work, what has he done, and which part of a project can he carry through production? The résumé, process and capabilities pages have different jobs. Keep their introductions short enough that a visitor can reach the evidence quickly.
+**Page** `/studio/` · **Capabilities** `/studio/#capabilities` · **Inquiry** General project brief
 
-## About Brandon · `/studio/`
+Answer who will work on the project, what Brandon has done, and how far he can take the work. Put his portrait beside the work he made. Give the technical capabilities room on the same page by connecting each claim to a specific campaign, print file, garment, website or game asset.
 
-**Opening.** Pair Brandon’s name and a real headshot with a short first-person introduction. One possible line for copy review is “I’m Brandon Francis, a designer and illustrator in Bakersfield. I build identities, draw for apparel and print, and develop websites and game artwork.” The selected review portrait comes from the 2024 Headshot folder. Confirm the final crop and preferred portrait during design review.
+## What the mockups leave out
 
-**Experience.** Build a concise résumé from confirmed roles and contributions. Brandon’s archive bio describes a Digital Arts degree from Bakersfield College, apparel design work for clothing brands and sports teams at Incognito Designz, and websites and marketing materials at Citryn Marketing Agency. It identifies him as the founder of WestCose Designs. The archive also holds a 2024 résumé document and a 2025 résumé PDF. Check dates and role titles against those sources with Brandon before presenting a dated timeline. Use the work history and a studio contact action on the public page. Personal administrative documents belong outside the authoring selection.
-
-**Selected client contributions.** Give the reader concrete evidence of the role. Use a short line and a canonical brand link for each selection.
-
-| Client or studio project | Contribution to describe | Link |
+| Mockup | Carry forward | Change for the next pass |
 | --- | --- | --- |
-| Greenfield Union School District | District identity development and a related family of school marks. | `/portfolio/greenfield/` |
-| Lafferty Daniels | Identity assets, golf pattern design and apparel presentations. | `/portfolio/lafferty-daniels/` |
-| MNT | Character illustration and garment artwork across several themed pieces. | `/portfolio/mnt/` |
-| Simply Decorated by Riley | Identity, printed communications and website design. | `/portfolio/simply-decorated/` |
-| WestCose World | Studio-owned artwork, apparel textures, signs and their preparation for the game. | `/portfolio/westcose-world/` |
+| [Studio A · About Brandon](../../design/page-concepts/studio-a.html) | The portrait, concise experience and named client contributions. | Bring project evidence into the opening. Make the work history support the hiring decision after visitors see what Brandon can make. |
+| [Studio B · In his words](../../design/page-concepts/studio-b.html) | The first-person introduction and the question about how far a project can go through production. | Answer that production question with an example beside each capability. Use the voice of the interview without requiring six stops to reach the proof. |
+| [Capabilities A · Patch bay](../../design/page-concepts/capabilities-a.html) | The relationship between a tool, a deliverable and an example. | Let visitors start from what they need made. Keep the output and role visible without a pointer. |
+| [Capabilities B · Workspace](../../design/page-concepts/capabilities-b.html) | The working-file detail and the chance to inspect a real output. | Tie a single working detail to each finished result. Drop the repeated tool windows and service matrix so the capabilities read as part of Brandon’s story. |
 
-Present studio-owned work distinctly from client work. Under the résumé, offer **Explore the work** and **Start a project**. The technical skills page replaces the old downloadable capabilities deck.
+## Meet Brandon
+
+Use the studio portrait beside a small selection of finished pieces. The Greenfield seal, MNT’s Golfing Bear on a shirt, and a WestCose World Loadout capture can establish the span from identity to illustration to digital. Move into the project proof from here. Place **Start a project** next to the introduction with **See capabilities** as an in-page link. [Studio portrait](../../content/proof-media/editorial/studio/portraits/studio-headshot.webp)
+
+> I’m Brandon Francis, a designer and illustrator in Bakersfield. I build identities, draw for apparel and print, and develop for the web and games. You’ll work with me from the first brief through the files your printer or developer opens.
+
+## Capabilities
+
+Use each finished result as the lead image and give it one working detail worth inspecting. Caption Brandon’s contribution, one decision the artifact reveals, and what a client could commission. Add software where it helps explain the work.
+
+| What you need | Finished work and a working detail | Where to go |
+| --- | --- | --- |
+| **An identity that works across uses** | Greenfield’s final district seal and its one-color version show how an identity is prepared for different applications. The presentation sheets show how the mark developed. | [Logo Design and Brand Identity](services.md#logo-design) |
+| **Original illustration and apparel** | Pair MNT’s Golfing Bear shirt proof with the Illustrator linework. Follow with Lafferty Daniels’ Waterbury polo and cap if the visitor wants to see pattern design as well. Name Photoshop or Procreate where the displayed source confirms their use. | [Illustration](services.md#illustration) · [Apparel & Merch](apparel-merch.md) |
+| **Print files a vendor can use** | Show a finished card, flyer or sign and a dimensioned proof with trim, bleed and finishing notes. Use a labeled studio study if a matching client production proof is unavailable. Link to packaging preflight as a deeper technical example. | [Print Design](print-design.md) · [Packaging & Labels](packaging-labels.md) |
+| **A website with a clear visitor path** | Pair Riley’s desktop service cards and phone dock. Explain the responsive decision next to the captures and link to Labs for technical details. | [Web Design](web-design.md) |
+| **Art and interfaces for a playable world** | Use a real WestCose World Loadout capture, coupled with a deck texture, shirt atlas or HUD icon to show how the artwork fits the experience. Identify World as a studio project and credit original artwork, implementation and adapted assets by contribution. | [Game Artwork](game-artwork.md) |
+
+An **Inspect the work** button can reveal a vector artboard, design proof or texture beside the selected finished artwork. Keep the capability labels, credits and links in the normal page flow so a visitor can scan the whole page on a phone. The existing capability records can supply supporting language for descriptions of tools and production skills. [Capability records](../../content/capabilities.json)
+
+## Experience and selected clients
+
+Use a concise work history after the capability proof. The archive identifies Brandon as the founder of WestCose Designs, describes websites and marketing materials at Citryn Marketing Agency and apparel design for clothing brands and sports teams at Incognito Designz, and lists a Digital Arts degree from Bakersfield College. Confirm formal names, dates and titles against the 2024 résumé document and 2025 résumé PDF before presenting dated entries.
+
+Give the finished examples short contribution captions with links to the relevant Work stories. Greenfield covers district and school identities, MNT covers character and garment art, Lafferty Daniels covers golf patterns and apparel, and Simply Decorated by Riley covers identity, printed communications and website design. WestCose World is Brandon’s studio work. Connect each case to its existing portfolio record. [Work inventory](work.md)
 
 ## Who we serve
 
@@ -35,39 +54,15 @@ A short section on Studio links directly to matching projects in Work. One brand
 
 Keep the focus on the client’s actual market. A single golf illustration in a wider collection can be labeled by theme inside its chapter. That alone does not establish the client as a golf brand. The audience section and filters take over the role of the old Industries navigation.
 
-## Process · `/process/`
-
-Open with how a visitor can start, even if they have only a rough idea. A short sequence is enough.
-
-1. **Share the brief.** Bring the goal, audience, intended applications and any existing files. For production work, include printer or game specifications.
-2. **Explore and select.** Brandon presents directions in a medium appropriate to the service, such as logo sheets, illustration sketches, layouts or garment proofs. The client identifies what to carry forward.
-3. **Refine in context.** Review the selected work at its real scale, on the intended material, screen or mesh.
-4. **Prepare the handoff.** Deliver the agreed sources, production outputs and previews. Confirm that the recipient can use the files for their intended purpose.
-
-Follow with eight concise service links. Logo Design should lead to the design rounds. Brand Identity should lead to the kit contents. Illustration should lead to the worked drawing. Web Design leads into Labs. Game Artwork leads into sprite and texture preparation. Apparel leads into garment proofing. Packaging leads into technical setup. Printed materials leads into the card, flyer and sign example. Close with the general project brief. [Service briefs and URLs](services.md)
-
-## Capabilities · `/capabilities/`
-
-Organize this page by work Brandon can deliver. Tool names support the claim.
-
-| Tool or capability | Concrete output |
-| --- | --- |
-| Adobe Illustrator | Multi-artboard concept sheets, vector signatures, color separations, repeat patterns, dielines and print exports. |
-| Adobe Photoshop | Layered garment mockups, image treatments, product imagery and texture preparation. |
-| Procreate | Concept sketches, linework and detailed hand-drawn compositions. |
-| VS Code, HTML and CSS | Responsive page structures, component styles and usable desktop and mobile layouts. |
-| Next.js | Working websites with reusable page structures, media delivery and navigation. |
-| Game art production | Aligned sprite frames, texture atlases, mesh placement, model previews and in-game checks. |
-| Print production and DTF | Supplier-spec preflight, bleed and color setup, garment placement and small in-house print runs. |
-
-Connect each group to the most relevant service. Include other Adobe applications or specialized tools when Brandon can pair them with a real output. The first-person résumé owns the work history. The Work archive owns the client galleries.
-
 ## From the Studio
 
-These are external destinations in the Studio dropdown and footer. Give each an informative label so the visitor knows where they are going.
-
-- **WestCose Labs** introduces Brandon’s web development, projects and GitHub presence. [WestCose Labs](https://westcoselabs.com)
+- **WestCose Labs** contains Brandon’s websites, original software and game development case studies. [WestCose Labs](https://westcoselabs.com/projects)
 - **WestCose Shop** is the destination for studio apparel and products. [WestCose Shop](https://shop.westcose.com)
 - **WestCose World** opens the playable game, where visitors can see the artwork in context. [WestCose World](https://world.westcose.com)
 
-Keep Contact and Privacy available. The old local shop information supports past orders independently of the external Shop link. Verify the live destinations during the later release check. [Site map](README.md) · [Verification scenarios](implementation-and-acceptance.md)
+Close on **Start a project**. **See how projects work** can lead to the Process page for someone deciding how to begin. Keep Contact and Privacy available in the footer. [Process brief](process.md)
+
+## Route and evidence for the next design pass
+
+- Use `/studio/` as the canonical page. The menu’s Capabilities link jumps to `/studio/#capabilities`. When the combined page ships, send `/capabilities/` and its old HTML print-view entry to that anchor. Preserve the retired deck API response and update the menu, sitemap, internal links and retired-endpoint text during integration. [Site map](README.md)
+- Choose the portrait crop, substantiate the role and tool for each shown artifact, and verify the six audience links. Review the first viewport and capability anchor on phone and desktop with a direct path into the general inquiry. [Verification scenarios](implementation-and-acceptance.md)

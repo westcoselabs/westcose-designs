@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packaging &amp; Labels — Concept A · Dieline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{--mat:#163a30;--mat-2:#0f2a22;--cut:#d2593a;--fold:#3fbf8f;--glue:#e7c25a;--paper:#f3f1e8;--accent:#3fbf8f}
+body{background:var(--mat-2)}
+.mat{background-color:var(--mat);background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:140px 140px,140px 140px,28px 28px,28px 28px}
+
+/* ===== hero: folding carton ===== */
+.hero{height:100vh;min-height:680px;overflow:hidden}
+.hero-in{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:center;padding:90px var(--gut) 40px}
+.hero h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(54px,7.4vw,136px);line-height:.84;letter-spacing:-.01em}
+.hero h1 .ln{display:block;overflow:hidden}.hero h1 .ln>span{display:inline-block}
+.hero h1 em{font-style:normal;color:var(--fold)}
+.hero .lede{margin-top:22px;max-width:40ch;color:#c9d6cf}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.legend span{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:999px;background:rgba(0,0,0,.22);font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#dfe8e3;transition:background .3s,color .3s}
+.legend span.on{background:var(--bone);color:var(--ink)}
+.legend i{display:block;width:22px;height:0;border-top:2.5px solid var(--c)}
+.legend i.d{border-top-style:dashed}
+.legend i.h{height:12px;border:0;background:repeating-linear-gradient(-45deg,var(--glue) 0 2px,transparent 2px 5px)}
+.hero .cta-row{margin-top:26px}
+.stage{position:relative;height:100%;perspective:1500px;perspective-origin:50% 40%}
+.ruler-x{position:absolute;left:0;right:0;top:0;height:22px;color:rgba(255,255,255,.45)}
+.stage-tag{position:absolute;right:0;bottom:10px;color:#9fb7ad}
+.step-tag{position:absolute;left:0;bottom:10px;padding:6px 10px;border-radius:8px;background:var(--bone);color:var(--ink)}
+.shadow{position:absolute;left:50%;top:62%;width:420px;height:120px;margin:-60px 0 0 -210px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);filter:blur(10px);opacity:.25}
+.box3d{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.pn{position:absolute;transform-style:preserve-3d;background:#fbfaf5;box-shadow:inset 0 0 0 1px rgba(12,12,11,.08)}
+.pn .lbl{position:absolute;left:10px;top:10px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#a29d8e;pointer-events:none}
+.front{left:0;top:0;width:170px;height:240px}
+.front .safe{position:absolute;inset:14px;border:1px dashed rgba(36,113,94,.35);border-radius:2px}
+.f-l{left:100%;top:0;transform-origin:0 50%}
+.f-b{bottom:100%;left:0;transform-origin:50% 100%}
+.f-t{top:100%;left:0;transform-origin:50% 0}
+.side{width:100px;height:240px;background:#ebe8de}
+.back{width:170px;height:240px;background:#f5f3ec}
+.glue{width:26px;height:224px;top:8px;background:#e9e5d8;clip-path:polygon(0 0,100% 4.5%,100% 95.5%,0 100%)}
+.lid,.blid{width:170px;height:100px;background:#fff}
+.tuck{width:170px;height:30px;border-radius:12px 12px 0 0;background:#f6f4ed}
+.btuck{width:170px;height:30px;border-radius:0 0 12px 12px;background:#f6f4ed}
+.dust{width:100px;height:62px;background:#efece2}
+.dust.top{clip-path:polygon(0 100%,0 25%,25% 0,92% 0,100% 100%)}
+.dust.bot{clip-path:polygon(0 0,100% 0,92% 100%,25% 100%,0 75%)}
+.die{position:absolute;left:-10px;top:-140px;width:586px;height:520px;max-width:none;overflow:visible;transform:translateZ(1px);pointer-events:none}
+.die text{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:1.4px;fill:#7a7565}
+@media (max-width:900px){.hero-in{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding-top:100px}.hero h1{font-size:clamp(46px,12vw,80px)}.hero .lede,.legend{display:none}}
+
+/* ===== label anatomy ===== */
+.anat{background:var(--paper);color:var(--ink)}
+.an{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(20px,3vw,44px);align-items:start}
+.sheet{position:relative;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(12,12,11,.08),0 30px 60px rgba(30,50,40,.1);overflow:hidden;touch-action:none}
+.sheet svg{display:block;width:100%;height:auto}
+.an-side{display:flex;flex-direction:column;gap:14px}
+.tg{display:flex;flex-wrap:wrap;gap:8px}
+.tg button{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-d2);font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#3b3a35}
+.tg button i{width:16px;height:0;border-top:2.5px solid var(--c)}
+.tg button i.d{border-top-style:dashed}
+.tg button[aria-pressed="false"]{opacity:.45}
+.rng{padding:14px 16px;border-radius:16px;background:#fbfaf6;box-shadow:0 0 0 1px rgba(12,12,11,.08)}
+.rng label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#6a675f}
+.rng input{width:100%;accent-color:#24715e;margin-top:8px}
+.verdict{padding:18px;border-radius:16px;background:var(--ink);color:var(--bone);min-height:118px}
+.verdict b{display:block;font-family:var(--display);font-weight:600;font-size:22px;text-transform:uppercase;margin-bottom:6px}
+.verdict p{color:#b9b5a8;font-size:14px}
+.verdict.bad b{color:#ef8a6f}.verdict.ok b{color:#7fd3ad}
+.cutbtns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ===== ask: job ticket ===== */
+.ticket{background:var(--mat-2)}
+.tk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start}
+.jt{position:relative;border-radius:16px;background:#f7f5ee;color:var(--ink);padding:26px 26px 22px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.jt::before,.jt::after{content:"";position:absolute;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--mat-2)}
+.jt::before{left:-14px}.jt::after{right:-14px}
+.jt-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:6px}
+.jt-h b{font-family:var(--display);font-weight:700;font-size:28px;text-transform:uppercase}
+.jt label{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 0;border-bottom:1px dashed rgba(12,12,11,.2);cursor:pointer}
+.jt input{appearance:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--ink);display:grid;place-items:center;margin-top:2px;cursor:pointer}
+.jt input:checked{background:var(--ink)}
+.jt input:checked::after{content:"";width:10px;height:5px;border-left:2px solid var(--bone);border-bottom:2px solid var(--bone);rotate:-45deg;translate:0 -1px}
+.jt label b{font-family:var(--display);font-weight:600;font-size:20px;text-transform:uppercase;display:block;line-height:1.1}
+.jt label span{font-size:14px;color:#55534c}
+.jt-f{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.meter{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#55534c}
+.govern{margin-top:20px;padding:16px 18px;border-left:3px solid var(--fold);background:rgba(0,0,0,.18);border-radius:0 12px 12px 0;color:#c9d6cf;font-size:15px}
+
+/* ===== color ===== */
+.color{background:var(--paper);color:var(--ink)}
+.chips3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.cc{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(12,12,11,.08)}
+.cc .sw{position:relative;aspect-ratio:1.15;background:var(--stock,#fff);overflow:hidden}
+.cc .sw .ink{position:absolute;inset:16% 14%;border-radius:10px;background:#ec5b2a;mix-blend-mode:multiply;transition:filter .4s}
+.cc.screen .sw{background:#111}.cc.screen .sw .ink{mix-blend-mode:normal;box-shadow:0 0 60px rgba(236,91,42,.6)}
+.cc .sw .ht{position:absolute;inset:16% 14%;border-radius:10px;opacity:0;transition:opacity .3s;mix-blend-mode:multiply;
+  background:radial-gradient(circle,#e4007c 38%,transparent 40%) 0 0/9px 9px,radial-gradient(circle,#ffe100 44%,transparent 46%) 4px 4px/8px 8px,var(--stock,#fff)}
+.cc.process .sw:hover .ht,.cc.process .sw.zoom .ht{opacity:1}
+.cc .meta{padding:16px 18px 18px}
+.cc .meta span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#77736a}
+.cc .meta b{display:block;font-family:var(--display);font-weight:700;font-size:26px;text-transform:uppercase;margin:2px 0 6px}
+.cc .meta p{font-size:14px;color:#55534c}
+.stocks{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 8px;align-items:center}
+.stocks .chip i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+
+/* ===== plates ===== */
+.plates{background:#0e1512}
+.pl-pin{height:100vh;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,60px);align-items:center;padding:96px var(--gut) 40px}
+.pl-list{list-style:none;display:grid;gap:4px;margin-top:24px}
+.pl-list li{display:grid;grid-template-columns:20px 1fr auto;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;color:#7f8b85;transition:background .3s,color .3s}
+.pl-list li i{width:14px;height:14px;border-radius:3px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.pl-list li b{font-family:var(--display);font-weight:600;font-size:19px;text-transform:uppercase}
+.pl-list li small{font-family:var(--mono);font-size:10px;letter-spacing:.06em}
+.pl-list li.on{background:#1b2722;color:var(--bone)}
+.pl-stage{position:relative;height:min(76vh,700px);perspective:1800px}
+.stack3d{position:absolute;left:50%;top:50%;width:min(520px,80%);aspect-ratio:2;transform-style:preserve-3d}
+.plate{position:absolute;inset:0;border-radius:14px;transform-style:preserve-3d}
+.plate svg{width:100%;height:100%;display:block;overflow:visible}
+.plate .pt{position:absolute;right:-12px;top:50%;translate:100% -50%;white-space:nowrap;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#cfd8d3;opacity:0}
+
+/* ===== preflight ===== */
+.pre{background:var(--mat-2)}
+.con{border-radius:18px;background:#08110e;box-shadow:0 0 0 1px rgba(255,255,255,.07);overflow:hidden;font-family:var(--mono);font-size:13px}
+.con-h{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.07);color:#7f8b85;font-size:11px;letter-spacing:.06em}
+.con-h i{width:10px;height:10px;border-radius:50%;background:#2b3a34}
+.con-b{padding:18px 20px 22px;min-height:360px}
+.ln-c{display:grid;grid-template-columns:24px 190px 1fr auto;gap:12px;padding:7px 0;color:#c6d3cd;opacity:0;border-bottom:1px solid rgba(255,255,255,.04)}
+.ln-c .s{font-weight:600}.ln-c .s.ok{color:#5fd29f}.ln-c .s.w{color:#f0b35a}.ln-c .s.wait{color:#56625c}
+.ln-c .k{color:#e8efe9}.ln-c .v{color:#8fa39a}
+.ln-c .fix{color:#5fd29f}
+.con-f{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-top:1px solid rgba(255,255,255,.07);color:#8fa39a;font-size:12px;gap:14px;flex-wrap:wrap}
+.con-f b{color:#5fd29f;font-weight:600}
+
+/* ===== CTA ===== */
+.cta{min-height:100vh;display:grid;place-items:center;overflow:hidden;padding:120px var(--gut);text-align:center;background:#06100c}
+.cta canvas{position:absolute;inset:0;width:100%;height:100%}
+.cta-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;max-width:1050px}
+.cta-h{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(46px,7vw,124px);line-height:.88;text-shadow:0 10px 40px rgba(0,0,0,.5)}
+.cta-h em{font-style:normal;color:var(--fold)}
+.cta-in p{color:#d4e0da;max-width:48ch}
+.cta .btn{height:62px;padding:0 30px}
+.btn-fold{background:var(--fold);color:var(--ink)}.btn-fold:hover{background:var(--bone)}
+
+@media (max-width:980px){
+  .an,.tk,.pl-pin{grid-template-columns:1fr}.chips3{grid-template-columns:1fr}
+  .pl-pin{height:auto}.pl-stage{height:420px}
+  .ln-c{grid-template-columns:20px 1fr auto}.ln-c .v{display:none}
+}
+</style>
+</head>
+<body data-page="packaging-labels" data-concept="a" data-names="Dieline|Label Wall">
+<header class="sh"></header>
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero mat" id="top">
+  <div class="hero-in">
+    <div>
+      <p class="eyebrow mono" style="margin-bottom:20px">Packaging &amp; Labels</p>
+      <h1 aria-label="Set up flat. Folds true.">
+        <span class="ln"><span>Set up flat.</span></span>
+        <span class="ln"><span><em>Folds true.</em></span></span>
+      </h1>
+      <p class="lede">Label and carton artwork placed on your printer’s template: dimensioned, color-specified and preflighted before it goes to press.</p>
+      <div class="legend" id="legend">
+        <span data-k="cut"><i style="--c:var(--cut)"></i>Cut</span>
+        <span data-k="fold"><i class="d" style="--c:var(--fold)"></i>Fold / score</span>
+        <span data-k="glue"><i class="h"></i>Glue area</span>
+        <span data-k="bleed"><i style="--c:rgba(210,89,58,.35);border-top-width:8px"></i>Bleed</span>
+      </div>
+      <div class="cta-row"><a class="btn btn-fold" data-inquiry="packaging-labels" href="#" data-btn>Set up my files</a><a class="btn btn-line glass" href="#anatomy">See a label spec</a></div>
+    </div>
+    <div class="stage" id="stage">
+      <svg class="ruler-x" id="rulerX" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="shadow" id="shadow"></div>
+      <div class="box3d" id="box" aria-label="Blank tuck-end carton folding from its flat dieline" role="img">
+        <svg class="die" id="die" viewBox="-10 -140 586 520" aria-hidden="true">
+          <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="2.4" height="6" fill="#e7c25a"/></pattern></defs>
+          <path id="silF" fill="#fbfaf5" d=""/>
+          <path id="bleedP" fill="none" stroke="rgba(210,89,58,.28)" stroke-width="14" stroke-linejoin="round" d=""/>
+          <path id="glueP" fill="url(#hatch)" d="M540 8L566 18V222L540 232Z"/>
+          <path id="cutP" fill="none" stroke="#d2593a" stroke-width="2.2" stroke-linejoin="round" d=""/>
+          <path id="foldP" fill="none" stroke="#2f9e74" stroke-width="1.6" stroke-dasharray="6 4" d="M170 0V240M270 0V240M440 0V240M540 0V240M170 0H270M270 0H440M440 0H540M170 240H270M440 240H540M0 240H170M270 -100H440M0 340H170"/>
+          <g id="dieLbl">
+            <text x="12" y="20">FRONT</text><text x="182" y="20">SIDE</text><text x="282" y="20">BACK</text><text x="452" y="20">SIDE</text>
+            <text x="282" y="-80">TOP</text><text x="282" y="-110">TUCK</text><text x="12" y="260">BOTTOM</text><text x="12" y="358">TUCK</text>
+            <text x="560" y="150" transform="rotate(-90 556 150)">GLUE</text>
+            <text x="182" y="-30">DUST</text><text x="452" y="-30">DUST</text><text x="182" y="280">DUST</text><text x="452" y="280">DUST</text>
+          </g>
+        </svg>
+        <div class="pn front"><span class="lbl">Front</span><span class="safe"></span>
+          <div class="pn side f-l" data-f="wall"><span class="lbl">Side</span>
+            <div class="pn back f-l" data-f="wall"><span class="lbl">Back</span>
+              <div class="pn side f-l" data-f="wall"><span class="lbl">Side</span>
+                <div class="pn glue f-l" data-f="glue"></div>
+                <div class="pn dust top f-b" data-f="dust"></div>
+                <div class="pn dust bot f-t" data-f="dustb"></div>
+              </div>
+              <div class="pn lid f-b" data-f="lid"><span class="lbl">Top</span><div class="pn tuck f-b" data-f="tuck"></div></div>
+            </div>
+            <div class="pn dust top f-b" data-f="dust"></div>
+            <div class="pn dust bot f-t" data-f="dustb"></div>
+          </div>
+          <div class="pn blid f-t" data-f="blid"><div class="pn btuck f-t" data-f="btuck"></div></div>
+        </div>
+      </div>
+      <span class="step-tag mono" id="stepTag">Dieline · flat</span>
+      <span class="stage-tag mono">Illustrative tuck-end carton · the printer supplies the production dieline</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LABEL ANATOMY ============ -->
+<section class="anat sec light" id="anatomy" data-tone="light">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">01 — Label anatomy</p><h2 class="h2" data-split>Five lines decide<br>where the knife lands.</h2></div>
+    <p class="lede d">Finished size, trim, bleed, safe area and corner radius. Move the copy, switch the bleed off, then run the cutter and see what a few hundredths of an inch of drift does.</p>
+  </div>
+  <div class="an">
+    <div class="sheet" id="sheet">
+      <svg viewBox="0 0 700 430" id="lab" aria-label="Blank 4 by 2 inch label with bleed, trim, safe area and corner radius">
+        <defs>
+          <pattern id="g10" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#e7e5dc"/></pattern>
+          <clipPath id="artClip"><rect id="artClipR" x="137.5" y="97.5" width="425" height="225"/></clipPath>
+          <clipPath id="pieceClip"><rect id="pieceR" x="150" y="110" width="400" height="200" rx="12.5"/></clipPath>
+          <g id="art">
+            <g clip-path="url(#artClip)">
+              <rect x="120" y="80" width="460" height="260" fill="#1f3b33"/>
+              <path d="M120 250 C220 215 330 285 440 245 S560 230 580 240 V340 H120Z" fill="#3fbf8f" opacity=".55"/>
+              <rect x="120" y="128" width="460" height="16" fill="#e7c25a"/>
+            </g>
+            <circle cx="490" cy="210" r="38" fill="none" stroke="#e7c25a" stroke-width="2"/><text x="490" y="214" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.5" fill="#e7c25a">SEAL</text>
+          </g>
+        </defs>
+        <rect width="700" height="430" fill="url(#g10)"/>
+        <g id="sheetArt"><use href="#art"/></g>
+        <g id="copy" style="cursor:grab">
+          <rect id="copyBox" x="178" y="168" width="210" height="76" fill="transparent" stroke="#fff" stroke-dasharray="3 3" stroke-width="1"/>
+          <text x="190" y="198" font-family="Oswald, sans-serif" font-weight="700" font-size="30" fill="#f3f1e8" letter-spacing=".5">PRODUCT NAME</text>
+          <text x="190" y="226" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#cfe3d9" letter-spacing="1">DESCRIPTOR · NET CONTENTS</text>
+        </g>
+        <g id="lines" fill="none">
+          <rect id="Lbleed" x="137.5" y="97.5" width="425" height="225" stroke="#c94725" stroke-width="2"/>
+          <rect id="Ltrim" x="150" y="110" width="400" height="200" rx="12.5" stroke="#0c0c0b" stroke-width="2"/>
+          <rect id="Lsafe" x="162.5" y="122.5" width="375" height="175" rx="4" stroke="#24715e" stroke-width="2" stroke-dasharray="7 5"/>
+        </g>
+        <g id="dims" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#3b3a35">
+          <path d="M150 352V366M550 352V366M150 359H550" stroke="#3b3a35" fill="none"/><text x="350" y="380" text-anchor="middle">4.000 in finished width</text>
+          <path d="M98 110H112M98 310H112M105 110V310" stroke="#3b3a35" fill="none"/><text x="92" y="214" text-anchor="middle" transform="rotate(-90 92 210)">2.000 in</text>
+          <g id="dBleed"><path d="M137.5 76V96M150 76V96" stroke="#c94725"/><text x="132" y="72" text-anchor="end" fill="#c94725">bleed 0.125 in</text></g>
+          <g id="dSafe"><path d="M537.5 300L600 340" stroke="#24715e"/><text x="604" y="344" fill="#24715e">safe 0.125 in</text></g>
+          <g id="dRad"><path d="M550 110L600 60" stroke="#0c0c0b"/><text x="604" y="58" id="radT">r 0.125 in</text></g>
+        </g>
+        <path id="knife" d="" fill="none" stroke="#c94725" stroke-width="3" stroke-linecap="round"/>
+        <circle id="blade" r="7" fill="#c94725" stroke="#fff" stroke-width="2" opacity="0"/>
+        <g id="piece" opacity="0" style="filter:drop-shadow(0 18px 20px rgba(0,0,0,.28))">
+          <g clip-path="url(#pieceClip)"><rect x="120" y="80" width="460" height="260" fill="#fff"/><use href="#art"/><use href="#copy"/></g>
+        </g>
+      </svg>
+    </div>
+    <div class="an-side">
+      <div class="tg" id="tg">
+        <button aria-pressed="true" data-l="Lbleed,dBleed"><i style="--c:#c94725"></i>Bleed</button>
+        <button aria-pressed="true" data-l="Ltrim"><i style="--c:#0c0c0b"></i>Trim</button>
+        <button aria-pressed="true" data-l="Lsafe,dSafe"><i class="d" style="--c:#24715e"></i>Safe area</button>
+        <button aria-pressed="true" data-l="dims"><i style="--c:#77736a"></i>Dimensions</button>
+      </div>
+      <div class="rng"><label for="rad"><span>Corner radius</span><span id="radV">0.125 in</span></label><input type="range" id="rad" min="0" max="0.5" step="0.0625" value="0.125"></div>
+      <div class="rng"><label for="bl"><span>Art extends into bleed</span><span id="blV">Yes</span></label><input type="range" id="bl" min="0" max="1" step="1" value="1" aria-label="Art extends into bleed: 0 no, 1 yes"></div>
+      <div class="cutbtns"><button class="btn btn-ink" id="cut" data-btn>Run the cutter</button><button class="btn btn-line" id="reset">Reset</button></div>
+      <div class="verdict" id="verdict"><b>Drag the copy</b><p>Keep it inside the dashed safe area. Then run the cutter — it drifts a little every time, just like a real one.</p></div>
+      <p class="src demo">Blank demonstration · example values; your printer’s template governs size, bleed and radius</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOB TICKET ============ -->
+<section class="ticket sec mat" id="brief">
+  <div class="tk">
+    <div>
+      <p class="eyebrow mono">02 — Before setup</p>
+      <h2 class="h2" data-split>Start with<br>the printer’s<br><em>paperwork.</em></h2>
+      <p class="govern">The printer’s specifications govern the actual production measurements. These five answers let the artwork be built to them from the first file.</p>
+    </div>
+    <div class="jt" id="jt">
+      <div class="jt-h"><b>Job ticket</b><span class="mono" style="color:#6a675f">Packaging &amp; Labels</span></div>
+      <label><input type="checkbox"><div><b>Printer’s template</b><span>The dieline or label template your printer supplies, at full size.</span></div></label>
+      <label><input type="checkbox"><div><b>Substrate</b><span>Paperboard, label stock, film — and any finish or coating.</span></div></label>
+      <label><input type="checkbox"><div><b>Dimensions</b><span>Finished size, panel sizes and corner radius, as the printer lists them.</span></div></label>
+      <label><input type="checkbox"><div><b>Printing method</b><span>Digital, offset, flexo or whatever the printer runs, plus any spot inks.</span></div></label>
+      <label><input type="checkbox"><div><b>Required copy</b><span>Product name, contents, barcodes and anything else that must appear.</span></div></label>
+      <div class="jt-f"><span class="meter" id="meter">0 of 5 ready</span><a class="btn btn-ink" data-inquiry="packaging-labels" href="#" data-btn>Send the ticket</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLOR ============ -->
+<section class="color sec light" id="color" data-tone="light">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">03 — Color specification</p><h2 class="h2" data-split>Same orange.<br>Three different jobs.</h2></div>
+    <p class="lede d">RGB and HEX describe color on screens. On press, color is a CMYK build under a profile chosen with your printer, or a specified Pantone spot ink — and the proof is checked on the stock it will actually print on.</p>
+  </div>
+  <div class="chips3">
+    <div class="cc screen"><div class="sw"><span class="ink"></span></div><div class="meta"><span>Digital reference</span><b>RGB · HEX</b><p>#EC5B2A on a backlit screen. Useful for agreeing the color, not for running the press.</p></div></div>
+    <div class="cc process"><div class="sw" id="procSw"><span class="ink"></span><span class="ht"></span></div><div class="meta"><span>Process build · hover to zoom</span><b>CMYK</b><p>Built from dots of process inks. The values come from the CMYK profile chosen with your printer.</p></div></div>
+    <div class="cc spot"><div class="sw"><span class="ink" style="background:#e8562a"></span></div><div class="meta"><span>Spot ink</span><b>Pantone</b><p>A premixed ink printed solid, specified with the printer when a color has to stay exact.</p></div></div>
+  </div>
+  <div class="stocks" id="stocks"><span class="mono" style="font-size:10.5px;color:#77736a;margin-right:6px">PROOF ON</span>
+    <button class="chip" aria-pressed="true" data-s="#ffffff" data-f="none"><i style="background:#fff"></i>Coated white</button>
+    <button class="chip" aria-pressed="false" data-s="#f1ede1" data-f="saturate(.82) brightness(.97)"><i style="background:#f1ede1"></i>Uncoated</button>
+    <button class="chip" aria-pressed="false" data-s="#c8a373" data-f="saturate(.9)"><i style="background:#c8a373"></i>Kraft</button>
+  </div>
+  <p class="src demo">Simulated · stock and ink behavior are confirmed on a printed proof</p>
+</section>
+
+<!-- ============ PLATES ============ -->
+<section class="plates" id="plates">
+  <div class="pl-pin">
+    <div>
+      <p class="eyebrow mono">04 — Separations</p>
+      <h2 class="h2" data-split>Every line<br>on the right plate.</h2>
+      <p class="lede" style="margin-top:16px;max-width:42ch">Artwork separates into process and spot plates. Technical lines like the dieline live on their own named spot plate, set to overprint, so they never punch a hole in the art and never print.</p>
+      <ol class="pl-list" id="plList">
+        <li style="--c:#00a3e0"><i></i><b>Cyan</b><small>Process</small></li>
+        <li style="--c:#e4007c"><i></i><b>Magenta</b><small>Process</small></li>
+        <li style="--c:#ffe100"><i></i><b>Yellow</b><small>Process</small></li>
+        <li style="--c:#111"><i></i><b>Black</b><small>Process</small></li>
+        <li style="--c:#e7c25a"><i></i><b>Spot ink</b><small>Named by printer</small></li>
+        <li style="--c:#d2593a"><i></i><b>Dieline</b><small>Spot · overprint · no print</small></li>
+      </ol>
+    </div>
+    <div class="pl-stage"><div class="stack3d" id="stack"></div></div>
+  </div>
+</section>
+
+<!-- ============ PREFLIGHT ============ -->
+<section class="pre sec" id="preflight">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">05 — Preflight</p><h2 class="h2" data-split>Checked before<br>it’s sent.</h2></div>
+    <p class="lede">Resolution, links, fonts, overprint and the PDF preset your printer asked for. Problems are fixed in the file, not discovered on the press sheet.</p>
+  </div>
+  <div class="con" id="con">
+    <div class="con-h"><i></i><i></i><i></i><span style="margin-left:8px">preflight · label-4x2_production.pdf</span></div>
+    <div class="con-b" id="conB"></div>
+    <div class="con-f"><span id="conS">Waiting…</span><span>Example report · checks follow your printer’s requirements</span></div>
+  </div>
+</section>
+
+<!-- ============ HANDOFF ============ -->
+<section class="sec" style="background:var(--mat-2);padding-top:0" id="handoff">
+  <div class="sec-head" style="margin-bottom:34px">
+    <div><p class="eyebrow mono">06 — What you receive</p><h2 class="h2">Proof, PDF,<br>and the source.</h2></div>
+    <p class="lede">Agreed in the quote, delivered in this order.</p>
+  </div>
+  <div class="hand" style="--cols:3">
+    <div><span class="mono" style="color:var(--fold)">01</span><b>Dimensioned approval proof</b><p>Every panel, size and line called out, so you sign off on exactly what will be built.</p><div class="fmt"><span>Proof PDF</span><span>Dimensions</span></div></div>
+    <div><span class="mono" style="color:var(--fold)">02</span><b>Checked production PDF</b><p>Preflighted to the printer’s requirements and exported with their requested preset.</p><div class="fmt"><span>Production PDF</span><span>Spot plates named</span></div></div>
+    <div><span class="mono" style="color:var(--fold)">03</span><b>Agreed source files</b><p>The working files agreed in the quote, organized for the next run.</p><div class="fmt"><span>Source files</span><span>Linked assets</span></div></div>
+  </div>
+</section>
+
+<section class="sec light" data-tone="light">
+  <div class="faq">
+    <div><p class="eyebrow mono" style="margin-bottom:18px">07 — Questions</p><h2 class="h2">Before<br>it’s printed.</h2></div>
+    <div>
+      <details><summary>Do you make the dieline?<i></i></summary><p>The printer supplies the production template or dieline. The artwork is built on it, so cut and fold positions match their equipment.</p></details>
+      <details><summary>I don’t have a printer yet. Can we start?<i></i></summary><p>Design can start, but final setup waits for the printer’s template, substrate and method. Those decide the measurements.</p></details>
+      <details><summary>Why doesn’t the proof match my screen?<i></i></summary><p>Screens glow in RGB; ink sits on stock. That’s why color is specified for print and checked on a proof on the intended stock.</p></details>
+      <details><summary>Will I see real packaging examples?<i></i></summary><p>Client packaging lives in Work. This page uses blank demonstrations so the setup itself is easy to follow.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="start">
+  <canvas id="liq" aria-hidden="true"></canvas>
+  <div class="cta-in">
+    <p class="eyebrow mono" style="justify-content:center">Packaging &amp; Labels</p>
+    <h2 class="cta-h">Need help setting up<br>your print and<br><em>packaging files?</em></h2>
+    <p>Send the printer’s template and specs. You’ll get a dimensioned proof first, then a checked production PDF.</p>
+    <div class="cta-row" style="justify-content:center"><a class="btn btn-fold" data-inquiry="packaging-labels" href="#" data-btn>Need help setting up your print and packaging files?</a></div>
+  </div>
+</section>
+</main>
+<footer class="sf" data-tape="Need help with packaging files?|Dielines|Bleed|Safe area|Spot plates|Preflight|Production PDFs"></footer>
+
+<script src="assets/libs.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(() => {
+const { $, $$, clamp, lerp, reduce, desktop, rise, splitReveal, magnets, liquid } = WC;
+document.documentElement.style.setProperty("--accent", "#3fbf8f");
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
+
+/* ================= folding carton ================= */
+(() => {
+  const box = $("#box"), stage = $("#stage"), die = $("#die"), tag = $("#stepTag"), shadow = $("#shadow"), leg = $$("#legend span");
+  const CUT = "M0 0H170V-46.5L195-62H262L270 0V-100V-118Q270-130 282-130H428Q440-130 440-118V-100V0V-46.5L465-62H532L540 0V8L566 18V222L540 232V240L532 302H465L440 286.5V240H270L262 302H195L170 286.5V240V340V358Q170 370 158 370H12Q0 370 0 358V340V240Z";
+  $("#cutP").setAttribute("d", CUT); $("#bleedP").setAttribute("d", CUT); $("#silF").setAttribute("d", CUT);
+  const cutL = $("#cutP").getTotalLength(), foldP = $("#foldP"), bleed = $("#bleedP"), glue = $("#glueP"), lbl = $("#dieLbl");
+  $("#cutP").style.strokeDasharray = cutL;
+  const F = k => $$(`[data-f="${k}"]`, box);
+  const walls = F("wall"), glueF = F("glue"), dust = F("dust"), dustb = F("dustb"), lid = F("lid"), tuck = F("tuck"), blid = F("blid"), btuck = F("btuck");
+  // ruler
+  const rx = $("#rulerX"); const drawRuler = () => { const w = stage.clientWidth; rx.setAttribute("viewBox", `0 0 ${w} 22`); let s = ""; for (let x = 0, i = 0; x < w; x += 14, i++) s += `<path d="M${x} 0V${i % 10 ? (i % 5 ? 5 : 9) : 14}" stroke="currentColor"/>` + (i % 10 ? "" : `<text x="${x + 3}" y="20" font-size="8" fill="currentColor" font-family="JetBrains Mono">${i / 10}</text>`); rx.innerHTML = s; };
+  drawRuler();
+  let my = 0, mx = 0;
+  const set = P => {
+    const d = seg(P, 0, .22), fade = seg(P, .24, .32), pw = ease(seg(P, .3, .55)), pg = ease(seg(P, .52, .6)), pd = ease(seg(P, .58, .7)), pl = ease(seg(P, .68, .84)), pt = ease(seg(P, .8, .92)), turn = ease(seg(P, .26, .72));
+    $("#cutP").style.strokeDashoffset = cutL * (1 - seg(d, 0, .6));
+    foldP.style.opacity = seg(d, .45, .8); bleed.style.opacity = seg(d, .2, .5); glue.style.opacity = seg(d, .6, .9); lbl.style.opacity = seg(d, .7, 1);
+    die.style.opacity = 1 - fade;
+    walls.forEach(e => e.style.transform = `rotateY(${90 * pw}deg)`);
+    glueF.forEach(e => e.style.transform = `rotateY(${88 * pg}deg)`);
+    dust.forEach(e => e.style.transform = `rotateX(${90 * pd}deg)`); dustb.forEach(e => e.style.transform = `rotateX(${-90 * pd}deg)`);
+    lid.forEach(e => e.style.transform = `rotateX(${90 * pl}deg)`); blid.forEach(e => e.style.transform = `rotateX(${-90 * pl}deg)`);
+    tuck.forEach(e => e.style.transform = `rotateX(${90 * pt}deg)`); btuck.forEach(e => e.style.transform = `rotateX(${-90 * pt}deg)`);
+    const cx = lerp(283, 85, pw), cy = 120, cz = lerp(0, -50, pw);
+    const s = clamp(stage.clientWidth / 760, .55, 1.25) * lerp(1, 1.25, turn);
+    const RX = lerp(48, -14, turn) + my * 6, RY = lerp(0, -36, turn) + mx * 10 + (P >= .99 ? 0 : 0), RZ = lerp(-10, 0, turn);
+    box.style.transform = `scale3d(${s},${s},${s}) rotateX(${RX}deg) rotateY(${RY}deg) rotateZ(${RZ}deg) translate3d(${-cx}px,${-cy}px,${-cz}px)`;
+    shadow.style.opacity = lerp(.25, .85, turn); shadow.style.transform = `scale(${lerp(1.4, .7, turn)},${lerp(1.6, .6, turn)}) translateY(${lerp(-80, 120, turn)}px)`;
+    const step = P < .24 ? 0 : P < .58 ? 1 : P < .7 ? 2 : P < .95 ? 3 : 4;
+    tag.textContent = ["Dieline · flat", "Score · fold the walls", "Glue · dust flaps", "Top + bottom · tuck", "Closed · ready for art"][step];
+    const on = P < .08 ? [] : P < .14 ? ["cut", "bleed"] : P < .22 ? ["cut", "bleed", "fold"] : P < .3 ? ["cut", "fold", "glue", "bleed"] : P < .6 ? ["fold"] : P < .7 ? ["glue", "fold"] : ["fold"];
+    leg.forEach(l => l.classList.toggle("on", on.includes(l.dataset.k)));
+  };
+  let cur = 0;
+  if (desktop.matches && !reduce) {
+    ScrollTrigger.create({ trigger: "#top", start: "top top", end: "+=220%", pin: true, scrub: .7, onUpdate: s => { cur = s.progress; set(cur); } });
+    set(0);
+    stage.addEventListener("pointermove", e => { const r = stage.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5; set(cur); });
+  } else { set(1); }
+  addEventListener("resize", () => { drawRuler(); set(cur); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (reduce) return;
+    gsap.from(".hero h1 .ln>span", { yPercent: 110, duration: 1.1, stagger: .1, ease: "expo.out" });
+    gsap.from(".hero .lede,.legend,.hero .cta-row", { y: 20, autoAlpha: 0, duration: .8, stagger: .08, ease: "power3.out", delay: .3 });
+    if (desktop.matches) { const o = { p: 0 }; gsap.to(o, { p: .2, duration: 1.8, delay: .3, ease: "power2.inOut", onUpdate: () => { if (cur < .2) set(Math.max(cur, o.p)); } }); }
+  });
+})();
+
+/* ================= label anatomy ================= */
+(() => {
+  const svg = $("#lab"), copy = $("#copy"), box = $("#copyBox"), verdict = $("#verdict"), piece = $("#piece"), blade = $("#blade"), knife = $("#knife");
+  const TRIM = { x: 150, y: 110, w: 400, h: 200 }, SAFE = 12.5; let r = 12.5, bleedOn = true, cx = 0, cy = 0, busy = false, runs = 0;
+  const say = (cls, b, p) => { verdict.className = "verdict " + cls; $("b", verdict).textContent = b; $("p", verdict).textContent = p; };
+  const inSafe = () => { const x = 178 + cx, y = 168 + cy; return x >= TRIM.x + SAFE && y >= TRIM.y + SAFE && x + 210 <= TRIM.x + TRIM.w - SAFE && y + 76 <= TRIM.y + TRIM.h - SAFE; };
+  const mark = () => { const ok = inSafe(); box.setAttribute("stroke", ok ? "#ffffff" : "#ff6a4a"); box.setAttribute("stroke-width", ok ? 1 : 2); return ok; };
+  // toggles
+  $("#tg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on); b.dataset.l.split(",").forEach(id => $("#" + id).style.opacity = on ? 1 : 0); });
+  $("#rad").addEventListener("input", e => { const v = +e.target.value; r = v * 100; $("#Ltrim").setAttribute("rx", r); $("#pieceR").setAttribute("rx", r); $("#Lsafe").setAttribute("rx", Math.max(0, r - SAFE)); const t = v.toFixed(3) + " in"; $("#radV").textContent = t; $("#radT").textContent = v ? "r " + t : "square corners"; });
+  $("#bl").addEventListener("input", e => { bleedOn = e.target.value === "1"; $("#blV").textContent = bleedOn ? "Yes" : "No — stops at trim"; const R = $("#artClipR");
+    if (bleedOn) { R.setAttribute("x", 137.5); R.setAttribute("y", 97.5); R.setAttribute("width", 425); R.setAttribute("height", 225); } else { R.setAttribute("x", 150); R.setAttribute("y", 110); R.setAttribute("width", 400); R.setAttribute("height", 200); }
+    say("", bleedOn ? "Bleed on" : "Bleed off", bleedOn ? "The background runs 0.125 in past the trim, so a little drift won’t show." : "The background now stops exactly at the trim line. Run the cutter and watch the edges."); });
+  // drag copy
+  const pt = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+  let dragging = null;
+  copy.addEventListener("pointerdown", e => { if (busy) return; dragging = { p: pt(e), cx, cy }; copy.setPointerCapture(e.pointerId); copy.style.cursor = "grabbing"; });
+  copy.addEventListener("pointermove", e => { if (!dragging) return; const p = pt(e); cx = clamp(dragging.cx + p.x - dragging.p.x, -60, 200); cy = clamp(dragging.cy + p.y - dragging.p.y, -70, 70); copy.setAttribute("transform", `translate(${cx} ${cy})`);
+    mark() ? say("ok", "Inside the safe area", "The copy will survive normal cutting drift.") : say("bad", "Outside the safe area", "Copy this close to the trim can be cut off or look crowded after trimming."); });
+  copy.addEventListener("pointerup", () => { dragging = null; copy.style.cursor = "grab"; });
+  // cutter
+  const DR = [[-5, 3], [4, -4], [-3, -5], [5, 4]];
+  const rr = (x, y, w, h, r) => `M${x + r} ${y}H${x + w - r}${r ? `A${r} ${r} 0 0 1 ${x + w} ${y + r}` : ""}V${y + h - r}${r ? `A${r} ${r} 0 0 1 ${x + w - r} ${y + h}` : ""}H${x + r}${r ? `A${r} ${r} 0 0 1 ${x} ${y + h - r}` : ""}V${y + r}${r ? `A${r} ${r} 0 0 1 ${x + r} ${y}` : ""}Z`;
+  $("#cut").addEventListener("click", () => { if (busy) return; busy = true; const [dx, dy] = DR[runs++ % DR.length];
+    const path = rr(TRIM.x + dx, TRIM.y + dy, TRIM.w, TRIM.h, r); knife.setAttribute("d", path); const L = knife.getTotalLength(); knife.style.strokeDasharray = L; knife.style.strokeDashoffset = L;
+    const pr = $("#pieceR"); pr.setAttribute("x", TRIM.x + dx); pr.setAttribute("y", TRIM.y + dy);
+    gsap.set(piece, { x: 0, y: 0, opacity: 0 }); blade.style.opacity = 1;
+    const o = { t: 0 };
+    gsap.to(o, { t: 1, duration: reduce ? .01 : 1.4, ease: "none", onUpdate: () => { const q = knife.getPointAtLength(L * o.t); blade.setAttribute("cx", q.x); blade.setAttribute("cy", q.y); knife.style.strokeDashoffset = L * (1 - o.t); },
+      onComplete: () => { blade.style.opacity = 0; gsap.to("#sheetArt,#copy,#lines,#dims", { opacity: .18, duration: .3 }); gsap.to(piece, { opacity: 1, x: 26, y: -18, duration: .6, ease: "back.out(1.5)" });
+        const drift = (Math.hypot(dx, dy) / 100).toFixed(3), safe = inSafe();
+        if (!bleedOn) say("bad", "White edge showing", `The cut drifted about ${drift} in, and the art stopped at the trim — so bare stock shows along one side. Bleed prevents this.`);
+        else if (!safe) say("bad", "Copy clipped close", `Clean edges thanks to the bleed, but the copy was outside the safe area and now sits right against the cut.`);
+        else say("ok", "Clean cut", `The cut drifted about ${drift} in. The bleed covered it, and the copy stayed inside the safe area.`);
+        busy = false; } }); });
+  $("#reset").addEventListener("click", () => { gsap.to(piece, { opacity: 0, x: 0, y: 0, duration: .3 }); gsap.to("#sheetArt,#copy,#lines,#dims", { opacity: 1, duration: .3 }); knife.setAttribute("d", ""); cx = cy = 0; copy.setAttribute("transform", ""); mark(); say("", "Drag the copy", "Keep it inside the dashed safe area. Then run the cutter."); });
+})();
+
+/* ================= job ticket ================= */
+(() => { const cbs = $$("#jt input"), m = $("#meter"); const up = () => { const n = cbs.filter(c => c.checked).length; m.textContent = n === 5 ? "All set — ready to start" : `${n} of 5 ready`; }; cbs.forEach(c => c.addEventListener("change", up)); })();
+
+/* ================= color stocks ================= */
+(() => { $("#stocks").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (!b) return; $$("#stocks [data-s]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $$(".cc.process .sw,.cc.spot .sw").forEach(s => { s.style.setProperty("--stock", b.dataset.s); $(".ink", s).style.filter = b.dataset.f; }); });
+  ScrollTrigger.create({ trigger: "#procSw", start: "top 70%", once: true, onEnter: () => { const s = $("#procSw"); s.classList.add("zoom"); setTimeout(() => s.classList.remove("zoom"), 1800); } });
+})();
+
+/* ================= plates ================= */
+(() => {
+  const stack = $("#stack"), lis = $$("#plList li");
+  const T = (inner, extra = "") => `<svg viewBox="0 0 400 200" ${extra}>${inner}</svg>`;
+  const band = c => `<rect x="0" y="34" width="400" height="20" fill="${c}"/>`, wave = c => `<path d="M0 150 C80 120 170 180 260 146 S380 130 400 136 V200 H0Z" fill="${c}"/>`;
+  const text = c => `<text x="34" y="112" font-family="Oswald, sans-serif" font-weight="700" font-size="34" fill="${c}">PRODUCT NAME</text><text x="34" y="134" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1" fill="${c}">DESCRIPTOR · NET CONTENTS</text>`;
+  const seal = c => `<circle cx="330" cy="100" r="30" fill="none" stroke="${c}" stroke-width="5"/><circle cx="330" cy="100" r="18" fill="${c}"/>`;
+  const dl = `<rect x="2" y="2" width="396" height="196" rx="14" fill="none" stroke="#d2593a" stroke-width="2.4" stroke-dasharray="9 6"/>`;
+  const plates = [
+    ["Cyan", T(`<rect width="400" height="200" rx="14" fill="rgba(255,255,255,.03)" stroke="rgba(0,163,224,.35)"/>${wave("#00a3e0")}`)],
+    ["Magenta", T(`<rect width="400" height="200" rx="14" fill="rgba(255,255,255,.03)" stroke="rgba(228,0,124,.35)"/>${band("#e4007c")}`)],
+    ["Yellow", T(`<rect width="400" height="200" rx="14" fill="rgba(255,255,255,.03)" stroke="rgba(255,225,0,.35)"/>${band("#ffe100")}${wave("#ffe100")}`)],
+    ["Black", T(`<rect width="400" height="200" rx="14" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.25)"/>${text("#f3f1e8")}`)],
+    ["Spot ink", T(`<rect width="400" height="200" rx="14" fill="rgba(255,255,255,.03)" stroke="rgba(231,194,90,.35)"/>${seal("#e7c25a")}`)],
+    ["Dieline", T(dl)],
+    ["Composite", T(`<rect width="400" height="200" rx="14" fill="#f6f3ea"/><g style="mix-blend-mode:multiply">${wave("#00a3e0")}${wave("#ffe100")}${band("#e4007c")}${band("#ffe100")}${text("#111")}${seal("#c99a2e")}</g>${dl}`)]];
+  stack.innerHTML = plates.map(([n, s], i) => `<div class="plate" data-i="${i}">${s}<span class="pt">${n}</span></div>`).join("");
+  const P = $$(".plate", stack);
+  const set = p => { const spread = ease(seg(p, .05, .45)) * (1 - ease(seg(p, .8, 1))), tilt = ease(seg(p, 0, .3)) * (1 - ease(seg(p, .85, 1)) * .6);
+    stack.style.transform = `translate(-50%,-50%) rotateX(${58 * tilt}deg) rotateZ(${-32 * tilt}deg)`;
+    const act = Math.floor(seg(p, .2, .78) * 6.999);
+    P.forEach((el, i) => { const z = i === 6 ? -40 * spread - 6 : (5 - i) * 58 * spread; el.style.transform = `translateZ(${z}px)`;
+      el.style.opacity = i === 6 ? (p > .8 ? 1 : .25 + .2 * (1 - spread)) : p > .86 ? 1 - seg(p, .86, .95) : 1;
+      $(".pt", el).style.opacity = i < 6 ? spread * (i === act ? 1 : .55) : 0;
+      el.style.filter = i < 6 && spread > .2 && i !== act ? "brightness(.7)" : "none"; });
+    lis.forEach((l, i) => l.classList.toggle("on", i === act && spread > .2)); };
+  if (desktop.matches && !reduce) ScrollTrigger.create({ trigger: "#plates", start: "top top", end: "+=200%", pin: ".pl-pin", scrub: .6, onUpdate: s => set(s.progress) });
+  else set(.5);
+  set(0);
+})();
+
+/* ================= preflight ================= */
+(() => {
+  const B = $("#conB"), S = $("#conS");
+  const L = [["ok", "Document size", "Trim 4 × 2 in · bleed matches template", "✓"], ["ok", "Image resolution", "All images meet the printer’s minimum at final size", "✓"], ["ok", "Links", "All linked files present and up to date", "✓"], ["ok", "Fonts", "Embedded in the PDF", "✓"],
+    ["w", "Overprint", "Dieline spot not set to overprint", "fix"], ["ok", "Color", "CMYK profile and spot names match the printer’s spec", "✓"], ["ok", "Technical lines", "Dieline on its own named spot plate", "✓"], ["ok", "PDF preset", "Exported with the preset the printer requested", "✓"]];
+  B.innerHTML = L.map(([s, k, v]) => `<div class="ln-c"><span class="s wait">·</span><span class="k">${k}</span><span class="v">${v}</span><span class="r"></span></div>`).join("");
+  const rows = $$(".ln-c", B);
+  const run = () => { const tl = gsap.timeline(); S.textContent = "Running preflight…";
+    rows.forEach((r, i) => { const [s, k, v, res] = L[i];
+      tl.to(r, { opacity: 1, duration: .15 }, i * .32).call(() => { const st = $(".s", r); st.className = "s " + s; st.textContent = s === "ok" ? "✓" : "!"; $(".r", r).innerHTML = s === "ok" ? `<span class="fix">pass</span>` : `<span style="color:#f0b35a">warning</span>`; }, null, i * .32 + .12);
+      if (s === "w") tl.call(() => { $(".v", r).textContent = "Dieline spot set to overprint"; const st = $(".s", r); st.className = "s ok"; st.textContent = "✓"; $(".r", r).innerHTML = `<span class="fix">fixed</span>`; }, null, L.length * .32 + .4); });
+    tl.call(() => S.innerHTML = `<b>8 of 8 passed</b> · production PDF ready · approval proof attached`, null, L.length * .32 + .8); };
+  if (reduce) { rows.forEach(r => r.style.opacity = 1); run(); } else ScrollTrigger.create({ trigger: "#con", start: "top 70%", once: true, onEnter: run });
+})();
+
+/* ================= CTA ================= */
+liquid($("#liq"), { base: "#06100c", cold: "#128768", warm: "#d2593a", hot: "#e7c25a", seam: .3 });
+splitReveal(); rise(); magnets(".cta .btn,.hero .btn");
+})();
+</script>
+</body>
+</html>

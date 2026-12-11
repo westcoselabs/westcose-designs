@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work — Concept A · Brand Wall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{--accent:#ec5b2a}
+
+/* ===== hero: the 27-cover wall ===== */
+.hero{height:100svh;min-height:680px;overflow:hidden;background:#090908;perspective:1400px}
+.wall{position:absolute;inset:-2px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:2px;transform-origin:50% 100%;transform-style:preserve-3d;will-change:transform}
+.t{position:relative;display:grid;place-items:center;overflow:hidden;background:var(--bg,#1a1a18);transform-style:preserve-3d}
+.t img{width:78%;height:78%;object-fit:contain;transition:transform .7s var(--ease),filter .5s;filter:saturate(.92)}
+.t.cover img{width:100%;height:100%;object-fit:cover}
+.t span{position:absolute;left:10px;bottom:10px;right:10px;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:999px;background:rgba(12,12,11,.82);color:var(--bone);opacity:0;transform:translateY(6px);transition:opacity .25s,transform .35s var(--ease);width:max-content;max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t:hover span,.t:focus-visible span{opacity:1;transform:none}
+.t:hover img{transform:scale(1.08)}
+.t.f::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 0 var(--accent);transition:box-shadow .4s}
+.hero.lit .t.f::after{box-shadow:inset 0 0 0 3px var(--accent)}
+.t.f i{position:absolute;top:10px;left:10px;font-style:normal;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:var(--accent);color:var(--ink);opacity:0;transition:opacity .3s}
+.hero.lit .t.f i{opacity:1}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,9,8,.94) 0%,rgba(9,9,8,.78) 34%,rgba(9,9,8,.0) 62%),linear-gradient(0deg,rgba(9,9,8,.85),transparent 45%)}
+.h-in{position:absolute;left:var(--gut);bottom:clamp(36px,7vh,80px);max-width:min(760px,60vw);z-index:2}
+.h-in .eyebrow{margin-bottom:22px}
+.h-in .lede{margin:24px 0 30px}
+.h-count{position:absolute;right:var(--gut);bottom:clamp(36px,7vh,80px);z-index:2;text-align:right;font-family:var(--display);font-weight:700;font-size:clamp(90px,13vw,230px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(236,232,220,.5);pointer-events:none}
+.h-count small{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;-webkit-text-stroke:0;color:var(--soft);margin-top:12px}
+.h-four{position:absolute;right:var(--gut);top:110px;z-index:2;opacity:0;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px}
+.h-four::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px rgba(236,91,42,.2)}
+
+/* ===== featured: stacked stories ===== */
+.feat{padding:clamp(80px,9vw,140px) var(--gut) 40px}
+.stack{display:grid;gap:30px;margin-top:clamp(30px,4vw,60px)}
+.fc{position:sticky;top:88px;height:min(calc(100svh - 120px),760px);border-radius:32px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);background:var(--bg);color:var(--fg,var(--ink));box-shadow:0 -20px 60px rgba(0,0,0,.35);transform-origin:50% 0}
+.fc-art{position:relative;display:grid;place-items:center;overflow:hidden}
+.fc-art img{width:88%;height:88%;object-fit:contain;transition:transform 1.2s var(--ease)}
+.fc-art.cover img{width:100%;height:100%;object-fit:cover}
+.fc:hover .fc-art img{transform:scale(1.03)}
+.fc-tx{display:flex;flex-direction:column;gap:16px;padding:clamp(24px,3vw,44px);border-left:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+.fc-tx .n{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;opacity:.6}
+.fc-tx h3{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(40px,4.6vw,78px);line-height:.88}
+.fc-tx p{font-size:16px;opacity:.78;max-width:40ch}
+.fc-ch{list-style:none;display:grid;margin-top:auto;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.fc-ch a{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;transition:padding .3s var(--ease),color .2s}
+.fc-ch a:hover{padding-left:8px;color:var(--accent)}
+.fc-ch a i{font-style:normal;opacity:.5}
+.fc-strip{display:flex;gap:6px}
+.fc-strip img{width:54px;height:54px;object-fit:contain;border-radius:10px;background:color-mix(in srgb,currentColor 8%,transparent)}
+.fc .btn{align-self:flex-start}
+.fc.dk{--fg:var(--bone)}
+.fc.dk .btn-ink{background:var(--bone);color:var(--ink)}
+.fc .own{align-self:flex-start;padding:4px 10px;border-radius:999px;background:var(--accent);color:var(--ink);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+
+/* ===== the archive ===== */
+.all{padding-top:clamp(90px,10vw,150px)}
+.fbar{position:sticky;top:84px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 14px;margin:0 0 26px;border-radius:24px;background:rgba(246,243,235,.86);border:1px solid var(--line-d);box-shadow:0 14px 40px rgba(40,30,15,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.fgrp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fgrp>b{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#7a766b;margin-right:4px}
+.fbar .chip{height:32px;padding:0 12px;font-size:10px}
+.fsel{height:36px;padding:0 34px 0 14px;border-radius:999px;border:1px solid var(--line-d2);background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 3.5 5 7l3.5-3.5' fill='none' stroke='%230c0c0b' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 13px center/10px;-webkit-appearance:none;appearance:none;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.fend{margin-left:auto;display:flex;align-items:center;gap:12px}
+.fcount{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;color:#47453f;white-space:nowrap}
+.fcount b{color:var(--ink);font-size:14px}
+.reset{height:34px;padding:0 14px;border-radius:999px;background:var(--ink);color:var(--bone);font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.reset:disabled{opacity:.25;cursor:default}
+.fmore{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:10px;border-radius:22px;padding:10px 10px 16px;background:var(--white);border:1px solid var(--line-d);transition:transform .45s var(--ease),box-shadow .45s}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(40,30,15,.14)}
+.card .im{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:var(--bg);display:grid;place-items:center}
+.card .im img{width:82%;height:82%;object-fit:contain;transition:transform .8s var(--ease)}
+.card .im.cover img{width:100%;height:100%;object-fit:cover}
+.card:hover .im img{transform:scale(1.05)}
+.card h4{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:23px;line-height:1;padding:4px 6px 0}
+.card p{font-size:13.5px;color:#55534c;padding:0 6px;line-height:1.45}
+.tags{display:flex;flex-wrap:wrap;gap:5px;padding:0 6px;margin-top:auto}
+.tags span{padding:3px 8px;border-radius:999px;border:1px solid var(--line-d2);font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:#47453f}
+.tags span.a{background:#ece6d6;border-color:transparent}
+.badge{position:absolute;top:10px;left:10px;padding:4px 9px;border-radius:999px;background:var(--accent);color:var(--ink);font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.badge.feat{background:var(--ink);color:var(--bone)}
+.empty{display:none;flex-direction:column;align-items:flex-start;gap:16px;padding:60px 30px;border-radius:24px;border:1.5px dashed var(--line-d2);margin-top:6px}
+.empty.on{display:flex}
+.empty b{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(26px,3vw,44px);line-height:.95}
+.aud-key{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:clamp(60px,7vw,100px)}
+.aud-key a{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:18px;border:1px solid var(--line-d);background:var(--white);transition:background .25s,color .25s}
+.aud-key a:hover,.aud-key a.on{background:var(--ink);color:var(--bone)}
+.aud-key b{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:19px;line-height:1}
+.aud-key span{font-family:var(--mono);font-size:10px;letter-spacing:.06em;opacity:.7}
+
+/* ===== CTA ===== */
+.cta{position:relative;min-height:80svh;display:grid;place-items:center;text-align:center;overflow:hidden}
+.cta canvas{position:absolute;inset:0;width:100%;height:100%}
+.cta-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:26px;padding:120px var(--gut)}
+.cta .h2{max-width:14ch}
+.cta .cta-row{justify-content:center}
+
+/* story theme */
+.sv{--sv-acc:#ec5b2a}
+
+@media (max-width:980px){
+  .fc{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;height:auto;min-height:calc(100svh - 120px)}
+  .fc-art{min-height:46svh}.fc-tx{border-left:0;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+  .aud-key{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .wall{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:33.4vw}
+  .h-in{max-width:none;right:var(--gut)}.h-count{display:none}
+  .shade{background:linear-gradient(0deg,rgba(9,9,8,.96) 30%,rgba(9,9,8,.2) 75%)}
+  .fbar{top:80px;border-radius:20px}
+  .fbar .fgrp.chips{display:none}.fbar.open .fgrp.chips{display:flex}
+  .fmore{display:inline-flex}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card h4{font-size:18px}.card p{display:none}
+  .aud-key{grid-template-columns:1fr 1fr}
+  .fc{position:relative;top:auto}
+}
+</style>
+</head>
+<body data-page="work" data-concept="a" data-names="Brand Wall|Index" data-tone="dark">
+<header class="sh"></header>
+
+<main>
+<section class="hero" id="top" data-tone="dark" aria-label="All twenty-seven brands">
+  <div class="wall" id="wall"></div>
+  <div class="shade"></div>
+  <p class="h-four" id="hFour">The four featured stories</p>
+  <div class="h-in">
+    <p class="eyebrow mono" data-intro>Work · 27 brands</p>
+    <h1 class="h1"><span class="ln"><span>Every brand,</span></span><span class="ln"><span>opened up.</span></span></h1>
+    <p class="lede" data-intro>Pick any cover to read the brand’s story — the finished piece first, then the rounds, collections and applications behind it. Close it and you land right back on the same card.</p>
+    <div class="cta-row" data-intro><a class="btn btn-accent" href="#featured" data-btn>Start with four</a><a class="btn btn-line" href="#all" data-btn>Browse all 27</a></div>
+  </div>
+  <p class="h-count" aria-hidden="true">27<small>Client &amp; studio brands</small></p>
+</section>
+
+<section class="feat" id="featured" data-tone="dark" aria-labelledby="fH">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">Featured work</p><h2 class="h2" id="fH" data-split>Four kinds <em>of depth</em></h2></div>
+    <p class="lede">A school district’s rounds, a golf collection, a character family and a playable world. Each card lists its chapters — jump straight to the one you care about.</p>
+  </div>
+  <div class="stack" id="stack"></div>
+</section>
+
+<section class="all light sec" id="all" data-tone="light" aria-labelledby="aH">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">All brands</p><h2 class="h2" id="aH" data-split>The whole <em>archive</em></h2></div>
+    <p class="lede">Filter by brand, by the kind of work, or by who it was for. The filters live in the address bar, so a filtered view can be shared as a link.</p>
+  </div>
+  <div class="fbar" id="fbar" role="search" aria-label="Filter brands">
+    <label class="fgrp"><b>Brand</b><select class="fsel" id="fBrand" aria-label="Brand"><option value="">All 27 brands</option></select></label>
+    <button class="chip fmore" id="fMore" aria-expanded="false" aria-controls="fDisc">Filters</button>
+    <div class="fgrp chips" id="fDisc" role="group" aria-label="Discipline"><b>Discipline</b></div>
+    <div class="fgrp chips" id="fAud" role="group" aria-label="Audience"><b>Audience</b></div>
+    <div class="fgrp chips"><button class="chip" id="fOwn" aria-pressed="false">Studio-owned</button></div>
+    <div class="fend"><p class="fcount" id="fCount" aria-live="polite"></p><button class="reset" id="fReset" disabled>Reset</button></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty"><b>Nothing matches<br><span id="emptyWhy"></span></b><p class="lede">Try a different discipline or audience, or clear everything and start again.</p><button class="btn btn-ink" id="emptyReset">Reset filters</button></div>
+
+  <div class="aud-key" id="audKey" aria-label="Who we serve"></div>
+</section>
+
+<section class="cta" id="cta" data-tone="dark">
+  <canvas id="liq" aria-hidden="true"></canvas>
+  <div class="cta-in">
+    <p class="eyebrow mono">Seen something close?</p>
+    <h2 class="h2" data-split>Let’s make <em>yours</em> next</h2>
+    <div class="cta-row"><a class="btn btn-accent" data-page-link="start-a-project" data-btn>Start a project</a><a class="btn btn-line" data-page-link="services" data-btn>See all services</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="sf" data-tape="Greenfield|Lafferty Daniels|MNT|WestCose World|Vested|Nutra Zone|Conspiracy Cards|Line Hawg|Runnin’ Rowdy"></footer>
+
+<script src="assets/libs.js" data-plugins="Flip"></script>
+<script src="assets/site.js"></script>
+<script src="assets/brands.js"></script>
+<script src="assets/story.js"></script>
+<script>
+(() => {
+const { $, $$, PM, reduce, desktop, clamp, heroIntro, splitReveal, rise, magnets, liquid } = WC;
+const B = WC_BRANDS, D = WC_DISC, A = WC_AUD, sm = f => PM + f + "-small.webp", md = f => PM + f + ".webp";
+const FEAT = ["greenfield", "lafferty-daniels", "mnt", "westcose-world"];
+const coverFit = b => b.cover.w / b.cover.h > 1.35 ? "cover" : "";
+const dark = hex => { const n = parseInt(hex.slice(1), 16); return ((n >> 16 & 255) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11) < 110; };
+
+/* ================= hero wall ================= */
+(() => {
+  // featured tiles sit on the right, away from the headline
+  const slots = [6, 13, 16, 24], rest = B.filter(b => !FEAT.includes(b.s)), order = [];
+  for (let i = 0, r = 0; i < 27; i++) { const f = slots.indexOf(i); order.push(f >= 0 ? B.find(b => b.s === FEAT[f]) : rest[r++]); }
+  $("#wall").innerHTML = order.map(b => `<a class="t ${FEAT.includes(b.s) ? "f" : ""} ${coverFit(b)}" href="?story=${b.s}" data-story="${b.s}" data-card style="--bg:${b.bg}" aria-label="${b.t} — open story">
+    <img src="${sm(b.cover.f)}" alt="" loading="${FEAT.includes(b.s) ? "eager" : "lazy"}">${FEAT.includes(b.s) ? "<i>Featured</i>" : ""}<span>${b.short || b.t}</span></a>`).join("");
+  heroIntro($("#top"));
+  if (!reduce) {
+    gsap.from("#wall .t", { autoAlpha: 0, scale: .86, duration: 1, stagger: { each: .025, from: "random" }, ease: "power3.out" });
+    // pointer depth: tiles drift by their column/row
+    const tiles = $$("#wall .t"), q = tiles.map(t => [gsap.quickTo(t, "x", { duration: .9, ease: "power3" }), gsap.quickTo(t, "y", { duration: .9, ease: "power3" })]);
+    if (WC.fine.matches) addEventListener("pointermove", e => { if (scrollY > innerHeight) return; const mx = e.clientX / innerWidth - .5, my = e.clientY / innerHeight - .5;
+      tiles.forEach((t, i) => { const d = .5 + ((i * 7) % 5) / 6; q[i][0](-mx * 14 * d); q[i][1](-my * 10 * d); }); }, { passive: true });
+  }
+  const mm = gsap.matchMedia();
+  mm.add("(min-width: 761px) and (prefers-reduced-motion: no-preference)", () => {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: "#top", start: "top top", end: "+=90%", scrub: .6, pin: true, onUpdate: s => $("#top").classList.toggle("lit", s.progress > .35) } });
+    tl.to("#wall", { rotateX: 26, scale: .84, yPercent: -4, ease: "none" }, 0)
+      .to("#wall .t:not(.f)", { opacity: .28, ease: "none" }, 0)
+      .to("#wall .t.f", { z: 70, ease: "none" }, 0)
+      .to(".h-in", { y: -60, autoAlpha: 0, ease: "none" }, 0)
+      .to(".h-count", { autoAlpha: 0, ease: "none" }, 0)
+      .to("#hFour", { autoAlpha: 1, ease: "none" }, .4);
+  });
+})();
+
+/* ================= featured stack ================= */
+(() => {
+  $("#stack").innerHTML = FEAT.map((s, i) => {
+    const b = B.find(x => x.s === s), dk = dark(b.bg), thumbs = b.ch.flatMap(c => c.img).slice(0, 5);
+    return `<article class="fc ${dk ? "dk" : ""}" style="--bg:${b.bg}" data-card tabindex="-1">
+      <a class="fc-art ${coverFit(b)}" href="?story=${s}" data-story="${s}" aria-label="Open ${b.t}"><img src="${md(b.cover.f)}" alt="${b.t} — finished piece" loading="lazy"></a>
+      <div class="fc-tx"><span class="n">0${i + 1} / 04 · ${b.disc.map(d => D[d]).join(" · ")}</span>${b.own ? `<span class="own">Studio-owned</span>` : ""}
+        <h3>${b.t}</h3><p>${b.d}</p>
+        <div class="fc-strip" aria-hidden="true">${thumbs.map(m => `<img src="${sm(m.f)}" alt="" loading="lazy">`).join("")}</div>
+        <ol class="fc-ch">${b.ch.slice(0, 4).map((c, n) => `<li><a href="?story=${s}#${c.id}" data-story="${s}" data-chapter="${c.id}"><span>${c.t}</span><i>${String(n + 1).padStart(2, "0")} →</i></a></li>`).join("")}</ol>
+        <a class="btn ${dk ? "btn-ink" : "btn-ink"}" href="?story=${s}" data-story="${s}">Open the story ${WC.ARW}</a></div></article>`;
+  }).join("");
+  if (reduce) return;
+  const cards = $$("#stack .fc");
+  gsap.matchMedia().add("(min-width: 761px)", () => {
+    cards.forEach((c, i) => { const nx = cards[i + 1]; if (!nx) return;
+      gsap.fromTo(c, { scale: 1, filter: "brightness(1)" }, { scale: .92, filter: "brightness(.55)", ease: "none", immediateRender: false, scrollTrigger: { trigger: nx, start: "top bottom", end: "top 88px", scrub: true } }); });
+  });
+})();
+
+/* ================= archive + filters (URL state) ================= */
+(() => {
+  const st = { brand: "", discipline: "", audience: "", owner: "" };
+  const read = () => { const q = new URL(location.href).searchParams; Object.keys(st).forEach(k => st[k] = q.get(k) || ""); };
+  const write = () => { const u = new URL(location.href); Object.keys(st).forEach(k => st[k] ? u.searchParams.set(k, st[k]) : u.searchParams.delete(k)); history.replaceState(history.state, "", u); };
+  const ok = b => (!st.brand || b.s === st.brand) && (!st.discipline || b.disc.includes(st.discipline)) && (!st.audience || b.aud.includes(st.audience)) && (!st.owner || !!b.own);
+  // order: featured first, then the client archive alphabetically-ish as inventoried
+  const sorted = [...B.filter(b => FEAT.includes(b.s)), ...B.filter(b => !FEAT.includes(b.s))];
+  $("#grid").innerHTML = sorted.map(b => `<a class="card" href="?story=${b.s}" data-story="${b.s}" data-card data-s="${b.s}">
+    <div class="im ${coverFit(b)}" style="--bg:${b.bg}"><img src="${sm(b.cover.f)}" alt="" loading="lazy">${b.own ? `<span class="badge">Studio-owned</span>` : FEAT.includes(b.s) ? `<span class="badge feat">Featured</span>` : ""}</div>
+    <h4>${b.t}</h4><p>${b.d}</p>
+    <div class="tags">${b.disc.map(d => `<span>${D[d]}</span>`).join("")}${b.aud.map(a => `<span class="a">${A[a]}</span>`).join("")}</div></a>`).join("");
+  $("#fBrand").insertAdjacentHTML("beforeend", [...B].sort((a, b) => a.t.localeCompare(b.t)).map(b => `<option value="${b.s}">${b.t}</option>`).join(""));
+  const used = k => Object.keys(k === "d" ? D : A).filter(x => B.some(b => (k === "d" ? b.disc : b.aud).includes(x)));
+  $("#fDisc").insertAdjacentHTML("beforeend", used("d").map(d => `<button class="chip" data-k="discipline" data-v="${d}" aria-pressed="false">${D[d]}</button>`).join(""));
+  $("#fAud").insertAdjacentHTML("beforeend", Object.keys(A).map(a => `<button class="chip" data-k="audience" data-v="${a}" aria-pressed="false">${A[a]}</button>`).join(""));
+  $("#audKey").innerHTML = Object.keys(A).map(a => `<a href="?audience=${a}#all" data-aud="${a}"><b>${A[a]}</b><span>${B.filter(b => b.aud.includes(a)).length} brands</span></a>`).join("");
+
+  const cards = $$("#grid .card");
+  function apply(anim = true) {
+    const state = anim && !reduce && window.Flip ? Flip.getState(cards) : null;
+    let n = 0; cards.forEach(c => { const on = ok(B.find(b => b.s === c.dataset.s)); c.style.display = on ? "" : "none"; n += on; });
+    $("#fBrand").value = st.brand;
+    $$("#fbar [data-k]").forEach(c => c.setAttribute("aria-pressed", st[c.dataset.k] === c.dataset.v));
+    $("#fOwn").setAttribute("aria-pressed", !!st.owner);
+    $$("#audKey a").forEach(a => a.classList.toggle("on", a.dataset.aud === st.audience));
+    const any = Object.values(st).some(Boolean);
+    $("#fCount").innerHTML = `Showing <b>${n}</b> of 27`; $("#fReset").disabled = !any;
+    $("#empty").classList.toggle("on", !n);
+    $("#emptyWhy").textContent = [st.brand && B.find(b => b.s === st.brand).t, st.discipline && D[st.discipline], st.audience && A[st.audience], st.owner && "Studio-owned"].filter(Boolean).join(" + ");
+    if (state) Flip.from(state, { duration: .55, ease: "power3.inOut", absolute: true, onEnter: e => gsap.fromTo(e, { autoAlpha: 0, scale: .9 }, { autoAlpha: 1, scale: 1, duration: .4 }), onLeave: e => gsap.to(e, { autoAlpha: 0, scale: .9, duration: .3 }), onComplete: () => ScrollTrigger.refresh() });
+    else ScrollTrigger.refresh();
+  }
+  const set = (k, v) => { st[k] = st[k] === v ? "" : v; write(); apply(); };
+  $("#fbar").addEventListener("click", e => { const c = e.target.closest("[data-k]"); if (c) set(c.dataset.k, c.dataset.v); });
+  $("#fOwn").addEventListener("click", () => set("owner", "studio"));
+  $("#fBrand").addEventListener("change", e => { st.brand = e.target.value; write(); apply(); });
+  const reset = () => { Object.keys(st).forEach(k => st[k] = ""); write(); apply(); };
+  $("#fReset").addEventListener("click", reset); $("#emptyReset").addEventListener("click", () => { reset(); $("#fBrand").focus(); });
+  $("#fMore").addEventListener("click", e => { const o = $("#fbar").classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", o); });
+  $("#audKey").addEventListener("click", e => { const a = e.target.closest("[data-aud]"); if (!a) return; e.preventDefault(); st.audience = a.dataset.aud; write(); apply();
+    WC.lenis ? WC.lenis.scrollTo("#all", { offset: -20, duration: 1.2 }) : $("#all").scrollIntoView(); });
+  read(); apply(false);
+  // arriving with filters in the URL lands on the archive
+  if (Object.values(st).some(Boolean) && !new URL(location.href).searchParams.get("story")) setTimeout(() => WC.lenis ? WC.lenis.scrollTo("#all", { immediate: true }) : $("#all").scrollIntoView(), 300);
+  $$("#grid img").forEach(i => i.addEventListener("load", () => ScrollTrigger.refresh(), { once: true }));
+})();
+
+/* ================= CTA ================= */
+liquid($("#liq"), { base: "#0c0c0b", cold: "#1f2a2a", warm: "#5a2414", hot: "#ec5b2a", seam: .28 });
+splitReveal(); rise(); magnets(".cta .btn,.h-in .btn");
+})();
+</script>
+</body>
+</html>

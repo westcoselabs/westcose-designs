@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apparel &amp; Merch — Concept A · Drop Pile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{--gold:#d9a441;--gold-2:#c48f2c;--khaki:#c7b48e;--heather:#6b6b68;--bone:#ece8dc;--accent:var(--gold)}
+body{background:#12110f}
+
+/* ===== hero pile ===== */
+.hero{height:100svh;min-height:680px;background:var(--gold);overflow:hidden;display:flex;flex-direction:column;color:var(--ink)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.55;mix-blend-mode:multiply;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .05 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-title{position:relative;z-index:1;padding:calc(94px + 3vh) var(--gut) 0;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(52px,12.6vw,232px);line-height:.8;letter-spacing:-.015em}
+.hero-title .ln{display:block;overflow:hidden;padding-bottom:.03em}.hero-title .ln>span{display:inline-block}
+.hero-title .ln:nth-child(2){padding-left:14vw}
+.hero-title .o{-webkit-text-stroke:2px var(--ink)}
+.hero .pile{bottom:84px}
+.strip{position:absolute;left:0;right:0;bottom:0;z-index:4;height:84px;background:var(--ink);color:var(--bone);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--gut)}
+.strip p{font-size:15px;color:#d6d1c3;max-width:60ch}
+.strip .hint{color:#9a978c;white-space:nowrap}
+.btn-gold{background:var(--gold);color:var(--ink)}.btn-gold:hover{background:var(--bone)}
+@media (max-width:860px){.strip p,.strip .hint{display:none}.hero-title .ln:nth-child(2){padding-left:0}}
+
+/* ===== work order ===== */
+.order{background:var(--paper);color:var(--ink)}
+.wo{position:relative;border-radius:6px;background:#fffdf7;box-shadow:0 30px 60px rgba(40,30,10,.15),0 0 0 1px rgba(12,12,11,.08);padding:clamp(20px,3vw,40px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(12,12,11,.06) 31px 32px)}
+.wo::before{content:"";position:absolute;left:-1px;right:-1px;top:-10px;height:20px;background:radial-gradient(circle at 10px 0,transparent 9px,#fffdf7 9.5px) 0 10px/20px 20px repeat-x}
+.wo-h{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:18px;border-bottom:2px solid var(--ink);margin-bottom:6px}
+.wo-h b{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(28px,3vw,44px);line-height:.9}
+.wo-f{padding:16px 18px 18px 0;border-bottom:1px dashed rgba(12,12,11,.2);display:flex;flex-direction:column;gap:6px}
+.wo-f:nth-child(3n+2),.wo-f:nth-child(3n+3){padding-left:18px;border-left:1px dashed rgba(12,12,11,.2)}
+.wo-f span{color:#6a675f}
+.wo-f b{font-family:var(--display);font-weight:600;font-size:22px;text-transform:uppercase;line-height:1.05}
+.wo-f p{font-size:14px;color:#47453f}
+.wo .stamp{position:absolute;right:28px;bottom:22px;rotate:-12deg;border:3px solid #c0392b;color:#c0392b;padding:6px 14px;border-radius:8px;font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;opacity:.85}
+
+/* ===== placement studio ===== */
+.studio{background:#12110f}
+.ps{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,3vw,48px);align-items:stretch}
+.ps-view{position:relative;border-radius:24px;background:radial-gradient(70% 70% at 50% 40%,#2a2824,#171614);display:grid;place-items:center;min-height:560px;overflow:hidden}
+.ps-view svg{width:min(80%,520px);height:auto;overflow:visible;transition:opacity .3s}
+.ps-view .ruler{position:absolute;left:10%;right:10%;bottom:28px;height:30px;color:#8f8b80}
+.ps-view .meas{position:absolute;left:50%;bottom:64px;translate:-50% 0;padding:6px 12px;border-radius:999px;background:var(--gold);color:var(--ink)}
+.ps-side{display:flex;flex-direction:column;gap:18px}
+.ctl h6{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.ctl .row{display:flex;flex-wrap:wrap;gap:8px}
+.sw{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px 0 6px;border-radius:999px;border:1px solid var(--line2);font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.sw i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.sw[aria-pressed="true"]{background:var(--bone);color:var(--ink)}
+.readouts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ro{padding:16px;border-radius:16px;background:#1c1b18;border:1px solid var(--line)}
+.ro span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ro b{display:block;font-family:var(--display);font-weight:700;font-size:30px;line-height:1.1;margin-top:4px}
+.ro small{display:block;color:#a9a597;font-size:13px;margin-top:2px}
+.ro.ok b{color:#9ccf8e}.ro.warn b{color:#f0b35a}.ro.bad b{color:#ef6f5b}
+.lw{padding:16px;border-radius:16px;background:#1c1b18;border:1px solid var(--line)}
+.lw input{width:100%;accent-color:var(--gold)}
+.lw .bars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.lw .bars div{display:flex;flex-direction:column;gap:6px}
+.lw .bars i{display:block;height:var(--h,2px);background:var(--bone);border-radius:1px;min-height:.5px}
+.lw .bars span{font-family:var(--mono);font-size:10px;color:#a9a597}
+.lw .bars b{font-family:var(--display);font-size:18px}
+.lw .bars .bad b{color:#ef6f5b}
+
+/* ===== Lafferty: repeat → polo → cap ===== */
+.laff{background:#eef3f6;color:var(--ink)}
+.laff-pin{height:100vh;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center;padding:100px var(--gut) 40px}
+.laff .eyebrow::before{background:#7fb3c8}
+.lview{position:relative;aspect-ratio:1;max-height:76vh;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 30px 60px rgba(20,50,70,.15);justify-self:center;width:100%}
+.lview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.lview .pol{opacity:0}
+.lview .tag{position:absolute;left:14px;top:14px;z-index:3;padding:6px 10px;border-radius:8px;background:var(--ink);color:#fff}
+.lsteps{list-style:none;display:grid;margin-top:26px}
+.lsteps li{padding:13px 0;border-top:1.5px solid rgba(12,12,11,.12);color:#8a9297;transition:color .3s}
+.lsteps li b{font-family:var(--display);font-weight:600;font-size:21px;text-transform:uppercase}
+.lsteps li p{font-size:14.5px;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s var(--ease),opacity .3s}
+.lsteps li.on{color:var(--ink)}.lsteps li.on p{max-height:140px;opacity:1}
+.pms{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 12px 6px 6px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(12,12,11,.1)}
+.pms i{width:22px;height:22px;border-radius:50%;background:#9cc8d8}
+.hats{background:#eef3f6;color:var(--ink);padding:0 var(--gut) clamp(90px,10vw,150px)}
+.hats figure{position:relative;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(20,50,70,.12)}
+.hats figure img{width:100%;height:auto}
+.hats .crown{position:absolute;left:0;right:0;height:33.3%;border:3px solid var(--gold);border-radius:12px;opacity:0;transition:opacity .3s,top .5s var(--ease);pointer-events:none}
+.hats .row{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+
+/* ===== DTF press ===== */
+.press{background:#1a1916}
+.press-pin{min-height:100vh;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center;padding:100px var(--gut) 40px}
+.pst{list-style:none;display:grid;gap:4px;margin-top:26px}
+.pst li{display:flex;gap:14px;align-items:baseline;padding:12px 16px;border-radius:14px;color:#77736a;transition:background .3s,color .3s}
+.pst li i{font-style:normal;font-family:var(--mono);font-size:11px;font-weight:600}
+.pst li b{font-family:var(--display);font-weight:600;font-size:22px;text-transform:uppercase}
+.pst li.on{background:#26241f;color:var(--bone)}.pst li.on i{color:var(--gold)}
+.machine{position:relative;width:100%;max-width:640px;justify-self:center}
+.machine svg{width:100%;height:auto;overflow:visible}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.methods>div{padding:16px;border-radius:16px;background:#22201c;border:1px solid var(--line)}
+.methods b{font-family:var(--display);font-weight:600;font-size:20px;text-transform:uppercase;display:block;margin-bottom:4px}
+.methods p{color:#a9a597;font-size:14px}
+
+/* ===== ready to sell ===== */
+.sell{background:var(--paper);color:var(--ink)}
+.sell-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,3vw,48px);align-items:start}
+.frame{position:relative;border-radius:20px;overflow:hidden;background:#ddd;aspect-ratio:1}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.crop{position:absolute;left:50%;top:50%;translate:-50% -50%;border:3px solid var(--gold);box-shadow:0 0 0 9999px rgba(12,12,11,.55);border-radius:10px;transition:width .6s var(--ease),height .6s var(--ease)}
+.crop span{position:absolute;left:8px;top:8px;padding:4px 8px;border-radius:6px;background:var(--gold);color:var(--ink)}
+.kind{position:absolute;right:14px;top:14px;z-index:2;padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--bone)}
+.picks{display:flex;flex-direction:column;gap:20px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.thumbs button{border-radius:14px;overflow:hidden;aspect-ratio:1;box-shadow:0 0 0 1px rgba(12,12,11,.12);transition:box-shadow .2s,transform .3s var(--ease)}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink);transform:translateY(-4px)}
+
+/* ===== CTA ===== */
+.cta{min-height:100vh;display:grid;place-items:center;overflow:hidden;padding:120px var(--gut);text-align:center;background:#0c0c0b}
+.cta canvas{position:absolute;inset:0;width:100%;height:100%}
+.cta-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;max-width:1000px}
+.cta-h{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(60px,10vw,184px);line-height:.84;text-shadow:0 10px 40px rgba(0,0,0,.45)}
+.cta-h em{font-style:normal;color:var(--gold)}
+.cta-in p{color:#ece5d6;max-width:46ch;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.cta .btn{height:62px;padding:0 30px}
+
+@media (max-width:980px){
+  .wo{grid-template-columns:1fr}.wo-f:nth-child(n){padding-left:0;border-left:0}
+  .ps,.laff-pin,.press-pin,.sell-grid,.methods{grid-template-columns:1fr}
+  .laff-pin{height:auto}.press-pin{min-height:auto}
+  .ps-view{min-height:420px}
+}
+</style>
+</head>
+<body data-page="apparel-merchandise" data-concept="a" data-names="Drop Pile|Clothesline" data-tone="light">
+<header class="sh"></header>
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" data-tone="light">
+  <h1 class="hero-title" aria-label="Merch people actually wear.">
+    <span class="ln"><span>Merch people</span></span>
+    <span class="ln"><span class="o">actually</span></span>
+    <span class="ln"><span>wear.</span></span>
+  </h1>
+  <div class="pile" id="pile" aria-label="WestCose tees, patches and marks. Drag and throw them."></div>
+  <div class="strip">
+    <p>Garment artwork, proofs and small-batch DTF printing — from one tee to a seasonal collection.</p>
+    <span class="hint mono">Drag · throw · click to add</span>
+    <a class="btn btn-gold" data-inquiry="apparel-merchandise" href="#" data-btn>Design a collection</a>
+  </div>
+</section>
+
+<!-- ============ WORK ORDER ============ -->
+<section class="order sec" id="brief" data-tone="light">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">01 — Bring these</p><h2 class="h2" data-split>Six answers<br>start the order.</h2></div>
+    <p class="lede d">Apparel decisions are physical. Fill these in roughly and every design choice after has something to stand on.</p>
+  </div>
+  <div class="wo" data-rise>
+    <div class="wo-h"><b>Apparel work order</b><span class="mono" style="color:#6a675f">No. 0001 · WestCose Designs</span></div>
+    <div class="wo-f"><span class="mono">01 · Artwork</span><b>Logo or illustration</b><p>The approved mark or drawing — editable files if you have them.</p></div>
+    <div class="wo-f"><span class="mono">02 · Garment</span><b>Tee, polo, hoodie, cap…</b><p>Blank style and brand, or let me suggest one.</p></div>
+    <div class="wo-f"><span class="mono">03 · Placement</span><b>Chest, back, sleeve, crown</b><p>Where each design sits, and how big.</p></div>
+    <div class="wo-f"><span class="mono">04 · Fabric colors</span><b>Every blank color</b><p>Dark and light blanks often need different versions of the art.</p></div>
+    <div class="wo-f"><span class="mono">05 · Quantities</span><b>Per style, per size</b><p>Small runs and bulk orders are produced differently.</p></div>
+    <div class="wo-f"><span class="mono">06 · Print method</span><b>DTF, screen, embroidery</b><p>Or tell me the look and I’ll recommend a method.</p></div>
+    <span class="stamp">Ready to quote</span>
+  </div>
+</section>
+
+<!-- ============ PLACEMENT STUDIO ============ -->
+<section class="studio sec" id="placement">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">02 — Placement studio</p><h2 class="h2" data-split>Same mark.<br>Different <em>jobs.</em></h2></div>
+    <p class="lede">A mark that works on a full back can disappear on a left chest or turn muddy on a heather blank. Try the WestCose kit on a garment and watch what changes.</p>
+  </div>
+  <div class="ps">
+    <div class="ps-view" id="psView" aria-live="polite">
+      <svg id="garment" viewBox="0 0 400 440" role="img" aria-label="Garment preview"></svg>
+      <span class="meas mono" id="meas">Left chest · 3.5 in wide</span>
+      <svg class="ruler" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4H400" stroke="currentColor"/><g id="ticks"></g></svg>
+    </div>
+    <div class="ps-side">
+      <div class="ctl"><h6>Artwork</h6><div class="row" id="cArt">
+        <button class="chip" aria-pressed="true" data-v="script">Script</button><button class="chip" aria-pressed="false" data-v="mono">Monogram</button><button class="chip" aria-pressed="false" data-v="patch">Patch</button></div></div>
+      <div class="ctl"><h6>Placement</h6><div class="row" id="cPlace">
+        <button class="chip" aria-pressed="true" data-v="chest">Left chest</button><button class="chip" aria-pressed="false" data-v="back">Full back</button><button class="chip" aria-pressed="false" data-v="cap">Cap front</button></div></div>
+      <div class="ctl"><h6>Blank</h6><div class="row" id="cBlank">
+        <button class="sw" aria-pressed="true" data-v="#141414"><i style="background:#141414"></i>Black</button><button class="sw" aria-pressed="false" data-v="#ece8dc"><i style="background:#ece8dc"></i>Bone</button><button class="sw" aria-pressed="false" data-v="#6b6b68"><i style="background:#6b6b68"></i>Heather</button><button class="sw" aria-pressed="false" data-v="#c7b48e"><i style="background:#c7b48e"></i>Khaki</button></div></div>
+      <div class="readouts">
+        <div class="ro" id="roVer"><span>Version</span><b>Reversed</b><small>White ink on a dark blank</small></div>
+        <div class="ro ok" id="roCon"><span>Contrast</span><b>16.8 : 1</b><small>Reads from across the room</small></div>
+      </div>
+      <div class="lw"><span class="mono" style="color:var(--muted)">Line-weight check · thinnest line on the full-back art</span>
+        <input type="range" id="lwIn" min="1" max="6" step=".5" value="2.5" aria-label="Thinnest line at full-back size, in points">
+        <div class="bars" id="lwBars"></div>
+        <p class="src demo" style="margin-top:10px">Typical print widths; your printer’s minimum line weight decides</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAFFERTY ============ -->
+<section class="laff" id="lafferty" data-tone="light">
+  <div class="laff-pin">
+    <div>
+      <p class="eyebrow mono">03 — Pattern to product · Lafferty Daniels</p>
+      <h2 class="h2" data-split>A flag repeat,<br>pulled back<br>to a polo.</h2>
+      <ol class="lsteps" id="lsteps">
+        <li class="on"><b>The repeat</b><p>Waterbury’s little flag, tiled so the rows interlock and no gap reads as a stripe.</p></li>
+        <li><b>On the polo</b><p>Across a polo body the same flag drops to a texture — you notice the color before the shape.</p></li>
+        <li><b>With the cap</b><p>The cap carries lettering instead, in the same blue, so the pair reads as one collection.</p></li>
+      </ol>
+      <span class="pms mono"><i></i>Pantone P 120-1 C + White</span>
+    </div>
+    <div class="lview" id="lview">
+      <span class="tag mono" id="ltag">Repeat · 400%</span>
+      <img class="pat" src="../../content/proof-media/logo-design/lafferty-daniels/lafferty-pattern.webp" alt="Waterbury flag repeat pattern">
+      <img class="pol" src="../../content/proof-media/logo-design/lafferty-daniels/lafferty-polo.webp" alt="Waterbury polo and cap flat with Pantone swatches">
+    </div>
+  </div>
+</section>
+<section class="hats" data-tone="light">
+  <div class="sec-head" style="margin-bottom:10px">
+    <div><p class="eyebrow mono">Colorways</p><h2 class="h2" style="font-size:clamp(36px,4vw,64px)">Black crown,<br>white crown.</h2></div>
+    <p class="lede d">One brand kit across a cap range: each mark is checked on the crown color it will actually sit on. Pick a row.</p>
+  </div>
+  <div class="row" id="hatRows"><button class="chip" aria-pressed="true" data-r="0">Patches</button><button class="chip" aria-pressed="false" data-r="1">Scripts</button><button class="chip" aria-pressed="false" data-r="2">Side marks</button></div>
+  <figure><img src="../../content/proof-media/logo-design/lafferty-daniels/lafferty-hats.webp" alt="Lafferty Daniels cap presentation: patches, scripts and side marks on black and white crowns"><span class="crown" id="crown"></span></figure>
+  <p class="src mock" style="margin-top:12px">Lafferty Daniels cap presentation sheet</p>
+</section>
+
+<!-- ============ DTF PRESS ============ -->
+<section class="press" id="press">
+  <div class="press-pin">
+    <div>
+      <p class="eyebrow mono">04 — Printed in-house</p>
+      <h2 class="h2" data-split>Press.<br>Peel.<br><em>Wear.</em></h2>
+      <ol class="pst" id="pst">
+        <li class="on"><i>01</i><b>Place the transfer</b></li>
+        <li><i>02</i><b>Press</b></li>
+        <li><i>03</i><b>Peel the film</b></li>
+        <li><i>04</i><b>Check the print</b></li>
+      </ol>
+      <div class="methods">
+        <div><b>Small runs · DTF</b><p>The studio runs a small direct-to-film operation for short runs and samples.</p></div>
+        <div><b>Bigger orders</b><p>Garment sourcing and access to bulk tee ordering. Quantities and scope are confirmed per job.</p></div>
+      </div>
+    </div>
+    <div class="machine">
+      <svg viewBox="0 0 600 560" id="pressSvg" aria-label="Top-down view of a swing-away heat press applying a transfer to a black tee">
+        <defs>
+          <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5a58"/><stop offset="1" stop-color="#2c2c2a"/></linearGradient>
+          <clipPath id="peelClip"><path id="peelPath" d="M0 0H600V560H0Z"/></clipPath>
+          <filter id="heat"><feTurbulence type="fractalNoise" baseFrequency=".02 .08" numOctaves="2" seed="3"><animate attributeName="seed" values="1;9;1" dur="2s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+        </defs>
+        <rect x="56" y="170" width="488" height="330" rx="26" fill="#22211d"/>
+        <rect x="176" y="196" width="248" height="232" rx="16" fill="#302f2b"/>
+        <path id="tee" d="M210 210 C226 226 374 226 390 210 L452 236 L482 300 L438 318 L430 306 L430 470 L170 470 L170 306 L162 318 L118 300 L148 236 Z" fill="#141414"/>
+        <path d="M232 214 C250 236 350 236 368 214" fill="none" stroke="#262626" stroke-width="4"/>
+        <rect x="224" y="222" width="152" height="152" rx="6" fill="none" stroke="#3a3833" stroke-dasharray="5 4"/>
+        <g id="print"><image href="../../content/proof-media/apparel/westcose-shop/summer-2025/artwork/westcose-summer-2025-surf-turf-chest-art.webp" x="240" y="236" width="120" height="120"/></g>
+        <g id="film" clip-path="url(#peelClip)"><rect x="228" y="226" width="144" height="144" rx="4" fill="rgba(236,240,245,.42)" stroke="rgba(255,255,255,.75)"/></g>
+        <path id="curl" d="M0 0Z" fill="#e8edf3" stroke="#fff" stroke-width="1"/>
+        <circle cx="540" cy="110" r="30" fill="#2f2e2b"/>
+        <g id="lid">
+          <path d="M540 110 L388 220" stroke="#2f2e2b" stroke-width="24" stroke-linecap="round"/>
+          <rect x="206" y="206" width="188" height="180" rx="14" fill="url(#steel)"/>
+          <rect x="216" y="216" width="168" height="160" rx="9" fill="none" stroke="#e0a63a" stroke-width="3" opacity=".8"/>
+          <text x="300" y="302" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" fill="#ece8dc" letter-spacing="3" id="readout">READY</text>
+        </g>
+        <circle cx="540" cy="110" r="11" fill="#e0a63a"/>
+        <g id="steam" opacity="0" filter="url(#heat)"><path d="M232 196c10-20-10-30 0-50M300 192c10-20-10-30 0-50M368 196c10-20-10-30 0-50" stroke="#ece8dc" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ READY TO SELL ============ -->
+<section class="sell sec light" id="sell" data-tone="light">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">05 — Ready to sell</p><h2 class="h2" data-split>Images that<br>do the selling.</h2></div>
+    <p class="lede d">Product presentation is part of the job when you need it: listing shots, social posts and ads. Every image is labelled for what it is — a mockup, a flat lay or a photograph.</p>
+  </div>
+  <div class="sell-grid">
+    <div class="frame" id="sFrame"><img id="sImg" src="../../content/proof-media/apparel/westcose-shop/shop-flat.webp" alt=""><span class="kind mono" id="sKind">Flat lay</span><div class="crop" id="crop"><span class="mono" id="cropLab">Listing · 1:1</span></div></div>
+    <div class="picks">
+      <div class="ctl"><h6 style="color:#6a675f">Image</h6><div class="thumbs" id="sThumbs">
+        <button aria-pressed="true" data-src="shop-flat" data-k="Flat lay"><img src="../../content/proof-media/apparel/westcose-shop/shop-flat-small.webp" alt="Front/back flat lay"></button>
+        <button aria-pressed="false" data-src="shop-hat" data-k="Mockup"><img src="../../content/proof-media/apparel/westcose-shop/shop-hat-small.webp" alt="Hat mockup"></button>
+        <button aria-pressed="false" data-src="shop-campaign" data-k="Seasonal image"><img src="../../content/proof-media/apparel/westcose-shop/shop-campaign-small.webp" alt="Seasonal image"></button></div></div>
+      <div class="ctl"><h6 style="color:#6a675f">Use</h6><div class="row" id="sUse">
+        <button class="chip" aria-pressed="true" data-r="1" data-l="Listing · 1:1">Product listing</button><button class="chip" aria-pressed="false" data-r=".8" data-l="Social post · 4:5">Social post</button><button class="chip" aria-pressed="false" data-r=".5625" data-l="Story ad · 9:16">Story ad</button><button class="chip" aria-pressed="false" data-r="1.91" data-l="Banner ad · 1.91:1">Banner ad</button></div></div>
+      <div class="hand" style="--cols:1">
+        <div style="min-height:0"><b>What you receive</b><p>Print artwork sized for each agreed placement, garment or pattern proofs, and the presentation or advertising images included in your quote.</p><div class="fmt"><span>Print files</span><span>Proofs</span><span>Listing images</span><span>Ad crops</span></div></div>
+      </div>
+      <a class="mono" href="https://shop.westcose.com" target="_blank" rel="noopener" style="border-bottom:1px solid currentColor;align-self:flex-start;padding-bottom:3px">See it in context at WestCose Shop ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" style="padding-top:0" data-tone="light">
+  <div class="faq">
+    <div><p class="eyebrow mono" style="margin-bottom:18px">06 — Questions</p><h2 class="h2">Before<br>we print.</h2></div>
+    <div>
+      <details><summary>Do you print, or only design?<i></i></summary><p>Both. Small runs can be printed in-house with DTF; bigger orders go through garment sourcing and bulk ordering. The quote confirms which.</p></details>
+      <details><summary>Will one file work on every blank?<i></i></summary><p>Rarely. Dark and light blanks usually need different versions, and small placements often need a simplified one. Those versions are part of the print artwork.</p></details>
+      <details><summary>Can you match our brand colors?<i></i></summary><p>Bring your color references. Ink and thread colors are proofed on the actual blank before a run.</p></details>
+      <details><summary>Do I need product photos?<i></i></summary><p>Only if you want them. Mockups, flat lays and campaign images can be added to the quote for listings, social posts and ads.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="start">
+  <canvas id="leak" aria-hidden="true"></canvas>
+  <div class="cta-in">
+    <p class="eyebrow mono" style="justify-content:center;color:var(--bone)">Apparel &amp; Merch · now booking</p>
+    <h2 class="cta-h">Make it<br><em>wearable.</em></h2>
+    <p>Send the artwork, the blanks you like and roughly how many. I’ll come back with placements, proofs and a print plan.</p>
+    <div class="cta-row" style="justify-content:center"><a class="btn btn-gold" data-inquiry="apparel-merchandise" href="#" data-btn>Design an apparel collection</a><a class="btn btn-line glass" href="https://shop.westcose.com" target="_blank" rel="noopener" style="color:var(--bone)" data-btn="ext">WestCose Shop</a></div>
+  </div>
+</section>
+</main>
+<footer class="sf" data-tape="Design an apparel collection|Tees|Caps|Patches|Polos|DTF in-house|Proofs|Product images"></footer>
+
+<script src="assets/libs.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/media/storefront.js"></script>
+<script>
+(() => {
+const { $, $$, clamp, reduce, desktop, rise, splitReveal, magnets, pile, film } = WC;
+const AP = WC.PM + "apparel/westcose-shop/", KIT = "../brand-identity-concepts/assets/wc/";
+document.documentElement.style.setProperty("--accent", "#d9a441");
+
+/* ---------- hero pile ---------- */
+(() => {
+  const tee = (s, f) => ({ src: AP + s + "/mockups/westcose-" + s + "-" + f + "-small.webp", w: 1.6, die: false, k: .36, label: f.replace(/-/g, " ") + " tee" });
+  const defs = [tee("summer-2026", "westcose-or-nothing-back"), { src: "../images/logo-service/patch-logo.webp", w: .8, label: "WestCose patch" }, tee("summer-2025", "surf-turf-back"),
+    { src: WC.PM + "logo-design/lafferty-daniels/lafferty-mark-small.webp", w: .55, label: "Lafferty Daniels monogram" }, tee("summer-2026", "westcose-designs-back"),
+    { src: AP + "summer-2025/artwork/westcose-summer-2025-surf-turf-chest-art-small.webp", w: .85, label: "Surf & Turf art" }, tee("summer-2026", "motel-front"), { src: KIT + "mono-gold.svg", w: .5, label: "WestCose monogram" },
+    tee("summer-2026", "low-tide-high-risk-back"), tee("summer-2025", "surf-turf-front"), { src: KIT + "patch.svg", w: .75, label: "WestCose patch" }, tee("summer-2026", "westcose-or-nothing-front")];
+  pile($("#pile"), defs, { count: 12, section: ".hero" });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (reduce) return;
+    gsap.from(".hero-title .ln>span", { yPercent: 110, duration: 1.2, stagger: .1, ease: "expo.out" });
+    gsap.from(".strip > *", { y: 20, autoAlpha: 0, duration: .8, stagger: .08, ease: "power3.out", delay: .4 }); });
+})();
+
+/* ---------- work order stamp ---------- */
+if (!reduce) gsap.from(".wo .stamp", { scale: 3, autoAlpha: 0, rotate: -40, duration: .5, ease: "back.out(2)", scrollTrigger: { trigger: ".wo", start: "center 70%" } });
+
+/* ---------- placement studio ---------- */
+(() => {
+  const svg = $("#garment"), ticks = $("#ticks");
+  const S = { art: "script", place: "chest", blank: "#141414" };
+  const ART = { script: { a: 500 / 156.33 }, mono: { a: 481.09 / 500 }, patch: { a: 1 } };
+  const WIDTH = { chest: 3.5, back: 11, cap: 4 }; // inches, typical
+  const lum = h => { const [r, g, b] = WC.hex(h).map(c => c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4)); return .2126 * r + .7152 * g + .0722 * b; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  const shade = (h, k) => { const [r, g, b] = WC.hex(h).map(c => Math.round(clamp(c * k) * 255)); return `rgb(${r},${g},${b})`; };
+  const TEE_F = "M120 40 C140 60 260 60 280 40 L352 72 L396 160 L334 186 L324 170 L324 430 L76 430 L76 170 L66 186 L4 160 L48 72 Z";
+  const CAP = "M70 250 C64 150 120 84 200 80 C280 84 336 150 330 250 Z";
+  const draw = () => {
+    const dark = ratio("#f4f1ea", S.blank) >= ratio("#0c0c0b", S.blank);
+    const ink = dark ? "#f4f1ea" : "#0c0c0b", r = ratio(ink, S.blank);
+    const file = S.art === "patch" ? KIT + "patch.svg" : KIT + S.art + (dark ? "-white" : "") + ".svg";
+    let g = "", box;
+    if (S.place === "cap") {
+      svg.setAttribute("viewBox", "0 0 400 330");
+      g = `<path d="${CAP}" fill="${S.blank}"/><path d="M200 80 C186 120 180 190 182 250 M200 80 C214 120 220 190 218 250" stroke="${shade(S.blank, .8)}" stroke-width="2" fill="none"/>
+        <path d="M44 258 C110 236 290 236 356 258 C376 270 366 296 340 296 C270 282 130 282 60 296 C34 296 24 270 44 258Z" fill="${shade(S.blank, .78)}"/><circle cx="200" cy="80" r="7" fill="${shade(S.blank, .85)}"/>`;
+      const w = S.art === "script" ? 150 : 96; box = [200 - w / 2, 165 - (w / ART[S.art].a) / 2, w, w / ART[S.art].a];
+    } else {
+      svg.setAttribute("viewBox", "0 0 400 440");
+      const neck = S.place === "back" ? `<path d="M140 46 C160 58 240 58 260 46" fill="none" stroke="${shade(S.blank, .75)}" stroke-width="5"/>` : `<path d="M140 44 C160 80 240 80 260 44" fill="none" stroke="${shade(S.blank, .75)}" stroke-width="5"/>`;
+      g = `<path d="${TEE_F}" fill="${S.blank}"/>${neck}<path d="M76 170 L76 430" stroke="${shade(S.blank, .88)}" stroke-width="2"/><path d="M324 170 L324 430" stroke="${shade(S.blank, .88)}" stroke-width="2"/>`;
+      if (S.place === "chest") { const w = S.art === "script" ? 74 : 46; box = [228, 112, w, w / ART[S.art].a]; }
+      else { const w = S.art === "script" ? 200 : 168; box = [200 - w / 2, 104, w, w / ART[S.art].a]; }
+    }
+    svg.innerHTML = g + `<image href="${file}" x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}" preserveAspectRatio="xMidYMid meet"/>
+      <rect x="${box[0] - 4}" y="${box[1] - 4}" width="${box[2] + 8}" height="${box[3] + 8}" fill="none" stroke="#d9a441" stroke-width="1.2" stroke-dasharray="4 3" rx="3"/>`;
+    $("#meas").textContent = `${{ chest: "Left chest", back: "Full back", cap: "Cap front" }[S.place]} · ${WIDTH[S.place]} in wide · typical`;
+    const ver = $("#roVer"); $("b", ver).textContent = S.art === "patch" ? "Full color" : dark ? "Reversed" : "Positive";
+    $("small", ver).textContent = S.art === "patch" ? "The emblem carries its own background" : dark ? "White ink on a dark blank" : "Black ink on a light blank";
+    const con = $("#roCon"); con.className = "ro " + (r >= 7 ? "ok" : r >= 4.5 ? "warn" : "bad");
+    $("b", con).textContent = r.toFixed(1) + " : 1"; $("small", con).textContent = r >= 7 ? "Reads from across the room" : r >= 4.5 ? "Fine up close, weaker at distance" : "Too close to the blank — change ink";
+    if (!reduce) gsap.fromTo(svg.querySelector("image"), { scale: .9, transformOrigin: "50% 50%", autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .45, ease: "back.out(1.6)" });
+    lw();
+  };
+  ticks.innerHTML = Array.from({ length: 13 }, (_, i) => `<path d="M${i * 400 / 12} 4V${i % 3 ? 12 : 20}" stroke="currentColor"/>`).join("");
+  const group = (id, key) => $(id).addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (!b) return; S[key] = b.dataset.v; $$("[data-v]", $(id)).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
+  group("#cArt", "art"); group("#cPlace", "place"); group("#cBlank", "blank");
+  const lw = () => { const pt = +$("#lwIn").value;
+    $("#lwBars").innerHTML = [["Full back", 11], ["Left chest", 3.5], ["Cap front", 4]].map(([n, w]) => { const v = pt * w / 11; return `<div class="${v < 1 ? "bad" : ""}"><span>${n} · ${w} in</span><i style="--h:${Math.max(.5, v * 1.4)}px"></i><b>${v.toFixed(2)} pt</b><span>${v < 1 ? "Simplify for this size" : "Holds up"}</span></div>`; }).join(""); };
+  $("#lwIn").addEventListener("input", lw);
+  draw();
+  /* auto-tour once */
+  ScrollTrigger.create({ trigger: "#placement", start: "top 40%", once: true, onEnter: () => { if (reduce) return; const seq = [["#cBlank", 1], ["#cPlace", 1], ["#cBlank", 2], ["#cArt", 1], ["#cPlace", 0], ["#cBlank", 0]]; seq.forEach(([id, i], k) => setTimeout(() => $$("[data-v]", $(id))[i].click(), 900 + k * 1100)); } });
+})();
+
+/* ---------- Lafferty pull-back ---------- */
+(() => {
+  const pat = $("#lview .pat"), pol = $("#lview .pol"), tag = $("#ltag"), lis = $$("#lsteps li");
+  const tl = gsap.timeline({ paused: true })
+    .fromTo(pat, { scale: 4 }, { scale: 1, duration: .38, ease: "power2.inOut" }, 0)
+    .fromTo(pol, { scale: 3.4, xPercent: 0, yPercent: -18, transformOrigin: "36% 70%" }, { scale: 1, yPercent: 0, duration: .55, ease: "power2.inOut" }, .36)
+    .to(pol, { autoAlpha: 1, duration: .1 }, .36).to(pat, { autoAlpha: 0, duration: .1 }, .42).to({}, { duration: .1 });
+  const step = p => { const i = p < .36 ? 0 : p < .72 ? 1 : 2; lis.forEach((l, j) => l.classList.toggle("on", j === i)); tag.textContent = ["Repeat · " + Math.round(clamp(4 - p / .38 * 3, 1, 4) * 100) + "%", "Polo body", "Polo + cap · Waterbury"][i]; };
+  if (desktop.matches && !reduce) ScrollTrigger.create({ trigger: "#lafferty", start: "top top", end: "+=180%", pin: ".laff-pin", scrub: .6, onUpdate: s => { tl.progress(s.progress); step(s.progress); } });
+  else { tl.progress(1); step(1); }
+  const crown = $("#crown"); const rowTo = r => { crown.style.top = (r * 33.3) + "%"; crown.style.opacity = 1; };
+  $("#hatRows").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (!b) return; $$("#hatRows [data-r]").forEach(x => x.setAttribute("aria-pressed", x === b)); rowTo(+b.dataset.r); });
+  ScrollTrigger.create({ trigger: ".hats figure", start: "top 70%", once: true, onEnter: () => rowTo(0) });
+})();
+
+/* ---------- DTF press ---------- */
+(() => {
+  const lis = $$("#pst li"), lid = $("#lid"), peel = $("#peelPath"), curl = $("#curl"), rd = $("#readout"), steam = $("#steam");
+  gsap.set(lid, { rotation: 52, svgOrigin: "540 110" });
+  const o = { k: 0 };
+  const SQ = [[228, 226], [372, 226], [372, 370], [228, 370]];
+  const peelAt = k => { // fold line x − y = c sweeps from the top-right corner; the peeled part is mirrored across it
+    const c = 146 - k * 292;
+    peel.setAttribute("d", k <= 0 ? "M0 0H600V560H0Z" : `M${c - 1000} -1000L${c + 1000} 1000L-1000 1000L-1000 -1000Z`);
+    if (k <= 0 || k >= 1) { curl.setAttribute("d", "M0 0Z"); return; }
+    const out = [], f = p => p[0] - p[1] - c;
+    SQ.forEach((p, i) => { const q = SQ[(i + 1) % 4], a = f(p), b = f(q);
+      if (a > 0) out.push(p);
+      if ((a > 0) !== (b > 0)) { const t = a / (a - b); out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); } });
+    curl.setAttribute("d", out.length ? "M" + out.map(([x, y]) => `${(y + c).toFixed(1)} ${(x - c).toFixed(1)}`).join("L") + "Z" : "M0 0Z");
+    curl.style.opacity = 1 - Math.max(0, k - .8) * 5;
+  };
+  const tl = gsap.timeline({ paused: true })
+    .to(lid, { rotation: 0, duration: .28, ease: "power2.inOut" }, .1)
+    .to(steam, { opacity: 1, duration: .04 }, .4)
+    .to(lid, { rotation: 52, duration: .2, ease: "power2.inOut" }, .55).to(steam, { opacity: 0, duration: .04 }, .55)
+    .to(o, { k: 1, duration: .22, ease: "power1.inOut", onUpdate: () => peelAt(o.k) }, .76).to({}, { duration: .04 });
+  const step = p => { const i = p < .1 ? 0 : p < .66 ? 1 : p < .97 ? 2 : 3; lis.forEach((l, j) => l.classList.toggle("on", j === i)); rd.textContent = ["READY", "PRESSING", "PEEL", "DONE ✓"][i]; };
+  peelAt(0);
+  if (desktop.matches && !reduce) ScrollTrigger.create({ trigger: "#press", start: "top top", end: "+=200%", pin: ".press-pin", scrub: .6, onUpdate: s => { tl.progress(s.progress); step(s.progress); } });
+  else ScrollTrigger.create({ trigger: "#press", start: "top 60%", once: true, onEnter: () => { gsap.to(tl, { progress: 1, duration: reduce ? 0 : 3.5, ease: "none", onUpdate: () => step(tl.progress()) }); } });
+})();
+
+/* ---------- ready to sell ---------- */
+(() => {
+  const img = $("#sImg"), kind = $("#sKind"), crop = $("#crop"), lab = $("#cropLab"), fr = $("#sFrame"); let r = 1;
+  const fit = () => { const W = fr.clientWidth * .9, H = fr.clientHeight * .9; let w = W, h = W / r; if (h > H) { h = H; w = H * r; } crop.style.width = w + "px"; crop.style.height = h + "px"; };
+  $("#sThumbs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $$("#sThumbs button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    gsap.to(img, { opacity: 0, duration: .2, onComplete: () => { img.src = AP + b.dataset.src + ".webp"; img.onload = () => gsap.to(img, { opacity: 1, duration: .3 }); } }); kind.textContent = b.dataset.k; });
+  $("#sUse").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (!b) return; $$("#sUse [data-r]").forEach(x => x.setAttribute("aria-pressed", x === b)); r = +b.dataset.r; lab.textContent = b.dataset.l; fit(); });
+  fit(); addEventListener("resize", fit);
+})();
+
+/* ---------- CTA ---------- */
+const M = window.WC_MEDIA || {};
+if (M.storefront) film($("#leak"), M.storefront.src, { c1: "#ff7a2b", c2: "#d9a441", intensity: .7, seed: 5.1, bg: "#0c0c0b", fit: 1, dark: .45 });
+splitReveal(); rise(); magnets(".cta .btn,.strip .btn");
+})();
+</script>
+</body>
+</html>

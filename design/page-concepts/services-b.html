@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All services — Concept B · Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{--accent:#e0552b;--pp:#f2ede1}
+body{background:var(--pp);color:var(--ink)}
+
+/* ===== hero: the sentence finder ===== */
+.hero{min-height:100svh;padding:130px var(--gut) 60px;display:grid;grid-template-rows:auto 1fr;gap:clamp(30px,4vw,60px);background:var(--pp);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line-d) 1px,transparent 1px),linear-gradient(90deg,var(--line-d) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(80% 70% at 50% 30%,#000,transparent 80%);pointer-events:none}
+.sent{position:relative;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(46px,7.4vw,136px);line-height:1.02;letter-spacing:-.01em}
+.sent .ln{display:flex;flex-wrap:wrap;align-items:center;gap:.25em}
+.slot{position:relative;display:inline-block;height:1.04em;overflow:hidden;border-radius:.16em;background:var(--ink);color:var(--pp);padding:0 .62em 0 .22em;vertical-align:middle;box-shadow:inset 0 .06em .12em rgba(0,0,0,.5),0 .06em 0 rgba(255,255,255,.6)}
+.slot::before,.slot::after{content:"";position:absolute;left:0;right:0;height:.1em;opacity:.7;z-index:2;pointer-events:none}
+.slot::before{top:0;background:linear-gradient(180deg,rgba(12,12,11,.9),transparent)}
+.slot::after{bottom:0;background:linear-gradient(0deg,rgba(12,12,11,.9),transparent)}
+.slot.ctx{background:var(--accent);color:var(--ink)}
+.slot.ctx::before{background:linear-gradient(180deg,rgba(224,85,43,.9),transparent)}.slot.ctx::after{background:linear-gradient(0deg,rgba(224,85,43,.9),transparent)}
+.strip{display:flex;flex-direction:column;will-change:transform}
+.strip span{display:block;height:1.04em;line-height:1.04em;white-space:nowrap}
+.slot select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:3;font-size:16px}
+.slot .car{position:absolute;right:.16em;top:50%;width:.28em;height:.28em;translate:0 -50%;z-index:2;pointer-events:none}
+.slot:focus-within{outline:3px solid var(--accent);outline-offset:4px}
+.slot.ctx:focus-within{outline-color:var(--ink)}
+.sent .dot{color:var(--accent)}
+.h-hint{position:relative;display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6a665c}
+.h-hint button{text-decoration:underline;text-underline-offset:3px}
+.res{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;border-radius:32px;overflow:hidden;background:var(--white);border:1px solid var(--line-d);box-shadow:0 30px 80px rgba(60,40,15,.12);min-height:380px}
+.res-art{position:relative;background:var(--rb,#eee);display:grid;place-items:center;overflow:hidden;min-height:300px}
+.res-art img{position:absolute;width:76%;height:76%;object-fit:contain}
+.res-tx{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:14px}
+.res-tx .mono{color:var(--accent)}
+.res-tx h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(40px,4.6vw,78px);line-height:.88}
+.res-tx .one{font-size:18px;color:#3d3b35;max-width:42ch}
+.hintbox{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:#f6efdf;border:1px solid #eadfc4;font-size:14.5px;color:#4a4537}
+.hintbox i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--ink);display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700}
+.res-tx .bring{display:flex;flex-wrap:wrap;gap:6px}
+.res-tx .bring span{padding:5px 10px;border-radius:999px;border:1px solid var(--line-d2);font-size:12.5px}
+.res-tx .cta-row{margin-top:auto}
+.res-tx .also{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:#6a665c;text-transform:uppercase}
+.res-tx .also a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* ===== side by side ===== */
+.cmp{padding:clamp(90px,10vw,150px) var(--gut)}
+.cmp-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tbl{border-top:2px solid var(--ink)}
+.thead,.trow{display:grid;grid-template-columns:minmax(0,1.15fr) repeat(3,minmax(0,1fr)) 190px;gap:22px}
+.thead{position:sticky;top:84px;z-index:5;padding:12px 0;background:var(--pp);border-bottom:1px solid var(--ink);font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6a665c}
+.tgrp{padding:28px 0 8px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.trow{position:relative;padding:22px 0;border-bottom:1px solid var(--line-d2);transition:background .3s}
+.trow::before{content:"";position:absolute;inset:0 calc(var(--gut) * -1);background:#fff;opacity:0;transition:opacity .3s;z-index:-1}
+.trow:hover::before{opacity:.55}
+.trow.match::before{opacity:1;background:#fbe3d6}
+.trow .sv{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start}
+.trow .sv .th{width:72px;height:72px;border-radius:14px;background:var(--tb);display:grid;place-items:center;overflow:hidden}
+.trow .sv .th img{width:84%;height:84%;object-fit:contain}
+.trow h3{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:clamp(22px,1.9vw,30px);line-height:1}
+.trow .sv p{font-size:13.5px;color:#55534c;margin-top:6px}
+.trow ul{list-style:none;display:grid;gap:6px;font-size:14px;color:#3d3b35;line-height:1.35}
+.trow li{padding-left:14px;position:relative}
+.trow li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;border:1.5px solid var(--ink)}
+.trow .go{display:flex;flex-direction:column;gap:6px}
+.trow .go a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line-d2);transition:background .2s,color .2s}
+.trow .go a:first-child{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.trow .go a:hover{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.trow .lab{display:none}
+
+/* ===== what you always get ===== */
+.always{padding:0 var(--gut) clamp(90px,10vw,150px)}
+.al{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.al div{border-radius:22px;padding:20px;background:var(--ink);color:var(--bone);min-height:200px;display:flex;flex-direction:column;gap:10px}
+.al b{font-family:var(--display);font-weight:600;font-size:24px;text-transform:uppercase;line-height:1}
+.al p{color:#b9b4a7;font-size:14px}
+.al i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--accent)}
+
+/* ===== CTA: aurora inside the words ===== */
+.cta{position:relative;background:#0c0c0b;color:var(--bone);overflow:hidden}
+.cta canvas{display:block;width:100%;height:min(56vw,620px)}
+.cta-in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;padding:0 var(--gut) 90px;margin-top:-40px;position:relative}
+.cta .lede{max-width:44ch}
+
+@media (max-width:1100px){.thead{display:none}.trow{grid-template-columns:1fr 1fr;gap:16px}.trow .sv,.trow .go{grid-column:1/-1}.trow .go{flex-direction:row;flex-wrap:wrap}.trow .lab{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6a665c;margin-bottom:6px}.al{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.res{grid-template-columns:1fr}.res-art{min-height:240px}.trow{grid-template-columns:1fr}.sent{font-size:clamp(36px,10vw,60px)}.al{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="services" data-concept="b" data-names="Stage|Finder" data-tone="light">
+<header class="sh"></header>
+
+<main>
+<section class="hero" id="top" data-tone="light" aria-labelledby="finder">
+  <div>
+    <p class="eyebrow mono" style="margin-bottom:24px" data-intro>All services · find yours</p>
+    <h1 class="sent" id="finder">
+      <span class="ln"><span>I need</span>
+        <span class="slot" id="slotA"><span class="strip"></span><svg class="car" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg><select id="selA" aria-label="What do you need made?"></select></span></span>
+      <span class="ln"><span>for</span>
+        <span class="slot ctx" id="slotB"><span class="strip"></span><svg class="car" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg><select id="selB" aria-label="What is it for?"></select></span><span class="dot">.</span></span>
+    </h1>
+    <div class="h-hint" data-intro><span>Change either word — the answer updates below.</span><button id="spin">Surprise me</button><a href="#compare">Or compare all eight →</a></div>
+  </div>
+  <article class="res" id="res" aria-live="polite">
+    <div class="res-art" id="resArt"></div>
+    <div class="res-tx">
+      <p class="mono" id="resG"></p>
+      <h2 id="resT"></h2>
+      <p class="one" id="resOne"></p>
+      <div class="hintbox"><i>i</i><span id="resHint"></span></div>
+      <div><p class="mono" style="color:#6a665c;margin-bottom:8px">Bring</p><div class="bring" id="resBring"></div></div>
+      <div class="cta-row" id="resCta"></div>
+      <p class="also" id="resAlso"></p>
+    </div>
+  </article>
+</section>
+
+<section class="cmp light" id="compare" data-tone="light" style="background:var(--pp)" aria-labelledby="cH">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">Side by side</p><h2 class="h2" id="cH" data-split>All eight, <em>one table</em></h2></div>
+    <p class="lede">What you bring, what you decide with me and what you receive — for every offer. The row your finder picked is highlighted.</p>
+  </div>
+  <div class="cmp-bar" role="group" aria-label="Show group"><button class="chip" data-g="" aria-pressed="true">All eight</button></div>
+  <div class="tbl" id="tbl">
+    <div class="thead" aria-hidden="true"><span>Service</span><span>You bring</span><span>You decide</span><span>You receive</span><span>Next</span></div>
+  </div>
+</section>
+
+<section class="always light" data-tone="light" style="background:var(--pp)" aria-labelledby="alH">
+  <div class="sec-head"><div><p class="eyebrow mono">Every project</p><h2 class="h2" id="alH" data-split>The same <em>four steps</em></h2></div>
+    <p class="lede">Whichever row you start from, the work moves the same way. <a data-page-link="process" style="text-decoration:underline">See the process</a>.</p></div>
+  <div class="al" data-rise="kids">
+    <div><i>01</i><b>Share the brief</b><p>Goal, audience, where it’s going and any files you have. Printer or game specs for production work.</p></div>
+    <div><i>02</i><b>Explore and select</b><p>Directions in the right medium — logo sheets, sketches, layouts or garment proofs. You pick what goes forward.</p></div>
+    <div><i>03</i><b>Refine in context</b><p>The chosen direction at real scale, on the material, screen or mesh it’s for.</p></div>
+    <div><i>04</i><b>Prepare the handoff</b><p>Sources, production files and previews — checked that you can actually use them.</p></div>
+  </div>
+</section>
+
+<section class="cta" id="start" data-tone="dark">
+  <canvas id="aText" aria-hidden="true"></canvas>
+  <div class="cta-in">
+    <p class="lede">Still between two rows? Send the general brief and say what you’re trying to make. I’ll point you at the right service.</p>
+    <div class="cta-row"><a class="btn btn-accent" data-page-link="start-a-project" data-btn>Start a project</a><a class="btn btn-line" data-page-link="work" data-btn>See the work</a></div>
+  </div>
+  <h2 class="sr">Start a project</h2>
+</section>
+</main>
+
+<footer class="sf"></footer>
+
+<script src="assets/libs.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/services.js"></script>
+<script>
+(() => {
+const { $, $$, reduce, splitReveal, rise, magnets, auroraText, inquiry, ARW, EXT } = WC;
+const { list: S, by, src, GROUPS } = WC_SVC;
+
+/* ================= the finder ================= */
+const A = [["a logo", "logo-design"], ["a brand kit", "brand-identity"], ["an illustration", "illustration"], ["a website", "web-design"], ["game art", "game-artwork"],
+  ["shirts & hats", "apparel-merchandise"], ["labels or a box", "packaging-labels"], ["cards, flyers, signs", "print-design"], ["…not sure yet", ""]];
+const Bc = [["a new business", "new"], ["a brand refresh", "refresh"], ["an event", "event"], ["products I sell", "products"], ["my game", "game"]];
+const HINT = {
+  new: s => s.k === "logo-design" ? "Starting from nothing is fine — bring the name and who it’s for. Several directions come first." : s.k === "brand-identity" ? "A kit builds on an approved logo. No logo yet? Logo Design comes first, then the kit." : "No logo yet? Most new businesses start with Logo Design, then bring the mark here.",
+  refresh: s => "Bring the artwork you have now and note what has to stay — a colour, a symbol, a name style.",
+  event: s => s.k === "apparel-merchandise" ? "Bring the date, garments and rough quantities so proofs and the print run fit the schedule." : s.k === "print-design" ? "Bring the date, the copy and how far away the sign is read." : "Bring the event date so the rounds and proofs fit around it.",
+  products: s => s.k === "apparel-merchandise" ? "Ask for product and listing images in the quote — flat lays, mockups or seasonal images." : s.k === "packaging-labels" ? "Bring the printer’s template and substrate; their specs set the real measurements." : "Say where the products are sold so the work fits the shelf, the listing or the table.",
+  game: s => s.k === "game-artwork" ? "Bring the engine, target sizes, the animation list and any UV templates." : "Game projects usually route through Game Artwork — mention the engine and asset sizes."
+};
+const strip = (slot, items) => { const st = $(".strip", slot); st.innerHTML = [0, 1, 2].map(() => items.map(([t]) => `<span>${t}</span>`).join("")).join(""); return st; };
+const stA = strip($("#slotA"), A), stB = strip($("#slotB"), Bc);
+$("#selA").innerHTML = A.map(([t, k], i) => `<option value="${i}">${t}</option>`).join("");
+$("#selB").innerHTML = Bc.map(([t, k], i) => `<option value="${i}">${t}</option>`).join("");
+const meas = document.createElement("span"); meas.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap"; $("#finder").appendChild(meas);
+const cur = { a: 0, b: 0 };
+function reel(slot, st, items, from, to, spin) {
+  const n = items.length, per = 100 / (n * 3);
+  meas.textContent = items[to][0]; const w = meas.getBoundingClientRect().width;
+  const pad = parseFloat(getComputedStyle(slot).paddingLeft) + parseFloat(getComputedStyle(slot).paddingRight);
+  if (reduce || !spin) { gsap.set(st, { yPercent: -(n + to) * per }); gsap.set(slot, { width: w + pad }); return; }
+  gsap.to(slot, { width: w + pad, duration: .7, ease: "power3.inOut" });
+  gsap.fromTo(st, { yPercent: -(n + from) * per }, { yPercent: -(2 * n + to) * per, duration: 1.1, ease: "back.out(1.1)", onComplete: () => gsap.set(st, { yPercent: -(n + to) * per }) });
+}
+function answer() {
+  const k = A[cur.a][1], ctx = Bc[cur.b][1];
+  if (!k) { // not sure: the general brief
+    $("#res").style.setProperty("--rb", "#0c0c0b");
+    $("#resArt").innerHTML = `<img src="../images/logo-service/patch-logo.webp" alt="" style="width:42%;height:42%">`;
+    $("#resG").textContent = "General brief"; $("#resT").textContent = "Tell me the idea";
+    $("#resOne").textContent = "Describe what you’re trying to make. I’ll say which service fits — or which two.";
+    $("#resHint").textContent = "A rough idea is enough. Links to things you like help.";
+    $("#resBring").innerHTML = ["What you’re making", "Who it’s for", "Anything to look at"].map(x => `<span>${x}</span>`).join("");
+    $("#resCta").innerHTML = `<a class="btn btn-accent" href="${WC.href("start-a-project")}">Send the general brief ${ARW}</a>`;
+    $("#resAlso").innerHTML = `Or <a href="#compare">compare all eight</a>`;
+  } else {
+    const s = by[k];
+    $("#res").style.setProperty("--rb", s.bg);
+    $("#resArt").innerHTML = `<img src="${src(s, "img")}" alt="">`;
+    $("#resG").textContent = `${String(S.indexOf(s) + 1).padStart(2, "0")} · ${s.g}`; $("#resT").textContent = s.t; $("#resOne").textContent = s.one;
+    $("#resHint").textContent = HINT[ctx](s);
+    $("#resBring").innerHTML = s.bring.map(x => `<span>${x}</span>`).join("");
+    const ext = s.ext && (s.k === "web-design" || s.k === "game-artwork");
+    $("#resCta").innerHTML = ext ? `<a class="btn btn-accent" href="${s.ext}" target="_blank" rel="noopener">${s.extT} ${EXT}</a><a class="btn btn-line" href="${inquiry(s.inq)}">${s.cta} ${ARW}</a>`
+      : `<a class="btn btn-accent" href="${inquiry(s.inq)}">${s.k === "packaging-labels" ? "Set up my files" : s.cta} ${ARW}</a><a class="btn btn-line" href="${s.path()}">How it works ${ARW}</a>`;
+    const pair = { "logo-design": "brand-identity", "brand-identity": "apparel-merchandise", "illustration": "apparel-merchandise", "web-design": "logo-design", "game-artwork": "illustration", "apparel-merchandise": "illustration", "packaging-labels": "brand-identity", "print-design": "packaging-labels" }[k];
+    $("#resAlso").innerHTML = `Often paired with <a href="${WC.href(pair)}">${by[pair].t}</a>`;
+  }
+  $$(".trow").forEach(r => r.classList.toggle("match", r.dataset.k === k));
+  if (!reduce) { gsap.fromTo("#resArt img", { scale: .86, autoAlpha: 0, rotate: -4 }, { scale: 1, autoAlpha: 1, rotate: 0, duration: .8, ease: "expo.out" });
+    gsap.fromTo(".res-tx>*", { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6, stagger: .04, ease: "power3.out" }); }
+  const u = new URL(location.href); u.searchParams.set("need", k || "general"); u.searchParams.set("for", ctx); history.replaceState(null, "", u);
+}
+$("#selA").addEventListener("change", e => { const t = +e.target.value; reel($("#slotA"), stA, A, cur.a, t, true); cur.a = t; answer(); });
+$("#selB").addEventListener("change", e => { const t = +e.target.value; reel($("#slotB"), stB, Bc, cur.b, t, true); cur.b = t; answer(); });
+$("#spin").addEventListener("click", () => { let t; do t = Math.floor(Math.random() * (A.length - 1)); while (t === cur.a);
+  let u; do u = Math.floor(Math.random() * Bc.length); while (u === cur.b && Bc.length > 1);
+  reel($("#slotA"), stA, A, cur.a, t, true); reel($("#slotB"), stB, Bc, cur.b, u, true); cur.a = t; cur.b = u; $("#selA").value = t; $("#selB").value = u; answer(); });
+
+/* ================= comparison table ================= */
+(() => {
+  let h = "";
+  GROUPS.forEach(g => { h += `<p class="tgrp" data-g="${g}">${g}</p>`;
+    S.filter(s => s.g === g).forEach(s => { const ext = s.ext && (s.k === "web-design" || s.k === "game-artwork");
+      h += `<div class="trow" data-k="${s.k}" data-g="${g}">
+        <div class="sv"><span class="th" style="--tb:${s.bg}"><img src="${src(s, "img", s.svg || s.raw ? "" : "-small")}" alt="" loading="lazy"></span><div><h3>${s.t}</h3><p>${s.one}</p></div></div>
+        <div><span class="lab">You bring</span><ul>${s.bring.map(x => `<li>${x}</li>`).join("")}</ul></div>
+        <div><span class="lab">You decide</span><ul>${s.decide.map(x => `<li>${x}</li>`).join("")}</ul></div>
+        <div><span class="lab">You receive</span><ul>${s.receive.map(x => `<li>${x}</li>`).join("")}</ul></div>
+        <div class="go">${ext ? `<a href="${s.ext}" target="_blank" rel="noopener">${s.k === "web-design" ? "WestCose Labs" : "WestCose World"} <span>↗</span></a><a href="${inquiry(s.inq)}">${s.cta} <span>→</span></a>`
+          : `<a href="${inquiry(s.inq)}">Start <span>→</span></a><a href="${s.path()}">How it works <span>→</span></a>`}</div></div>`; }); });
+  $("#tbl").insertAdjacentHTML("beforeend", h);
+  $(".cmp-bar").insertAdjacentHTML("beforeend", GROUPS.map(g => `<button class="chip" data-g="${g}" aria-pressed="false">${g}</button>`).join(""));
+  $(".cmp-bar").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (!b) return;
+    $$(".cmp-bar [data-g]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    $$("#tbl [data-g]").forEach(r => r.style.display = !b.dataset.g || r.dataset.g === b.dataset.g ? "" : "none"); ScrollTrigger.refresh(); });
+  if (!reduce) gsap.from(".trow", { y: 30, autoAlpha: 0, duration: .8, stagger: .05, ease: "power3.out", scrollTrigger: { trigger: "#tbl", start: "top 80%" } });
+})();
+
+/* first paint: read ?need=&for= so a finder answer can be shared */
+(() => { const q = new URL(location.href).searchParams, n = q.get("need"), f = q.get("for");
+  const ia = A.findIndex(([, k]) => k === (n === "general" ? "" : n)), ib = Bc.findIndex(([, k]) => k === f);
+  if (ia >= 0) cur.a = ia; if (ib >= 0) cur.b = ib; $("#selA").value = cur.a; $("#selB").value = cur.b;
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { reel($("#slotA"), stA, A, 0, cur.a, false); reel($("#slotB"), stB, Bc, 0, cur.b, false); answer();
+    if (!reduce) { gsap.from(".sent .ln", { yPercent: 60, autoAlpha: 0, duration: 1.1, stagger: .12, ease: "expo.out" }); gsap.from("[data-intro]", { y: 20, autoAlpha: 0, duration: .9, delay: .4, stagger: .08 }); gsap.from("#res", { y: 60, autoAlpha: 0, duration: 1.2, delay: .3, ease: "expo.out" });
+      // a first spin so the reels read as reels
+      setTimeout(() => { if (cur.a === 0 && !n) { reel($("#slotA"), stA, A, 0, 0, true); } }, 900); } });
+})();
+
+auroraText($("#aText"), ["START A", "PROJECT"], { colors: ["#e0552b", "#f2c38b", "#7a2410", "#f2ede1"], bg: "#0c0c0b", font: "700 230px Oswald", lh: .92, width: .92 });
+splitReveal(); rise(); magnets(".cta .btn,.res .btn");
+})();
+</script>
+</body>
+</html>
