@@ -35,7 +35,7 @@
   }
 
   .wc-scene-illustrations__header .wc-heading-2 {
-    font-size: clamp(2rem, 9vw, 2.75rem);
+    font-size: clamp(1.6rem, 8vw, 2.75rem);
   }
 
   .wc-scene-illustrations__viewport {
@@ -50,12 +50,12 @@
     display: flex;
     width: max-content;
     gap: 9vw;
-    padding: calc(var(--wc-header-height) + 4.5rem) 0 1.5rem;
+    padding: calc(var(--wc-header-height) + 5.25rem) 0 1rem;
   }
 
   .wc-scene-illustrations__artwork {
     --wc-artwork-focus: 0;
-    width: min(72vw, 21rem, calc((100svh - var(--wc-header-height) - 10rem) * 0.8));
+    width: min(72vw, 21rem, calc((100svh - var(--wc-header-height) - 11rem) * 0.8));
     opacity: calc(0.34 + var(--wc-artwork-focus) * 0.66);
     filter: saturate(calc(0.48 + var(--wc-artwork-focus) * 0.52))
       brightness(calc(0.62 + var(--wc-artwork-focus) * 0.38));
@@ -74,9 +74,123 @@
     display: block;
   }
 
-  /* Scene 02: the film fills the pinned stage (the normal-flow phone block in
-     refinement-scenes-02-03.css caps it at 92svh, which exposed the shader). */
+  /* Reserve the film's scroll distance before WebGL detection so links to
+     later scenes don't move when the static gallery is replaced. */
+  .wc-scene-falling:not([data-paper-mode="static"]) {
+    min-height: 260svh;
+  }
+  .wc-scene-falling:not([data-paper-mode]) .wc-refined-falling__static-story {
+    display: none;
+  }
   .wc-scene-falling--refined .wc-scene-falling__media {
     height: auto;
+  }
+}
+
+/* Keep the gallery print, including its caption, below the fixed heading. */
+@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (scripting: enabled) {
+  .wc-scene-illustrations__track {
+    padding-block: calc(var(--wc-header-height) + 8rem) 1.25rem;
+  }
+  .wc-scene-illustrations__artwork {
+    width: min(46vw, 31rem, (100svh - var(--wc-header-height) - 15rem) * 0.8);
+  }
+  .wc-scene-illustrations__header .wc-heading-2 {
+    font-size: min(4.4vw, 4.5rem);
+  }
+}
+
+/* The first print rests alongside the copy in wide frames, above it in tall ones. */
+.wc-scene-falling[data-paper-mode="cinematic"] .wc-scene-falling__content {
+  height: 100svh;
+  padding-block: var(--wc-header-height) 0;
+}
+.wc-scene-falling[data-paper-mode="cinematic"] .wc-scene-falling__copy {
+  align-self: center;
+  grid-column: 1 / -1;
+  width: min(41vw, 32rem);
+  max-width: none;
+  padding: 0;
+}
+.wc-scene-falling[data-paper-mode="cinematic"] .wc-scene-falling__legend {
+  grid-column: 1 / -1;
+  left: 0;
+}
+@media (orientation: portrait) {
+  .wc-scene-falling[data-paper-mode="cinematic"] .wc-scene-falling__copy {
+    position: absolute;
+    bottom: 10svh;
+    width: min(100%, 35rem);
+    gap: 1.5svh;
+  }
+  .wc-scene-falling[data-paper-mode="cinematic"] .wc-heading-1 {
+    font-size: clamp(2.2rem, min(11vw, 7.5svh), 5rem);
+  }
+  .wc-scene-falling[data-paper-mode="cinematic"] .wc-scene-falling__legend {
+    display: none;
+  }
+}
+
+@media (max-height: 37rem) and (orientation: landscape) and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (scripting: enabled) {
+  .wc-scene-illustrations__header {
+    padding-top: calc(var(--wc-header-height) + 0.75rem);
+  }
+  .wc-scene-illustrations__header .wc-heading-2 {
+    font-size: min(5vw, 8svh);
+  }
+  .wc-scene-illustrations__header .wc-body {
+    display: none;
+  }
+  .wc-scene-illustrations__track {
+    padding-block: calc(var(--wc-header-height) + 8svh + 1.5rem) 0.5rem;
+  }
+  .wc-scene-illustrations__artwork {
+    width: min(38vw, (92svh - var(--wc-header-height) - 4.8rem) * 0.8);
+  }
+  .wc-scene-illustrations__metadata {
+    display: block;
+    min-height: 0;
+    padding: 0.45rem 0.25rem;
+    text-align: center;
+    letter-spacing: 0;
+    font-size: 0.55rem;
+  }
+  .wc-scene-illustrations__identity {
+    text-align: center;
+  }
+  .wc-scene-illustrations__identity > span {
+    display: none;
+  }
+  .wc-scene-falling[data-paper-mode="cinematic"] .wc-scene-falling__copy {
+    align-self: start;
+    margin-top: 8svh;
+    gap: 0.65rem;
+  }
+  .wc-scene-falling[data-paper-mode="cinematic"] .wc-heading-1 {
+    font-size: min(6.8vw, 12svh);
+  }
+  .wc-scene-falling[data-paper-mode="cinematic"] .wc-body {
+    font-size: 0.84rem;
+    line-height: 1.38;
+  }
+  .wc-scene-falling[data-paper-mode="cinematic"] .wc-scene-falling__legend {
+    display: none;
+  }
+}
+
+@media (max-height: 37rem) and (orientation: landscape) {
+  .wc-daylight__inner {
+    gap: 1.125rem;
+    padding-top: calc(var(--wc-header-height) + 1.25rem);
+  }
+  .wc-daylight__headline {
+    padding-top: 0;
+  }
+  .wc-daylight__title {
+    font-size: min(12cqi, 21svh);
+  }
+  .wc-daylight__sticker {
+    top: 0;
+    width: min(16cqi, 26svh);
   }
 }

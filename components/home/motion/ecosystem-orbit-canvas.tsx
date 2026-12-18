@@ -16,11 +16,11 @@ import {
   type RefObject,
 } from "react";
 import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import {
   ORBIT_BRIDGE_CONTENT_HEIGHT,
+  getOrbitBridgeLayout,
   ORBIT_BRIDGE_FADE,
   renderOrbitBridgeArt,
 } from "@/lib/home/orbit-bridge";
@@ -28,9 +28,12 @@ import { ORBIT_PALETTE } from "@/lib/home/orbit-palette";
 
 import {
   ORBIT_CENTER_MODEL_SRC,
+  ORBIT_PANORAMA_ASPECT,
   ORBIT_WORLDS,
   getOrbitModelSrc,
   getOrbitMotionProgress,
+  getOrbitSpotlight,
+  stackedOrbitMark,
   type OrbitQualityTier,
   type OrbitWorld,
   type OrbitWorldId,
@@ -75,6 +78,7 @@ type OrbitWorldAnchorProps = {
   opacityRef?: RefObject<number>;
   boundsRef?: RefObject<THREE.Vector3 | null>;
   active: boolean;
+  backlit: boolean;
   resetViewToken: number;
   inspectionControlsRef: RefObject<InspectionControls>;
   onWorldEnter: (worldId: OrbitWorldId) => void;
@@ -84,6 +88,7 @@ type OrbitWorldAnchorProps = {
 
 const CENTER_MODEL_TARGET_SIZE = 1.66;
 const INSPECTION_ZOOM_MIN = 0.85;
+const INSPECTION_CAMERA_Z = 8.72;
 const INSPECTION_ZOOM_MAX = 1.35;
 const DRAG_ROTATION_SPEED = 0.0075;
 const ORBIT_COLLISION_PASSES = 3;
@@ -120,19 +125,60 @@ const ORBIT_FRAMING: Record<"split" | "stacked", OrbitFraming> = {
     minCameraZ: 12.4,
     lookHeight: 0.55,
   },
-  // Above the cards on phones and tablets: taller orbits, larger worlds.
+  // Stacked overview positions are projected directly into the measured
+  // canvas. The stretch is only used for the distant worlds in the inspector.
   stacked: {
-    lens: 0.46,
-    worldScale: 1.45,
-    emblemScale: 1.2,
+    lens: 0.5,
+    worldScale: 1,
+    emblemScale: 1,
     stretch: [0.72, 1.7],
-    collision: 3.7,
-    emblemClearance: 2.6,
-    halfExtent: [5.25, 5.2],
+    collision: 0,
+    emblemClearance: 0,
+    halfExtent: [0, 0],
     minCameraZ: 12.8,
     lookHeight: 0,
   },
 };
+
+// Fractions of the visible stage, with room for the antennae and satellite
+// rings. As the stage widens, the vertical triangle opens into a panorama.
+function frameStackedWorld(
+  world: OrbitWorld,
+  target: THREE.Vector3,
+  aspect: number,
+  wide: boolean,
+  focus: number,
+  phase: number,
+) {
+  const shortSide = Math.min(1, aspect);
+  const depth = -0.9 + 2.3 * focus + Math.cos(phase) * 0.24;
+  const units = (ORBIT_FRAMING.stacked.minCameraZ - depth) * 2 * CAMERA_HALF_FOV_TAN;
+  const size = wide
+    ? Math.min(0.47 + 0.143 * focus, aspect * (0.299 + 0.055 * focus))
+    : Math.min(0.368 + 0.096 * focus, aspect * (0.397 + 0.14 * focus));
+  const inset = 0.046 + 0.52 * size;
+  let x, y;
+  switch (world.id) {
+    case "designs":
+      x = wide ? 0.5 : 0.705 - 0.046 * focus;
+      y = wide ? Math.max(inset, 0.315) : inset;
+      break;
+    case "labs":
+      x = wide ? 0.195 + 0.022 * focus : 0.248 + 0.069 * focus;
+      y = wide ? 0.617 - 0.04 * focus : 0.505;
+      break;
+    case "shop":
+      x = wide ? 0.805 - 0.022 * focus : 0.71 - 0.047 * focus;
+      y = wide ? 0.595 - 0.04 * focus : 1 - inset;
+      break;
+  }
+  target.set(
+    ((x - 0.5) * aspect + Math.cos(phase) * 0.014 * shortSide) * units,
+    (0.5 - y + Math.sin(phase) * 0.015 * shortSide) * units,
+    depth,
+  );
+  return (size * units) / world.presentation.targetSize;
+}
 
 /**
  * Arrival choreography, in arrival progress. The studio still lands on the
@@ -252,6 +298,15 @@ function RendererLifecycle({
 }: Pick<EcosystemOrbitCanvasProps, "motionActive" | "onFailure" | "onReady">) {
   const gl = useThree((state) => state.gl);
   const invalidate = useThree((state) => state.invalidate);
+  const scene = useThree((state) => state.scene);
+  const camera = useThree((state) => state.camera);
+  const prepared = useRef(false);
+
+  // The automatic first draw would block scroll until every shader links.
+  // Keep the still visible, then hand the demand loop a fully prepared scene.
+  useFrame((state) => {
+    if (prepared.current) state.gl.render(state.scene, state.camera);
+  }, 1);
 
   useEffect(() => {
     const canvas = gl.domElement;
@@ -269,15 +324,63 @@ function RendererLifecycle({
     canvas.addEventListener("webglcontextlost", handleContextLost);
     canvas.addEventListener("webglcontextrestored", handleContextRestored);
     document.addEventListener("visibilitychange", handleVisibilityChange);
-    onReady();
-    invalidate();
+    let cancelled = false;
+    prepared.current = false;
+    const prepare = async () => {
+      const textures = new Set<THREE.Texture>();
+      scene.traverse((node) => {
+        if (!(node instanceof THREE.Mesh)) return;
+        const materials = Array.isArray(node.material) ? node.material : [node.material];
+        for (const material of materials) {
+          for (const value of Object.values(material)) {
+            if (value instanceof THREE.Texture) textures.add(value);
+          }
+        }
+      });
+      // Unlike compileAsync's timer, this poll stops immediately if a fast
+      // reversal unmounts the canvas and disposes its programs.
+      const nextFrame = () =>
+        new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+      await nextFrame();
+      if (cancelled) return;
+      const context = gl.getContext();
+      const parallel = context.getExtension("KHR_parallel_shader_compile");
+      gl.compile(scene, camera);
+      // Upload one map at a time so a large atlas doesn't stall its neighbours.
+      for (const texture of textures) {
+        await nextFrame();
+        if (cancelled) return;
+        gl.initTexture(texture);
+      }
+      if (parallel) {
+        while (
+          !cancelled &&
+          !context.isContextLost() &&
+          gl.info.programs?.some(
+            ({ program }) =>
+              program && !context.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR),
+          )
+        ) {
+          await nextFrame();
+        }
+      }
+      if (cancelled || context.isContextLost()) return;
+      prepared.current = true;
+      invalidate();
+      onReady();
+    };
+    prepare().catch(() => {
+      if (!cancelled) onFailure();
+    });
 
     return () => {
+      cancelled = true;
+      prepared.current = false;
       canvas.removeEventListener("webglcontextlost", handleContextLost);
       canvas.removeEventListener("webglcontextrestored", handleContextRestored);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
-  }, [gl, invalidate, onFailure, onReady]);
+  }, [gl, scene, camera, invalidate, onFailure, onReady]);
 
   useEffect(() => {
     if (motionActive) {
@@ -289,27 +392,34 @@ function RendererLifecycle({
 }
 
 function SceneEnvironment() {
-  const gl = useThree((state) => state.gl);
+  // scripts/bake-orbit-environment.mjs computes the static RoomEnvironment
+  // once. Its three identical light channels fit in a single half-float.
+  const data = useLoader(THREE.FileLoader, "/experience/orbit/studio-light.r16f", (loader) => {
+    loader.setResponseType("arraybuffer");
+  });
   const environment = useMemo(() => {
-    const room = new RoomEnvironment();
-    const pmrem = new THREE.PMREMGenerator(gl);
-    const texture = pmrem.fromScene(room, 0.04).texture;
-
-    return {
-      texture,
-      dispose: () => {
-        texture.dispose();
-        pmrem.dispose();
-        room.dispose();
-      },
-    };
-  }, [gl]);
+    if (!(data instanceof ArrayBuffer) || data.byteLength !== 384 * 512 * 2) {
+      throw new Error("Invalid Orbit lighting map");
+    }
+    const light = new Uint16Array(data);
+    const pixels = new Uint16Array(light.length * 4);
+    for (let i = 0; i < light.length; i++) {
+      const offset = i * 4;
+      pixels[offset] = pixels[offset + 1] = pixels[offset + 2] = light[i];
+      pixels[offset + 3] = 0x3c00; // 1.0 in half precision
+    }
+    const texture = new THREE.DataTexture(pixels, 384, 512, THREE.RGBAFormat, THREE.HalfFloatType);
+    texture.mapping = THREE.CubeUVReflectionMapping;
+    texture.magFilter = texture.minFilter = THREE.LinearFilter;
+    texture.needsUpdate = true;
+    return texture;
+  }, [data]);
 
   useEffect(() => () => environment.dispose(), [environment]);
 
   return (
     <>
-      <primitive attach="environment" object={environment.texture} />
+      <primitive attach="environment" object={environment} />
       <fogExp2 attach="fog" args={[ORBIT_PALETTE.canvas, 0.026]} />
     </>
   );
@@ -340,6 +450,7 @@ function NormalizedModel({
   const prepared = useMemo(() => {
     const object = model.clone(true);
     const materials: THREE.Material[] = [];
+    const instances = new Map<THREE.Material, THREE.Material>();
 
     object.traverse((child) => {
       if (!(child instanceof THREE.Mesh)) {
@@ -347,7 +458,10 @@ function NormalizedModel({
       }
 
       const cloneMaterial = (material: THREE.Material) => {
+        const existing = instances.get(material);
+        if (existing) return existing;
         const clone = material.clone();
+        instances.set(material, clone);
 
         if (clone instanceof THREE.MeshStandardMaterial) {
           clone.envMapIntensity = envMapIntensity;
@@ -359,6 +473,9 @@ function NormalizedModel({
         }
 
         clone.userData.baseOpacity = clone.opacity;
+        // Designs crossfades into the moving world. Keep its shader variant
+        // stable when the still is removed and when scrolling back.
+        if (opacityRef) clone.transparent = true;
         clone.userData.baseTransparent = clone.transparent;
 
         clone.needsUpdate = true;
@@ -397,7 +514,7 @@ function NormalizedModel({
       scale,
       size: size.multiplyScalar(scale),
     };
-  }, [colorMultiplier, envMapIntensity, metallic, model, targetSize]);
+  }, [colorMultiplier, envMapIntensity, metallic, model, opacityRef, targetSize]);
 
   useEffect(() => {
     if (!boundsRef) {
@@ -505,7 +622,7 @@ function OrbitPath({
       ? activeWorldId === world.id
         ? 0.24
         : 0.045
-      : 0.15;
+      : quality === "compact" ? 0.23 : 0.15;
     const arrival = activeWorldId ? 1 : arrivalProgressRef.current;
     const drawStart = PATH_ARRIVAL.start + index * PATH_ARRIVAL.stagger;
     const draw = smoothstep(arrival, drawStart, drawStart + PATH_ARRIVAL.length);
@@ -541,9 +658,9 @@ function DepthParticles({
   arrivalProgressRef: RefObject<number>;
 }) {
   const pointsRef = useRef<THREE.Points>(null);
-  const baseOpacity = quality === "full" ? 0.34 : 0.27;
+  const baseOpacity = quality === "full" ? 0.34 : 0.46;
   const positions = useMemo(() => {
-    const count = quality === "full" ? 190 : 86;
+    const count = quality === "full" ? 190 : 164;
     const values = new Float32Array(count * 3);
     let seed = 0x9e3779b9;
     const random = () => {
@@ -598,6 +715,41 @@ function DepthParticles({
   );
 }
 
+// A feathered additive backlight in the same render pass as the model.
+// It tracks the world's depth and leaves its silhouette and hit area intact.
+function OrbitBacklight({ id }: { id: OrbitWorldId }) {
+  const uniforms = useMemo(() => ({ tint: { value: ORBIT_ACCENT_COLORS[id] } }), [id]);
+  return (
+    <mesh position={[0, 0, -1.28]} raycast={() => null}>
+      <planeGeometry args={[5.9, 5.9]} />
+      <shaderMaterial
+        transparent
+        depthWrite={false}
+        blending={THREE.AdditiveBlending}
+        uniforms={uniforms}
+        vertexShader={`
+          varying vec2 vPosition;
+          void main() {
+            vPosition = uv * 2. - 1.;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+          }
+        `}
+        fragmentShader={`
+          uniform vec3 tint;
+          varying vec2 vPosition;
+          void main() {
+            float d = length(vPosition);
+            float halo = 1. - smoothstep(.28, .98, d);
+            float rim = 1. - smoothstep(.0, .19, abs(d - .43));
+            gl_FragColor = vec4(tint, .21 * halo * halo + .1 * rim);
+            #include <colorspace_fragment>
+          }
+        `}
+      />
+    </mesh>
+  );
+}
+
 const OrbitWorldAnchor = forwardRef<THREE.Group, OrbitWorldAnchorProps>(
   function OrbitWorldAnchor(
     {
@@ -606,6 +758,7 @@ const OrbitWorldAnchor = forwardRef<THREE.Group, OrbitWorldAnchorProps>(
       opacityRef,
       boundsRef,
       active,
+      backlit,
       resetViewToken,
       inspectionControlsRef,
       onWorldEnter,
@@ -788,6 +941,7 @@ const OrbitWorldAnchor = forwardRef<THREE.Group, OrbitWorldAnchorProps>(
           }
         }}
       >
+        {backlit && <OrbitBacklight id={world.id} />}
         <group ref={inspectionGroupRef}>
           <NormalizedModel
             colorMultiplier={world.presentation.colorMultiplier}
@@ -850,13 +1004,16 @@ function OrbitUniverse({
   onReady,
   onFailure,
 }: EcosystemOrbitCanvasProps) {
-  const modelSources = useMemo(
-    () => [
+  const gl = useThree((state) => state.gl);
+  const modelSources = useMemo(() => {
+    // Both tiers have identical geometry. Avoid uploading five 2K maps for
+    // worlds that fit comfortably inside a 1K texture, even in the inspector.
+    const tier = gl.domElement.height > 1080 ? quality : "compact";
+    return [
       ORBIT_CENTER_MODEL_SRC,
-      ...ORBIT_WORLDS.map((world) => getOrbitModelSrc(world, quality)),
-    ],
-    [quality],
-  );
+      ...ORBIT_WORLDS.map((world) => getOrbitModelSrc(world, tier)),
+    ];
+  }, [gl, quality]);
   const [centerModel, ...worldModels] = useLoader(
     GLTFLoader,
     modelSources,
@@ -868,6 +1025,7 @@ function OrbitUniverse({
     shop: null,
   });
   const orbitElapsedRef = useRef(0);
+  const orbitScalesRef = useRef({ designs: 1, labs: 1, shop: 1 });
   const universeRef = useRef<THREE.Group>(null);
   const centerRef = useRef<THREE.Group>(null);
   const focusLightRef = useRef<THREE.PointLight>(null);
@@ -909,7 +1067,6 @@ function OrbitUniverse({
     pinchDistance: null,
     pointers: new Map(),
   });
-  const gl = useThree((state) => state.gl);
   const invalidate = useThree((state) => state.invalidate);
 
   useEffect(() => {
@@ -942,6 +1099,10 @@ function OrbitUniverse({
 
     const hasActiveWorld = activeWorldId !== null;
     const arrival = hasActiveWorld ? 1 : arrivalProgressRef.current;
+    const stacked = layout === "stacked" && !hasActiveWorld;
+    const aspect = state.size.width / state.size.height;
+    const wide = aspect >= ORBIT_PANORAMA_ASPECT;
+    const spotlight = getOrbitSpotlight(progressRef.current);
 
     ORBIT_WORLDS.forEach((world, index) => {
       const angle =
@@ -953,9 +1114,25 @@ function OrbitUniverse({
       const focusPosition = world.presentation.focusPosition[quality];
 
       orbitAnglesRef.current[world.id] = angle;
+      orbitScalesRef.current[world.id] = framing.worldScale;
 
-      if (isActive) {
+      if (isActive && layout === "stacked") {
+        // The inspector has its own canvas above (or beside) the panel.
+        orbitTarget.set(0, 0, focusPosition[2]);
+        const units = 2 * CAMERA_HALF_FOV_TAN * (INSPECTION_CAMERA_Z - focusPosition[2]);
+        orbitScalesRef.current[world.id] =
+          (units * Math.min(1, aspect) * 0.83) / world.presentation.targetSize;
+      } else if (isActive) {
         orbitTarget.set(focusPosition[0], focusPosition[1], focusPosition[2]);
+      } else if (stacked) {
+        orbitScalesRef.current[world.id] = frameStackedWorld(
+          world,
+          orbitTarget,
+          aspect,
+          wide,
+          Math.max(0, 1 - Math.abs(spotlight - index)),
+          orbitElapsedRef.current * 0.48 + index * 2.1 + spotlight * 0.6,
+        );
       } else {
         getOrbitPoint(world, angle, orbitTarget);
         orbitTarget.x *= framing.stretch[0];
@@ -966,7 +1143,7 @@ function OrbitUniverse({
       }
     });
 
-    if (!hasActiveWorld) {
+    if (!hasActiveWorld && !stacked) {
       for (let pass = 0; pass < ORBIT_COLLISION_PASSES; pass += 1) {
         for (let firstIndex = 0; firstIndex < ORBIT_WORLDS.length; firstIndex += 1) {
           for (
@@ -1016,7 +1193,7 @@ function OrbitUniverse({
         world.id,
         {
           position: orbitTargetsRef.current[world.id].clone(),
-          scale: framing.worldScale,
+          scale: orbitScalesRef.current[world.id],
         },
       ]),
     ) as Record<OrbitWorldId, OrbitWorldPose>;
@@ -1035,11 +1212,12 @@ function OrbitUniverse({
       const isActive = activeWorldId === world.id;
       const isHovered = hoveredWorldId === world.id;
       const orbitTarget = orbitTargetsRef.current[world.id];
+      const scale = orbitScalesRef.current[world.id];
       const targetScale = isActive
-        ? world.presentation.focusScale * inspectionControlsRef.current.zoom
+        ? (layout === "stacked" ? scale : world.presentation.focusScale) * inspectionControlsRef.current.zoom
         : hasActiveWorld
           ? 0.58
-          : (isHovered ? 1.08 : 1) * framing.worldScale;
+          : (isHovered ? (stacked ? 1.03 : 1.08) : 1) * scale;
       const entrance = WORLD_ARRIVALS[world.id];
       const reveal = smoothstep(arrival, entrance.start, entrance.end);
       const isDesigns = world.id === "designs";
@@ -1050,22 +1228,22 @@ function OrbitUniverse({
       pose.position.x = THREE.MathUtils.damp(
         pose.position.x,
         orbitTarget.x,
-        isActive ? 6.8 : 4.3,
+        stacked ? 12 : isActive ? 6.8 : 4.3,
         delta,
       );
       pose.position.y = THREE.MathUtils.damp(
         pose.position.y,
         orbitTarget.y,
-        isActive ? 6.8 : 4.3,
+        stacked ? 12 : isActive ? 6.8 : 4.3,
         delta,
       );
       pose.position.z = THREE.MathUtils.damp(
         pose.position.z,
         orbitTarget.z,
-        isActive ? 7.4 : 4.9,
+        stacked ? 12 : isActive ? 7.4 : 4.9,
         delta,
       );
-      pose.scale = THREE.MathUtils.damp(pose.scale, targetScale, 7.2, delta);
+      pose.scale = THREE.MathUtils.damp(pose.scale, targetScale, stacked ? 12 : 7.2, delta);
 
       group.position
         .copy(pose.position)
@@ -1073,7 +1251,7 @@ function OrbitUniverse({
       group.scale.setScalar(reveal > 0 ? pose.scale * growth : 0.0001);
       // Hidden Designs still renders at a speck so its fade shader compiles
       // before the crossfade, not during it.
-      group.visible = isDesigns || reveal > 0;
+      group.visible = layout === "stacked" && hasActiveWorld ? isActive : isDesigns || reveal > 0;
 
       if (isDesigns) {
         designsOpacityRef.current = reveal;
@@ -1120,6 +1298,15 @@ function OrbitUniverse({
     }
 
     if (center) {
+      const units = 2 * CAMERA_HALF_FOV_TAN * framing.minCameraZ;
+      const mark = stacked && stackedOrbitMark(wide, spotlight);
+      const x = mark ? (mark.x - 0.5) * aspect : 0;
+      const y = mark ? 0.5 - mark.y : 0;
+      const emblemScale = stacked
+        ? (units * Math.min(1, aspect) * 0.132) / CENTER_MODEL_TARGET_SIZE
+        : framing.emblemScale;
+      center.position.x = THREE.MathUtils.damp(center.position.x, x * units, 12, delta);
+      center.position.y = THREE.MathUtils.damp(center.position.y, y * units, 12, delta);
       const emblem = smoothstep(
         arrival,
         EMBLEM_ARRIVAL.start,
@@ -1134,7 +1321,7 @@ function OrbitUniverse({
       );
       centerScaleRef.current = THREE.MathUtils.damp(
         centerScaleRef.current,
-        activeWorldId ? 0.52 : framing.emblemScale,
+        activeWorldId ? 0.52 : emblemScale,
         5.2,
         delta,
       );
@@ -1142,10 +1329,14 @@ function OrbitUniverse({
         emblem > 0 ? centerScaleRef.current * emblem : 0.0001,
       );
       center.rotation.y = (1 - emblem) * EMBLEM_ARRIVAL.turn;
-      center.visible = emblem > 0;
+      center.visible = emblem > 0 && !(layout === "stacked" && hasActiveWorld);
     }
 
-    pathsRef.current?.scale.set(framing.stretch[0], framing.stretch[1], 1);
+    if (stacked) {
+      pathsRef.current?.scale.set(aspect * 1.28, wide ? 1.25 : 1.65, 1);
+    } else {
+      pathsRef.current?.scale.set(framing.stretch[0], framing.stretch[1], 1);
+    }
 
     const lensTarget = activeWorldId ? 0.5 : framing.lens;
 
@@ -1161,12 +1352,12 @@ function OrbitUniverse({
     const frameAspect =
       (state.size.width * 2 * (1 - Math.max(lensRef.current, 1 - lensRef.current))) /
       state.size.height;
-    const pointerParallax = quality === "full" && !activeWorldId ? 1 : 0;
+    const pointerParallax = quality === "full" && !activeWorldId && !stacked ? 1 : 0;
     const targetCameraX = state.pointer.x * 0.2 * pointerParallax;
     const targetCameraY =
-      0.18 + state.pointer.y * 0.12 * pointerParallax;
+      stacked ? 0 : 0.18 + state.pointer.y * 0.12 * pointerParallax;
     const targetCameraZ = activeWorldId
-      ? 8.72
+      ? INSPECTION_CAMERA_Z
       : Math.max(
           framing.minCameraZ,
           framing.halfExtent[0] / (CAMERA_HALF_FOV_TAN * frameAspect) + 1.2,
@@ -1194,7 +1385,7 @@ function OrbitUniverse({
 
     cameraTargetRef.current.set(
       0,
-      activeWorldId
+      activeWorldId && layout === "split"
         ? (quality === "compact" ? 0.28 : 0.02)
         : framing.lookHeight,
       activeWorldId ? 0.18 : -0.08,
@@ -1217,7 +1408,8 @@ function OrbitUniverse({
 
       lastBridgeArrivalRef.current = bridgeArrival;
 
-      if (bounds && designsGroup) {
+      const canvasRect = getOrbitBridgeLayout(bridgeArt, gl.domElement);
+      if (bounds && designsGroup && canvasRect) {
         // Project the model's resting bounding box (its full size, ignoring the
         // speck it is drawn at while hidden) and land the still on it.
         const matrix = bridgeMatrixRef.current
@@ -1232,7 +1424,6 @@ function OrbitUniverse({
           matrix.premultiply(universe.matrixWorld);
         }
 
-        const canvasRect = gl.domElement.getBoundingClientRect();
         let minX = Infinity;
         let maxX = -Infinity;
         let minY = Infinity;
@@ -1261,7 +1452,8 @@ function OrbitUniverse({
       }
     }
 
-    const focusWorldId = activeWorldId ?? hoveredWorldId;
+    const focusWorldId = activeWorldId ?? hoveredWorldId ??
+      (stacked ? ORBIT_WORLDS[Math.round(spotlight)].id : null);
     const focusGroup = focusWorldId ? worldRefs.current[focusWorldId] : null;
     const focusLight = focusLightRef.current;
 
@@ -1393,6 +1585,7 @@ function OrbitUniverse({
             opacityRef={world.id === "designs" ? designsOpacityRef : undefined}
             boundsRef={world.id === "designs" ? designsBoundsRef : undefined}
             active={activeWorldId === world.id}
+            backlit={layout === "stacked"}
             resetViewToken={resetViewToken}
             inspectionControlsRef={inspectionControlsRef}
             onWorldEnter={onWorldEnter}
@@ -1406,17 +1599,19 @@ function OrbitUniverse({
 }
 
 export function EcosystemOrbitCanvas(props: EcosystemOrbitCanvasProps) {
-  const dpr: [number, number] = [1, props.quality === "full" ? 1.5 : 1.2];
+  const dpr: [number, number] = [1, props.layout === "stacked" ? 1.8 : props.quality === "full" ? 1.5 : 1.2];
 
   return (
     <Canvas
       className="wc-scene-orbit__canvas"
       camera={{ fov: 43, near: 0.1, far: 48, position: [0, 0.18, 12.8] }}
       dpr={dpr}
+      // A trailing scroll debounce would defer the first render until the user stops.
+      resize={{ scroll: false, debounce: 0 }}
       frameloop="demand"
       gl={{
         alpha: true,
-        antialias: props.quality === "full",
+        antialias: props.quality === "full" || props.layout === "stacked",
         failIfMajorPerformanceCaveat: true,
         powerPreference: "high-performance",
         preserveDrawingBuffer: false,
@@ -1426,7 +1621,7 @@ export function EcosystemOrbitCanvas(props: EcosystemOrbitCanvasProps) {
       onCreated={({ gl }) => {
         gl.outputColorSpace = THREE.SRGBColorSpace;
         gl.toneMapping = THREE.ACESFilmicToneMapping;
-        gl.toneMappingExposure = 1.28;
+        gl.toneMappingExposure = props.layout === "stacked" ? 1.44 : 1.28;
         gl.setClearColor(ORBIT_PALETTE.canvas, 0);
       }}
     >

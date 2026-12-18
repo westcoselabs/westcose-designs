@@ -8,9 +8,7 @@ import { driveLoopWithScroll } from "@/lib/motion/scroll-velocity-loop";
 const MOTION_QUERY =
   "(prefers-reduced-motion: no-preference) and (forced-colors: none)";
 
-/** Scene 07 choreography. The entrance plays once the paper is mostly on
- * screen and rewinds above it; the headline drift and the sticker's spin stay
- * tied to scroll. Without motion every element simply rests in place. */
+/** The iris and closing typography share a reversible scroll timeline. */
 export function DaylightSceneMotion({ children }: { children: ReactNode }) {
   const scopeRef = useRef<HTMLDivElement>(null);
 
@@ -53,17 +51,18 @@ export function DaylightSceneMotion({ children }: { children: ReactNode }) {
             { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.1 },
             0.2,
           )
-          // Each headline line rises out of its own mask.
+          // A direct link can refresh the timeline at its end, after the
+          // browser has resolved the initial percentage shift to pixels.
           .fromTo(
             q("[data-daylight-line] > span"),
-            { yPercent: 112, rotate: 3 },
-            { yPercent: 0, rotate: 0, duration: 1.2, stagger: 0.12 },
+            { y: 0, yPercent: 112, rotation: 3 },
+            { y: 0, yPercent: 0, rotation: 0, duration: 1.2, stagger: 0.12 },
             0.25,
           )
           .fromTo(
             q("[data-daylight-period]"),
-            { scale: 0, yPercent: -140 },
-            { scale: 1, yPercent: 0, duration: 0.8, ease: "back.out(3)" },
+            { scale: 0, y: 0, yPercent: -140 },
+            { scale: 1, y: 0, yPercent: 0, duration: 0.8, ease: "back.out(3)" },
             0.95,
           )
           .fromTo(
@@ -96,21 +95,20 @@ export function DaylightSceneMotion({ children }: { children: ReactNode }) {
             0.85,
           );
 
-        const entrance = ScrollTrigger.create({
+        ScrollTrigger.create({
           trigger: section,
-          start: "top 65%",
-          onEnter: () => intro.play(),
-          onLeaveBack: () => intro.reverse(),
+          start: "top 96%",
+          end: "top 8%",
+          animation: intro,
+          scrub: true,
         });
-        // Arriving from a deep link or a reload below the scene: show it set.
-        if (entrance.progress === 1) intro.progress(1);
 
         // Kinetic type: the two lines slide past each other through the scene.
         const drift = {
           trigger: section,
           start: "top bottom",
           end: "bottom top",
-          scrub: 0.8,
+          scrub: true,
         };
         const [firstLine, secondLine] = q("[data-daylight-line]");
         gsap.fromTo(
@@ -129,9 +127,15 @@ export function DaylightSceneMotion({ children }: { children: ReactNode }) {
           duration: 18,
           ease: "none",
           repeat: -1,
+          paused: true,
           transformOrigin: "50% 50%",
         });
         driveLoopWithScroll(spin, section);
+        const observer = new IntersectionObserver(([entry]) => {
+          spin.paused(!entry.isIntersecting);
+        });
+        observer.observe(section);
+        return () => observer.disconnect();
       });
 
       return () => media.revert();

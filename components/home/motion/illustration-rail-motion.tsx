@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 
-import { LIQUID_HANDOFF_DRIFT } from "@/lib/home/cinematic-motion";
+import { LIQUID_HANDOFF_DRIFT, phase } from "@/lib/home/cinematic-motion";
 import { useHomeExperience } from "@/lib/home/home-experience-context";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/motion/gsap";
 import { useReducedMotionPreference } from "@/lib/motion/use-reduced-motion";
@@ -75,10 +75,20 @@ export function IllustrationRailMotion({ children }: { children: ReactNode }) {
       const setTrackX = gsap.quickSetter(track, "x", "px");
       let startX = 0;
       let endX = 0;
-      let resizeFrameId: number | null = null;
+      let width = 1,
+        height = 1;
+      let centers: number[] = [];
+      let spatial = false;
 
       const measure = () => {
-        const viewportCenter = viewport.clientWidth / 2;
+        width = viewport.clientWidth;
+        height = viewport.clientHeight;
+        centers = artworks.map(
+          (item) => item.offsetLeft + item.offsetWidth / 2,
+        );
+        spatial =
+          width >= 768 && CSS.supports("transform-style", "preserve-3d");
+        const viewportCenter = width / 2;
         const firstArtwork = artworks[0];
         const lastArtwork = artworks.at(-1);
 
@@ -119,27 +129,28 @@ export function IllustrationRailMotion({ children }: { children: ReactNode }) {
         const headerIn = gsap.parseEase("power2.out")(
           gsap.utils.clamp(0, 1, (approachProgress - 0.5) / 0.5),
         );
-        const railProgress = gsap.utils.clamp(
+        const linear = gsap.utils.clamp(
           0,
           1,
           (sceneProgress - RAIL_TRAVEL_START) /
             (RAIL_TRAVEL_END - RAIL_TRAVEL_START),
         );
+        // Round off only the start and end of travel, leaving the middle
+        // close to linear so the artwork follows the scroll position.
+        const railProgress = linear * 0.68 + phase(linear, 0, 1) * 0.32;
         const trackX =
           gsap.utils.interpolate(startX, endX, railProgress) +
-          (1 - arrival) * viewport.clientWidth * APPROACH_OFFSET;
-        const viewportCenter = viewport.clientWidth / 2;
+          (1 - arrival) * width * APPROACH_OFFSET;
+        const viewportCenter = width / 2;
         let nearestIndex = 0;
         let nearestDistance = Number.POSITIVE_INFINITY;
 
         setTrackX(trackX);
 
         artworks.forEach((artwork, index) => {
-          const artworkCenter =
-            artwork.offsetLeft + artwork.offsetWidth / 2 + trackX;
+          const artworkCenter = centers[index] + trackX;
           const distance = Math.abs(artworkCenter - viewportCenter);
-          const normalizedDistance =
-            distance / Math.max(viewport.clientWidth, 1);
+          const normalizedDistance = distance / Math.max(width, 1);
           const focus = gsap.utils.clamp(0, 1, 1 - normalizedDistance * 1.8);
 
           artwork.style.setProperty("--wc-artwork-focus", focus.toFixed(3));
@@ -167,9 +178,9 @@ export function IllustrationRailMotion({ children }: { children: ReactNode }) {
         const dropProgress = gsap.parseEase("power2.in")(
           gsap.utils.clamp(0, 1, (transitionProgress - 0.26) / 0.74),
         );
-        const supportsSpatialTransition =
-          window.innerWidth >= 768 &&
-          CSS.supports("transform-style", "preserve-3d");
+        const supportsSpatialTransition = spatial;
+        const peeling = scene.dataset.peel === "true";
+        viewport.style.opacity = String(phase(approachProgress, 0.14, 0.7));
 
         scope.toggleAttribute(
           "data-transition-active",
@@ -178,11 +189,13 @@ export function IllustrationRailMotion({ children }: { children: ReactNode }) {
 
         if (finalPlane) {
           gsap.set(finalPlane, {
-            y: dropProgress * window.innerHeight * 1.06,
-            rotationX: supportsSpatialTransition ? tiltProgress * 68 : 0,
-            rotationZ: supportsSpatialTransition ? tiltProgress * -2.5 : 0,
-            z: supportsSpatialTransition ? tiltProgress * -260 : 0,
-            scale: 1 - tiltProgress * 0.09,
+            y: peeling ? 0 : dropProgress * height * 1.06,
+            rotationX:
+              supportsSpatialTransition && !peeling ? tiltProgress * 68 : 0,
+            rotationZ:
+              supportsSpatialTransition && !peeling ? tiltProgress * -2.5 : 0,
+            z: supportsSpatialTransition && !peeling ? tiltProgress * -260 : 0,
+            scale: peeling ? 1 : 1 - tiltProgress * 0.09,
             transformOrigin: "50% 72%",
             force3D: supportsSpatialTransition,
           });
@@ -194,9 +207,9 @@ export function IllustrationRailMotion({ children }: { children: ReactNode }) {
           }
 
           gsap.set(artwork, {
-            opacity: Math.max(0, 1 - tiltProgress),
+            opacity: tiltProgress ? Math.max(0, 1 - tiltProgress) : "",
             scale: 1 - tiltProgress * 0.1,
-            z: supportsSpatialTransition ? tiltProgress * -380 : 0,
+            z: supportsSpatialTransition && !peeling ? tiltProgress * -380 : 0,
             force3D: supportsSpatialTransition,
           });
         });
@@ -258,7 +271,8 @@ export function IllustrationRailMotion({ children }: { children: ReactNode }) {
       const trigger = ScrollTrigger.create({
         trigger: scene,
         start: "top top",
-        end: "bottom bottom",
+        end: () =>
+          "+=" + Math.max(1, scene.offsetHeight - viewport.offsetHeight),
         invalidateOnRefresh: true,
         onRefresh: (self) => {
           sceneProgress = self.progress;
@@ -271,43 +285,18 @@ export function IllustrationRailMotion({ children }: { children: ReactNode }) {
         },
       });
 
-      const scheduleRefresh = () => {
-        if (resizeFrameId !== null) {
-          return;
-        }
-
-        resizeFrameId = window.requestAnimationFrame(() => {
-          resizeFrameId = null;
-          ScrollTrigger.refresh();
-        });
-      };
-
-      const resizeObserver = new ResizeObserver(scheduleRefresh);
-      resizeObserver.observe(viewport);
-      resizeObserver.observe(track);
-
-      let imagesActive = true;
-      const imageReadiness = Array.from(track.querySelectorAll("img")).map(
-        (image) =>
-          image.complete
-            ? Promise.resolve()
-            : image.decode().catch(() => undefined),
-      );
-
-      Promise.all(imageReadiness).then(() => {
-        if (imagesActive) scheduleRefresh();
+      // The scene controller refreshes the whole sequence once per layout change.
+      const observer = new ResizeObserver(() => {
+        measure();
+        update();
       });
+      observer.observe(track);
+      observer.observe(viewport);
 
       return () => {
-        imagesActive = false;
-        resizeObserver.disconnect();
+        observer.disconnect();
         approachTrigger.kill();
         trigger.kill();
-
-        if (resizeFrameId !== null) {
-          window.cancelAnimationFrame(resizeFrameId);
-        }
-
         gsap.set(track, { clearProps: "transform" });
         gsap.set([viewport, header, ...artworks, ...artworkPlanes], {
           clearProps: "opacity,transform,perspective-origin",

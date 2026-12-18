@@ -1,6 +1,6 @@
 import { ORBIT_BRIDGE_SCALE } from "@/lib/home/orbit-worlds";
 
-/** Viewport-space centre and still width that the Designs world occupies. */
+/** Centre relative to the starting artwork and still width that the Designs world occupies. */
 export type OrbitBridgeTarget = {
   x: number;
   y: number;
@@ -29,29 +29,56 @@ function mix(from: number, to: number, progress: number) {
   return from + (to - from) * progress;
 }
 
-/**
- * Moves the studio still from the studio's final frame onto the Designs world.
- * Layout offsets ignore transforms, so the resting frame is read every call.
- */
+// Cache the projection surface relative to the still. Both move with the
+// same sticky stage, even when measured before the stage has pinned.
+const layouts = new WeakMap<
+  HTMLElement,
+  {
+    surface: HTMLElement;
+    width: number;
+    height: number;
+    left: number;
+    top: number;
+    stillWidth: number;
+  }
+>();
+
+export function resetOrbitBridgeLayout(art: HTMLElement) {
+  layouts.delete(art);
+}
+
+export function getOrbitBridgeLayout(art: HTMLElement, surface: HTMLElement) {
+  const cached = layouts.get(art);
+  if (cached?.surface === surface) return cached;
+
+  const parent = art.offsetParent;
+  if (!(parent instanceof HTMLElement) || !art.offsetWidth) return null;
+  const origin = parent.getBoundingClientRect();
+  const bounds = surface.getBoundingClientRect();
+  if (!bounds.width || !bounds.height) return null;
+  const layout = {
+    surface,
+    width: bounds.width,
+    height: bounds.height,
+    left: bounds.left - origin.left - art.offsetLeft - art.offsetWidth / 2,
+    top: bounds.top - origin.top - art.offsetTop - art.offsetHeight / 2,
+    stillWidth: art.offsetWidth,
+  };
+  layouts.set(art, layout);
+  return layout;
+}
+
 export function renderOrbitBridgeArt(
   art: HTMLElement,
   arrival: number,
   target: OrbitBridgeTarget | null,
 ) {
-  const parent = art.offsetParent;
-
-  if (!(parent instanceof HTMLElement)) {
-    return;
-  }
-
-  const parentRect = parent.getBoundingClientRect();
-  const width = art.offsetWidth;
-  const baseX = parentRect.left + art.offsetLeft + width / 2;
-  const baseY = parentRect.top + art.offsetTop + art.offsetHeight / 2;
+  const width = layouts.get(art)?.stillWidth;
   const travel = smoothstep(arrival, 0, ORBIT_BRIDGE_LANDED);
-  const endScale = target ? target.width / width : ORBIT_BRIDGE_SCALE * 0.42;
-  const x = target ? (target.x - baseX) * travel : 0;
-  const y = target ? (target.y - baseY) * travel : 0;
+  const endScale =
+    target && width ? target.width / width : ORBIT_BRIDGE_SCALE * 0.42;
+  const x = target ? target.x * travel : 0;
+  const y = target ? target.y * travel : 0;
   const scale = mix(ORBIT_BRIDGE_SCALE, endScale, travel);
 
   // 2D, like the studio's own transform, so both rasterize identically.

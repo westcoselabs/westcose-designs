@@ -63,9 +63,9 @@ void main() {
   const float warp = 3.4;
   const float seamPosition = 0.6;
   const float seamGlow = 0.6;
-  const float grain = 0.05;
+  const float grain = 0.014;
   const vec3 base = vec3(0.0470588, 0.0470588, 0.0431373);
-  const vec3 cold = vec3(0.192157, 0.356863, 0.490196);
+  const vec3 cold = vec3(0.14, 0.37, 0.425);
   const vec3 hot = vec3(0.882353, 0.517647, 0.32549);
 
   vec2 uv = gl_FragCoord.xy / u_resolution;
@@ -96,18 +96,18 @@ void main() {
   color = mix(color, hot, pow(depth, 3.0) * 0.5);
 
   float seamY = seamPosition + 0.035 * sin(uv.x * 3.1 + t * 2.0) + 0.02 * (f - 0.5);
-  float seam = exp(-pow((uv.y - seamY) * 34.0, 2.0));
+  float seam = exp(-pow(abs(uv.y - seamY) * 34.0, 2.0));
   color += hot * seam * seamGlow * (0.35 + 0.65 * smoothstep(0.0, 0.6, uv.x));
-  color += vec3(1.0) * exp(-pow((uv.y - seamY) * 190.0, 2.0)) * 0.18 * seamGlow;
+  color += vec3(1.0) * exp(-pow(abs(uv.y - seamY) * 220.0, 2.0)) * 0.18 * seamGlow;
 
-  float vignette = smoothstep(
-    1.35,
+  float vignette = 1.0 - smoothstep(
     0.25,
+    1.35,
     length((uv - vec2(0.5)) * vec2(aspect, 1.0))
   );
   color *= mix(0.42, 1.0, vignette);
 
-  float noiseGrain = hash(gl_FragCoord.xy + fract(u_time) * 91.7) - 0.5;
+  float noiseGrain = hash(floor(gl_FragCoord.xy)) - 0.5;
   color += noiseGrain * grain;
   color = max(color, base * 0.85);
 
@@ -120,10 +120,9 @@ function createFragmentShader(compact: boolean) {
     : FRAGMENT_SHADER;
 }
 
-// The field is soft, so phones draw it at half the CSS resolution and let the
-// browser upscale it; desktop keeps up to 1.5x device pixels.
-const COMPACT_QUERY = "(hover: none), (pointer: coarse), (max-width: 47.999rem)";
-const COMPACT_RENDER_SCALE = 0.5;
+const COMPACT_QUERY =
+  "(hover: none), (pointer: coarse), (max-width: 47.999rem)";
+const MAX_PIXELS = 2_800_000;
 
 function compileShader(
   gl: WebGL2RenderingContext,
@@ -152,7 +151,7 @@ export function HomeLiquidBackdrop() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [contextVersion, setContextVersion] = useState(0);
   const prefersReducedMotion = useReducedMotionPreference();
-  const { readLiquidRuntime, reportHeroVisualReady } = useHomeExperience();
+  const { readLiquidRuntime } = useHomeExperience();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -163,18 +162,16 @@ export function HomeLiquidBackdrop() {
     };
 
     if (!canvas) {
-      reportHeroVisualReady();
       return;
     }
 
     const reducedMotionQuery = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
+      "(prefers-reduced-motion: reduce), (forced-colors: active)",
     );
     const compact = window.matchMedia(COMPACT_QUERY).matches;
 
     if (prefersReducedMotion || reducedMotionQuery.matches) {
       setRendererMode("fallback");
-      reportHeroVisualReady();
       return;
     }
 
@@ -189,7 +186,6 @@ export function HomeLiquidBackdrop() {
 
     if (!gl) {
       setRendererMode("fallback");
-      reportHeroVisualReady();
       return;
     }
 
@@ -204,7 +200,6 @@ export function HomeLiquidBackdrop() {
       if (vertexShader) gl.deleteShader(vertexShader);
       if (fragmentShader) gl.deleteShader(fragmentShader);
       setRendererMode("fallback");
-      reportHeroVisualReady();
       return;
     }
 
@@ -214,7 +209,6 @@ export function HomeLiquidBackdrop() {
       gl.deleteShader(vertexShader);
       gl.deleteShader(fragmentShader);
       setRendererMode("fallback");
-      reportHeroVisualReady();
       return;
     }
 
@@ -227,7 +221,6 @@ export function HomeLiquidBackdrop() {
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
       gl.deleteProgram(program);
       setRendererMode("fallback");
-      reportHeroVisualReady();
       return;
     }
 
@@ -243,7 +236,6 @@ export function HomeLiquidBackdrop() {
       if (buffer) gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
       setRendererMode("fallback");
-      reportHeroVisualReady();
       return;
     }
 
@@ -265,10 +257,19 @@ export function HomeLiquidBackdrop() {
     let shaderElapsed = 0;
     let contextLost = false;
 
+    const hero = root?.parentElement?.querySelector<HTMLElement>(".wc-molten");
+    let densityLimit = 2;
+    let slowFrames = 0;
     const resize = () => {
-      const dpr = compact
-        ? COMPACT_RENDER_SCALE
-        : Math.min(window.devicePixelRatio || 1, 1.5);
+      const area = Math.max(1, canvas.clientWidth * canvas.clientHeight);
+      const dpr = Math.max(
+        1,
+        Math.min(
+          window.devicePixelRatio || 1,
+          densityLimit,
+          Math.sqrt(MAX_PIXELS / area),
+        ),
+      );
       const width = Math.max(1, Math.round(canvas.clientWidth * dpr));
       const height = Math.max(1, Math.round(canvas.clientHeight * dpr));
 
@@ -279,7 +280,7 @@ export function HomeLiquidBackdrop() {
       }
     };
 
-    const draw = (elapsed: number) => {
+    const draw = (elapsed: number, dt = 0) => {
       if (contextLost) {
         return;
       }
@@ -289,15 +290,18 @@ export function HomeLiquidBackdrop() {
         document.documentElement.dataset.homeScene === "scene-01-5"
           ? liquidRuntime.accent
           : VARIATION_D_WARM;
-      accent[0] += (targetAccent[0] - accent[0]) * 0.035;
-      accent[1] += (targetAccent[1] - accent[1]) * 0.035;
-      accent[2] += (targetAccent[2] - accent[2]) * 0.035;
+      const fade = 1 - Math.exp(-dt / 460);
+      for (let i = 0; i < 3; i++)
+        accent[i] += (targetAccent[i] - accent[i]) * fade;
 
       // Ease toward the scroll-owned drift so wheel steps read as a current;
       // the remaining lag is how hard the liquid is being pulled.
-      const driftStep = (liquidRuntime.drift - drift) * 0.07;
+      const distance = liquidRuntime.drift - drift;
+      const driftStep = distance * (1 - Math.exp(-dt / 215));
       drift += driftStep;
-      stretch += (Math.min(1, Math.abs(driftStep) * 40) - stretch) * 0.08;
+      stretch +=
+        (Math.min(1, Math.abs(distance) * 2.8) - stretch) *
+        (1 - Math.exp(-dt / 195));
 
       gl.useProgram(program);
       gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
@@ -311,24 +315,28 @@ export function HomeLiquidBackdrop() {
     const frame = (time: number) => {
       const tickerTime = time * 1000;
 
-      if (lastTickerTime !== null) {
-        shaderElapsed += Math.min(tickerTime - lastTickerTime, 100);
-      }
-
+      const dt =
+        lastTickerTime === null
+          ? 0
+          : Math.max(0, Math.min(100, tickerTime - lastTickerTime));
+      shaderElapsed += dt;
       lastTickerTime = tickerTime;
-      draw(shaderElapsed);
+      slowFrames = Math.max(0, slowFrames + (dt > 23 ? 1 : -1));
+      if (slowFrames > 20 && densityLimit > 1) {
+        densityLimit = Math.max(1, densityLimit - 0.25);
+        slowFrames = 0;
+        resize();
+      }
+      draw(shaderElapsed, dt);
     };
 
     const syncActivity = () => {
       const homeScene = document.documentElement.dataset.homeScene;
-      const openingPending =
-        document.documentElement.dataset.homeOpening !== "complete";
       const shouldAnimate =
         !document.hidden &&
         !contextLost &&
-        (openingPending ||
-          homeScene === "scene-01" ||
-          homeScene === "scene-01-5");
+        (homeScene === "scene-01-5" ||
+          (homeScene === "scene-01" && !hero?.hasAttribute("data-covered")));
 
       if (root) root.dataset.rafActive = String(shouldAnimate);
 
@@ -355,7 +363,6 @@ export function HomeLiquidBackdrop() {
 
       if (root) root.dataset.rafActive = "false";
       setRendererMode("fallback");
-      reportHeroVisualReady();
     };
 
     const handleContextRestored = () => {
@@ -366,15 +373,20 @@ export function HomeLiquidBackdrop() {
     resize();
     draw(shaderElapsed);
     setRendererMode("webgl");
-    reportHeroVisualReady();
 
     const resizeObserver = new ResizeObserver(() => {
+      densityLimit = 2;
       resize();
       draw(shaderElapsed);
     });
     const attributeObserver = new MutationObserver(syncActivity);
 
     resizeObserver.observe(canvas);
+    if (hero)
+      attributeObserver.observe(hero, {
+        attributes: true,
+        attributeFilter: ["data-covered"],
+      });
     attributeObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["data-home-opening", "data-home-scene"],
@@ -399,12 +411,7 @@ export function HomeLiquidBackdrop() {
       gl.deleteProgram(program);
       if (root) root.dataset.rafActive = "false";
     };
-  }, [
-    contextVersion,
-    prefersReducedMotion,
-    readLiquidRuntime,
-    reportHeroVisualReady,
-  ]);
+  }, [contextVersion, prefersReducedMotion, readLiquidRuntime]);
 
   return (
     <div

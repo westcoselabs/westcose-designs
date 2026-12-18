@@ -1,411 +1,503 @@
-/* The approved coastal composition: four service links, one illustrated field.
-   Design dials: variance 8 / motion 5 / density 4. Preserve the existing palette
-   and GSAP scene handoff, with a separate normal-flow composition on phones. */
-.wc-coastal-hero {
-  --hero-orange: var(--wc-signal);
-  --hero-teal: var(--wc-coastal-bright);
-  --hero-ink: var(--wc-ink);
-}
-
-/* Scene links must cross the sticky scene's activation point. The ordinary
-   heading offset stops above it and leaves the preceding scene active. */
+/* Molten, scoped to the home scene. The sticky span overlaps the rail by
+   precisely one stage, including when a phone rotates. */
 .wc-home-main .wc-home-scene[id] {
   scroll-margin-top: -1px;
 }
-
-.wc-coastal-hero .wc-home-scene__stage {
-  min-height: max(48rem, 100svh);
+.wc-coastal-hero {
+  min-height: 100svh;
 }
-
-/* Handoff: the hero stays pinned for one more stage height while the
-   illustration rail rises over it, so the scenes overlap instead of passing
-   through an empty stage. The rail keeps its document position. Phones share
-   it when motion is allowed (see mobile-scenes.css for the sticky stage). */
+.wc-coastal-hero .wc-home-scene__stage {
+  min-height: 100svh;
+  height: 100svh;
+  overflow: clip;
+}
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (scripting: enabled) {
   .wc-home-experience:not([data-reduced-motion="true"]) .wc-coastal-hero {
-    --wc-hero-stage-height: max(48rem, 100svh);
-    min-height: calc(
-      var(--wc-home-scene-height) + var(--wc-hero-stage-height)
-    );
-    margin-bottom: calc(var(--wc-hero-stage-height) * -1);
+    min-height: calc(var(--wc-home-scene-height) + 100svh);
+    margin-bottom: -100svh;
   }
 }
-
-.wc-coastal-hero .wc-scene-liquid__reveal {
+.wc-molten {
   position: relative;
   isolation: isolate;
-}
-
-.wc-coastal-hero__atmosphere,
-.wc-coastal-hero__scrim,
-.wc-coastal-hero__art {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.wc-coastal-hero__atmosphere {
-  background:
-    radial-gradient(ellipse at 76% 25%, rgb(29 109 121 / 18%), transparent 45%),
-    linear-gradient(
-      90deg,
-      #070706 8%,
-      rgb(7 7 6 / 83%) 38%,
-      rgb(7 7 6 / 30%) 78%
-    );
-}
-
-.wc-coastal-hero__art {
-  top: 7rem;
-  transform-origin: 64% 58%;
-  opacity: 0.94;
-}
-
-.wc-coastal-hero__art img {
-  object-fit: cover;
-  object-position: center top;
-}
-
-.wc-coastal-hero__scrim {
-  background:
-    linear-gradient(0deg, #070706 0%, rgb(7 7 6 / 25%) 20%, transparent 39%),
-    linear-gradient(
-      90deg,
-      #070706 0%,
-      rgb(7 7 6 / 94%) 18%,
-      rgb(7 7 6 / 57%) 34%,
-      transparent 51%
-    );
-}
-
-.wc-coastal-hero .wc-coastal-hero__content {
-  display: flex;
+  container-type: inline-size;
   width: 100%;
-  max-width: 120rem;
-  min-height: max(48rem, 100svh);
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 3.5rem;
-  margin-inline: auto;
-  padding: clamp(10rem, 20svh, 13.625rem) clamp(1.5rem, 3.75vw, 5rem) 2rem;
-}
-
-.wc-coastal-hero__copy {
-  width: min(46%, 45rem);
-}
-
-/* Eyebrow, display heading, lede, arrow link, glass card and icon badge come
-   from styles/brand-components.css; only hero-specific rhythm lives here. */
-.wc-coastal-hero__eyebrow {
-  margin-bottom: clamp(1.5rem, 3svh, 2.5rem);
-}
-
-.wc-coastal-hero__title > span:nth-child(2) {
-  font-size: 0.925em;
-}
-
-.wc-coastal-hero__title > span:last-child {
-  font-size: 1.057em;
-}
-
-.wc-coastal-hero__description {
-  margin-top: 1.65rem;
-}
-
-.wc-coastal-hero__cta {
-  margin-top: clamp(1.4rem, 3svh, 2.6rem);
-}
-
-.wc-hero-service__arrow {
-  transition: transform 220ms var(--wc-ease-soft);
-}
-
-.wc-coastal-hero__services {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(0.75rem, 1.05vw, 1.25rem);
-  scroll-margin-top: 8rem;
-}
-
-.wc-hero-service {
-  position: relative;
-  display: grid;
-  min-height: 9.75rem;
-  grid-template-columns: 3rem minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
-  align-items: start;
-  gap: 1rem;
-  padding: 1.25rem;
-  text-decoration: none;
-  transition:
-    border-color 200ms ease,
-    background-color 200ms ease;
-}
-
-/* A soft glow in each card's own tone (coastal teal or signal orange). */
-.wc-glass-card.wc-hero-service {
-  --wc-hero-glow: color-mix(in srgb, var(--wc-card-accent) 30%, transparent);
-  border-color: color-mix(in srgb, var(--wc-card-accent) 42%, transparent);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 10%),
-    inset 0 0 1.25rem -0.75rem var(--wc-hero-glow),
-    0 0 1.4rem -0.5rem var(--wc-hero-glow),
-    0 0.875rem 1.875rem rgb(0 0 0 / 22%);
-  transition:
-    border-color 200ms ease,
-    background-color 200ms ease,
-    box-shadow 240ms ease;
-}
-
-.wc-hero-service h2 {
-  margin-top: 0.1rem;
-  font-family: var(--wc-font-display);
-  font-size: clamp(1rem, 1.08vw, 1.25rem);
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1.25;
-  text-transform: uppercase;
-}
-
-.wc-hero-service p {
-  max-width: 18rem;
-  margin-top: 0.4rem;
-  color: var(--wc-text-warm-muted);
-  font-size: clamp(0.6875rem, 0.72vw, 0.8125rem);
-  line-height: 1.45;
-}
-
-.wc-hero-service__index {
-  align-self: end;
-  color: var(--wc-card-accent);
-  font-family: var(--wc-font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-}
-
-.wc-hero-service__arrow {
-  justify-self: end;
-  color: var(--wc-card-accent);
-}
-
-/* The full-width artwork takes the place of the progress rail in the opening. */
-.wc-home-experience[data-active-scene="scene-01"] .wc-home-progress,
-.wc-home-experience[data-active-scene="scene-01"] .wc-home-cursor-state {
-  visibility: hidden;
-  pointer-events: none;
-}
-
-@media (hover: hover) {
-  .wc-coastal-hero__cta:hover svg,
-  .wc-hero-service:hover .wc-hero-service__arrow {
-    transform: translateX(4px);
+  height: 100%;
+  overflow: clip;
+  background: #0b0a09;
+  color: #f6f3eb;
+  font: 500 16px/1.5 var(--wc-font-sans);
+  --safe: env(safe-area-inset-bottom, 0px);
+  --gutter: max(clamp(20px, 5vw, 112px), env(safe-area-inset-left), env(safe-area-inset-right));
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  & a {
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
   }
-  .wc-hero-service:hover {
-    --wc-hero-glow: color-mix(in srgb, var(--wc-card-accent) 55%, transparent);
-    border-color: var(--wc-card-accent);
-    background-color: rgb(36 41 39 / 70%);
-  }
-}
-
-.wc-coastal-hero :is(a, h1):focus-visible {
-  outline: 2px solid var(--hero-teal);
-  outline-offset: 6px;
-}
-
-@media (min-width: 75rem) and (max-height: 56.25rem) {
-  .wc-coastal-hero .wc-coastal-hero__content {
-    padding-top: clamp(8rem, 18svh, 10rem);
-    gap: 2rem;
-  }
-  .wc-coastal-hero__title {
-    font-size: clamp(3.5rem, min(5.6vw, 10.5svh), 6.625rem);
-  }
-  .wc-coastal-hero__description,
-  .wc-coastal-hero__cta {
-    margin-top: 1.2rem;
-  }
-  .wc-hero-service {
-    min-height: 8.5rem;
-  }
-}
-
-@media (min-width: 48rem) and (max-width: 74.999rem) {
-  .wc-coastal-hero__services {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .wc-coastal-hero .wc-coastal-hero__content {
-    gap: 3rem;
-    padding-top: 9.5rem;
-  }
-  .wc-coastal-hero__copy {
-    width: 55%;
-  }
-  .wc-coastal-hero__title {
-    font-size: clamp(3.5rem, 6.4vw, 4.8rem);
-  }
-  .wc-hero-service {
-    min-height: 8rem;
-    gap: 0.6rem 1rem;
-  }
-}
-
-/* Phones: copy first, the cut-out portrait beneath it on the liquid field,
-   and an app-style service dock at the foot, all within one screen. The
-   portrait anchors just above the dock so it fills whatever height the copy
-   leaves, rising softly behind the text on short screens. */
-@media (max-width: 47.999rem) {
-  .wc-coastal-hero {
-    --wc-hero-dock-space: calc(max(1.25rem, env(safe-area-inset-bottom)) + 6rem);
-    /* Height the copy block occupies, less a little overlap for depth. */
-    --wc-hero-copy-space: 22.5rem;
-  }
-  .wc-coastal-hero .wc-home-scene__stage {
-    min-height: 100svh;
-  }
-  .wc-coastal-hero .wc-coastal-hero__content {
-    min-height: 100svh;
-    justify-content: space-between;
-    gap: clamp(1rem, 2.6svh, 1.5rem);
-    padding: calc(var(--wc-header-height) + 1rem) 1.25rem
-      max(1.25rem, env(safe-area-inset-bottom));
-  }
-  .wc-coastal-hero__atmosphere {
-    background: radial-gradient(
-      ellipse 95% 55% at 50% 66%,
-      transparent 35%,
-      rgb(7 7 6 / 48%) 100%
-    );
-  }
-  .wc-coastal-hero__art {
-    top: auto;
-    right: -6vw;
-    bottom: var(--wc-hero-dock-space);
-    left: -6vw;
-    height: clamp(
-      12rem,
-      calc(100svh - var(--wc-hero-copy-space) - var(--wc-hero-dock-space)),
-      min(50svh, 101vw)
-    );
-    opacity: 1;
-    transform-origin: 50% 60%;
-  }
-  .wc-coastal-hero__art img {
-    object-fit: contain;
-    object-position: 50% 100%;
-  }
-  .wc-coastal-hero__scrim {
-    background:
-      linear-gradient(
-        180deg,
-        rgb(7 7 6 / 88%) 0%,
-        rgb(7 7 6 / 62%) 30%,
-        transparent 46%
-      ),
-      linear-gradient(0deg, rgb(7 7 6 / 70%) 0%, transparent 16%);
-  }
-  .wc-coastal-hero__copy {
-    width: 100%;
-  }
-  .wc-coastal-hero__eyebrow {
-    gap: 0.6rem;
-    margin-bottom: 0.9rem;
-    font-size: 0.625rem;
-  }
-  .wc-coastal-hero__title {
-    font-size: clamp(2.25rem, min(11vw, 5.6svh), 3.4rem);
-  }
-  .wc-coastal-hero__description {
-    max-width: 21rem;
-    margin-top: 0.75rem;
-    font-size: 0.875rem;
-    line-height: 1.45;
-  }
-  .wc-coastal-hero__cta {
-    margin-top: 0.9rem;
-  }
-
-  /* Service dock: icon tiles with a short label, no excerpts. */
-  .wc-coastal-hero__services {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.5rem;
-    scroll-margin-top: 0;
-  }
-  .wc-hero-service {
-    min-height: 0;
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto;
-    justify-items: center;
-    align-items: start;
-    gap: 0.45rem;
-    padding: 0.7rem 0.2rem 0.65rem;
-    border-radius: 1.1rem;
-    text-align: center;
-  }
-  .wc-hero-service__icon {
-    --wc-badge-size: 2.25rem;
-  }
-  .wc-hero-service__icon svg {
-    width: 1.125rem;
-    height: 1.125rem;
-  }
-  .wc-hero-service h2 {
+  & h1,
+  & p {
     margin: 0;
-    font-size: 0.625rem;
-    letter-spacing: 0.06em;
-    line-height: 1.15;
   }
-  .wc-hero-service p,
-  .wc-hero-service__index,
-  .wc-hero-service__arrow {
+  & .wc-molten-canvas,
+  & .wc-coastal-hero__art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  & .wc-coastal-hero__art {
+    background:
+      linear-gradient(95deg, #0a0908 20%, transparent 75%),
+      radial-gradient(ellipse at 75% 50%, #a54a22, #172526 45%, #0b0a09 78%);
+    transform: scale(var(--push, 1));
+  }
+  & .wc-coastal-hero__art img {
+    height: 86%;
+    width: auto;
+    max-width: none;
+    position: absolute;
+    top: 12%;
+    right: -6%;
+    mask-image: linear-gradient(to right, transparent 18%, black 43%);
+  }
+  & .wc-molten-canvas {
+    opacity: 0;
+  }
+  &[data-molten="ready"] .wc-molten-canvas {
+    opacity: 1;
+  }
+  &[data-molten="ready"] :is(.wc-coastal-hero__art, .still-icon) {
+    visibility: hidden;
+  }
+  .copy {
+    position: absolute;
+    left: var(--gutter);
+    top: calc(96px + (100svh - 96px) * 0.058);
+    width: min(46vw, 620px);
+    will-change: transform, opacity;
+  }
+  .kicker {
+    font: 600 clamp(10px, 1.3svh, 12.5px)/1.4 var(--wc-font-mono);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #7fd6d6;
+  }
+  h1 {
+    margin: clamp(10px, 2.1svh, 24px) 0 0 -0.03em;
+    font: 700 clamp(46px, min(9.4svh, 5.75vw), 128px)/0.985 var(--wc-font-display);
+    letter-spacing: -0.028em;
+    text-transform: uppercase;
+  }
+  h1 span {
+    display: block;
+    overflow: clip;
+    overflow-clip-margin: 0.06em;
+  }
+  h1 b {
+    display: block;
+    font-weight: inherit;
+  }
+  h1 span:last-child {
+    color: #f4611d;
+  }
+  .lead {
+    margin-top: clamp(12px, 2.1svh, 24px);
+    max-width: 25.5em;
+    font-size: clamp(15px, 1.95svh, 19px);
+    line-height: 1.5;
+    color: #dcd7cc;
+  }
+  .copy .btn {
+    margin-top: clamp(16px, 2.9svh, 34px);
+  }
+
+  .deck {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .card {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+    pointer-events: auto;
+    border-radius: 30px;
+    outline: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    will-change: transform;
+    contain: layout style;
+  }
+  .card:focus-visible {
+    outline: 2px solid #ffd9b0;
+    outline-offset: 5px;
+  }
+  .words {
+    position: absolute;
+    left: clamp(18px, 1.7vw, 28px);
+    right: 14px;
+    bottom: clamp(15px, 2.1svh, 23px);
+    display: block;
+    white-space: nowrap;
+    text-shadow: 0 1px 14px #000a;
+  }
+  .words strong {
+    display: block;
+    font: 600 clamp(20px, 2.75svh, 29px)/1.15 var(--wc-font-display);
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+  }
+  .line {
+    display: grid;
+    overflow: hidden;
+    margin-top: 3px;
+    font-size: clamp(13px, 1.6svh, 15.5px);
+    line-height: 1.5;
+    color: #d5d1c7;
+  }
+  .line i {
+    grid-area: 1/1;
+    font-style: normal;
+    transition:
+      transform 0.55s var(--ease),
+      opacity 0.4s;
+  }
+  .line i:last-child {
+    transform: translateY(105%);
+    opacity: 0;
+    color: #fff;
+  }
+  .card.open .line i:first-child {
+    transform: translateY(-105%);
+    opacity: 0;
+  }
+  .card.open .line i:last-child {
+    transform: none;
+    opacity: 1;
+  }
+
+  /* The last word is drawn molten by the canvas. The text stays for reading and selecting. */
+  h1 .molten b {
+    color: transparent;
+  }
+  h1 .molten b::selection {
+    color: #fff;
+    background: #f4611d66;
+  }
+
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: var(--bh);
+    padding: 0 calc(var(--bh) * 0.5) 0 calc(var(--bh) * 0.86);
+    border: 0;
+    margin: 0;
+    background: none;
+    border-radius: 99px;
+    font: 700 calc(var(--bh) * 0.285)/1 var(--wc-font-sans);
+    letter-spacing: -0.012em;
+    white-space: nowrap;
+    --bh: clamp(50px, 6.5svh, 62px);
+    color: #160a03;
+    outline: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  & .btn {
+    color: #160a03;
+  }
+  & .btn:focus-visible {
+    outline: 2px solid #ffe2c2;
+    outline-offset: 5px;
+  }
+  & .btn:active span {
+    scale: 0.97;
+  }
+  & .dots {
     display: none;
   }
-}
-
-/* Short phones drop the lede so the portrait keeps its own space. */
-@media (max-width: 47.999rem) and (max-height: 43.75rem) {
-  .wc-coastal-hero {
-    --wc-hero-copy-space: 19rem;
+  & .deck {
+    touch-action: pan-y pinch-zoom;
   }
-  .wc-coastal-hero__description {
+  & .card {
+    touch-action: pan-y pinch-zoom;
+  }
+  & .line {
+    letter-spacing: -0.018em;
+  }
+  & .line i {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & .words {
+    pointer-events: none;
+  }
+  & .copy {
+    z-index: 1;
+    pointer-events: none;
+  }
+  & .copy > * {
+    pointer-events: auto;
+  }
+  & .deck {
+    z-index: 2;
+  }
+  &:not([data-molten="ready"]) {
+    & .deck {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-content: end;
+      padding: 0 var(--gutter) max(3.6svh, 12px);
+      gap: 1.1vw;
+    }
+    & .card {
+      position: relative;
+      height: clamp(70px, 20.5svh, 214px);
+      background: linear-gradient(140deg, #ffffff1a, transparent 60%), #111719b5;
+      box-shadow:
+        inset 0 1px 1px #fffe,
+        inset 0 -1px 1px #fff7;
+      backdrop-filter: blur(9px);
+    }
+    & .still-icon {
+      position: absolute;
+      right: 10%;
+      top: 10%;
+      color: #ffd5ae;
+    }
+    & .btn {
+      background: linear-gradient(170deg, #ffc576, #f47f28 68%, #fa9545);
+      box-shadow:
+        inset 0 1px 2px #fff8,
+        0 0 24px #ff651e55;
+      padding-inline: calc(var(--bh) * 0.55);
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (scripting: enabled) {
+  .wc-home-experience[data-opening-complete="false"] .wc-molten h1 b {
+    transform: translateY(105%);
+  }
+  .wc-home-experience[data-opening-complete="false"] .wc-molten :is(.kicker, .lead, .btn span) {
+    opacity: 0;
+  }
+  .wc-molten h1 b {
+    transition: transform 0.94s var(--ease);
+  }
+  .wc-molten h1 span:nth-child(2) b {
+    transition-delay: 0.08s;
+  }
+  .wc-molten h1 span:nth-child(3) b {
+    transition-delay: 0.16s;
+  }
+  .wc-molten :is(.kicker, .lead, .btn span) {
+    transition: opacity 0.72s 0.18s;
+  }
+}
+@media (max-width: 1120px), (max-height: 720px) {
+  .wc-molten {
+    & .lead {
+      max-width: 26em;
+      font-size: clamp(13px, 1.8svh, 15px);
+      margin-top: 1.7svh;
+    }
+    & .copy .btn {
+      margin-top: 2svh;
+      --bh: clamp(44px, 6.2svh, 50px);
+    }
+    & .words {
+      left: clamp(10px, 1.42vw, 18px);
+      right: 9px;
+      bottom: 1.9svh;
+    }
+    & .words strong {
+      font-size: clamp(15px, 1.96vw, 21px);
+    }
+    & .line {
+      font-size: clamp(11px, 1.25vw, 13px);
+    }
+    & h1 {
+      font-size: min(9.1svh, 5.7vw);
+    }
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 630px) {
+  .wc-molten {
+    & .copy {
+      top: clamp(79px, 17svh, 103px);
+    }
+    & .kicker,
+    & .lead,
+    & .line {
+      display: none;
+    }
+    & h1 {
+      font-size: min(9.3svh, 6vw);
+      margin-top: 0;
+    }
+    & .copy .btn {
+      --bh: 44px;
+      margin-top: 2.1svh;
+    }
+    & .words {
+      bottom: 1.45svh;
+    }
+    & .card {
+      border-radius: 15px;
+    }
+    & .words strong {
+      font-size: clamp(12px, 1.94vw, 19px);
+    }
+    & .still-icon {
+      height: 44%;
+    }
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 370px) {
+  .wc-molten h1 {
+    font-size: 8.4svh;
+  }
+  .wc-molten .copy .btn {
+    margin-top: 1.2svh;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .wc-molten {
+    & .copy {
+      top: calc(74px + 2.6svh);
+      width: calc(100% - var(--gutter) * 2);
+    }
+    & h1 {
+      font-size: clamp(32px, min(7.2svh, 14.35cqw), 86px);
+      margin-top: 1.1svh;
+    }
+    & .kicker {
+      font-size: clamp(8.5px, 2.62vw, 12px);
+    }
+    & .lead {
+      font-size: clamp(14px, 1.9svh, 17px);
+      line-height: 1.42;
+      margin-top: 1.3svh;
+      max-width: 22em;
+    }
+    & .copy .btn {
+      margin-top: 1.9svh;
+      --bh: clamp(46px, 6.2svh, 54px);
+    }
+    & .card {
+      border-radius: 26px;
+    }
+    & .words {
+      left: 18px;
+      right: 12px;
+      bottom: 1.9svh;
+    }
+    & .words strong {
+      font-size: clamp(18px, 2.75svh, 28px);
+    }
+    & .line {
+      font-size: clamp(11px, 3.18vw, 14px);
+    }
+    & .wc-coastal-hero__art img {
+      right: 0;
+      top: auto;
+      bottom: 14.5%;
+      height: auto;
+      width: 100%;
+      max-height: 48%;
+      object-fit: contain;
+      mask-image: none;
+    }
+    & .wc-coastal-hero__art:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(#0b0a09 18%, transparent 61%);
+    }
+    &[data-molten="ready"] .dots {
+      display: flex;
+      position: absolute;
+      left: 50%;
+      bottom: var(--safe);
+      transform: translateX(-50%);
+      z-index: 3;
+      opacity: var(--dots, 1);
+    }
+    & .dots button {
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      width: 36px;
+      height: 42px;
+      touch-action: manipulation;
+    }
+    & .dots i {
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      background: #f4e7d6;
+      box-shadow: 0 0 10px #f4611d55;
+    }
+    &:not([data-molten="ready"]) {
+      & .deck {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+      & .card {
+        height: clamp(53px, 8svh, 95px);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-inline: 3vw;
+        border-radius: 17px;
+      }
+      & .still-icon,
+      & .words {
+        position: static;
+      }
+      & .still-icon {
+        width: clamp(19px, 5vw, 32px);
+        flex-shrink: 0;
+      }
+      & .words strong {
+        font-size: clamp(12px, 3.2vw, 19px);
+      }
+      & .line {
+        display: none;
+      }
+    }
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 740px) {
+  .wc-molten .lead {
     display: none;
   }
-}
-
-@media (min-width: 48rem) and (max-width: 74.999rem) and (max-height: 56.25rem) {
-  .wc-coastal-hero .wc-coastal-hero__content {
-    padding-top: 8rem;
-    gap: 1.5rem;
+  .wc-molten h1 {
+    font-size: min(6.4svh, 14.35cqw);
   }
-  .wc-coastal-hero__title {
-    font-size: clamp(3.25rem, 5.9vw, 4rem);
+  .wc-molten .copy {
+    top: calc(74px + 1.75svh);
   }
-  .wc-coastal-hero__description {
-    max-width: 26rem;
-    margin-top: 1rem;
-  }
-  .wc-coastal-hero__cta {
-    margin-top: 1rem;
-  }
-  .wc-hero-service {
-    min-height: 7.25rem;
-    padding: 1rem;
-    row-gap: 0.4rem;
+  .wc-molten .copy .btn {
+    --bh: 44px;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .wc-coastal-hero__art,
-  .wc-coastal-hero__cta svg,
-  .wc-hero-service__arrow {
-    transform: none !important;
-    transition: none;
-  }
-}
-
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .wc-hero-service {
-    background: #151b1b;
-    -webkit-backdrop-filter: none;
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .wc-molten:not([data-molten="ready"]) .card {
     backdrop-filter: none;
+    background: #171c1d;
+    border: 1px solid currentColor;
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .wc-molten * {
+    transition: none !important;
   }
 }

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { homeAnchors } from "@/lib/home/anchors";
 import {
   interiorPreviewEnabled,
   interiorPublicEnabled,
@@ -13,6 +14,12 @@ import {
 
 /** Preview protection covers HTML, private media, APIs and image optimization. */
 export function proxy(request: NextRequest) {
+  const safeMethod = request.method === "GET" || request.method === "HEAD";
+  // Old bookmarks still have a destination when the interior site is off.
+  // Only these two public entry points redirect. No draft routes are served.
+  const homeAlias = safeMethod && !interiorRoutesEnabled()
+    ? request.nextUrl.pathname.match(/^\/(work|shop)\/?$/)?.[1]
+    : undefined;
   const proofPath =
     /^\/(?:portfolio|work|services|logo-design|illustration-design|website-design|studio|process|start-a-project|contact-us|contact|privacy-policy|westcose-labs|shop|industries|insights|capabilities|preview|api\/cms\/preview|api\/proof-media|api\/proof-motion|api\/capabilities)(?:\/|$)/.test(
       request.nextUrl.pathname,
@@ -26,7 +33,7 @@ export function proxy(request: NextRequest) {
     proofPath || Boolean(legacy && legacy.decision !== "preserve");
   if (
     (privatePath && !interiorPreviewEnabled()) ||
-    (needsInteriors && !interiorRoutesEnabled())
+    (needsInteriors && !interiorRoutesEnabled() && !homeAlias)
   )
     return new NextResponse("Not found", {
       status: 404,
@@ -64,7 +71,15 @@ export function proxy(request: NextRequest) {
         },
       });
   }
-  const safeMethod = request.method === "GET" || request.method === "HEAD";
+  if (homeAlias) {
+    const home = new URL(request.url);
+    home.pathname = "/";
+    home.hash = homeAlias === "work" ? homeAnchors.work : homeAnchors.shop;
+    const redirect = NextResponse.redirect(home, 307);
+    redirect.headers.set("Cache-Control", "private, no-store");
+    redirect.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return redirect;
+  }
   if (safeMethod && interiorRoutesEnabled() && legacy?.decision === "gone")
     return legacyResponse(
       "This part of the store has closed.",

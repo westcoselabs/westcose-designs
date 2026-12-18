@@ -12,9 +12,8 @@ type BrandDevelopmentSceneMotionProps = {
   children: ReactNode;
 };
 
-// Phones keep the stacked story; the paper still lands on its first board.
 const MOTION_QUERY =
-  "(min-width: 48rem) and (prefers-reduced-motion: no-preference)";
+  "(prefers-reduced-motion: no-preference) and (forced-colors: none)";
 const POINTER_QUERY = "(hover: hover) and (pointer: fine)";
 
 const BEAT_COUNT = BRAND_DEVELOPMENT_BEATS.length;
@@ -27,7 +26,7 @@ const COLOR_INDEX = BRAND_DEVELOPMENT_BEATS.findIndex(
 // pulls back into the wall of marks.
 const INTRO_EXIT = 0.05;
 const JOURNEY = [0.08, 0.78] as const;
-const HOLD = 0.42;
+const HOLD = 0.35;
 const FINALE = [0.8, 0.95] as const;
 
 // Board spacing along z, in px, against the stage's 1400px perspective.
@@ -142,6 +141,7 @@ export function BrandDevelopmentSceneMotion({
 
         let boardWidth = 1;
         let boardHeight = 1;
+        let portrait = false;
         let viewportWidth = 1;
         let blockScale = 0.5;
         let slots: Slot[] = [];
@@ -159,6 +159,7 @@ export function BrandDevelopmentSceneMotion({
           boardWidth = board.offsetWidth;
           boardHeight = board.offsetHeight;
           viewportWidth = scope.offsetWidth;
+          portrait = viewportWidth <= scope.clientHeight;
 
           const cellWidth = tile.offsetWidth;
           const cellHeight = tile.offsetHeight;
@@ -202,9 +203,7 @@ export function BrandDevelopmentSceneMotion({
             normalized(progress, JOURNEY[0], JOURNEY[1]) * (BEAT_COUNT - 1);
           const segment = Math.min(BEAT_COUNT - 2, Math.floor(travel));
 
-          return (
-            segment + easeCamera(normalized(travel - segment, HOLD, 1))
-          );
+          return segment + easeCamera(normalized(travel - segment, HOLD, 1));
         };
 
         const setActive = (index: number) => {
@@ -235,6 +234,8 @@ export function BrandDevelopmentSceneMotion({
 
         const renderProgress = (rawProgress: number) => {
           const progress = clamp01(rawProgress);
+          if (progress === 0 && lastProgress > 0 && camera)
+            gsap.set(camera, { rotationX: 0, rotationY: 0, overwrite: true });
           lastProgress = progress;
           const c = cameraAt(progress);
           const nearest = Math.round(c);
@@ -252,7 +253,10 @@ export function BrandDevelopmentSceneMotion({
               (1 - normalized(progress, 0.97, 1))
             ).toFixed(3),
           );
-          scope.style.setProperty("--wc-brand-development-finale", finale.toFixed(3));
+          scope.style.setProperty(
+            "--wc-brand-development-finale",
+            finale.toFixed(3),
+          );
 
           boards.forEach((board, index) => {
             const d = index - c;
@@ -271,13 +275,13 @@ export function BrandDevelopmentSceneMotion({
             if (d >= 0) {
               // Upcoming: waits deeper along the snake, turned toward centre.
               place(board, {
-                x: d * ax * boardWidth,
-                y: d * ay * boardHeight,
+                x: d * ax * boardWidth * (portrait ? 0.74 : 1),
+                y: d * ay * boardHeight * (portrait ? 0.54 : 1),
                 z: -d * DEPTH,
                 ry: d * side * 15,
                 rx: d * -4,
                 rz: d * side * -2.5,
-                o: index === 0 ? 1 : clamp01(2.7 - d),
+                o: index === 0 ? 1 : clamp01((portrait ? 1.48 : 2.5) - d),
               });
             } else {
               // Passing: the camera pans toward the next board as this one
@@ -338,7 +342,7 @@ export function BrandDevelopmentSceneMotion({
             // The final pull-back tilts the wall so it runs off into the dark.
             world.style.transform =
               finale > 0
-                ? `translate3d(${(finale * boardWidth * 0.26).toFixed(1)}px, 0, ${(-finale * 240 - linger * 90).toFixed(1)}px) ` +
+                ? `translate3d(${(finale * boardWidth * (portrait ? 0 : 0.21)).toFixed(1)}px, 0, ${(-finale * 270 - linger * 100).toFixed(1)}px) ` +
                   `rotateX(${(finale * 9).toFixed(2)}deg) rotateY(${(finale * -17 - linger * 4).toFixed(2)}deg) rotateZ(${(finale * -3).toFixed(2)}deg)`
                 : "";
           }
@@ -366,7 +370,8 @@ export function BrandDevelopmentSceneMotion({
         const trigger = ScrollTrigger.create({
           trigger: scene,
           start: "top top",
-          end: "bottom bottom",
+          end: () =>
+            "+=" + Math.max(1, scene.offsetHeight - scope.offsetHeight),
           invalidateOnRefresh: true,
           onRefresh: (self) => {
             measure();
@@ -392,15 +397,17 @@ export function BrandDevelopmentSceneMotion({
             ease: "power3",
           });
           const onMove = (event: PointerEvent) => {
-            const bounds = scene.getBoundingClientRect();
-
-            if (bounds.top > 1 || bounds.bottom < window.innerHeight - 1) {
+            if (!trigger.isActive || lastProgress < 0.025) {
               return;
             }
 
             const strength = 1 - normalized(lastProgress, 0.96, 1);
-            turnY(((event.clientX / window.innerWidth) * 2 - 1) * 3.2 * strength);
-            turnX(((event.clientY / window.innerHeight) * 2 - 1) * -2.2 * strength);
+            turnY(
+              ((event.clientX / window.innerWidth) * 2 - 1) * 3.2 * strength,
+            );
+            turnX(
+              ((event.clientY / window.innerHeight) * 2 - 1) * -2.2 * strength,
+            );
           };
           const onLeave = () => {
             turnY(0);
@@ -411,7 +418,10 @@ export function BrandDevelopmentSceneMotion({
           document.documentElement.addEventListener("pointerleave", onLeave);
           removePointer = () => {
             window.removeEventListener("pointermove", onMove);
-            document.documentElement.removeEventListener("pointerleave", onLeave);
+            document.documentElement.removeEventListener(
+              "pointerleave",
+              onLeave,
+            );
           };
         }
 

@@ -9,7 +9,10 @@ import {
   type ReactNode,
 } from "react";
 
+import { getOrbitHandoffProgress } from "@/lib/home/orbit-worlds";
+import { INTERACTION_SCROLL_LOCK_ATTRIBUTE } from "@/components/providers/smooth-scroll-runtime";
 import { HomeSceneProgress } from "@/components/home/home-scene-progress";
+import { useHomeIntro } from "@/components/navigation/page-transition";
 import {
   HomeExperienceContext,
   type LiquidRuntimeState,
@@ -46,17 +49,19 @@ function getMotionPhase(progress: number) {
 
 export function HomeSceneController({ children }: HomeSceneControllerProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const activeSceneIdRef = useRef<HomeSceneId>(INITIAL_HOME_SCENE.id);
+  const playIntro = useHomeIntro();
+  const firstScene = playIntro ? INITIAL_HOME_SCENE : HOME_SCENES[1];
+  const activeSceneIdRef = useRef<HomeSceneId>(firstScene.id);
   const liquidRuntimeRef = useRef<LiquidRuntimeState>({
     accent: [0.72, 0.34, 0.18],
     energy: 0.16,
     drift: 0,
   });
   const prefersReducedMotion = useReducedMotionPreference();
-  const [openingComplete, setOpeningComplete] = useState(false);
+  const [openingComplete, setOpeningComplete] = useState(!playIntro);
   const [heroVisualReady, setHeroVisualReady] = useState(false);
   const [sceneState, setSceneState] = useState(() =>
-    getHomeSceneState(INITIAL_HOME_SCENE),
+    getHomeSceneState(firstScene),
   );
 
   const completeOpening = useCallback(() => {
@@ -84,22 +89,30 @@ export function HomeSceneController({ children }: HomeSceneControllerProps) {
     liquidRuntimeRef.current.drift = drift;
   }, []);
 
-  const activateScene = useCallback((scene: HomeScene, progress = 0) => {
-    activeSceneIdRef.current = scene.id;
-    const nextProgress =
-      Math.round(Math.min(1, Math.max(0, progress)) * 1000) / 1000;
+  const activateScene = useCallback(
+    (scene: HomeScene, progress: number, light: boolean) => {
+      activeSceneIdRef.current = scene.id;
+      const nextProgress =
+        Math.round(Math.min(1, Math.max(0, progress)) * 1000) / 1000;
 
-    setSceneState((currentState) => {
-      if (currentState.sceneId === scene.id) {
-        return currentState;
-      }
+      setSceneState((currentState) => {
+        const navTheme = light ? "light" : scene.navTheme;
+        if (
+          currentState.sceneId === scene.id &&
+          currentState.navTheme === navTheme
+        ) {
+          return currentState;
+        }
 
-      return {
-        ...getHomeSceneState(scene),
-        progress: nextProgress,
-      };
-    });
-  }, []);
+        return {
+          ...getHomeSceneState(scene),
+          progress: nextProgress,
+          navTheme,
+        };
+      });
+    },
+    [],
+  );
 
   const experienceContext = useMemo(
     () => ({
@@ -138,6 +151,23 @@ export function HomeSceneController({ children }: HomeSceneControllerProps) {
     return () => root.removeAttribute("data-motion-debug");
   }, []);
 
+  // A static gallery or Orbit can replace a pinned scene after the browser
+  // has positioned an incoming fragment. Correct it once, before interaction.
+  useEffect(() => {
+    if (!openingComplete || !playIntro || !location.hash) return;
+    const target = rootRef.current?.querySelector<HTMLElement>(":target");
+    if (!target) return;
+    const frame = requestAnimationFrame(() => {
+      if (!target.matches(":target")) return;
+      const { top, bottom, height } = target.getBoundingClientRect();
+      const clipped = height <= innerHeight && (top < 0 || bottom > innerHeight);
+      if (clipped || top >= innerHeight || bottom <= 0) {
+        target.scrollIntoView({ behavior: "instant", block: "start" });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [openingComplete, playIntro]);
+
   useGSAP(
     () => {
       const root = rootRef.current;
@@ -163,6 +193,11 @@ export function HomeSceneController({ children }: HomeSceneControllerProps) {
         const percentage = Math.round(normalized * 100);
         const phase = getMotionPhase(normalized);
 
+        if (
+          root.dataset.sceneProgress === normalized.toFixed(3) &&
+          root.dataset.activeScene === scene.id
+        )
+          return;
         root.style.setProperty("--wc-scene-progress", normalized.toFixed(4));
         root.dataset.sceneProgress = normalized.toFixed(3);
         root.dataset.motionPhase = phase;
@@ -171,60 +206,86 @@ export function HomeSceneController({ children }: HomeSceneControllerProps) {
         if (debugProgress) debugProgress.textContent = `${percentage}%`;
       };
 
-      const triggers = HOME_SCENES.filter((scene) => scene.id !== "scene-00")
-        .map((scene) => {
-          const element = root.querySelector<HTMLElement>(
-            `[data-home-scene-id="${scene.id}"]`,
-          );
-
-          if (!element) return null;
-
-          return ScrollTrigger.create({
-            trigger: element,
-            start: "top top",
-            end:
-              scene.layout === "pinned" && !prefersReducedMotion
-                ? "bottom bottom"
-                : "bottom top",
-            invalidateOnRefresh: true,
-            onEnter: (self) => {
-              activateScene(scene, self.progress);
-              renderProgress(scene, self.progress);
-            },
-            onEnterBack: (self) => {
-              activateScene(scene, self.progress);
-              renderProgress(scene, self.progress);
-            },
-            onUpdate: (self) => {
-              if (activeSceneIdRef.current !== scene.id) return;
-              renderProgress(scene, self.progress);
-            },
-          });
-        })
-        .filter((trigger): trigger is ScrollTrigger => Boolean(trigger));
-
-      ScrollTrigger.sort();
-      ScrollTrigger.refresh();
-
-      const currentScroll = window.scrollY;
-      let currentTrigger = triggers[0];
-
-      for (const trigger of triggers) {
-        if (currentScroll >= trigger.start) currentTrigger = trigger;
-      }
-
-      if (currentTrigger) {
-        const sceneId = (currentTrigger.trigger as HTMLElement | undefined)
-          ?.dataset.homeSceneId;
-        const scene = HOME_SCENES.find((item) => item.id === sceneId);
-        if (scene) {
-          activateScene(scene, currentTrigger.progress);
-          renderProgress(scene, currentTrigger.progress);
+      // A pin ends one viewport before the next section starts. The same
+      // measured top owns that interval in both scroll directions.
+      const scenes = HOME_SCENES.flatMap((scene) => {
+        if (scene.id === "scene-00") return [];
+        const el = root.querySelector<HTMLElement>("#" + scene.id);
+        if (!el) return [];
+        return [
+          {
+            scene,
+            el,
+            stage: el.firstElementChild as HTMLElement,
+            start: 0,
+            travel: 1,
+          },
+        ];
+      });
+      let lastTheme = "";
+      const sync = () => {
+        if (
+          document.documentElement.hasAttribute(
+            INTERACTION_SCROLL_LOCK_ATTRIBUTE,
+          )
+        )
+          return;
+        const y = Math.max(0, window.scrollY);
+        let current = scenes[0];
+        for (const entry of scenes) {
+          if (y + 0.5 < entry.start) break;
+          current = entry;
         }
-      }
+        if (!current) return;
+        const { scene, start, travel, el } = current;
+        const p = Math.min(1, Math.max(0, (y - start) / travel));
+        const light =
+          scene.id === "scene-06" &&
+          el.dataset.orbitFlow !== "true" &&
+          !prefersReducedMotion &&
+          getOrbitHandoffProgress(p) > 0.55;
+        const theme = light ? "light" : scene.navTheme;
+        if (activeSceneIdRef.current !== scene.id || lastTheme !== theme) {
+          lastTheme = theme;
+          activateScene(scene, p, light);
+        }
+        renderProgress(scene, p);
+      };
+      const measure = () => {
+        const y = window.scrollY;
+        for (const entry of scenes) {
+          const { scene, el, stage } = entry;
+          entry.start = el.getBoundingClientRect().top + y;
+          const pinned =
+            !prefersReducedMotion &&
+            scene.layout === "pinned" &&
+            getComputedStyle(stage).position === "sticky";
+          entry.travel = Math.max(
+            1,
+            el.offsetHeight - (pinned ? stage.offsetHeight : 0),
+          );
+        }
+        sync();
+      };
+      const observer = new ResizeObserver(() => {
+        if (!refreshId)
+          refreshId = requestAnimationFrame(() => {
+            refreshId = 0;
+            if (root.isConnected) ScrollTrigger.refresh();
+          });
+      });
+      let refreshId = 0;
+      for (const { el } of scenes) observer.observe(el);
+      observer.observe(root);
+      ScrollTrigger.addEventListener("refresh", measure);
+      window.addEventListener("scroll", sync, { passive: true });
+      measure();
 
       return () => {
-        triggers.forEach((trigger) => trigger.kill());
+        observer.disconnect();
+        cancelAnimationFrame(refreshId);
+        ScrollTrigger.removeEventListener("refresh", measure);
+        window.removeEventListener("scroll", sync);
         root.style.removeProperty("--wc-scene-progress");
       };
     },

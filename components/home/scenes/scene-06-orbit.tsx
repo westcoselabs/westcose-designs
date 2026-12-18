@@ -6,16 +6,24 @@ import { SceneShell } from "@/components/home/scene-shell";
 import { StudioArt, StudioTransitionCopy } from "@/components/home/scenes/scene-05-studio";
 import { DestinationCard } from "@/components/ui/destination-card";
 import { DisplayHeading, Eyebrow, Lede, MetaLabel } from "@/components/ui/typography";
-import { ORBIT_BRIDGE_SCALE, ORBIT_WORLDS } from "@/lib/home/orbit-worlds";
+import { getOrbitWorld, ORBIT_BRIDGE_SCALE, ORBIT_WORLDS } from "@/lib/home/orbit-worlds";
+import { interiorRoutesEnabled } from "@/lib/interior/release";
+import { homeAnchors } from "@/lib/home/anchors";
 
 export function Scene06Orbit() {
+  const interiors = interiorRoutesEnabled();
+  const destinations = {
+    designs: interiors ? getOrbitWorld("designs").href : homeAnchors.work,
+    labs: getOrbitWorld("labs").href,
+    shop: interiors ? getOrbitWorld("shop").href : homeAnchors.shop,
+  };
   return (
     <SceneShell
       sceneId="scene-06"
       className="wc-scene-orbit"
       labelledBy="scene-06-title"
     >
-      <EcosystemOrbitRuntime>
+      <EcosystemOrbitRuntime destinations={destinations}>
         <div className="wc-scene-orbit__fallback">
           <div className="wc-scene-orbit__tracks" aria-hidden="true">
             <span />
@@ -52,7 +60,7 @@ export function Scene06Orbit() {
                   alt=""
                   width={640}
                   height={640}
-                  sizes="(max-width: 1023px) 40vw, 25vw"
+                  sizes="(max-width: 1023px) 46vw, 25vw"
                 />
               </button>
             ))}
@@ -71,7 +79,7 @@ export function Scene06Orbit() {
           <div className="wc-scene-orbit__copy">
             <Eyebrow mark={null}>Three destinations / One WestCose</Eyebrow>
             <DisplayHeading id="scene-06-title" lines={["Explore", "WestCose."]} />
-            <Lede>Browse the portfolio, explore websites and development, or shop official WestCose merch.</Lede>
+            <Lede>Browse our design work, explore websites and development, or catch up on the shop.</Lede>
           </div>
 
           <div
@@ -87,9 +95,9 @@ export function Scene06Orbit() {
                   data-orbit-world={world.id}
                   title={world.label}
                   description={world.summary}
-                  href={world.href}
+                  href={destinations[world.id]}
                   actionLabel={world.cardLabel}
-                  actionSymbol={world.id === "designs" ? "→" : "↗"}
+                  actionSymbol={world.id === "labs" ? "↗" : "→"}
                   // Designs keeps the studio's warm glass; Labs and Shop wear their planet's light.
                   accent={world.id === "designs" ? undefined : world.accent}
                   previewAction={{

@@ -23,6 +23,8 @@ import {
   MetaLabel,
 } from "@/components/ui/typography";
 import { APPAREL_EXPERTISE, APPAREL_KIT } from "@/lib/home/apparel-manifest";
+import { briefUrl } from "@/lib/interior/routes";
+import { interiorRoutesEnabled } from "@/lib/interior/release";
 
 const KIT_ICONS: Record<(typeof APPAREL_KIT)[number]["icon"], Icon> = {
   pen: PenNib,
@@ -80,7 +82,11 @@ export function Scene04Apparel() {
           </section>
 
           <div className="wc-apparel__cta-wrap" data-apparel-reveal>
-            <ArrowLink className="wc-apparel__cta" href="#scene-07" block="mobile">
+            <ArrowLink
+              className="wc-apparel__cta"
+              href={interiorRoutesEnabled() ? briefUrl("apparel-merchandise") : "#scene-07"}
+              block="mobile"
+            >
               Start an apparel project
             </ArrowLink>
           </div>

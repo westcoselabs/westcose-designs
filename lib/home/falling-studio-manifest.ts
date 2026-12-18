@@ -1,3 +1,5 @@
+import { BRAND_DEVELOPMENT_BEATS } from "./brand-development-manifest";
+
 export type FallingStudioCategoryId =
   | "identity"
   | "illustration"
@@ -234,11 +236,10 @@ export const FALLING_STUDIO_STATIC_ARTWORK = [
   FALLING_STUDIO_ARTWORK[6],
 ] as const;
 
+// The last flying sheet settles directly onto the first identity board.
 export const FALLING_STUDIO_HANDOFF = {
-  src: "/experience/brand-development/vested-lockups.webp",
-  width: 1600,
-  height: 900,
-  alt: "Vested Clothing Company lockup exploration entering the Brand Development sequence.",
+  ...BRAND_DEVELOPMENT_BEATS[0],
+  id: "brand-handoff",
 } as const;
 
 export type CinematicPaper = {
@@ -251,9 +252,9 @@ export type CinematicPaper = {
 
 const PAPER_SOURCES = [
   { id: "sunshine-entry", src: "/experience/illustrations/illustration-04.webp", width: 1080, height: 1350 },
-  FALLING_STUDIO_ARTWORK[0], FALLING_STUDIO_ARTWORK[2], FALLING_STUDIO_ARTWORK[3],
+  FALLING_STUDIO_ARTWORK[1], FALLING_STUDIO_ARTWORK[2], FALLING_STUDIO_ARTWORK[3],
   FALLING_STUDIO_ARTWORK[4], FALLING_STUDIO_ARTWORK[5], FALLING_STUDIO_ARTWORK[6],
-  FALLING_STUDIO_ARTWORK[7], { id: "vested-handoff", ...FALLING_STUDIO_HANDOFF },
+  FALLING_STUDIO_ARTWORK[7], FALLING_STUDIO_HANDOFF,
 ];
 const PAPER_WINDOWS = [[0, .27], [.04, .36], [.17, .48], [.28, .59], [.39, .7], [.5, .81], [.62, .88], [.7, .93], [.78, 1]] as const;
 

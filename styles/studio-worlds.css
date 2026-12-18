@@ -14,6 +14,15 @@
 :is(.wc-scene-studio, .wc-scene-orbit) .wc-meta-label { color: var(--wc-warm-muted); }
 
 .wc-studio { position: relative; width: 100%; height: 100svh; isolation: isolate; overflow: clip; background: var(--wc-warm-atmosphere); }
+.wc-studio::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+  background: linear-gradient(175deg, var(--wc-black) 12%, rgb(19 17 15 / 75%));
+  opacity: var(--wc-studio-shade, 0);
+  pointer-events: none;
+}
 .wc-studio__art {
   position: absolute; top: 50%; left: 40%; width: min(78vw, 110svh); aspect-ratio: 1;
   margin-top: max(-39vw, -55svh); mix-blend-mode: screen;
@@ -36,7 +45,12 @@
    releases. Until then it stays hidden; once pinned it opens on a twin of the
    studio's final frame (same still, same copy) and the arrival takes over.
    The runtime sets data-orbit-bridge (see ORBIT_BRIDGE_QUERY). */
-.wc-scene-orbit[data-orbit-bridge="on"] { margin-top: -100svh; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (scripting: enabled) {
+  /* Keep the outgoing frame pinned until the next whole scroll pixel.
+     Section heights in svh can end between pixels on a phone. */
+  .wc-scene-studio .wc-home-scene__stage { margin-bottom: -1px; }
+  .wc-scene-orbit:not([data-orbit-bridge="off"]) { margin-top: -100svh; }
+}
 .wc-scene-orbit[data-orbit-entered="false"] .wc-home-scene__stage { visibility: hidden; }
 .wc-scene-orbit {
   --wc-orbit-arrival: 1;
@@ -127,9 +141,12 @@ body:has(.wc-scene-orbit__system[data-orbit-inspecting="true"]) .wc-site-header 
 @media (max-width: 63.999rem) {
   .wc-scene-orbit[data-orbit-flow="true"] { min-height: auto; }
   .wc-scene-orbit[data-orbit-flow="true"] .wc-home-scene__stage { position: relative; display: block; min-height: auto; }
-  .wc-scene-orbit[data-orbit-flow="true"] .wc-scene-orbit__system { display: grid; min-height: auto; gap: 0; padding: 0 0 var(--wc-space-12); opacity: 1; transform: none; }
+  .wc-scene-orbit[data-orbit-flow="true"] .wc-scene-orbit__system { display: grid; min-height: auto; gap: 0; padding: var(--wc-header-height) 0 var(--wc-space-12); opacity: 1; transform: none; }
   .wc-scene-orbit[data-orbit-flow="true"] .wc-scene-orbit__canvas-layer { inset: 0 0 auto; height: clamp(25rem, 75vw, 38rem); }
-  .wc-scene-orbit[data-orbit-flow="true"] .wc-scene-orbit__fallback-world[data-world="designs"] { top: 20%; }
+  .wc-scene-orbit[data-orbit-flow="true"] .wc-scene-orbit__fallback-world[data-world] { width: min(46vw, 17rem); }
+  .wc-scene-orbit[data-orbit-flow="true"] .wc-scene-orbit__fallback-world[data-world="designs"] { top: 2%; right: 4%; }
+  .wc-scene-orbit[data-orbit-flow="true"] .wc-scene-orbit__fallback-world[data-world="shop"] { bottom: 0; right: 4%; }
+  .wc-scene-orbit[data-orbit-flow="true"] .wc-scene-orbit__core { width: min(14vw, 6rem); }
   .wc-scene-orbit[data-orbit-flow="true"] .wc-scene-orbit__fallback { position: relative; inset: auto; width: 100%; height: clamp(25rem, 75vw, 38rem); min-height: 0; }
   .wc-scene-orbit[data-orbit-flow="true"] .wc-scene-orbit__editorial { position: relative; inset: auto; width: calc(100% - var(--wc-page-gutter) * 2); max-width: 34rem; max-height: none; margin: 0 auto; overflow: visible; gap: var(--wc-space-5); opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
   .wc-scene-orbit[data-orbit-flow="true"] .wc-scene-orbit__copy .wc-display { font-size: clamp(3rem, 8vw, 4rem); }
@@ -139,9 +156,38 @@ body:has(.wc-scene-orbit__system[data-orbit-inspecting="true"]) .wc-site-header 
   .wc-scene-orbit[data-orbit-flow="true"] .wc-scene-orbit__handoff-copy { opacity: 1; transform: none; visibility: visible; }
   .wc-scene-orbit[data-orbit-flow="true"] .wc-scene-orbit__handoff > img { opacity: 0.045; }
   .wc-scene-orbit[data-orbit-flow="true"] .wc-scene-orbit__start { visibility: visible; pointer-events: auto; }
-  .wc-scene-orbit__system[data-orbit-inspecting="true"] .wc-scene-orbit__canvas-layer { height: 100svh; }
-  .wc-scene-orbit__inspector-preview { top: 5%; left: 15%; width: 70%; height: 43%; }
-  .wc-scene-orbit__inspector-panel { max-height: 54svh; }
+  .wc-scene-orbit__system[data-orbit-inspecting="true"] .wc-scene-orbit__canvas-layer { height: 48svh; }
+  .wc-scene-orbit__inspector-preview { top: 2%; left: 7%; width: 86%; height: 44%; }
+  .wc-scene-orbit__inspector-panel {
+    max-height: calc(52svh - max(1rem, env(safe-area-inset-bottom)));
+    padding: clamp(.875rem, 4vw, 1.5rem);
+    gap: clamp(.5rem, 1.5svh, 1rem);
+  }
+  .wc-scene-orbit__inspector-title { max-width: none; font-size: clamp(1.85rem, 9.4vw, 3rem); }
+  .wc-scene-orbit__inspector-summary { font-size: .9rem; line-height: 1.45; }
+  .wc-scene-orbit__inspector-hint { padding-top: .6rem; }
+  .wc-scene-orbit__inspector-actions { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); }
+  .wc-scene-orbit__inspector-actions .wc-button { padding-inline: .4rem; white-space: normal; }
+  @media (orientation: portrait) and (min-height: 46rem) {
+    .wc-scene-orbit__system[data-orbit-inspecting="true"] .wc-scene-orbit__canvas-layer { top: 4svh; }
+    .wc-scene-orbit__inspector-preview { top: 6%; }
+  }
+
+  @media (max-height: 42rem) {
+    .wc-scene-orbit__inspector-panel { gap: .375rem; padding: .625rem .875rem .875rem; }
+    .wc-scene-orbit__inspector-summary { font-size: .8125rem; }
+    .wc-scene-orbit__inspector-actions { padding-top: .25rem; }
+  }
+  @media (orientation: landscape) {
+    .wc-scene-orbit__system[data-orbit-inspecting="true"] .wc-scene-orbit__canvas-layer { width: 50%; height: 100svh; }
+    .wc-scene-orbit__inspector-preview { inset: 6% auto auto 2%; width: 46%; height: 88%; }
+    .wc-scene-orbit__inspector-panel {
+      inset: 50% var(--wc-page-gutter) auto 50%;
+      max-height: calc(100svh - 2rem);
+      transform: translateY(-50%);
+    }
+    .wc-scene-orbit__inspector-title { font-size: min(5.25vw, 2.75rem); }
+  }
 }
 
 /* Phones and tablets with motion: the orbit pins like desktop, stacked. The
@@ -151,6 +197,29 @@ body:has(.wc-scene-orbit__system[data-orbit-inspecting="true"]) .wc-site-header 
   .wc-scene-orbit:not([data-orbit-flow="true"]) {
     --wc-orbit-stack-top: calc(var(--wc-header-height) + 0.25rem);
     --wc-orbit-stack-height: calc(100svh - var(--wc-orbit-stack-top) - var(--wc-orbit-editorial-space, 22rem));
+    min-height: 330svh;
+  }
+  .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__handoff {
+    --wc-orbit-iris-x: var(--wc-orbit-mark-x, 50%);
+    --wc-orbit-iris-y: var(--wc-orbit-mark-y, 50%);
+  }
+  .wc-scene-orbit__system[data-orbit-inspecting="false"]::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background:
+      radial-gradient(ellipse 62% 43% at 70% 26%, #ae724746, transparent),
+      radial-gradient(ellipse 58% 46% at 18% 42%, #26547061, transparent),
+      radial-gradient(ellipse 54% 36% at 82% 61%, #be53292b, transparent),
+      linear-gradient(154deg, #090d10, #14141a 44%, #100e0e 78%);
+    opacity: var(--wc-orbit-arrival);
+    pointer-events: none;
+  }
+  .wc-scene-orbit[data-orbit-featured="designs"] [data-orbit-selected="none"] .wc-destination-card[data-world="designs"],
+  .wc-scene-orbit[data-orbit-featured="labs"] [data-orbit-selected="none"] .wc-destination-card[data-world="labs"],
+  .wc-scene-orbit[data-orbit-featured="shop"] [data-orbit-selected="none"] .wc-destination-card[data-world="shop"] {
+    --wc-card-lit: 0.88;
+    background: linear-gradient(110deg, color-mix(in srgb, var(--wc-card-accent) 15%, transparent), transparent 86%);
   }
   .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__system:not([data-orbit-inspecting="true"]) .wc-scene-orbit__canvas-layer,
   .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__fallback {
@@ -176,13 +245,11 @@ body:has(.wc-scene-orbit__system[data-orbit-inspecting="true"]) .wc-site-header 
   .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__copy .wc-display__line:first-child { margin-right: 0.22em; }
   .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__copy .wc-lede,
   .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__helper { display: none; }
-}
-/* Phones: compact title-and-button rows leave the planets room to read large.
-   Descriptions stay for screen readers and in each planet's detail panel. */
-@media (max-width: 47.999rem) and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (scripting: enabled) {
+  /* Descriptions stay available to screen readers and in the detail panel. */
   .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-destination-card {
     grid-template-areas: "title action";
-    --wc-destination-padding: 0.625rem 0.625rem 0.625rem 1rem;
+    --wc-destination-padding: 0.375rem 0.5rem 0.375rem 0.875rem;
+    column-gap: 0.375rem;
   }
   .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-destination-card__description {
     position: absolute;
@@ -193,6 +260,31 @@ body:has(.wc-scene-orbit__system[data-orbit-inspecting="true"]) .wc-site-header 
     white-space: nowrap;
   }
   .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-destination-card__title { align-self: center; }
+  .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-destination-card__preview { min-height: 2.5rem; }
+  .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-destination-card__action { min-height: 2.5rem; }
+
+  @media (min-width: 42rem) and (min-height: 37.001rem) {
+    .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__editorial {
+      max-width: 56rem;
+      gap: 1rem;
+    }
+    .wc-scene-orbit__copy { max-width: none; justify-items: center; gap: .5rem; }
+    .wc-scene-orbit__destinations ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-destination-card {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "title" "action";
+      justify-items: center;
+      --wc-destination-padding: .5rem 1rem 1rem;
+    }
+    .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-destination-card__title { font-size: 1.2rem; }
+    .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-destination-card__action { justify-self: center; }
+  }
+  @media (max-height: 42rem) {
+    .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__copy .wc-eyebrow { display: none; }
+    .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__editorial { gap: .5rem; }
+    .wc-scene-orbit__destinations ul { gap: .375rem; }
+    .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-destination-card { --wc-destination-padding: .1875rem .375rem .1875rem .75rem; }
+  }
 }
 
 /* Phones with motion: Built Here pins too. The art sits up top where the
@@ -216,7 +308,7 @@ body:has(.wc-scene-orbit__system[data-orbit-inspecting="true"]) .wc-site-header 
     content: "";
     pointer-events: none;
   }
-  .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__system::after { z-index: 3; }
+  .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__system::after { z-index: 3; opacity: calc(1 - var(--wc-orbit-arrival)); }
   .wc-scene-orbit[data-orbit-bridge="on"] .wc-scene-orbit__bridge-copy { z-index: 4; }
   .wc-studio__copy, .wc-studio__transition-placement {
     top: auto;
@@ -253,7 +345,57 @@ body:has(.wc-scene-orbit__system[data-orbit-inspecting="true"]) .wc-site-header 
   .wc-scene-orbit__fallback { inset: auto; grid-row: 1; grid-column: 2; width: 100%; height: 38rem; }
   .wc-scene-orbit__destinations .wc-destination-card { transform: none; }
 }
-@media (max-width: 63.999rem) and (prefers-reduced-motion: reduce) {
+@media (max-width: 63.999rem) and ((prefers-reduced-motion: reduce) or (scripting: none) or (forced-colors: active)) {
   .wc-scene-orbit__system { grid-template-columns: 1fr; }
   .wc-scene-orbit__fallback, .wc-scene-orbit__editorial { grid-row: auto; grid-column: auto; }
+}
+
+/* Share the same framing on both sides of the studio-to-orbit handover. */
+@media (max-height: 37rem) and (orientation: landscape) and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (scripting: enabled) {
+  .wc-studio__art {
+    top: 57%;
+    left: 75%;
+    width: min(55vw, 90svh);
+    margin: calc(min(55vw, 90svh) / -2);
+  }
+  .wc-studio::after,
+  .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__system::after {
+    inset: 0;
+    background: linear-gradient(90deg, rgb(12 12 11 / 85%) 15%, transparent 70%);
+  }
+  .wc-studio__copy, .wc-studio__transition-placement {
+    top: calc(50% + var(--wc-header-height) / 2);
+    bottom: auto;
+    left: 4vw;
+    width: 44vw;
+    gap: .6rem;
+    translate: 0 -50%;
+  }
+  .wc-studio__copy .wc-display { font-size: min(8vw, 13svh); }
+  .wc-studio__copy .wc-lede, .wc-studio__transition .wc-lede { font-size: .84rem; line-height: 1.4; }
+  .wc-studio__transition .wc-display { font-size: min(6vw, 10svh); }
+  .wc-studio__principles, .wc-studio__caption { display: none; }
+
+  .wc-scene-orbit:not([data-orbit-flow="true"]) {
+    --wc-orbit-stack-height: calc(100svh - var(--wc-orbit-stack-top));
+  }
+  .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__system:not([data-orbit-inspecting="true"]) .wc-scene-orbit__canvas-layer,
+  .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__fallback {
+    left: 50%;
+    width: 50%;
+  }
+  .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__editorial {
+    bottom: max(1rem, (100svh - var(--wc-header-height) - 13.5rem) / 2);
+    right: auto;
+    left: 4vw;
+    width: 45vw;
+    gap: .5rem;
+  }
+  .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__copy .wc-display { font-size: min(4.5vw, 8svh); }
+  .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__copy .wc-eyebrow,
+  .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__copy .wc-lede { display: none; }
+  .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-destination-card {
+    --wc-destination-padding: .25rem .35rem .25rem .65rem;
+  }
+  .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-destination-card__title { font-size: 1rem; }
 }

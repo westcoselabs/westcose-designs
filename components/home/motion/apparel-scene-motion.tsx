@@ -4,9 +4,10 @@ import { useRef, type ReactNode } from "react";
 
 import { gsap, useGSAP } from "@/lib/motion/gsap";
 
-const MOTION_QUERY = "(prefers-reduced-motion: no-preference)";
+const MOTION_QUERY =
+  "(prefers-reduced-motion: no-preference) and (forced-colors: none)";
 
-/** One-time entrance as the section arrives; the scene itself is not pinned. */
+/** The reveal follows the departing identity boards in both directions. */
 export function ApparelSceneMotion({ children }: { children: ReactNode }) {
   const scopeRef = useRef<HTMLDivElement>(null);
 
@@ -31,16 +32,22 @@ export function ApparelSceneMotion({ children }: { children: ReactNode }) {
           defaults: { ease: "power3.out" },
           scrollTrigger: {
             trigger: scope,
-            start: "top 72%",
-            once: true,
+            start: "top 94%",
+            end: "top 12%",
+            scrub: true,
           },
         });
 
         reveal
-          .from(reveals, { autoAlpha: 0, y: 40, duration: 0.9, stagger: 0.1 })
-          .from(
+          .fromTo(
+            reveals,
+            { opacity: 0, y: 32, scale: 0.98 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.9, stagger: 0.08 },
+          )
+          .fromTo(
             kitItems,
-            { autoAlpha: 0, y: 12, duration: 0.5, stagger: 0.05 },
+            { opacity: 0, y: 12 },
+            { opacity: 1, y: 0, duration: 0.5, stagger: 0.05 },
             "-=0.45",
           );
 

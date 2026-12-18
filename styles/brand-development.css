@@ -8,7 +8,7 @@
 @property --wc-brand-glow {
   syntax: "<color>";
   inherits: false;
-  initial-value: #c8283a;
+  initial-value: #1f7fd1;
 }
 
 .wc-scene-brand-development .wc-home-scene__stage {
@@ -638,10 +638,68 @@
   }
 }
 
-/* Phones and reduced motion: an authored, normal-flow story. Phones with
-   motion keep the cinematic Falling Studio (cinematic-home.css), and the
-   paper still lands on the first board here. */
-@media (max-width: 47.999rem), (prefers-reduced-motion: reduce) {
+/* Let a phone use the same camera path while reserving the lower part
+   of the stage for the captions. All six steps remain in the indicator. */
+.wc-home-experience:not([data-active-scene="scene-03"]) .wc-brand-development__grain {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) and (scripting:enabled) {
+  .wc-brand-development__copy > [data-state]:not([data-state="active"]) {
+    visibility: hidden;
+  }
+  .wc-brand-development__copy > [data-state="active"] {
+    transition: opacity 240ms ease-out;
+  }
+  .wc-brand-development__word > span {
+    transition-duration: 420ms;
+    transition-delay: calc(var(--i) * 22ms);
+  }
+  .wc-brand-development__project, .wc-brand-development__detail, .wc-brand-development__intro .wc-body{
+    transition-delay:80ms;
+    transition-duration:340ms;
+  }
+}
+@media (max-width: 47.999rem) and (prefers-reduced-motion:no-preference) and (forced-colors:none) and (scripting:enabled) {
+  .wc-scene-brand-development {min-height:540svh}
+  .wc-scene-brand-development .wc-home-scene__stage {position:sticky;top:0;min-height:100svh;height:100svh}
+  .wc-brand-development-motion {
+    --wc-brand-development-inset:6vw;
+    --wc-brand-development-anchor-x:50%;
+    --wc-brand-development-anchor-y:35%;
+    --wc-brand-development-board:min(86vw,53svh);
+  }
+  .wc-brand-development__copy{
+    top:calc(38% + var(--wc-brand-development-board)*9/32);
+    right:var(--wc-brand-development-inset);width:auto;transform:none;
+  }
+  .wc-brand-development__copy > *{align-self:start;gap:1.3svh}
+  .wc-brand-development__intro .wc-heading-1 {max-width:none;font-size:clamp(25px,4.45svh,45px)}
+  .wc-brand-development__intro .wc-body,.wc-brand-development__detail {font-size:clamp(12px,1.85svh,16px);line-height:1.42;max-width:33em}
+  .wc-brand-development__project{font-size:clamp(10px,2.5vw,12px)}
+  .wc-brand-development__caption h3{font-size:clamp(24px,min(8.4vw,4.7svh),42px);line-height:1.04}
+  .wc-brand-development__rail{bottom:max(env(safe-area-inset-bottom),5svh);gap:5px}
+  .wc-brand-development__rail span,.wc-brand-development__guides small,.wc-brand-development__grain,.wc-brand-development__scrim::after{display:none}
+  .wc-brand-development__rail [data-active] span {position:absolute;bottom:13px;left:0;display:block;font-size:10px}
+  .wc-brand-development__scrim{background:linear-gradient(transparent 38%,rgb(12 12 11 / 88%) 57%,var(--wc-black) 80%)}
+  .wc-brand-development__tile{width:calc(var(--wc-brand-development-board)*.26)}
+}
+@media (orientation:landscape) and (max-height:600px) and (prefers-reduced-motion:no-preference) and (scripting:enabled) {
+  .wc-brand-development-motion{
+    --wc-brand-development-anchor-x:70%;--wc-brand-development-anchor-y:55%;
+    --wc-brand-development-board:min(49vw,93svh);--wc-brand-development-inset:4vw;
+  }
+  .wc-brand-development__copy{top:55%;width:38%;right:auto;transform:translateY(-50%)}
+  .wc-brand-development__copy > * {gap:2.2svh;align-self:center}
+  .wc-brand-development__intro .wc-heading-1,.wc-brand-development__caption h3{font-size:min(4vw,7svh)}
+  .wc-brand-development__intro .wc-body,.wc-brand-development__detail{font-size:clamp(11px,2.95svh,15px);line-height:1.38}
+  .wc-brand-development__project{font-size:10px;letter-spacing:.04em}
+  .wc-brand-development__rail {bottom:4svh;grid-template-columns:repeat(6,minmax(0,1fr))}
+  .wc-brand-development__rail li span,.wc-brand-development__rail li[data-active] span,.wc-brand-development__guides small {display:none}
+  .wc-brand-development__scrim {background:linear-gradient(90deg,#0c0c0bd9 22%,transparent 48%)}
+}
+
+/* Accessible static story. */
+@media (scripting: none), (forced-colors:active), (prefers-reduced-motion: reduce) {
   .wc-scene-brand-development {
     min-height: auto;
   }

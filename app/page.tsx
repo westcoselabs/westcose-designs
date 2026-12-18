@@ -2,6 +2,7 @@ import { HomeExperience } from "@/components/home/home-experience";
 
 // Metadata-only change approved in the migration plan; the homepage composition is locked.
 export const metadata = {
+  icons: { icon: "/brand/westcose-monogram.svg" },
   title: {
     absolute:
       "Graphic Design & Branding Studio in Bakersfield, CA | WestCose Designs",

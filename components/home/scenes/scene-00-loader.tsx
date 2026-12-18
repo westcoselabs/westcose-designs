@@ -43,7 +43,8 @@ export function Scene00Loader() {
       .to(select("[data-loader-meta], [data-loader-grid]"), { opacity: 0, duration: 0.25 }, 0)
       .to(select("[data-loader-fill], [data-loader-trace], [data-loader-ghost]"), { opacity: 0, duration: 0.12 }, 0)
       .to(select("[data-loader-aperture]"), { attr: { transform: "matrix(28 0 0 28 -1350 -1350)" }, duration: 0.75, ease: "power3.inOut" }, 0)
-      .to(root, { autoAlpha: 0, duration: 0.18 }, 0.57);
+      .call(() => document.querySelector(".wc-molten")?.dispatchEvent(new Event("wc:aperture")), [], 0.17)
+      .to(root, { autoAlpha: 0, duration: 0.22 }, 0.53);
     const exit = () => {
       if (exiting) return;
       exiting = true;

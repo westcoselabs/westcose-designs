@@ -188,7 +188,7 @@ export function Scene03Greenfield() {
                       aria-hidden="true"
                     />
                   </div>
-                  {/* Shown only in the stacked story (phones, reduced motion). */}
+                  {/* Shown only in the stacked, static story. */}
                   <figcaption>
                     <p>{beat.project}</p>
                     <h3>{beat.title}</h3>

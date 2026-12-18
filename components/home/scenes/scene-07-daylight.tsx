@@ -7,6 +7,10 @@ import type { Icon } from "@phosphor-icons/react";
 
 import { DaylightSceneMotion } from "@/components/home/motion/daylight-scene-motion";
 import { SceneShell } from "@/components/home/scene-shell";
+import { TransitionLink } from "@/components/navigation/page-transition";
+import { routes } from "@/lib/interior/routes";
+import { interiorRoutesEnabled } from "@/lib/interior/release";
+import { homeAnchors } from "@/lib/home/anchors";
 import {
   emailHref,
   introCallHref,
@@ -50,9 +54,8 @@ const WAYS_IN: readonly WayIn[] = [
 
 const STICKER_RING = `${studioContact.availability} ✦ ${studioContact.season} ✦ `;
 
-/** Scene 07: the orbit's iris hands over to bone paper. Editorial type, a
- * booking sticker and three direct ways in — no form. */
 export function Scene07Daylight() {
+  const interiors = interiorRoutesEnabled();
   return (
     <SceneShell
       sceneId="scene-07"
@@ -132,16 +135,16 @@ export function Scene07Daylight() {
                 business day.
               </p>
               <p className="wc-daylight__tag">
-                No forms · No funnels · Just the studio
+                {interiors ? "Direct to the studio" : "No forms · No funnels · Just the studio"}
               </p>
             </div>
 
             <ul className="wc-daylight__ways" aria-label="Ways to start">
               {WAYS_IN.map(({ index, title, detail, href, icon: WayIcon, primary }) => (
                 <li key={index} data-daylight-way>
-                  <a
+                  <TransitionLink
                     className="wc-daylight__way"
-                    href={href}
+                    href={primary && interiors ? routes.brief : href}
                     data-primary={primary ? "true" : undefined}
                   >
                     <span className="wc-daylight__way-index" aria-hidden="true">
@@ -152,12 +155,21 @@ export function Scene07Daylight() {
                     <span className="wc-daylight__way-icon" aria-hidden="true">
                       <WayIcon size={18} weight="bold" />
                     </span>
-                  </a>
+                  </TransitionLink>
                 </li>
               ))}
             </ul>
           </div>
         </div>
+        {!interiors && (
+          <aside className="wc-daylight__shop" id={homeAnchors.shop.slice(1)} tabIndex={-1}>
+            <h3>WestCose Shop</h3>
+            <p>
+              The shop is moving. For help with a past order, email{" "}
+              <a href={emailHref}>{studioContact.email}</a> with your order reference.
+            </p>
+          </aside>
+        )}
       </DaylightSceneMotion>
     </SceneShell>
   );

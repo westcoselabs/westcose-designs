@@ -22,6 +22,24 @@
   position: relative;
 }
 
+.wc-daylight__shop {
+  position: relative;
+  padding: 2rem var(--wc-page-gutter) 3rem;
+  border-top: 1px solid var(--wc-daylight-line);
+  background: var(--wc-daylight-paper);
+  scroll-margin-top: calc(var(--wc-header-height) + 2rem);
+}
+.wc-daylight__shop h3 {
+  margin-bottom: .5rem;
+  font: 700 2rem/1 var(--wc-font-display);
+  text-transform: uppercase;
+}
+.wc-daylight__shop a { text-decoration: underline; text-underline-offset: .2em; }
+@media (scripting: none) {
+  /* The additional row of navigation stays visible without the menu script. */
+  .wc-daylight__shop { scroll-margin-top: calc(var(--wc-header-height) + 6rem); }
+}
+
 /* Paper grid: 12 columns across the gutters. */
 .wc-daylight__grid {
   position: absolute;

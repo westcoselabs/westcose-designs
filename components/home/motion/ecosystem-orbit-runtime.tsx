@@ -25,6 +25,8 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { GlassPanel } from "@/components/ui/glass-panel";
 import {
   ORBIT_BRIDGE_QUERY,
+  getOrbitBridgeLayout,
+  resetOrbitBridgeLayout,
   renderOrbitBridgeArt,
 } from "@/lib/home/orbit-bridge";
 import {
@@ -33,12 +35,15 @@ import {
   getOrbitEditorialProgress,
   getOrbitHandoffProgress,
   getOrbitMotionProgress,
+  getOrbitSpotlight,
+  ORBIT_PANORAMA_ASPECT,
+  ORBIT_WORLDS,
+  stackedOrbitMark,
   getOrbitWorld,
   isOrbitWorldId,
   type OrbitQualityTier,
   type OrbitWorldId,
 } from "@/lib/home/orbit-worlds";
-import { getHomeScene } from "@/lib/home/scene-registry";
 import { ScrollTrigger, useGSAP } from "@/lib/motion/gsap";
 
 const OrbitCanvas = dynamic(
@@ -57,8 +62,6 @@ const FORCED_COLORS_QUERY = "(forced-colors: active)";
 const FULL_QUALITY_QUERY =
   "(min-width: 64rem) and (hover: hover) and (pointer: fine)";
 const SPLIT_LAYOUT_QUERY = "(min-width: 64rem)";
-// Handoff progress at which the bone iris has swallowed the nav.
-const DAYLIGHT_NAV_HANDOFF = 0.55;
 const FOCUSABLE_SELECTOR = [
   "a[href]",
   "button:not([disabled])",
@@ -87,6 +90,7 @@ type InlinePropertySnapshot = {
 
 type EcosystemOrbitRuntimeProps = {
   children: ReactNode;
+  destinations: Record<OrbitWorldId, string>;
 };
 
 type OrbitRuntimeBoundaryProps = {
@@ -238,6 +242,7 @@ function acquireNativeScrollLock() {
 
 export function EcosystemOrbitRuntime({
   children,
+  destinations,
 }: EcosystemOrbitRuntimeProps) {
   const scopeRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -332,19 +337,15 @@ export function EcosystemOrbitRuntime({
     };
   }, []);
 
+  // Keep the pinned height while capabilities are unknown. Rendering the
+  // short fallback first moves deep links below Orbit after hydration.
+  const fallback =
+    webglSupported !== null && (canvasFailed || !webglSupported || !enhancementAllowed);
   const shouldMountCanvas =
-    enhancementAllowed &&
-    webglSupported === true &&
-    isNearViewport &&
-    !canvasFailed;
-  const renderer: OrbitRendererState =
-    canvasFailed || webglSupported === false || !enhancementAllowed
-      ? "fallback"
-      : shouldMountCanvas
-        ? canvasReady
-          ? "webgl"
-          : "loading"
-        : "checking";
+    webglSupported === true && !fallback && isNearViewport;
+  let renderer: OrbitRendererState = "checking";
+  if (fallback) renderer = "fallback";
+  else if (shouldMountCanvas) renderer = canvasReady ? "webgl" : "loading";
 
   useEffect(() => {
     rendererRef.current = renderer;
@@ -381,15 +382,12 @@ export function EcosystemOrbitRuntime({
 
       // The canvas steers the still while WebGL renders; otherwise it lands on
       // the static Designs artwork.
-      const siteHeader = document.querySelector<HTMLElement>("[data-site-header]");
-      const orbitNavTheme = getHomeScene("scene-06").navTheme;
-      const daylightNavTheme = getHomeScene("scene-07").navTheme;
       const renderFallbackBridge = (arrival: number) => {
         if (!bridgeArt || rendererRef.current === "webgl") {
           return;
         }
 
-        const rect = fallbackDesigns?.getBoundingClientRect();
+        const rect = fallbackDesigns && getOrbitBridgeLayout(bridgeArt, fallbackDesigns);
 
         renderOrbitBridgeArt(
           bridgeArt,
@@ -440,6 +438,12 @@ export function EcosystemOrbitRuntime({
         section.dataset.orbitBridge = bridgeActive ? "on" : "off";
         section.dataset.orbitEntered = String(!bridgeActive || entered);
         section.dataset.orbitArrival = arrival >= 1 ? "complete" : "active";
+        const featured = stackedQuery.matches && !flow
+          ? ORBIT_WORLDS[Math.round(getOrbitSpotlight(progress))].id
+          : "none";
+        if (section.dataset.orbitFeatured !== featured) {
+          section.dataset.orbitFeatured = featured;
+        }
         section.dataset.orbitPhase =
           handoffProgress > 0.001
             ? "handoff"
@@ -452,15 +456,6 @@ export function EcosystemOrbitRuntime({
             : handoffProgress > 0.001
               ? "active"
               : "idle";
-
-        // Once the iris covers the nav, it switches to Scene 07's theme early.
-        if (siteHeader && document.documentElement.dataset.homeScene === "scene-06") {
-          const navTheme =
-            handoffProgress > DAYLIGHT_NAV_HANDOFF ? daylightNavTheme : orbitNavTheme;
-          if (siteHeader.dataset.navTheme !== navTheme) {
-            siteHeader.dataset.navTheme = navTheme;
-          }
-        }
 
         if (bridgeActive) {
           renderFallbackBridge(arrival);
@@ -477,11 +472,13 @@ export function EcosystemOrbitRuntime({
       const trigger = ScrollTrigger.create({
         trigger: section,
         start: "top top",
-        end: "bottom bottom",
+        end: () => "+=" + Math.max(1, section.offsetHeight - (section.firstElementChild?.clientHeight || window.innerHeight)),
         invalidateOnRefresh: true,
         onUpdate: (self) => updateProgress(self.progress, hasEntered(self)),
-        onToggle: (self) => updateProgress(self.progress, hasEntered(self)),
-        onRefresh: (self) => updateProgress(self.progress, hasEntered(self)),
+        onRefresh: (self) => {
+          if (bridgeArt) resetOrbitBridgeLayout(bridgeArt);
+          updateProgress(self.progress, hasEntered(self));
+        },
       });
       // Stacked layouts frame the planets above the card block.
       const measureEditorial = () => {
@@ -498,22 +495,26 @@ export function EcosystemOrbitRuntime({
         );
       };
       const editorialObserver = new ResizeObserver(measureEditorial);
-      let lastBridge: string | undefined = section.dataset.orbitBridge;
+      const stage = section.querySelector<HTMLElement>(".wc-scene-orbit__canvas-layer");
+      const irisObserver = new ResizeObserver(([{ contentRect }]) => {
+        if (!stage || !stackedQuery.matches || isFlowLayout() || !contentRect.height) return;
+        const wide = contentRect.width / contentRect.height >= ORBIT_PANORAMA_ASPECT;
+        const mark = stackedOrbitMark(wide, ORBIT_WORLDS.length - 1);
+        section.style.setProperty("--wc-orbit-mark-x", `${stage.offsetLeft + contentRect.width * mark.x}px`);
+        section.style.setProperty("--wc-orbit-mark-y", `${stage.offsetTop + contentRect.height * mark.y}px`);
+        if (bridgeArt) resetOrbitBridgeLayout(bridgeArt);
+      });
       const updateLayout = () => {
+        if (bridgeArt) resetOrbitBridgeLayout(bridgeArt);
         updateProgress(trigger.progress, hasEntered(trigger));
         measureEditorial();
 
-        // The bridge overlap moves every later scene; re-measure them.
-        if (lastBridge !== undefined && lastBridge !== section.dataset.orbitBridge) {
-          ScrollTrigger.refresh();
-        }
-
-        lastBridge = section.dataset.orbitBridge;
       };
 
       updateLayout();
       syncLayoutRef.current = updateLayout;
       if (editorial) editorialObserver.observe(editorial);
+      if (stage) irisObserver.observe(stage);
       reducedMotionQuery.addEventListener("change", updateLayout);
       stackedQuery.addEventListener("change", updateLayout);
       bridgeQuery.addEventListener("change", updateLayout);
@@ -521,10 +522,14 @@ export function EcosystemOrbitRuntime({
       return () => {
         syncLayoutRef.current = null;
         editorialObserver.disconnect();
+        irisObserver.disconnect();
+        section.style.removeProperty("--wc-orbit-mark-x");
+        section.style.removeProperty("--wc-orbit-mark-y");
         reducedMotionQuery.removeEventListener("change", updateLayout);
         stackedQuery.removeEventListener("change", updateLayout);
         bridgeQuery.removeEventListener("change", updateLayout);
         trigger.kill();
+        if (bridgeArt) resetOrbitBridgeLayout(bridgeArt);
         bridgeArtRef.current = null;
         bridgeArt?.style.removeProperty("transform");
         bridgeArt?.style.removeProperty("opacity");
@@ -535,6 +540,7 @@ export function EcosystemOrbitRuntime({
         section.style.removeProperty("--wc-orbit-editorial-space");
         section.removeAttribute("data-orbit-entered");
         section.removeAttribute("data-orbit-arrival");
+        section.removeAttribute("data-orbit-featured");
         section.style.removeProperty("--wc-orbit-progress");
         section.style.removeProperty("--wc-orbit-motion-progress");
         section.style.removeProperty("--wc-orbit-arrival");
@@ -947,7 +953,7 @@ export function EcosystemOrbitRuntime({
                 </Button>
                 <ButtonLink
                   className="wc-scene-orbit__inspector-cta"
-                  href={activeWorld.href}
+                  href={destinations[activeWorld.id]}
                   variant="solid"
                   size="md"
                   onClick={handleInspectorCta}

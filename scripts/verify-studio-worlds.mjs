@@ -67,8 +67,10 @@ try {
   const cards = page.locator('.wc-destination-card');
   assert.equal(await cards.count(), 3);
   const links = await cards.locator('a').evaluateAll(nodes => nodes.map(n => ({ text: n.textContent, href: n.getAttribute('href') })));
+  const interiors = (await page.locator('#hero-services a').first().getAttribute('href')).startsWith('/services/');
+  assert.equal(links[0].href, interiors ? '/portfolio/' : '#scene-01-5');
   assert.equal(links[1].href, 'https://westcoselabs.com');
-  assert.equal(links[2].href, 'https://shop.westcose.com');
+  assert.equal(links[2].href, interiors ? '/shop/' : '#shop');
   assert(!await page.locator('#scene-06').innerText().then(t => /external site/i.test(t)));
   const placements = await cards.evaluateAll(nodes => nodes.map(n => {
     const card = n.getBoundingClientRect(), button = n.querySelector('a').getBoundingClientRect();
@@ -136,13 +138,14 @@ try {
   await page.mouse.click(120, 180);
   await page.getByRole('dialog').waitFor({ state: 'detached', timeout: 5000 });
   assert.equal(await page.getByRole('dialog').count(), 0, 'Backdrop closes inspector');
-  // Intercept navigation only in this test so both external links can be checked.
-  for (const index of [1, 2]) {
-    const destination = links[index].href;
-    await page.route(destination + '/**', route => route.fulfill({ contentType: 'text/html', body: '<h1>Destination reached</h1>' }));
-    await page.route(destination + '/', route => route.fulfill({ contentType: 'text/html', body: '<h1>Destination reached</h1>' }));
+  // Follow the real local routes and fragments. Keep the external visit offline.
+  for (const [index, { href }] of links.entries()) {
+    const destination = new URL(href, base);
+    if (destination.origin !== new URL(base).origin) {
+      await page.route(destination.href, route => route.fulfill({ contentType: 'text/html', body: '<h1>Destination reached</h1>' }));
+    }
     await cards.nth(index).locator('a').click();
-    await page.waitForURL(destination + '/');
+    await page.waitForURL(destination.href);
     await page.goBack({ waitUntil: 'domcontentloaded' });
     await page.waitForSelector('html[data-home-opening="complete"]');
     await at(page, 'scene-06', .35);
@@ -195,7 +198,7 @@ try {
   assert.equal(errors.length, 0, errors.join('\n'));
   fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify({
     cases, errors,
-    limitations: ['Phone layouts use browser emulation, not a physical device.', 'External navigation is intercepted after verifying the destination URL.', 'The existing /work portfolio route has not been built.'],
+    limitations: ['Phone layouts use browser emulation, not a physical device.', 'External navigation is intercepted after verifying the destination URL.'],
   }, null, 2));
   console.log(JSON.stringify({ cases, errors }, null, 2));
 } catch (error) {

@@ -49,7 +49,6 @@
 .wc-corporate-orbit-mark img { position: absolute; top: -83px; left: -80px; width: 160px; height: 166px; }
 @media (max-width: 767px) {
   .wc-cinema-opening__edition { display: none; }
-  .wc-scene-falling[data-paper-mode="cinematic"] { min-height: 260svh; }
   .wc-scene-falling[data-paper-mode="cinematic"] .wc-home-scene__stage { position: sticky; top: 0; height: 100svh; min-height: 100svh; }
   .wc-scene-falling[data-paper-mode="cinematic"] .wc-scene-falling__motion { height: 100svh; min-height: 100svh; padding: 0; }
   .wc-scene-falling[data-paper-mode="cinematic"] .wc-scene-falling__media { display: block; }

@@ -53,8 +53,10 @@ try {
   await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] });
   await page.reload({ waitUntil: 'domcontentloaded' }); await ready();
   assert(await page.evaluate(() => matchMedia('(prefers-reduced-transparency: reduce)').matches));
-  assert.equal(await page.locator('.wc-liquid-header__lens').first().evaluate(e => getComputedStyle(e).display), 'none');
-  report.cases.push('Reduced transparency uses an opaque navigation surface');
+  assert.equal(await page.locator('[data-site-header] .bar').evaluate(e => e.style.getPropertyValue('--live-optics')), '');
+  assert.equal(await page.locator('.wc-molten').getAttribute('data-molten'), null);
+  assert.equal(await page.locator('#hero-services .card').first().evaluate(e => getComputedStyle(e).backdropFilter), 'none');
+  report.cases.push('Reduced transparency disables the menu optics and uses solid service cards');
   await cdp.send('Emulation.setEmulatedMedia', { features: [] });
   for (const viewport of [{width:320,height:568},{width:768,height:1024},{width:1920,height:1080}]) {
     await page.setViewportSize(viewport); await page.reload({waitUntil:'domcontentloaded'}); await ready();
@@ -69,7 +71,7 @@ try {
     Element.prototype.setPointerCapture = () => {};
     Element.prototype.releasePointerCapture = () => {};
     const decode = HTMLImageElement.prototype.decode;
-    HTMLImageElement.prototype.decode = function () { return this.src.includes('hero4') ? new Promise(() => {}) : decode.call(this); };
+    HTMLImageElement.prototype.decode = function () { return this.src.includes('/hero/molten/coast') ? new Promise(() => {}) : decode.call(this); };
   });
   await slow.goto(base, {waitUntil:'domcontentloaded'});
   await slow.waitForSelector('html[data-home-opening="pending"]'); const started = Date.now();
