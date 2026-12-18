@@ -1959,31 +1959,35 @@
       "title": "Hillbilly Flannel Co.",
       "client": "Hillbilly Flannel Co.",
       "kind": "plate",
-      "summary": "Patch and mascot concepts for Hillbilly Flannel, with finished apparel graphics and one illustrated hat pattern.",
+      "summary": "The blue and white Our Roots Run Deep patch frames a bearded skull beneath the Hillbilly Flannel name. The studies explore other lettering, badges and mascots.",
       "role": "Logo and visual identity design",
       "deliverables": [
-        "Badge and mascot concepts",
-        "Apparel graphics and hat pattern"
+        "Badge design",
+        "Mascot studies"
       ],
       "status": "Identity artwork",
       "services": [
         "brand-identity",
-        "logo-design"
+        "logo-design",
+        "illustration"
       ],
       "industry": "consumer-lifestyle",
       "hero": {
-        "src": "/experience/brand-development/hillbilly-architecture.webp",
-        "fullSrc": "/experience/brand-development/hillbilly-architecture.webp",
-        "width": 1600,
-        "height": 900,
-        "alt": "Hillbilly Flannel Company identity family with badges, mascots, and lockups.",
-        "caption": "Badges, mascots, and lockups from the Hillbilly Flannel identity.",
-        "provenance": "Original",
+        "src": "/api/proof-media/hillbilly-flannel-idea-04.webp",
+        "fullSrc": "/api/proof-media/hillbilly-flannel-idea-04-full.webp",
+        "smallSrc": "/api/proof-media/hillbilly-flannel-idea-04-small.webp",
+        "width": 1080,
+        "height": 1350,
+        "alt": "A bearded skull inside a blue and white Hillbilly Flannel badge.",
+        "caption": "Our Roots Run Deep",
+        "fit": "contain",
+        "inspectDetail": true,
+        "provenance": "Unverified",
         "approval": "review"
       },
       "gallery": [],
       "publication": "review",
-      "surface": "#e5e0d4",
+      "surface": "#000000",
       "id": "project-hillbilly-flannel",
       "type": "project",
       "draft": false,
@@ -1995,13 +1999,13 @@
       "opening": {
         "eyebrow": "Selected identity",
         "title": "Hillbilly Flannel Co.",
-        "intro": "Patch and mascot concepts for Hillbilly Flannel, with finished apparel graphics and one illustrated hat pattern."
+        "intro": "The blue and white Our Roots Run Deep patch frames a bearded skull beneath the Hillbilly Flannel name. The studies explore other lettering, badges and mascots."
       },
       "sections": [
         {
           "type": "gallery",
           "id": "ideas",
-          "title": "Six design ideas",
+          "title": "Patch and mascot studies",
           "description": "The numbered sheets bring together the badge directions, character studies and individual patch concepts.",
           "items": [
             {
@@ -2053,22 +2057,6 @@
               }
             },
             {
-              "title": "Our Roots Run Deep",
-              "artwork": {
-                "src": "/api/proof-media/hillbilly-flannel-idea-04.webp",
-                "fullSrc": "/api/proof-media/hillbilly-flannel-idea-04-full.webp",
-                "smallSrc": "/api/proof-media/hillbilly-flannel-idea-04-small.webp",
-                "width": 1080,
-                "height": 1350,
-                "alt": "A bearded skull inside a blue and white Hillbilly Flannel badge.",
-                "caption": "Our Roots Run Deep",
-                "fit": "contain",
-                "inspectDetail": true,
-                "provenance": "Unverified",
-                "approval": "review"
-              }
-            },
-            {
               "title": "Flannels & Firewater",
               "artwork": {
                 "src": "/api/proof-media/hillbilly-flannel-idea-05.webp",
@@ -2094,78 +2082,6 @@
                 "height": 1350,
                 "alt": "An armed raccoon mascot inside a tan and rust Hillbilly patch.",
                 "caption": "Trash Raider Tactical Unit",
-                "fit": "contain",
-                "inspectDetail": true,
-                "provenance": "Unverified",
-                "approval": "review"
-              }
-            }
-          ]
-        },
-        {
-          "type": "gallery",
-          "id": "final-artwork",
-          "title": "Finished graphics",
-          "description": "The hat pattern, two bottle treatments and Last Night artwork show how the identity was applied.",
-          "items": [
-            {
-              "title": "Illustrated hat pattern",
-              "artwork": {
-                "src": "/api/proof-media/hillbilly-flannel-hat-pattern.webp",
-                "fullSrc": "/api/proof-media/hillbilly-flannel-hat-pattern-full.webp",
-                "smallSrc": "/api/proof-media/hillbilly-flannel-hat-pattern-small.webp",
-                "width": 1600,
-                "height": 1600,
-                "alt": "A flat-brim hat viewed from above with blue and orange character artwork across the brim.",
-                "caption": "Illustrated hat pattern",
-                "fit": "contain",
-                "inspectDetail": true,
-                "provenance": "Unverified",
-                "approval": "review"
-              }
-            },
-            {
-              "title": "Liquid Courage",
-              "artwork": {
-                "src": "/api/proof-media/hillbilly-flannel-liquid-courage.webp",
-                "fullSrc": "/api/proof-media/hillbilly-flannel-liquid-courage-full.webp",
-                "smallSrc": "/api/proof-media/hillbilly-flannel-liquid-courage-small.webp",
-                "width": 1282,
-                "height": 1600,
-                "alt": "A skull inside a bottle surrounded by the words Liquid Courage to the Last Drop.",
-                "caption": "Liquid Courage",
-                "fit": "contain",
-                "inspectDetail": true,
-                "provenance": "Unverified",
-                "approval": "review"
-              }
-            },
-            {
-              "title": "Bottle emblem",
-              "artwork": {
-                "src": "/api/proof-media/hillbilly-flannel-bottle-emblem.webp",
-                "fullSrc": "/api/proof-media/hillbilly-flannel-bottle-emblem-full.webp",
-                "smallSrc": "/api/proof-media/hillbilly-flannel-bottle-emblem-small.webp",
-                "width": 1142,
-                "height": 1600,
-                "alt": "A blue-tinted bottle with a skull inside and the Hillbilly Flannel web address beneath it.",
-                "caption": "Bottle emblem",
-                "fit": "contain",
-                "inspectDetail": true,
-                "provenance": "Unverified",
-                "approval": "review"
-              }
-            },
-            {
-              "title": "Last Night",
-              "artwork": {
-                "src": "/api/proof-media/hillbilly-flannel-last-night.webp",
-                "fullSrc": "/api/proof-media/hillbilly-flannel-last-night-full.webp",
-                "smallSrc": "/api/proof-media/hillbilly-flannel-last-night-small.webp",
-                "width": 1600,
-                "height": 1549,
-                "alt": "A longhorn skull over a desert scene under the gold Last Night script.",
-                "caption": "Last Night",
                 "fit": "contain",
                 "inspectDetail": true,
                 "provenance": "Unverified",

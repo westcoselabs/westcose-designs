@@ -1,5 +1,5 @@
 "use client";
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createElement, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowsIn, ArrowsOut, X } from "@phosphor-icons/react";
 import { lockInteractionScroll } from "@/lib/interior/interaction-lock";
@@ -25,7 +25,8 @@ export function BrandShowcase({ title, children }: { title: string; children: Re
       onCancel={e => { e.preventDefault(); router.back(); }}
       onClick={e => { if (e.target === dialogRef.current) router.back(); }}>
       <div className="brand-viewer__body">
-        <header className="brand-viewer__bar">
+        <header className="brand-viewer__bar pf-glass">
+          {createElement("wc-menu-lens", { "aria-hidden": true })}
           <button type="button" className="brand-viewer__handle" aria-label={expanded ? "Collapse drawer" : "Expand drawer"}
             aria-expanded={expanded}
             onPointerDown={e => { startY.current = e.clientY; e.currentTarget.setPointerCapture(e.pointerId); }}

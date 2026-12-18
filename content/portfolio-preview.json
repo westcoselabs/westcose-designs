@@ -1,0 +1,1551 @@
+{
+  "imports": [
+    {
+      "slug": "burgersfield",
+      "title": "Burgersfield",
+      "role": "Lowrider illustration and lettering",
+      "summary": "Two Impalas frame a roadside sign against a Central Valley sunset. The smaller chest graphic keeps the name and swaps the cars for crossed spatulas.",
+      "services": [
+        "illustration",
+        "logo-design"
+      ],
+      "audiences": [
+        "lifestyle"
+      ],
+      "surface": "#261527",
+      "chapters": [
+        {
+          "id": "final-artwork",
+          "title": "Lowriders",
+          "description": "The grilles face in opposite directions, leaving the center of the illustration open for the sign.",
+          "art": [
+            "burgersfield-lowrider-composition",
+            "burgersfield-green-impala",
+            "burgersfield-red-impala",
+            "burgersfield-chest-lockup",
+            "burgersfield-sign-render"
+          ]
+        }
+      ],
+      "recent": true,
+      "client": "Burgersfield"
+    },
+    {
+      "slug": "bellefield",
+      "title": "Bellefield",
+      "role": "Desert illustration and shirt graphics",
+      "summary": "A rattlesnake coils around a broken solar panel in the Mojave. The Joshua tree from the scene becomes a small chest badge.",
+      "services": [
+        "illustration",
+        "apparel-merchandise"
+      ],
+      "audiences": [
+        "industrial-trade"
+      ],
+      "surface": "#171917",
+      "chapters": [
+        {
+          "id": "final-artwork",
+          "title": "Mojave artwork",
+          "description": "The large back print holds the landscape. A circular badge reduces it to a single desert silhouette.",
+          "art": [
+            "bellefield-desert-rattlesnake",
+            "bellefield-chest-badge"
+          ]
+        },
+        {
+          "id": "mockups",
+          "title": "On the shirt",
+          "description": "The mockup pairs the badge with the full back graphic.",
+          "art": [
+            "bellefield-tee-mockup"
+          ]
+        }
+      ],
+      "recent": true,
+      "client": "Bellefield"
+    },
+    {
+      "slug": "blue-collar",
+      "title": "Blue Collar Country Club",
+      "role": "Skeleton golfer and club marks",
+      "summary": "A skeleton golfer in work clothes anchors the club lettering. The golf tee gives the smaller wordmark its shape.",
+      "services": [
+        "logo-design",
+        "illustration"
+      ],
+      "audiences": [
+        "golf"
+      ],
+      "surface": "#153c32",
+      "chapters": [
+        {
+          "id": "final-marks",
+          "title": "Club marks",
+          "description": "The character stands on its own or between two lines of lettering.",
+          "art": [
+            "blue-collar-skeleton-lockup",
+            "blue-collar-skeleton-mascot",
+            "blue-collar-country-club-badge"
+          ]
+        },
+        {
+          "id": "alternate-lockups",
+          "title": "Alternate marks",
+          "description": "A full swing and a leaning pose change the silhouette around the name.",
+          "art": [
+            "blue-collar-swinging-golfer",
+            "blue-collar-graveyard-golfer"
+          ]
+        }
+      ],
+      "recent": true,
+      "client": "Blue Collar Country Club"
+    },
+    {
+      "slug": "finish-fx",
+      "title": "Snake & Shield",
+      "role": "Illustrated logo & apparel",
+      "summary": "A gold snake wraps around a paint sprayer, breaking the edge of a black shield. The smaller badge puts the FX initials in the foreground.",
+      "services": [
+        "illustration",
+        "logo-design",
+        "apparel-merchandise"
+      ],
+      "audiences": [
+        "industrial-trade"
+      ],
+      "surface": "#211e1a",
+      "chapters": [
+        {
+          "id": "snake-gun",
+          "title": "Snake and spray gun",
+          "description": "The snake wraps around the spray gun. The shield can carry the illustration or just the FX initials.",
+          "art": [
+            "finish-fx-snake-spray-gun",
+            "finish-fx-snake-monochrome",
+            "finish-fx-snake-shield",
+            "finish-fx-snake-tee-mockups"
+          ]
+        }
+      ],
+      "client": "Finish FX",
+      "recent": true
+    },
+    {
+      "slug": "getting-fishy",
+      "title": "Getting Fishy",
+      "role": "Bluefin character illustration",
+      "summary": "The bluefin stretches across the entire character. Red flames behind the skeleton pick out the cool blues in the fish.",
+      "services": [
+        "illustration"
+      ],
+      "audiences": [
+        "lifestyle"
+      ],
+      "surface": "#132936",
+      "chapters": [
+        {
+          "id": "bluefin",
+          "title": "Bluefin",
+          "description": "A close look at the scales, fin shapes and linework around the skeleton’s hands.",
+          "art": [
+            "getting-fishy-bluefin"
+          ]
+        }
+      ],
+      "recent": true,
+      "client": "Getting Fishy"
+    },
+    {
+      "slug": "gutter-raised",
+      "title": "Gutter Raised",
+      "role": "Living in Sin apparel graphics",
+      "summary": "Living in Sin pairs turquoise skulls with cream lettering. The shirt series tests how the individual figures work apart from the main composition.",
+      "services": [
+        "illustration",
+        "apparel-merchandise"
+      ],
+      "audiences": [
+        "streetwear"
+      ],
+      "surface": "#151719",
+      "chapters": [
+        {
+          "id": "living-in-sin",
+          "title": "Living in Sin",
+          "description": "The lettering, praying skull and winged figure can each hold a separate placement.",
+          "art": [
+            "gutter-raised-living-in-sin",
+            "gutter-raised-living-in-sin-wordmark",
+            "gutter-raised-winged-demon",
+            "gutter-raised-praying-skull"
+          ]
+        },
+        {
+          "id": "mockups",
+          "title": "Shirt placements",
+          "description": "Four front and back pairings show how much detail fits at each scale.",
+          "art": [
+            "gutter-raised-tee-mockups"
+          ]
+        }
+      ],
+      "recent": true,
+      "client": "Gutter Raised"
+    },
+    {
+      "slug": "glove-up",
+      "title": "Glove Up",
+      "role": "Boxer character and framing",
+      "summary": "A skull-faced boxer in a guard stance, drawn in black and white. The forward glove breaks the frame.",
+      "services": [
+        "illustration"
+      ],
+      "audiences": [
+        "lifestyle"
+      ],
+      "surface": "#292930",
+      "chapters": [
+        {
+          "id": "final-artwork",
+          "title": "The boxer",
+          "description": "Compare the freestanding character with the framed version.",
+          "art": [
+            "glove-up-boxer",
+            "glove-up-boxer-framed"
+          ]
+        }
+      ],
+      "recent": true,
+      "client": "Glove Up"
+    },
+    {
+      "slug": "finish-fx-babies",
+      "client": "Finish FX",
+      "parent": "finish-fx",
+      "title": "Only Babies Need Bottles",
+      "role": "Shirt illustration",
+      "summary": "A red devil takes center stage on the back print. The Gates of Insanity badge carries the same theme onto the chest.",
+      "services": [
+        "illustration",
+        "apparel-merchandise"
+      ],
+      "audiences": [],
+      "surface": "#19181c",
+      "chapters": [
+        {
+          "id": "babies",
+          "title": "Only Babies Need Bottles",
+          "description": "The devil character fills the back of the shirt. A circular Gates of Insanity mark fits on the chest.",
+          "art": [
+            "finish-fx-babies-graphic",
+            "finish-fx-babies-concept",
+            "finish-fx-babies-gates-badge",
+            "finish-fx-babies-tee-mockups"
+          ]
+        }
+      ],
+      "recent": true
+    },
+    {
+      "slug": "finish-fx-van-wrap",
+      "client": "Finish FX",
+      "parent": "finish-fx",
+      "title": "Flame Van Wrap",
+      "role": "Vehicle graphics",
+      "summary": "Gold flames follow the van panels from the grille to the sliding door. The side views compare two lengths of flame.",
+      "services": [
+        "print-design"
+      ],
+      "audiences": [],
+      "surface": "#29272a",
+      "chapters": [
+        {
+          "id": "van",
+          "title": "Flame wrap",
+          "description": "Two treatments travel different distances along the side panels.",
+          "art": [
+            "finish-fx-van-flames",
+            "finish-fx-van-comparison"
+          ]
+        }
+      ],
+      "recent": true
+    }
+  ],
+  "covers": {
+    "greenfield": {
+      "caption": "District seal & identity",
+      "audiences": [
+        "education"
+      ],
+      "art": "greenfield-seal",
+      "background": "#e2e7db"
+    },
+    "conspiracy-cards": {
+      "caption": "Identity & packaging",
+      "audiences": [
+        "lifestyle"
+      ],
+      "art": "conspiracy-cards-selected-1",
+      "background": "#172632"
+    },
+    "yorba": {
+      "caption": "Terrain symbols and type studies",
+      "audiences": [
+        "industrial-trade"
+      ],
+      "art": "yorba-selected-1",
+      "background": "#ece8dc"
+    },
+    "hillbilly-flannel": {
+      "art": "hillbilly-flannel-idea-04",
+      "background": "#000000",
+      "audiences": [
+        "lifestyle"
+      ],
+      "caption": "Identity & patch concepts"
+    },
+    "westcose-world": {
+      "caption": "Game apparel, skate decks and signage",
+      "audiences": [],
+      "art": "start",
+      "background": "#0f1716"
+    },
+    "kern-energy": {
+      "caption": "Hydrogen Recovery poster studies",
+      "audiences": [
+        "industrial-trade"
+      ],
+      "art": "kern-poster",
+      "background": "#101417"
+    },
+    "runnin-rowdy": {
+      "art": "runnin-rowdy-script",
+      "background": "#f2efe9",
+      "audiences": [
+        "lifestyle"
+      ],
+      "caption": "Headwear & lettering"
+    },
+    "west-coast-construction": {
+      "caption": "Saw blade identity and workwear",
+      "audiences": [
+        "corporate",
+        "industrial-trade"
+      ],
+      "art": "wcc-icon",
+      "background": "#bec5ca"
+    },
+    "grape": {
+      "caption": "Solar Project lettering and illustration",
+      "audiences": [
+        "industrial-trade"
+      ],
+      "art": "grape-selected-2",
+      "background": "#000000"
+    },
+    "cal-coast": {
+      "caption": "60th anniversary truck illustration",
+      "audiences": [
+        "industrial-trade"
+      ],
+      "art": "calcoast-art",
+      "background": "#000"
+    },
+    "purple-riot": {
+      "caption": "Band lettering and shirt graphics",
+      "audiences": [
+        "lifestyle"
+      ],
+      "art": "purple-riot-selected-1",
+      "background": "#000"
+    },
+    "lobos": {
+      "caption": "Wolf and tools identity",
+      "audiences": [
+        "industrial-trade"
+      ],
+      "art": "lobos-selected-1",
+      "background": "#000"
+    },
+    "boss-plumbing": {
+      "caption": "Monogram and van wrap proof",
+      "audiences": [
+        "industrial-trade"
+      ],
+      "art": "boss-plumbing-selected-1",
+      "background": "#000000"
+    },
+    "hog": {
+      "caption": "Lineman artwork and patch",
+      "audiences": [
+        "industrial-trade"
+      ],
+      "art": "hog-selected-1",
+      "background": "#000"
+    },
+    "lamberts-mobile-mechanic": {
+      "caption": "Mechanic badge and monogram",
+      "audiences": [
+        "industrial-trade"
+      ],
+      "art": "lamberts-mobile-mechanic-selected-1",
+      "background": "#000"
+    },
+    "eightysixd": {
+      "caption": "Helmet and headwear marks",
+      "audiences": [
+        "streetwear"
+      ],
+      "art": "service-logo-eightysixd-head",
+      "background": "#ffc53a"
+    },
+    "vested": {
+      "caption": "Barber shirt and clothing marks",
+      "audiences": [
+        "streetwear"
+      ],
+      "art": "vested-study",
+      "background": "#fff"
+    },
+    "nineteenth-hole": {
+      "caption": "Golf flag and shield patch",
+      "audiences": [
+        "golf"
+      ],
+      "art": "nineteenth-hole-study",
+      "background": "#e6e3da"
+    },
+    "full-cycle-glass": {
+      "caption": "Script lettering and colorways",
+      "audiences": [],
+      "art": "full-cycle-glass-study",
+      "background": "#e8e6df"
+    }
+  },
+  "spotlights": [
+    {
+      "slug": "low-tide-high-risk",
+      "title": "Low Tide, High Risk",
+      "client": "WestCose Designs",
+      "caption": "Illustration & apparel",
+      "application": "westcose-summer-2026-low-tide-high-risk-motel",
+      "tone": "#62361f"
+    },
+    {
+      "slug": "finish-fx",
+      "title": "Snake & Shield",
+      "client": "Finish FX",
+      "caption": "Illustrated logo & apparel",
+      "application": "finish-fx-snake-tee-mockups",
+      "tone": "#64462b"
+    },
+    {
+      "slug": "mnt",
+      "title": "Golfing Bear",
+      "client": "MNT",
+      "caption": "Character illustration & apparel",
+      "application": "mnt-tee",
+      "tone": "#395739"
+    },
+    {
+      "slug": "bellefield",
+      "title": "Bellefield",
+      "client": "Mojave Desert",
+      "caption": "Illustration & apparel",
+      "application": "bellefield-tee-mockup",
+      "tone": "#61412a"
+    },
+    {
+      "slug": "nutra-zone-death-metal",
+      "title": "Death Metal",
+      "client": "Nutra Zone",
+      "caption": "Lettering & apparel",
+      "application": "nutra-zone-death-metal-shirts",
+      "tone": "#482525"
+    },
+    {
+      "slug": "westcose-world",
+      "title": "Dead Coast",
+      "client": "WestCose World",
+      "caption": "Game artwork",
+      "application": "start",
+      "tone": "#134b50"
+    }
+  ],
+  "illustrations": [
+    {
+      "slug": "low-tide-high-risk",
+      "title": "Low Tide, High Risk",
+      "role": "Illustration & apparel",
+      "summary": "A motel sign, a breaking wave and the reflection in a pair of sunglasses set the scene. The full print fills the back of the tee, with a small motel crest on the front.",
+      "art": [
+        "westcose-art-low-tide-high-risk",
+        "westcose-summer-2026-motel-front",
+        "westcose-summer-2026-low-tide-high-risk-back",
+        "westcose-summer-2026-motel-front-flat-lay",
+        "westcose-summer-2026-low-tide-high-risk-room",
+        "westcose-summer-2026-low-tide-high-risk-motel"
+      ]
+    },
+    {
+      "slug": "kraken",
+      "title": "Kraken",
+      "role": "Poster illustration",
+      "summary": "A lighthouse beam cuts across a tangle of orange tentacles. Small boats at the waterline give the creature its scale.",
+      "art": [
+        "westcose-art-kraken"
+      ]
+    },
+    {
+      "slug": "sunshine-shadows",
+      "title": "Sunshine & Shadows",
+      "role": "Illustration & apparel",
+      "summary": "Yellow petals trace the contours of a skull, framed by hand-drawn lettering and deep green foliage.",
+      "art": [
+        "westcose-art-sunshine-shadows",
+        "westcose-summer-2025-sunshine-shadows-flat-lay",
+        "westcose-summer-2025-sunshine-shadows-surfboard"
+      ]
+    },
+    {
+      "slug": "fire-water",
+      "title": "Fire & Water",
+      "role": "Poster illustration",
+      "summary": "A trail of orange flames meets blue surf at the wheels of a motorcycle.",
+      "art": [
+        "westcose-art-fire-water"
+      ]
+    },
+    {
+      "slug": "pool-shark",
+      "title": "Pool Shark",
+      "role": "Character & poster",
+      "summary": "A shark lines up the break in a vintage championship poster. The isolated character shows the cue, cap and stance without the lettering.",
+      "art": [
+        "westcose-art-pool-shark",
+        "westcose-art-pool-shark-character"
+      ]
+    },
+    {
+      "slug": "surf-turf",
+      "title": "Surf & Turf",
+      "role": "Illustration & apparel",
+      "summary": "A skeleton in sunglasses raises a glass under the arched title. The two-color design pairs a small chest print with a full back graphic.",
+      "art": [
+        "westcose-art-surf-turf",
+        "westcose-summer-2025-surf-turf-chest-art",
+        "westcose-summer-2025-surf-turf-front",
+        "westcose-summer-2025-surf-turf-back",
+        "westcose-summer-2025-surf-turf-campaign",
+        "westcose-summer-2025-surf-turf-deck"
+      ]
+    },
+    {
+      "slug": "abduction",
+      "title": "Abduction",
+      "role": "Poster illustration",
+      "summary": "A beam of turquoise light picks out a single car on a forest road.",
+      "art": [
+        "westcose-art-abduction"
+      ]
+    },
+    {
+      "slug": "green-impala",
+      "title": "Green Impala",
+      "role": "Automotive illustration",
+      "summary": "The front wheels lift clear of the ground, revealing the chrome suspension beneath the pale green body.",
+      "art": [
+        "westcose-art-green-impala"
+      ]
+    },
+    {
+      "slug": "apocalypto",
+      "title": "Apocalypto",
+      "role": "Poster illustration",
+      "summary": "The sky above a ruined city takes the shape of a skull. Warm highlights follow the buildings down to the water.",
+      "art": [
+        "westcose-art-apocalypto"
+      ]
+    },
+    {
+      "slug": "floatin",
+      "title": "Floatin’",
+      "role": "Character illustration",
+      "summary": "A skeleton drifts in a pink and turquoise pool float above dripping lettering.",
+      "art": [
+        "westcose-art-floatin"
+      ]
+    },
+    {
+      "slug": "vintage-sign",
+      "title": "Vintage Sign",
+      "role": "Lettering & apparel",
+      "summary": "Stacked roadside signage brings together the studio name, services and an Open 24 Hours arrow.",
+      "art": [
+        "westcose-art-vintage-sign",
+        "westcose-summer-2026-westcose-designs-front",
+        "westcose-summer-2026-westcose-designs-back",
+        "westcose-summer-2026-westcose-designs-sign-flat-lay",
+        "westcose-summer-2026-westcose-designs-studio",
+        "westcose-summer-2026-westcose-designs-night"
+      ]
+    },
+    {
+      "slug": "earthfall",
+      "title": "Earthfall",
+      "role": "Poster illustration",
+      "summary": "A skeleton astronaut sits on the moon beneath a distressed title, with Earth rising behind the helmet.",
+      "art": [
+        "westcose-art-earthfall"
+      ]
+    },
+    {
+      "slug": "trash-bandit",
+      "title": "Trash Bandit",
+      "role": "Character illustration",
+      "summary": "A masked raccoon clutches a flashlight above gold script and a pile of scraps.",
+      "art": [
+        "westcose-art-trash-bandit"
+      ]
+    },
+    {
+      "slug": "red-impala",
+      "title": "Red Impala",
+      "role": "Automotive illustration",
+      "summary": "A close, low angle puts the red paint, gold spokes and stacked headlights in the foreground.",
+      "art": [
+        "westcose-art-red-impala"
+      ]
+    },
+    {
+      "slug": "underwater-cose",
+      "title": "Underwater Cose",
+      "role": "Poster illustration",
+      "summary": "A skull in a cap rests among seaweed and coral, drawn in cool turquoise and muted pink.",
+      "art": [
+        "westcose-art-underwater-cose"
+      ]
+    },
+    {
+      "slug": "eight-ball",
+      "title": "Eight Ball",
+      "role": "Illustrated emblem",
+      "summary": "A spiral of flames turns a black eight ball into a moving silhouette.",
+      "art": [
+        "westcose-art-eight-ball"
+      ]
+    },
+    {
+      "slug": "just-vibes",
+      "title": "Just Vibes",
+      "role": "Character illustration",
+      "summary": "The mushroom cap doubles as a seat for a garden gnome silhouetted against an orange sun.",
+      "art": [
+        "westcose-art-just-vibes"
+      ]
+    },
+    {
+      "slug": "death-by-pizza",
+      "title": "Death by Pizza",
+      "role": "Illustration & lettering",
+      "summary": "Pepperoni, strings of cheese and a melting crust form the face of a skull.",
+      "art": [
+        "westcose-death-by-pizza",
+        "westcose-pizza-type"
+      ]
+    },
+    {
+      "slug": "yeti",
+      "title": "Savage by Nature",
+      "role": "Character illustration",
+      "summary": "A blue yeti emerges between the trees beneath a band of hand-lettered type.",
+      "art": [
+        "westcose-art-yeti"
+      ]
+    },
+    {
+      "slug": "skull-golf",
+      "title": "Skull Golf",
+      "role": "Poster illustration",
+      "summary": "A flaming skull streaks past a flag on a floodlit putting green.",
+      "art": [
+        "westcose-art-skull-golf"
+      ]
+    },
+    {
+      "slug": "magic-shoes",
+      "title": "Magic Shoes",
+      "role": "Poster illustration",
+      "summary": "Oversized sneakers, spotted mushrooms and curved red lettering fill a circular landscape.",
+      "art": [
+        "westcose-art-magic-shoes"
+      ]
+    },
+    {
+      "slug": "westcose-or-nothing",
+      "title": "WestCose or Nothing",
+      "role": "Lettering & apparel",
+      "summary": "A curling wave and distressed lettering form the back graphic for a black tee.",
+      "art": [
+        "westcose-art-west-cose-or-nothing",
+        "westcose-summer-2026-westcose-or-nothing-front",
+        "westcose-summer-2026-westcose-or-nothing-back",
+        "westcose-summer-2026-westcose-or-nothing-flat-lay",
+        "westcose-summer-2026-westcose-or-nothing-storefront"
+      ]
+    },
+    {
+      "slug": "crows",
+      "title": "Crows",
+      "role": "Poster illustration",
+      "summary": "A crow perches above a skull in a small desert scene framed by cactus and a yellow sun.",
+      "art": [
+        "westcose-art-crows"
+      ]
+    },
+    {
+      "slug": "clause",
+      "title": "Gimme the Loot",
+      "role": "Character illustration",
+      "summary": "A red-suited Santa poses with a bag of cash beneath an arch of red lettering.",
+      "art": [
+        "westcose-art-clause"
+      ]
+    },
+    {
+      "slug": "mustang-club",
+      "title": "Mustang Club",
+      "role": "Automotive illustration",
+      "summary": "Cream lettering follows the roofline of a dark green Mustang. The accompanying script works as a compact chest mark.",
+      "art": [
+        "westcose-art-mustang-club",
+        "westcose-art-mustang-club-script"
+      ]
+    },
+    {
+      "slug": "skull-island",
+      "title": "Skull Island",
+      "role": "Poster illustration",
+      "summary": "The last light of sunset turns the outline of an island into a skull.",
+      "art": [
+        "westcose-art-skull-island"
+      ]
+    },
+    {
+      "slug": "mortal-combat",
+      "title": "Mortal Combat",
+      "role": "Poster illustration",
+      "summary": "An arcade cabinet lights up a dark bedroom in red and blue.",
+      "art": [
+        "westcose-art-mortal-combat"
+      ]
+    },
+    {
+      "slug": "coastal-misfits",
+      "title": "Coastal Misfits",
+      "role": "Illustrated emblem",
+      "summary": "A wave curls around a motel sign inside a compact coastal badge.",
+      "art": [
+        "westcose-art-coastal-misfits"
+      ]
+    },
+    {
+      "slug": "60s-chevy",
+      "title": "’60s Chevy",
+      "role": "Automotive illustration",
+      "summary": "An angled studio signature follows the hood of a lowered pickup.",
+      "art": [
+        "westcose-art-brand-series-i"
+      ]
+    },
+    {
+      "slug": "wavey",
+      "title": "Wavey",
+      "role": "Illustrated emblem",
+      "summary": "White foam wraps around a small island to form a circular wave mark.",
+      "art": [
+        "westcose-art-wavey"
+      ]
+    },
+    {
+      "slug": "till-i-die",
+      "title": "Till I Die",
+      "role": "Character illustration",
+      "summary": "Red lettering follows the outline of a green hand throwing the horns.",
+      "art": [
+        "westcose-till-i-die"
+      ]
+    },
+    {
+      "slug": "speed-shop",
+      "title": "WestCose Speed Shop",
+      "role": "Automotive illustration",
+      "summary": "A hot rod and a figure outside the garage sit beneath a large orange Speed Shop sign.",
+      "art": [
+        "westcose-art-brand-series-ii"
+      ]
+    }
+  ],
+  "flyers": [
+    {
+      "slug": "kitchen-remodel-flyer",
+      "client": "Final Touch",
+      "art": "westcose-stationery-kitchen-remodel-flyer"
+    },
+    {
+      "slug": "active-life-flyer",
+      "client": "Active Life",
+      "art": "westcose-stationery-home-services-flyer"
+    },
+    {
+      "slug": "invisalign-flyer",
+      "client": "Superior Smiles Dentistry",
+      "art": "westcose-stationery-invisalign-flyer"
+    },
+    {
+      "slug": "painstop-flyer",
+      "client": "PainStop Clinics",
+      "art": "westcose-stationery-painstop-flyer"
+    },
+    {
+      "slug": "mental-health-flyer",
+      "client": "Aspire Behavioral Health",
+      "art": "westcose-stationery-mental-health-flyer"
+    },
+    {
+      "slug": "dyno-night-flyer",
+      "client": "Proformance Diesel",
+      "art": "westcose-stationery-dyno-night-flyer",
+      "parent": "proformance"
+    },
+    {
+      "slug": "gsfa-platinum-flyer",
+      "client": "Dreamhouse",
+      "art": "westcose-stationery-gsfa-platinum-flyer"
+    },
+    {
+      "slug": "new-office-flyer",
+      "client": "Obstetrics & Gynecology",
+      "art": "westcose-stationery-new-office-flyer"
+    },
+    {
+      "slug": "enhanced-care-flyer",
+      "client": "Psychiatric Wellness Center",
+      "art": "westcose-stationery-enhanced-care-flyer"
+    },
+    {
+      "slug": "silver-spring-flyer",
+      "client": "First Medical Associates",
+      "art": "westcose-stationery-silver-spring-flyer"
+    },
+    {
+      "slug": "tu-sonrisa-flyer",
+      "client": "Superior Smiles Dentistry",
+      "art": "westcose-stationery-tu-sonrisa-flyer"
+    },
+    {
+      "slug": "open-house-flyer",
+      "client": "Barber school",
+      "art": "westcose-stationery-open-house-flyer"
+    },
+    {
+      "slug": "annapolis-flyer",
+      "client": "First Medical Associates",
+      "art": "westcose-stationery-annapolis-flyer"
+    },
+    {
+      "slug": "lunch-learn-flyer",
+      "client": "Aspire & Psychiatric Wellness Center",
+      "art": "westcose-stationery-lunch-learn-flyer"
+    },
+    {
+      "slug": "london-photo-flyer",
+      "client": "London Creative Studio",
+      "art": "westcose-stationery-london-photo-flyer"
+    },
+    {
+      "slug": "medicare-flyer",
+      "client": "Psychiatric Wellness Center",
+      "art": "westcose-stationery-medicare-flyer"
+    },
+    {
+      "slug": "training-flyer",
+      "client": "Aspire Behavioral Health",
+      "art": "westcose-stationery-training-flyer"
+    },
+    {
+      "slug": "tehachapi-flyer",
+      "client": "Simply Decorated by Riley",
+      "art": "westcose-stationery-tehachapi-flyer",
+      "parent": "simply-decorated"
+    },
+    {
+      "slug": "moving-sale-flyer",
+      "client": "Simply Decorated by Riley",
+      "art": "westcose-stationery-moving-sale-flyer",
+      "parent": "simply-decorated"
+    },
+    {
+      "slug": "simply-decorated-estate-sale",
+      "parent": "simply-decorated",
+      "client": "Simply Decorated by Riley",
+      "art": "simply-flyer"
+    }
+  ],
+  "featured": [
+    "finish-fx",
+    "burgersfield",
+    "hillbilly-flannel",
+    "low-tide-high-risk",
+    "greenfield",
+    "nutra-zone-tren-twins",
+    "bellefield",
+    "lafferty-daniels-identity",
+    "london-photo-flyer",
+    "mnt",
+    "nutra-zone",
+    "kraken",
+    "blue-collar",
+    "dyno-night-flyer",
+    "gutter-raised",
+    "westcose-world",
+    "nutra-zone-death-metal",
+    "sunshine-shadows",
+    "getting-fishy",
+    "conspiracy-cards",
+    "tu-sonrisa-flyer",
+    "glove-up",
+    "mnt-headless-horseman",
+    "finish-fx-van-wrap"
+  ],
+  "pieces": [
+    {
+      "slug": "nutra-zone",
+      "client": "Nutra Zone",
+      "title": "Nutra Zone Logos & Branding",
+      "role": "Logos & brand identity",
+      "summary": "A compact NZ monogram, globe graphic and athletic lettering give the supplement brand a range of marks for labels, patches and apparel.",
+      "services": [
+        "logo-design",
+        "brand-identity",
+        "apparel-merchandise"
+      ],
+      "audiences": [
+        "lifestyle"
+      ],
+      "surface": "#000000",
+      "section": "final-designs",
+      "heading": "Logo designs and apparel mockups",
+      "art": [
+        "nutra-zone-blue-gray-square",
+        "nutra-zone-athletics-club",
+        "nutra-zone-body-builder",
+        "nutra-zone-japanese",
+        "nutra-zone-chest-globe",
+        "nutra-zone-chest-supplements",
+        "nutra-zone-chest-stacked",
+        "nutra-zone-patch",
+        "nutra-zone-push-harder",
+        "nutra-zone-globe",
+        "nutra-zone-premium",
+        "nutra-zone-transform",
+        "nutra-zone-vertical",
+        "nutra-zone-x-ray",
+        "nutra-zone-apparel-mockups"
+      ]
+    },
+    {
+      "slug": "nutra-zone-tren-twins",
+      "client": "Nutra Zone",
+      "parent": "nutra-zone",
+      "title": "Tren Twins",
+      "role": "Event graphics & apparel",
+      "summary": "Red lettering and high-contrast portraits carry the meet-and-greet campaign across social posts, a location map and three shirt designs.",
+      "services": [
+        "apparel-merchandise",
+        "illustration"
+      ],
+      "audiences": [
+        "lifestyle"
+      ],
+      "surface": "#000000",
+      "section": "tren-twins",
+      "heading": "Tren Twins meet-and-greet",
+      "art": [
+        "nutra-zone-tren-twins-poster",
+        "nutra-zone-feral-nutra",
+        "nutra-zone-dog-poster",
+        "nutra-zone-dog-collage",
+        "nutra-zone-tren-twins-photo",
+        "nutra-zone-meet-greet-map",
+        "nutra-zone-feral-shirt",
+        "nutra-zone-twins-shirt",
+        "nutra-zone-photo-shirt"
+      ]
+    },
+    {
+      "slug": "nutra-zone-death-metal",
+      "client": "Nutra Zone",
+      "parent": "nutra-zone",
+      "title": "Death Metal",
+      "role": "Custom lettering & apparel",
+      "summary": "Jagged cream lettering forms a dense silhouette across a black shirt. A matching sword graphic extends the collection.",
+      "services": [
+        "apparel-merchandise",
+        "illustration",
+        "logo-design"
+      ],
+      "audiences": [
+        "lifestyle"
+      ],
+      "surface": "#000000",
+      "section": "death-metal",
+      "heading": "Death Metal",
+      "art": [
+        "nutra-zone-death-metal-wordmark",
+        "nutra-zone-death-metal-sword",
+        "nutra-zone-death-metal-shirts"
+      ]
+    },
+    {
+      "slug": "hillbilly-flannel-liquid-courage",
+      "client": "Hillbilly Flannel Co.",
+      "parent": "hillbilly-flannel",
+      "title": "Liquid Courage",
+      "role": "Bottle illustration",
+      "summary": "A skull floats inside a blue bottle, framed by curved lettering. A second treatment strips the design back to the bottle emblem.",
+      "services": [
+        "illustration",
+        "apparel-merchandise"
+      ],
+      "audiences": [
+        "lifestyle"
+      ],
+      "surface": "#121419",
+      "art": [
+        "hillbilly-flannel-liquid-courage",
+        "hillbilly-flannel-bottle-emblem"
+      ]
+    },
+    {
+      "slug": "hillbilly-flannel-hat",
+      "client": "Hillbilly Flannel Co.",
+      "parent": "hillbilly-flannel",
+      "title": "Illustrated Hat Pattern",
+      "role": "Headwear illustration",
+      "summary": "Blue and orange characters form a continuous pattern around the crown and across the brim.",
+      "services": [
+        "illustration",
+        "apparel-merchandise"
+      ],
+      "audiences": [
+        "lifestyle"
+      ],
+      "surface": "#202429",
+      "art": [
+        "hillbilly-flannel-hat-pattern"
+      ]
+    },
+    {
+      "slug": "mnt",
+      "client": "MNT",
+      "title": "Golfing Bear",
+      "role": "Character illustration & apparel",
+      "summary": "The swing starts with a few clean outlines. Color, grass and a striped sunset build out the scene for the back of the shirt.",
+      "services": [
+        "illustration",
+        "apparel-merchandise"
+      ],
+      "audiences": [
+        "golf",
+        "lifestyle"
+      ],
+      "surface": "#efdfbb",
+      "section": "golfing-bear",
+      "heading": "From linework to the shirt",
+      "art": [
+        "mnt-golf",
+        "mnt-linework",
+        "mnt-character",
+        "mnt-tee"
+      ]
+    },
+    {
+      "slug": "mnt-surf-bear",
+      "client": "MNT",
+      "parent": "mnt",
+      "title": "Surf Bear",
+      "role": "Character illustration",
+      "summary": "The bear leans into a turquoise wave, with the orange sunset tucked behind the board.",
+      "services": [
+        "illustration",
+        "apparel-merchandise"
+      ],
+      "audiences": [
+        "lifestyle"
+      ],
+      "surface": "#101a1b",
+      "art": [
+        "mnt-surf"
+      ]
+    },
+    {
+      "slug": "mnt-hockey-bear",
+      "client": "MNT",
+      "parent": "mnt",
+      "title": "Hockey Bear",
+      "role": "Character illustration",
+      "summary": "A blue jersey and a low skating stance echo the tall white MNT lettering.",
+      "services": [
+        "illustration",
+        "apparel-merchandise"
+      ],
+      "audiences": [
+        "lifestyle"
+      ],
+      "surface": "#1b2434",
+      "art": [
+        "mnt-hockey"
+      ]
+    },
+    {
+      "slug": "mnt-pumpkin-head",
+      "client": "MNT",
+      "parent": "mnt",
+      "title": "Pumpkin Head",
+      "role": "Character illustration",
+      "summary": "A jagged seam divides the smiling bear from its carved pumpkin alter ego.",
+      "services": [
+        "illustration",
+        "apparel-merchandise"
+      ],
+      "audiences": [
+        "lifestyle"
+      ],
+      "surface": "#141316",
+      "art": [
+        "mnt-pumpkin"
+      ]
+    },
+    {
+      "slug": "mnt-headless-horseman",
+      "client": "MNT",
+      "parent": "mnt",
+      "title": "Headless Horseman",
+      "role": "Character illustration",
+      "summary": "A lone rider lifts a glowing jack-o’-lantern against a violet night sky.",
+      "services": [
+        "illustration",
+        "apparel-merchandise"
+      ],
+      "audiences": [
+        "lifestyle"
+      ],
+      "surface": "#17101e",
+      "art": [
+        "mnt-horseman"
+      ]
+    },
+    {
+      "slug": "mnt-christmas-bear",
+      "client": "MNT",
+      "parent": "mnt",
+      "title": "Christmas Bear",
+      "role": "Character illustration",
+      "summary": "The full snowy scene pairs with a compact Santa bear emblem for smaller placements.",
+      "services": [
+        "illustration",
+        "apparel-merchandise"
+      ],
+      "audiences": [
+        "lifestyle"
+      ],
+      "surface": "#0c1220",
+      "art": [
+        "mnt-christmas",
+        "mnt-christmas-mark"
+      ]
+    },
+    {
+      "slug": "lafferty-daniels",
+      "client": "Lafferty Daniels",
+      "title": "Waterbury Collection",
+      "role": "Polo & cap design",
+      "summary": "A pale blue flag pattern shifts scale between the polo and its matching cap. The isolated repeat shows how the motifs fit together.",
+      "services": [
+        "apparel-merchandise"
+      ],
+      "audiences": [
+        "golf",
+        "lifestyle"
+      ],
+      "surface": "#e1eaf1",
+      "heading": "Waterbury repeat",
+      "art": [
+        "lafferty-polo",
+        "lafferty-pattern"
+      ]
+    },
+    {
+      "slug": "lafferty-daniels-identity",
+      "client": "Lafferty Daniels",
+      "parent": "lafferty-daniels",
+      "title": "Lafferty Daniels Identity",
+      "role": "Brand identity",
+      "summary": "A sweeping script pairs with an LD monogram, flag and circular patch. The cap mockups show the marks at embroidery scale.",
+      "services": [
+        "brand-identity",
+        "logo-design",
+        "apparel-merchandise"
+      ],
+      "audiences": [
+        "golf",
+        "lifestyle"
+      ],
+      "surface": "#b9dce4",
+      "heading": "Signatures and cap studies",
+      "art": [
+        "lafferty-script",
+        "lafferty-mark",
+        "ld-emblem",
+        "ld-flag",
+        "ld-white",
+        "lafferty-hats"
+      ]
+    },
+    {
+      "slug": "lafferty-daniels-summer-2024",
+      "client": "Lafferty Daniels",
+      "parent": "lafferty-daniels",
+      "title": "Summer 2024 Polos",
+      "role": "Apparel patterns",
+      "summary": "Twelve polo designs explore stripe density, color and placement across the summer collection.",
+      "services": [
+        "apparel-merchandise"
+      ],
+      "audiences": [
+        "golf",
+        "lifestyle"
+      ],
+      "surface": "#eaf0f0",
+      "art": [
+        "ld-colorways"
+      ]
+    },
+    {
+      "slug": "simply-decorated",
+      "client": "Simply Decorated by Riley",
+      "title": "Birdcage Signature",
+      "role": "Logo design",
+      "summary": "Two blue birds balance the black script and the thin lines of an open birdcage.",
+      "services": [
+        "logo-design",
+        "brand-identity"
+      ],
+      "audiences": [
+        "lifestyle"
+      ],
+      "surface": "#e7e5dc",
+      "art": [
+        "simply-mark"
+      ]
+    },
+    {
+      "slug": "simply-decorated-website",
+      "client": "Simply Decorated by Riley",
+      "parent": "simply-decorated",
+      "title": "Simply Decorated Website",
+      "role": "Responsive web design",
+      "summary": "The homepage brings estate sales, interior services and booking together over a warm photographic backdrop. These desktop and mobile captures show the layout at two widths.",
+      "services": [
+        "web-interface"
+      ],
+      "audiences": [
+        "lifestyle"
+      ],
+      "surface": "#302c28",
+      "heading": "Mobile homepage",
+      "art": [
+        "riley-desktop",
+        "riley-mobile"
+      ]
+    },
+    {
+      "slug": "proformance",
+      "client": "Proformance Diesel",
+      "title": "Proformance Diesel",
+      "role": "Illustrated lettering",
+      "summary": "The turbocharger forms the initial letter of Diesel. A red accent cuts across the slanted metallic lettering.",
+      "services": [
+        "illustration",
+        "logo-design",
+        "apparel-merchandise"
+      ],
+      "audiences": [
+        "industrial-trade"
+      ],
+      "surface": "#000000",
+      "art": [
+        "proformance-mark"
+      ]
+    },
+    {
+      "slug": "strands-co",
+      "client": "Strands California",
+      "title": "Coastal Graphics",
+      "role": "Illustration & lettering",
+      "summary": "A collection of sun, wave and coastal motifs for Strands California, arranged with the lettering studies.",
+      "services": [
+        "illustration",
+        "apparel-merchandise"
+      ],
+      "audiences": [
+        "lifestyle"
+      ],
+      "surface": "#f1eee9",
+      "art": [
+        "strands-collection"
+      ]
+    },
+    {
+      "slug": "strands-co-headwear",
+      "client": "Strands California",
+      "parent": "strands-co",
+      "title": "Throwing Shade",
+      "role": "Headwear design",
+      "summary": "The phrase follows the curve of each cap in three distinct lettering treatments.",
+      "services": [
+        "apparel-merchandise",
+        "logo-design"
+      ],
+      "audiences": [
+        "lifestyle"
+      ],
+      "surface": "#f0eae4",
+      "art": [
+        "strands-co-study"
+      ]
+    },
+    {
+      "slug": "strands-co-apparel",
+      "client": "Strands California",
+      "parent": "strands-co",
+      "title": "California Sweat Set",
+      "role": "Apparel design",
+      "summary": "Small hits of pink and white lettering tie the blue sweatshirt and joggers together.",
+      "services": [
+        "apparel-merchandise"
+      ],
+      "audiences": [
+        "lifestyle"
+      ],
+      "surface": "#e8eeef",
+      "art": [
+        "strands-suit"
+      ]
+    },
+    {
+      "slug": "runnin-rowdy-dust-club",
+      "client": "Runnin’ Rowdy",
+      "parent": "runnin-rowdy",
+      "title": "Dust Club",
+      "role": "Illustrated badge",
+      "summary": "An off-road truck kicks up a cloud of dust beneath the Dust Club lettering.",
+      "services": [
+        "illustration",
+        "logo-design",
+        "apparel-merchandise"
+      ],
+      "audiences": [
+        "lifestyle"
+      ],
+      "surface": "#f7f4ec",
+      "art": [
+        "runnin-rowdy-dust-club"
+      ]
+    },
+    {
+      "slug": "runnin-rowdy-after-dark",
+      "client": "Runnin’ Rowdy",
+      "parent": "runnin-rowdy",
+      "title": "After Dark",
+      "role": "Illustrated badge",
+      "summary": "A road winds through a desert at night beneath a green crescent moon.",
+      "services": [
+        "illustration",
+        "logo-design",
+        "apparel-merchandise"
+      ],
+      "audiences": [
+        "lifestyle"
+      ],
+      "surface": "#f7f4ec",
+      "art": [
+        "runnin-rowdy-after-dark"
+      ]
+    },
+    {
+      "slug": "greenfield-community",
+      "client": "Greenfield Union School District",
+      "parent": "greenfield",
+      "title": "Greenfield Community School",
+      "role": "School identity",
+      "summary": "A yellow hornet breaks the circular border of the black and gold school seal.",
+      "services": [
+        "logo-design",
+        "brand-identity",
+        "illustration"
+      ],
+      "audiences": [
+        "education"
+      ],
+      "surface": "#172129",
+      "art": [
+        "community"
+      ]
+    },
+    {
+      "slug": "greenfield-crescent",
+      "client": "Greenfield Union School District",
+      "parent": "greenfield",
+      "title": "Crescent Elementary",
+      "role": "School identity",
+      "summary": "A howling wolf sits against a gold crescent above the Wolves script.",
+      "services": [
+        "logo-design",
+        "brand-identity",
+        "illustration"
+      ],
+      "audiences": [
+        "education"
+      ],
+      "surface": "#e8e5d7",
+      "art": [
+        "crescent"
+      ]
+    },
+    {
+      "slug": "greenfield-fairview",
+      "client": "Greenfield Union School District",
+      "parent": "greenfield",
+      "title": "Fairview Elementary",
+      "role": "School identity",
+      "summary": "A black bird silhouette fills a turquoise seal with an arched school name.",
+      "services": [
+        "logo-design",
+        "brand-identity",
+        "illustration"
+      ],
+      "audiences": [
+        "education"
+      ],
+      "surface": "#172129",
+      "art": [
+        "fairview"
+      ]
+    },
+    {
+      "slug": "greenfield-granite",
+      "client": "Greenfield Union School District",
+      "parent": "greenfield",
+      "title": "Granite Pointe Elementary",
+      "role": "School identity",
+      "summary": "A blue bear and a row of mountain peaks form a single school emblem.",
+      "services": [
+        "logo-design",
+        "brand-identity",
+        "illustration"
+      ],
+      "audiences": [
+        "education"
+      ],
+      "surface": "#e8e5d7",
+      "art": [
+        "granite"
+      ]
+    },
+    {
+      "slug": "greenfield-horizon",
+      "client": "Greenfield Union School District",
+      "parent": "greenfield",
+      "title": "Horizon Elementary",
+      "role": "School identity",
+      "summary": "A blue letter H sits over a radiating sun inside a ring of orange lettering.",
+      "services": [
+        "logo-design",
+        "brand-identity"
+      ],
+      "audiences": [
+        "education"
+      ],
+      "surface": "#172129",
+      "art": [
+        "horizon"
+      ]
+    },
+    {
+      "slug": "greenfield-planz",
+      "client": "Greenfield Union School District",
+      "parent": "greenfield",
+      "title": "Planz Elementary",
+      "role": "School identity",
+      "summary": "A gray panther head anchors a blue and white team wordmark.",
+      "services": [
+        "logo-design",
+        "brand-identity",
+        "illustration"
+      ],
+      "audiences": [
+        "education"
+      ],
+      "surface": "#e8e5d7",
+      "art": [
+        "planz"
+      ]
+    },
+    {
+      "slug": "puck-heads",
+      "client": "Puck Heads",
+      "title": "Puck Heads Mascot",
+      "role": "Hockey illustration & jersey",
+      "summary": "A scowling puck skates through broken ice. Variations on the pose and crossed sticks lead into the jersey presentation.",
+      "services": [
+        "illustration",
+        "apparel-merchandise"
+      ],
+      "audiences": [
+        "lifestyle"
+      ],
+      "surface": "#d6d9db",
+      "heading": "Mascot variations and jersey",
+      "art": [
+        "puckheads-mascot",
+        "westcose-art-puck-heads-02",
+        "westcose-art-puck-heads-04",
+        "westcose-art-puck-heads-05",
+        "westcose-art-puck-heads-07",
+        "puckheads-jersey"
+      ]
+    },
+    {
+      "slug": "postal-character",
+      "client": "Postal artwork",
+      "title": "Postal Character",
+      "role": "Character illustration",
+      "summary": "A uniformed character checks a handheld scanner in front of a postal van.",
+      "services": [
+        "illustration"
+      ],
+      "audiences": [
+        "industrial-trade"
+      ],
+      "surface": "#131624",
+      "art": [
+        "westcose-art-postal-character"
+      ]
+    }
+  ]
+}

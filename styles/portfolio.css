@@ -1,0 +1,226 @@
+/* Project directory and featured work */
+.pf.wi-ink {
+  --line: #333437;
+  --raised: #232529;
+  --soft: #b4b4bb;
+  --orange: #ff7947;
+  --gap: clamp(18px, 1.65vw, 30px);
+  --radius: 14px;
+  --offset: 123px;
+  color-scheme: dark;
+  color: #faf8f2;
+  background: radial-gradient(ellipse 68% 460px at 32% 150px,#38292175,transparent), #101113;
+  padding: var(--offset) 0 6rem;
+  min-height: 100svh;
+  font-weight: 500;
+}
+.pf-content { min-width: 0; container-type: inline-size }
+.pf-shell { width: min(94%, 1640px); margin: auto; display: grid; grid-template-columns: clamp(208px,17.5vw,270px) minmax(0,1fr); gap: clamp(22px,2.5vw,50px) }
+.pf :is(h1,h2,h3) { font-family: var(--wc-font-sans); text-transform: none; text-wrap: initial; letter-spacing: -.04em; font-weight: 700; line-height: 1.15 }
+.pf a { color: inherit; text-decoration: none }
+.pf button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: color .2s, background-color .2s }
+.pf svg { flex: none; width: 1.3em; height: 1.3em }
+.pf :is(button,a,select,input) { scroll-margin-top: var(--offset) }
+.pf :is(button,a,select):focus-visible, .pf-search:focus-within { outline: 2px solid var(--orange); outline-offset: 2px }
+.pf .pf-open { display: none }
+
+/* Library and disciplines */
+.pf-nav {
+  padding: clamp(12px,1.1vw,20px);
+  border-radius: 26px;
+  align-self: start;
+  position: sticky;
+  top: var(--offset);
+  max-height: calc(100dvh - var(--offset) - 18px);
+  overflow: auto;
+  scrollbar-width: thin;
+  --pf-tint: rgb(25 26 28 / 72%);
+  color: inherit;
+}
+.pf-nav h2, .pf-kicker { font: 600 12px/1.4 var(--wc-font-mono); letter-spacing: .105em; text-transform: uppercase }
+.pf-nav h2 { color: var(--soft); margin: 8px 10px 11px }
+.pf-nav nav { display: grid; gap: 3px }
+.pf-nav nav + nav { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 18px }
+.pf-nav nav button { justify-content: start; padding: 0 10px; min-height: clamp(38px,4.5dvh,47px); border-radius: 23px; color: #d4d5d8; font: 600 clamp(13px,.95vw,15px)/1.28 var(--wc-font-sans); text-align: left; scroll-margin: 3px }
+.pf-nav nav svg { width: 20px; height: 20px }
+.pf-nav button:hover { color: white; background: var(--raised) }
+.pf-nav button[aria-pressed=true], .pf-views button[aria-pressed=true] {
+  color: #fff9f0; background: linear-gradient(166deg,#ffffff32,#ffffff12 60%,#ffffff22);
+  box-shadow: inset 0 1.5px 2px #ffffff70, inset 0 -1px 2px #ffffff52, 0 1px 4px #0004;
+}
+.pf-nav button[aria-pressed=true] svg { color: #ff9b72 }
+.pf-nav small { margin-left: auto; font: 500 12px var(--wc-font-mono) }
+.pf-drawer { position: fixed; inset: 0 auto 0 0; width: min(86%,320px); height: 100dvh; max-height: none; --pf-tint: rgb(19 20 23 / 90%); border-radius: 0 25px 25px 0; padding: 0 }
+.pf-drawer > div { min-height: 100%; padding: 18px }
+.pf-drawer::backdrop { background: #030406a6; backdrop-filter: blur(4px) }
+.pf-close { position: absolute; top: 12px; right: 14px; width: 44px; height: 44px }
+.pf-drawer h2 { margin-bottom: 18px }
+.pf-drawer nav button { min-height: 44px; font-size: 15px }
+
+/* Search and spotlight */
+.pf-top, .pf-search, .pf-tools, .pf-views, .pf-tools form, .pf-active, .pf-active a, .pf-kicker, .pf-paging, .pf-spot a { display: flex; align-items: center; gap: 10px }
+.pf-top { justify-content: space-between; margin: 0 0 20px }
+.pf-top h1 { font-size: clamp(26px,2.1vw,36px) }
+.pf-search { height: 43px; width: clamp(250px,25vw,380px); padding: 0 16px; border-radius: 25px; color: #dadbe0 }
+.pf-search input { color: white; min-width: 0; flex: 1; font: 500 14px var(--wc-font-sans); background: none }
+.pf-search input:focus-visible { outline: none }
+.pf-search input::placeholder { color: var(--soft) }
+.pf-search kbd { padding: 2px 6px; border: 1px solid #4a4b4d; border-radius: 5px; font: 13px var(--wc-font-mono) }
+.pf-spot {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  min-height: clamp(380px,39cqw,550px); gap: 30px; padding: clamp(24px,3.4cqw,54px);
+  border-radius: 26px; border: 1px solid #ffffff21;
+  background: radial-gradient(ellipse at 64% 55%,var(--scene),transparent 70%), #0b0b0d;
+  color: #fffaf2; touch-action: pan-y pinch-zoom;
+}
+.pf-scene { position: absolute; inset: 0; z-index: -1; pointer-events: none }
+.pf-original, .pf-application { position: absolute }
+.pf-original { inset: 9% 33% 9% 39%; transform: rotate(-5deg); filter: drop-shadow(0 15px 16px #0009) }
+.pf-original:only-child { inset: 7% 4% 7% 47%; transform: none }
+.pf-application { inset: 13% 2% 13% 68%; transform: rotate(4deg); filter: drop-shadow(0 8px 18px #0008) }
+.pf-scene img { object-fit: contain }
+.pf-spot[data-scene=low-tide-high-risk] .pf-application {
+  inset: 0 0 0 54%; transform: none; filter: none;
+  mask-image: linear-gradient(90deg,transparent,#000 34%);
+}
+.pf-spot[data-scene=low-tide-high-risk] .pf-application img { object-fit: cover; object-position: 47% 49% }
+.pf-spot[data-scene=low-tide-high-risk] .pf-original { right: 35% }
+.pf-spot[data-scene=westcose-world] .pf-original { inset: 7% 20% 35% 43% }
+.pf-spot[data-scene=westcose-world] .pf-application { inset: 35% 3% 7% 61%; z-index: 1 }
+.pf-lede { max-width: 37%; margin-block: auto }
+.pf-kicker { color: #ff9e70 }
+.pf-kicker svg { width: 19px; height: 19px }
+.pf-spot h2 { font: 700 clamp(36px,6cqw,95px)/.98 var(--wc-font-display); letter-spacing: -.035em; text-transform: uppercase; margin: .32em 0 .25em; text-wrap: balance; overflow-wrap: anywhere }
+.pf-spot p { font-size: clamp(14px,1.28cqw,19px); line-height: 1.5; font-weight: 550; color: #ede8df }
+.pf-spot p span { color: #ff9e70; margin-inline: .15em }
+.pf-spot a { min-height: 44px; border-radius: 24px; padding: 0 18px; gap: 14px; background: #fcf9f2; color: #141414; margin-top: clamp(18px,2.3cqw,36px); font: 700 14px var(--wc-font-sans); width: fit-content }
+.pf-spot a::after { content: ""; position: absolute; inset: 0 }
+.pf-spot a:hover { background: var(--orange) }
+.pf-paging { position: relative; border-radius: 36px; padding: 5px; gap: 3px; --pf-tint: #19191baa; max-width: 100% }
+.pf-paging button { width: clamp(37px,3.65cqw,51px); height: clamp(37px,3.65cqw,51px); border-radius: 50%; min-width: 0; color: white }
+.pf-paging button:hover { background: #ffffff26 }
+.pf-paging .pf-preview { padding: 3px; border-radius: 12px }
+.pf-preview img { width: 100%; height: 100%; object-fit: contain; background: #171718; border-radius: 8px; opacity: .68 }
+.pf-preview:is(:hover,[aria-pressed=true]) img { opacity: 1 }
+.pf-preview[aria-pressed=true] { box-shadow: inset 0 0 0 2px #ff9767 }
+
+/* Results */
+.pf-spot + #brands { margin-top: clamp(25px,2vw,44px) }
+.pf-tools { margin-bottom: 18px; gap: 14px }
+.pf-tools h2 { display: flex; align-items: center; gap: 10px; font-size: clamp(21px,1.65vw,31px) }
+.pf-tools small { border-radius: 7px; background: var(--raised); padding: 4px 8px; font: 500 14px var(--wc-font-mono); color: #d0d0d4; letter-spacing: 0 }
+.pf-tools form { margin-left: auto; border-radius: 26px; padding-inline: 4px; gap: 0 }
+.pf-tools label + label { border-left: 1px solid #ffffff29 }
+.pf-tools label { position: relative; min-width: 0 }
+.pf-tools select, .pf-open, .pf-tools form button { appearance: none; width: 145px; height: 40px; border: 1px solid transparent; border-radius: 22px; padding: 0 34px 0 14px; font: 650 13px var(--wc-font-sans); text-overflow: ellipsis }
+.pf-tools option { background: #202124 }
+.pf-tools label svg { position: absolute; right: 13px; top: 13px; width: 14px; height: 14px; pointer-events: none }
+.pf-tools select:hover { border-color: #aaa }
+.pf-views { padding: 3px; border-radius: 26px; gap: 0 }
+.pf-views button { height: 34px; width: 40px; border-radius: 18px; color: var(--soft); font-size: 14px }
+
+.pf-active { margin: -3px 0 16px; flex-wrap: wrap; font-size: 14px; overflow-wrap: anywhere }
+.pf-active a { color: var(--orange); gap: 5px; font-weight: 650 }
+.pf-empty { display: grid; justify-items: center; text-align: center; gap: 12px; margin: 12vh auto }
+.pf-empty h3 { font-size: 24px }
+.pf-empty p { color: var(--soft) }
+.pf-empty svg { font-size: 28px; color: var(--orange) }
+.pf-end { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 28px; display: flex; gap: 16px; justify-content: space-between; flex-wrap: wrap }
+.pf-end a { display: flex; align-items: center; gap: 8px; font-size: clamp(13px,1.15vw,18px); font-weight: 650 }
+.pf-end a:last-child, .pf-end a:hover { color: var(--orange) }
+.pf-end a:hover { text-decoration: underline }
+.pf .brand-directory { display: grid; gap: calc(1.5 * var(--gap)) var(--gap); grid-template-columns: repeat(3,minmax(0,1fr)) }
+.pf-project { position: relative; min-width: 0; container-type: inline-size }
+.pf .brand-card { display: block; border-radius: var(--radius) }
+.pf-project { --ratio: 1.25 }
+[data-discipline=flyers] .pf-project { --ratio: .86 }
+[data-discipline=illustration] .pf-project { --ratio: 1.05 }
+.pf-tile { position: relative; display: flex; align-items: center; justify-content: center; isolation: isolate; overflow: hidden; border-radius: var(--radius); aspect-ratio: var(--ratio) }
+.pf-tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #8882 }
+.pf-tile img { height: 90%; width: 90%; object-fit: contain; transition: transform .4s ease }
+[data-discipline=flyers] .pf-tile img { filter: drop-shadow(0 5px 10px #0006) }
+[data-brand=burgersfield] .pf-tile { background-image: radial-gradient(ellipse at 50% 110%,#ffad56,#dd5264 52%,#762046) }
+[data-brand=burgersfield] .pf-tile img { height: 94%; filter: drop-shadow(0 10px 8px #4a0b2d44) }
+[data-brand=blue-collar] .pf-tile { background-image: radial-gradient(ellipse at 30% 10%,#225143,#0d2c25) }
+[data-brand=blue-collar] .pf-tile img { height: 92% }
+:is([data-brand=bellefield],[data-brand=gutter-raised],[data-brand=getting-fishy]) .pf-tile img { height: 95% }
+.pf-copy { display: block; padding: 14px 31px 0 0; overflow-wrap: anywhere }
+.pf-copy strong { display: block; font-size: clamp(16px,1.25vw,23px); line-height: 1.25; letter-spacing: -.035em }
+.pf-copy small { display: block; margin-top: 5px; color: var(--soft); font-size: clamp(13px,1vw,16px); line-height: 1.4 }
+.pf-copy span { display: block; margin-top: 9px; font: 500 11px var(--wc-font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--soft) }
+.pf-copy span[data-studio=true] { color: var(--orange) }
+.pf-save { position: absolute; right: -8px; top: calc(100cqw / var(--ratio) + 3px); width: 42px; height: 42px; color: var(--soft) }
+.pf-save:is(:hover,[aria-pressed=true]) { color: var(--orange) }
+.pf .brand-directory[data-list=true] { grid-template-columns: 1fr; gap: 0 }
+[data-list=true] .pf-project { padding: 14px 0; border-top: 1px solid var(--line) }
+.pf [data-list=true] .pf-project { --ratio: 1.2 }
+.pf [data-list=true] .brand-card { display: flex; gap: 20px; align-items: center }
+[data-list=true] .pf-tile { width: clamp(115px,13vw,190px); flex: none }
+[data-list=true] .pf-save { top: calc(50% - 21px) }
+[data-list=true] .pf-copy { padding-top: 0; padding-right: 40px }
+
+@media (prefers-reduced-motion:no-preference) {
+  .brand-card:hover .pf-tile img { transform: scale(1.025) }
+  .pf-scene { animation: pf-enter .42s ease-out }
+  @keyframes pf-enter { from { opacity: .3; transform: translateX(12px) } }
+}
+@media (min-width:1800px) {
+  .pf .brand-directory { grid-template-columns: repeat(4,minmax(0,1fr)) }
+}
+@media (max-width:1200px) {
+  .pf-nav nav button { gap: 7px; padding-inline: 7px }
+  .pf-tools select { width: 134px; font-size: 12px }
+}
+@media (max-width:980px) {
+  .pf-shell { display: block; width: 92% }
+  .pf aside { display: none }
+  .pf .pf-open { display: flex; width: auto; padding: 0 14px; gap: 7px }
+  .pf-top { justify-content: start }
+  .pf-search { margin-left: auto }
+}
+@media (max-width:740px) {
+  .pf.wi-ink { --offset: 94px; --gap: 14px; --radius: 11px }
+  .pf-shell { width: 91% }
+  .pf-top { display: grid; grid-template-columns: 1fr auto; margin-bottom: 16px; gap: 13px }
+  .pf-top h1 { font-size: 23px }
+  .pf-search { grid-column: 1/-1; width: 100% }
+  .pf-search input { font-size: 16px }
+  .pf-search kbd, .pf-paging span { display: none }
+  .pf-spot { min-height: 0; padding: 0 16px 16px; align-items: stretch; gap: 16px; border-radius: 20px }
+  .pf-scene { position: relative; margin-inline: -16px; aspect-ratio: 1.62; background: linear-gradient(0deg,#0b0b0d55,transparent 42%) }
+  .pf-spot .pf-original { inset: 9% 51% 6% 5% }
+  .pf-spot .pf-original:only-child { inset: 6% }
+  .pf-spot .pf-application { inset: 11% 4% 9% 53% }
+  .pf-spot[data-scene=low-tide-high-risk] .pf-application { left: 35%; mask-image: linear-gradient(90deg,transparent,#000 32%),linear-gradient(0deg,transparent,#000 22%); mask-composite: intersect }
+  .pf-spot[data-scene=low-tide-high-risk] .pf-original { right: 52% }
+  .pf-spot[data-scene=westcose-world] .pf-original { inset: 8% 34% 29% 6% }
+  .pf-spot[data-scene=westcose-world] .pf-application { inset: 32% 5% 5% 35% }
+  .pf-lede { max-width: none }
+  .pf-kicker { font-size: 10px }
+  .pf-spot h2 { font-size: clamp(29px,8.3vw,49px); margin-block: 10px 6px }
+  .pf-spot p { font-size: 13px }
+  .pf-spot a { margin-top: 16px; font-size: 13px }
+  .pf-paging { align-self: center; width: min(100%,410px); justify-content: space-between; gap: 0; padding: 3px }
+  .pf-paging button { height: 44px; width: 46px }
+  .pf-paging .pf-preview { height: min(44px,10vw); padding: 3px }
+  .pf-tools { display: grid; grid-template-columns: 1fr auto }
+  .pf-tools form { grid-area: 2/1/3/-1; width: 100%; display: grid; grid-template-columns: 1fr 1fr }
+  .pf-tools select { width: 100% }
+  .pf .brand-directory { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .pf-copy strong { font-size: 15px }
+  .pf-copy small { font-size: 12px }
+  .pf-copy span { font-size: 10px }
+  .pf-copy { padding-right: 0 }
+  .pf-copy strong { padding-right: 28px }
+  .pf-save { right: -9px }
+  .pf-project { --ratio: 1 }
+  [data-discipline=illustration] .pf-project { --ratio: .92 }
+  .pf [data-list=true] .brand-card { gap: 12px }
+  [data-list=true] .pf-tile { width: 28% }
+  [data-list=true] strong { padding: 0 }
+}
+@media (max-width:370px) {
+  .pf-spot p { font-size: 12px }
+  .pf-spot h2 { font-size: 27px }
+}

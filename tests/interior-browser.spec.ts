@@ -22,14 +22,14 @@ test("case-study return preserves filters and the homepage retains its own navig
   page,
 }) => {
   await page.goto("/portfolio/?service=game-artwork");
-  const card = page.locator(".wi-project__link").first();
+  const card = page.locator(".brand-directory .brand-card").first();
   await card.scrollIntoViewIfNeeded();
   const before = await page.evaluate(() => scrollY);
   await card.click();
   await expect(page).toHaveURL(/\/portfolio\/westcose-world\/$/);
   await page.goBack();
   await expect(page).toHaveURL(/service=game-artwork/);
-  await expect(page.locator(".wi-project")).toHaveCount(1);
+  await expect(page.locator(".brand-directory .brand-card")).toHaveCount(1);
   await expect
     .poll(async () => Math.abs((await page.evaluate(() => scrollY)) - before))
     .toBeLessThan(50);
@@ -44,8 +44,8 @@ test("case-study return preserves filters and the homepage retains its own navig
   await expect(
     page
       .getByRole("navigation", { name: "Primary", exact: true })
-      .getByRole("button", { name: "Work", exact: true }),
-  ).toBeVisible();
+      .getByRole("link", { name: "Work", exact: true }),
+  ).toHaveAttribute("href", "/portfolio/");
 });
 
 test("four proofs render with unique canonicals, no overflow and no indexing", async ({
@@ -84,24 +84,22 @@ test("portfolio filters, view and history preserve the same collection", async (
   page,
 }) => {
   await page.goto("/portfolio/");
-  await expect(page.locator(".wi-project")).toHaveCount(27);
-  await page
-    .getByLabel("Discipline", { exact: true })
-    .selectOption("brand-identity");
+  await expect(page.locator(".brand-card")).toHaveCount(110);
+  await page.getByRole("button", {name:/^Brand Identity/}).click();
   await expect(page).toHaveURL(/service=brand-identity/);
-  await page.getByLabel("Sector", { exact: true }).selectOption("education");
-  await expect(page.locator(".wi-project")).toHaveCount(1);
-  await page.getByRole("link", { name: "Index", exact: true }).click();
-  await expect(page.locator(".wi-projects--index .wi-project")).toHaveCount(1);
+  await page.getByLabel("Audience", { exact: true }).selectOption("education");
+  await expect(page.locator(".brand-card")).toHaveCount(7);
+  await page.getByRole("button", { name: "List view" }).click();
+  await expect(page.locator('.brand-directory[data-list=true] .brand-card')).toHaveCount(7);
   await page.goto("/portfolio/?service=game-artwork&industry=education");
   await expect(
-    page.getByRole("heading", { name: "No projects in this combination." }),
+    page.getByRole("heading", { name: "No matching work." }),
   ).toBeVisible();
   await page.getByRole("link", { name: "Clear filters", exact: true }).click();
-  await expect(page.locator(".wi-project")).toHaveCount(27);
+  await expect(page.locator(".brand-card")).toHaveCount(110);
   await page.goBack();
   await expect(
-    page.getByRole("heading", { name: "No projects in this combination." }),
+    page.getByRole("heading", { name: "No matching work." }),
   ).toBeVisible();
 });
 test("inspector loads its large derivative only on use and restores focus", async ({
@@ -126,19 +124,23 @@ test("inspector loads its large derivative only on use and restores focus", asyn
     await page.locator("html").getAttribute("data-wc-interaction-scroll-lock"),
   ).toBeNull();
 });
-test("demonstration tabs support keyboard selection", async ({ page }) => {
+test("brand kit chapters support keyboard navigation and adapt to a phone", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/services/brand-identity/");
-  const mark = page.getByRole("tab", { name: "Mark", exact: true });
-  await mark.focus();
+  await expect(page.locator(".wc-identity-service")).toHaveClass(/is-enhanced/);
+  const chapters = page.getByRole("navigation", { name: "Kit chapters" });
+  await chapters.getByRole("button", { name: "Start" }).focus();
   await page.keyboard.press("ArrowRight");
-  await expect(
-    page.getByRole("tab", { name: "Type", exact: true }),
-  ).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByRole("tabpanel")).toBeVisible();
+  await expect(chapters.getByRole("button", { name: /Cap/ })).toHaveAttribute("aria-current", "page");
+  const crown = page.getByRole("slider", { name: "Crown color" });
+  await crown.press("ArrowRight");
+  await expect(crown).toHaveAttribute("aria-valuenow", "1.00");
+  await chapters.getByRole("button", { name: /Cap/ }).focus();
   await page.keyboard.press("End");
-  await expect(
-    page.getByRole("tab", { name: "Applied", exact: true }),
-  ).toBeFocused();
+  await expect(chapters.getByRole("button", { name: "Files" })).toHaveAttribute("aria-current", "page");
+  await page.setViewportSize({width: 390, height: 844});
+  await expect(page.locator(".popbase #pop")).toBeVisible();
+  await expect(crown).toBeVisible();
 });
 test("world downloads neither video nor model before activation and cleans up the viewer", async ({
   page,
@@ -175,6 +177,41 @@ test("world downloads neither video nor model before activation and cleans up th
     .poll(() => requests.some((url) => url.endsWith("world-reel.mp4")))
     .toBe(true);
 });
+test("Studio Hours keeps the brief across service changes, validation and phone layouts", async ({ page }) => {
+  const received: Record<string, string>[] = [];
+  await page.route("**/api/contact**", async route => {
+    const data = route.request().postDataJSON();
+    received.push(data);
+    await route.fulfill({ json: { ok: true, submissionId: data.submissionId } });
+  });
+  await page.goto("/start-a-project/?service=unknown");
+  const type = page.getByRole("combobox", { name: "Project type" });
+  const summary = page.getByLabel("What are you making?");
+  const send = page.getByRole("button", { name: "Send project brief" });
+  await expect(page.getByRole("button", { name: "Not sure yet" })).toHaveAttribute("aria-pressed", "true");
+  await send.click();
+  await expect(summary).toBeFocused();
+  await summary.fill("We need artwork for the back of our team shirts.");
+  await page.getByRole("button", {name:"Apparel & merch"}).click();
+  await page.locator(".sb-extra summary").click();
+  await expect(page.locator("#production-hint")).toContainText("garment types");
+  await page.getByLabel("Production details").fill("40 navy shirts");
+  await page.getByLabel("Your name").fill("Studio Review");
+  await page.getByLabel("Email address").fill("review@invalid");
+  await send.click();
+  await expect(page.getByText("Enter a valid email address.")).toBeVisible();
+  expect(received).toHaveLength(0);
+  await page.setViewportSize({width:390,height:844});
+  await expect(type).toHaveValue("Apparel Design");
+  await type.selectOption("Illustration");
+  await expect(summary).toHaveValue("We need artwork for the back of our team shirts.");
+  await page.getByLabel("Email address").fill("review@example.com");
+  await send.click();
+  await expect(page.getByText("Brief received")).toBeVisible();
+  expect(received[0]).toMatchObject({ projectType: "Illustration", production: "40 navy shirts" });
+  expect(page.url()).not.toContain("review@example.com");
+});
+
 test("brief preselection and failed delivery retain the entered answers", async ({
   page,
 }) => {
@@ -190,7 +227,7 @@ test("brief preselection and failed delivery retain the entered answers", async 
   );
   await page.goto("/start-a-project/?service=game-artwork");
   await expect(page.locator("#project-brief-project-type")).toHaveValue(
-    "Game Artwork & Assets",
+    "Game Artwork",
   );
   await page.locator("#project-brief-name").fill("Studio Review");
   await page.locator("#project-brief-email").fill("review@example.com");
@@ -201,6 +238,7 @@ test("brief preselection and failed delivery retain the entered answers", async 
   await expect(page.locator("form").getByRole("alert")).toHaveText(
     "Delivery unavailable for this test.",
   );
+  await expect(page.getByRole("button", { name: "Open email draft" })).toBeVisible();
   await expect(page.locator("#project-brief-name")).toHaveValue(
     "Studio Review",
   );
@@ -216,11 +254,11 @@ test("readable without JavaScript and with reduced motion", async ({
   await page.goto("/services/brand-identity/");
   await expect(page.locator("h1")).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "A voice in the lettering." }),
+    page.getByRole("heading", { name: "The logo family." }),
   ).toBeVisible();
-  await expect(page.locator(".wi-enlarge").first()).toHaveAttribute(
-    "href",
-    /\.webp$/,
+  await expect(page.locator("#family img").first()).toHaveAttribute(
+    "src",
+    /\/api\/proof-media\/service-identity-script\.svg$/,
   );
   await page.goto("/start-a-project/");
   await expect(
@@ -231,11 +269,11 @@ test("readable without JavaScript and with reduced motion", async ({
     page.getByText("The brief needs JavaScript to send."),
   ).toBeVisible();
   await page.goto("/portfolio/");
-  await page.getByLabel("Sector", { exact: true }).selectOption("education");
+  await page.getByLabel("Audience", { exact: true }).selectOption("education");
   await page.getByRole("button", { name: "Apply filters" }).click();
-  await expect(page).toHaveURL(/industry=education/);
-  await expect(page.locator(".wi-project")).toHaveCount(1);
-  await expect(page.locator(".wi-project h2")).toHaveText(["Greenfield"]);
+  await expect(page).toHaveURL(/audience=education/);
+  await expect(page.locator(".brand-card")).toHaveCount(7);
+  await expect(page.locator(".brand-card strong").first()).toHaveText("Greenfield");
   await context.close();
 });
 test("private media allowlist and contact POST slash normalization", async ({

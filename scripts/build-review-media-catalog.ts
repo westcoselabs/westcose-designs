@@ -2,6 +2,7 @@ import fs from "node:fs";
 import fixtures from "../content/editorial-fixtures.json";
 import projects from "../content/phase5-projects.json";
 import services from "../content/phase5-services.json";
+import preview from "../content/portfolio-preview.json";
 import { reviewIdForSource } from "../lib/content/media-registry";
 const ids = new Set<string>();
 function visit(value: unknown) {
@@ -18,6 +19,13 @@ function visit(value: unknown) {
   Object.values(obj).forEach(visit);
 }
 visit([fixtures, projects, services]);
+// Standalone portfolio pieces reference the same private assets by ID.
+for (const entry of preview.imports)
+  for (const chapter of entry.chapters)
+    for (const id of chapter.art) ids.add(id);
+for (const entry of [...preview.illustrations, ...preview.pieces])
+  for (const id of entry.art) ids.add(id);
+for (const flyer of preview.flyers) ids.add(flyer.art);
 fs.writeFileSync(
   "content/review-media-catalog.json",
   JSON.stringify(

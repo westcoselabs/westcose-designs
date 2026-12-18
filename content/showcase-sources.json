@@ -3503,14 +3503,20 @@
       "discipline": "print-design",
       "folder": "flyers",
       "chapter": "flyers",
-      "concept": "Kitchen remodeling flyer",
-      "stage": "Portfolio presentation",
-      "use": "sheet",
+      "concept": "Dream Kitchen",
+      "stage": "Flyer artwork",
+      "use": "application",
       "root": "designs",
       "file": "WestCoseDesigns/Website/Stationary Portfolio/Corporate Designs.pdf",
-      "alt": "A kitchen remodeling flyer with an interior photo, service list and green accents.",
+      "alt": "An interior photograph frames the remodel offer, with a smaller inset for the floor plan.",
       "export": true,
-      "page": 2
+      "page": 2,
+      "crop": {
+        "left": 279,
+        "top": 367,
+        "width": 1360,
+        "height": 1775
+      }
     },
     {
       "id": "westcose-stationery-home-services-flyer",
@@ -3518,14 +3524,20 @@
       "discipline": "print-design",
       "folder": "flyers",
       "chapter": "flyers",
-      "concept": "Home services flyer",
-      "stage": "Portfolio presentation",
-      "use": "sheet",
+      "concept": "What Every Body Needs",
+      "stage": "Flyer artwork",
+      "use": "application",
       "root": "designs",
       "file": "WestCoseDesigns/Website/Stationary Portfolio/Corporate Designs.pdf",
-      "alt": "A dark green and black home services flyer with a photo inset and arranged service lists.",
+      "alt": "Slanted green frames lead from the studio photographs to three membership options.",
       "export": true,
-      "page": 3
+      "page": 3,
+      "crop": {
+        "left": 318,
+        "top": 415,
+        "width": 1361,
+        "height": 1746
+      }
     },
     {
       "id": "westcose-stationery-invisalign-flyer",
@@ -3533,14 +3545,20 @@
       "discipline": "print-design",
       "folder": "flyers",
       "chapter": "flyers",
-      "concept": "Invisalign event flyer",
-      "stage": "Portfolio presentation",
-      "use": "sheet",
+      "concept": "Invisalign Day",
+      "stage": "Flyer artwork",
+      "use": "application",
       "root": "designs",
       "file": "WestCoseDesigns/Website/Stationary Portfolio/Corporate Designs.pdf",
-      "alt": "A blue and white dental event flyer pairs a portrait with the offer and event details.",
+      "alt": "A turquoise circle sets the event offer apart from the blue appointment details.",
       "export": true,
-      "page": 4
+      "page": 4,
+      "crop": {
+        "left": 321,
+        "top": 442,
+        "width": 1298,
+        "height": 1659
+      }
     },
     {
       "id": "westcose-stationery-painstop-flyer",
@@ -3548,14 +3566,20 @@
       "discipline": "print-design",
       "folder": "flyers",
       "chapter": "flyers",
-      "concept": "PainStop Clinics flyer",
-      "stage": "Portfolio presentation",
-      "use": "sheet",
+      "concept": "Complete Quality Care",
+      "stage": "Flyer artwork",
+      "use": "application",
       "root": "designs",
       "file": "WestCoseDesigns/Website/Stationary Portfolio/Corporate Designs.pdf",
-      "alt": "A red and white clinic flyer with a four-item checklist and a portrait inset.",
+      "alt": "Red check marks and a diagonal portrait divide the clinic’s services from the location directory.",
       "export": true,
-      "page": 6
+      "page": 6,
+      "crop": {
+        "left": 261,
+        "top": 335,
+        "width": 1414,
+        "height": 1786
+      }
     },
     {
       "id": "westcose-stationery-open-house-flyer",
@@ -3563,14 +3587,20 @@
       "discipline": "print-design",
       "folder": "flyers",
       "chapter": "flyers",
-      "concept": "Open house flyer",
-      "stage": "Portfolio presentation",
-      "use": "sheet",
+      "concept": "Barber School Open House",
+      "stage": "Flyer artwork",
+      "use": "application",
       "root": "designs",
       "file": "WestCoseDesigns/Website/Stationary Portfolio/Corporate Designs.pdf",
-      "alt": "A black and blue open house flyer with event photography and a bold invitation.",
+      "alt": "A strip of classroom photographs, a scissors emblem and a bold date block frame the invitation.",
       "export": true,
-      "page": 18
+      "page": 18,
+      "crop": {
+        "left": 255,
+        "top": 371,
+        "width": 1392,
+        "height": 1817
+      }
     },
     {
       "id": "westcose-stationery-london-photo-flyer",
@@ -3578,14 +3608,20 @@
       "discipline": "print-design",
       "folder": "flyers",
       "chapter": "flyers",
-      "concept": "London Photography Studio flyer",
-      "stage": "Portfolio presentation",
-      "use": "sheet",
+      "concept": "Photo, Podcast, Studio",
+      "stage": "Flyer artwork",
+      "use": "application",
       "root": "designs",
       "file": "WestCoseDesigns/Website/Stationary Portfolio/Corporate Designs.pdf",
-      "alt": "A camera on a stool sits beneath the studio name on an orange and green background.",
+      "alt": "A camera floats above a wooden stool against an orange and green studio backdrop.",
       "export": true,
-      "page": 22
+      "page": 22,
+      "crop": {
+        "left": 260,
+        "top": 352,
+        "width": 1382,
+        "height": 1796
+      }
     },
     {
       "id": "westcose-stationery-moving-sale-flyer",
@@ -3593,14 +3629,20 @@
       "discipline": "print-design",
       "folder": "flyers",
       "chapter": "flyers",
-      "concept": "Moving sale flyer",
-      "stage": "Portfolio presentation",
-      "use": "sheet",
+      "concept": "Moving Sale",
+      "stage": "Flyer artwork",
+      "use": "application",
       "root": "designs",
       "file": "WestCoseDesigns/Website/Stationary Portfolio/Corporate Designs.pdf",
-      "alt": "A red moving sale flyer uses a white house illustration and oversized lettering.",
+      "alt": "A striped white house and oversized black type turn the red flyer into a garage sale sign.",
       "export": true,
-      "page": 30
+      "page": 30,
+      "crop": {
+        "left": 249,
+        "top": 394,
+        "width": 1426,
+        "height": 1783
+      }
     },
     {
       "id": "westcose-stationery-industrial-safety-display",
@@ -4124,6 +4166,328 @@
       "root": "designs",
       "file": "Gutter Raised/Mockups-02.jpg",
       "alt": "Four rows of black shirts show different front placements and Living in Sin back graphics.",
+      "export": true
+    },
+    {
+      "id": "westcose-stationery-mental-health-flyer",
+      "brand": "westcose-stationery",
+      "discipline": "print-design",
+      "folder": "flyers",
+      "chapter": "flyers",
+      "concept": "Mes de Salud Mental",
+      "stage": "Flyer artwork",
+      "use": "application",
+      "root": "designs",
+      "file": "WestCoseDesigns/Website/Stationary Portfolio/Corporate Designs.pdf",
+      "alt": "A Spanish-language awareness flyer with a circular family portrait and a green contact strip.",
+      "export": true,
+      "page": 9,
+      "crop": {
+        "left": 266,
+        "top": 350,
+        "width": 1409,
+        "height": 1828
+      }
+    },
+    {
+      "id": "westcose-stationery-dyno-night-flyer",
+      "brand": "westcose-stationery",
+      "discipline": "print-design",
+      "folder": "flyers",
+      "chapter": "flyers",
+      "concept": "Dyno Night",
+      "stage": "Flyer artwork",
+      "use": "application",
+      "root": "designs",
+      "file": "WestCoseDesigns/Website/Stationary Portfolio/Corporate Designs.pdf",
+      "alt": "Blue light, engine smoke and a black truck set the tone for an evening at the dyno.",
+      "export": true,
+      "page": 10,
+      "crop": {
+        "left": 258,
+        "top": 351,
+        "width": 1422,
+        "height": 1827
+      }
+    },
+    {
+      "id": "westcose-stationery-gsfa-platinum-flyer",
+      "brand": "westcose-stationery",
+      "discipline": "print-design",
+      "folder": "flyers",
+      "chapter": "flyers",
+      "concept": "GSFA Platinum Program",
+      "stage": "Flyer artwork",
+      "use": "application",
+      "root": "designs",
+      "file": "WestCoseDesigns/Website/Stationary Portfolio/Corporate Designs.pdf",
+      "alt": "Overlapping blue circles connect the house photography to a breakdown of the loan program.",
+      "export": true,
+      "page": 11,
+      "crop": {
+        "left": 271,
+        "top": 363,
+        "width": 1386,
+        "height": 1802
+      }
+    },
+    {
+      "id": "westcose-stationery-new-office-flyer",
+      "brand": "westcose-stationery",
+      "discipline": "print-design",
+      "folder": "flyers",
+      "chapter": "flyers",
+      "concept": "New Office, New Name",
+      "stage": "Flyer artwork",
+      "use": "application",
+      "root": "designs",
+      "file": "WestCoseDesigns/Website/Stationary Portfolio/Corporate Designs.pdf",
+      "alt": "A curved blue header introduces the new office above two columns of practice information.",
+      "export": true,
+      "page": 12,
+      "crop": {
+        "left": 234,
+        "top": 318,
+        "width": 1467,
+        "height": 1894
+      }
+    },
+    {
+      "id": "westcose-stationery-enhanced-care-flyer",
+      "brand": "westcose-stationery",
+      "discipline": "print-design",
+      "folder": "flyers",
+      "chapter": "flyers",
+      "concept": "Enhanced Care Management",
+      "stage": "Flyer artwork",
+      "use": "application",
+      "root": "designs",
+      "file": "WestCoseDesigns/Website/Stationary Portfolio/Corporate Designs.pdf",
+      "alt": "A translucent blue panel holds the overview above two columns of program information.",
+      "export": true,
+      "page": 13,
+      "crop": {
+        "left": 189,
+        "top": 283,
+        "width": 1476,
+        "height": 1909
+      }
+    },
+    {
+      "id": "westcose-stationery-silver-spring-flyer",
+      "brand": "westcose-stationery",
+      "discipline": "print-design",
+      "folder": "flyers",
+      "chapter": "flyers",
+      "concept": "Silver Spring Relocation",
+      "stage": "Flyer artwork",
+      "use": "application",
+      "root": "designs",
+      "file": "WestCoseDesigns/Website/Stationary Portfolio/Corporate Designs.pdf",
+      "alt": "A navy headline and a circular photograph introduce the office move. The new address sits in a solid blue footer.",
+      "export": true,
+      "page": 14,
+      "crop": {
+        "left": 270,
+        "top": 468,
+        "width": 1399,
+        "height": 1813
+      }
+    },
+    {
+      "id": "westcose-stationery-tu-sonrisa-flyer",
+      "brand": "westcose-stationery",
+      "discipline": "print-design",
+      "folder": "flyers",
+      "chapter": "flyers",
+      "concept": "Tu Sonrisa Superior",
+      "stage": "Flyer artwork",
+      "use": "application",
+      "root": "designs",
+      "file": "WestCoseDesigns/Website/Stationary Portfolio/Corporate Designs.pdf",
+      "alt": "A full-height portrait anchors this Spanish-language dental services flyer.",
+      "export": true,
+      "page": 16,
+      "crop": {
+        "left": 246,
+        "top": 333,
+        "width": 1443,
+        "height": 1866
+      }
+    },
+    {
+      "id": "westcose-stationery-annapolis-flyer",
+      "brand": "westcose-stationery",
+      "discipline": "print-design",
+      "folder": "flyers",
+      "chapter": "flyers",
+      "concept": "Annapolis Office Opening",
+      "stage": "Flyer artwork",
+      "use": "application",
+      "root": "designs",
+      "file": "WestCoseDesigns/Website/Stationary Portfolio/Corporate Designs.pdf",
+      "alt": "A blue duotone building photograph sits behind an announcement for the new Annapolis location.",
+      "export": true,
+      "page": 19,
+      "crop": {
+        "left": 226,
+        "top": 390,
+        "width": 1403,
+        "height": 1804
+      }
+    },
+    {
+      "id": "westcose-stationery-lunch-learn-flyer",
+      "brand": "westcose-stationery",
+      "discipline": "print-design",
+      "folder": "flyers",
+      "chapter": "flyers",
+      "concept": "Lunch & Learn",
+      "stage": "Flyer artwork",
+      "use": "application",
+      "root": "designs",
+      "file": "WestCoseDesigns/Website/Stationary Portfolio/Corporate Designs.pdf",
+      "alt": "Fine contour lines frame a family photograph and a handwritten event title.",
+      "export": true,
+      "page": 21,
+      "crop": {
+        "left": 263,
+        "top": 354,
+        "width": 1401,
+        "height": 1811
+      }
+    },
+    {
+      "id": "westcose-stationery-medicare-flyer",
+      "brand": "westcose-stationery",
+      "discipline": "print-design",
+      "folder": "flyers",
+      "chapter": "flyers",
+      "concept": "PWC+ for Medicare",
+      "stage": "Flyer artwork",
+      "use": "application",
+      "root": "designs",
+      "file": "WestCoseDesigns/Website/Stationary Portfolio/Corporate Designs.pdf",
+      "alt": "A wide photograph and two contrasting columns organize the program overview and benefits.",
+      "export": true,
+      "page": 26,
+      "crop": {
+        "left": 272,
+        "top": 318,
+        "width": 1407,
+        "height": 1829
+      }
+    },
+    {
+      "id": "westcose-stationery-training-flyer",
+      "brand": "westcose-stationery",
+      "discipline": "print-design",
+      "folder": "flyers",
+      "chapter": "flyers",
+      "concept": "Narcan Training & Distribution",
+      "stage": "Flyer artwork",
+      "use": "application",
+      "root": "designs",
+      "file": "WestCoseDesigns/Website/Stationary Portfolio/Corporate Designs.pdf",
+      "alt": "Green circles frame the event title and booth number above the exhibitor details.",
+      "export": true,
+      "page": 28,
+      "crop": {
+        "left": 248,
+        "top": 300,
+        "width": 1446,
+        "height": 1841
+      }
+    },
+    {
+      "id": "westcose-stationery-tehachapi-flyer",
+      "brand": "westcose-stationery",
+      "discipline": "print-design",
+      "folder": "flyers",
+      "chapter": "flyers",
+      "concept": "Tehachapi Estate Sale",
+      "stage": "Flyer artwork",
+      "use": "application",
+      "root": "designs",
+      "file": "WestCoseDesigns/Website/Stationary Portfolio/Corporate Designs.pdf",
+      "alt": "A view of the town and its water tower sits behind brush lettering announcing the sale dates.",
+      "export": true,
+      "page": 29,
+      "crop": {
+        "left": 243,
+        "top": 335,
+        "width": 1445,
+        "height": 1805
+      }
+    },
+    {
+      "id": "mnt-christmas",
+      "brand": "mnt",
+      "discipline": "illustration",
+      "folder": "characters",
+      "chapter": "characters",
+      "concept": "Christmas Bear",
+      "alt": "A bear in a red coat carries a sack through falling snow.",
+      "stage": "Illustration",
+      "use": "application",
+      "root": "designs",
+      "file": "WestCoseDesigns/Website/About and portfolio/Xmas-01.webp",
+      "export": true
+    },
+    {
+      "id": "mnt-christmas-mark",
+      "brand": "mnt",
+      "discipline": "illustration",
+      "folder": "characters",
+      "chapter": "characters",
+      "concept": "Santa bear emblem",
+      "alt": "A bear head in a Santa hat sits above the MNT initials.",
+      "stage": "Illustration",
+      "use": "application",
+      "root": "designs",
+      "file": "WestCoseDesigns/Website/About and portfolio/Xmas-02.webp",
+      "export": true
+    },
+    {
+      "id": "westcose-death-by-pizza",
+      "brand": "westcose-portfolio",
+      "discipline": "illustration",
+      "folder": "characters",
+      "chapter": "characters",
+      "concept": "Death by Pizza",
+      "alt": "A dripping slice of pizza forms a skull beneath curved red lettering.",
+      "stage": "Illustration",
+      "use": "application",
+      "root": "designs",
+      "file": "WestCoseDesigns/Website/Design Services/Illustration Design/Pizza skull-01.png",
+      "export": true
+    },
+    {
+      "id": "westcose-pizza-type",
+      "brand": "westcose-portfolio",
+      "discipline": "illustration",
+      "folder": "characters",
+      "chapter": "characters",
+      "concept": "Death by Pizza lettering",
+      "alt": "Cream and red lettering arches above the studio name.",
+      "stage": "Illustration",
+      "use": "application",
+      "root": "designs",
+      "file": "WestCoseDesigns/Website/Design Services/Illustration Design/Resize/WestCose Pizza Logo-03 (1).png",
+      "export": true
+    },
+    {
+      "id": "westcose-till-i-die",
+      "brand": "westcose-portfolio",
+      "discipline": "illustration",
+      "folder": "characters",
+      "chapter": "characters",
+      "concept": "Till I Die",
+      "alt": "A green hand makes the horns gesture between two lines of distressed red lettering.",
+      "stage": "Illustration",
+      "use": "application",
+      "root": "designs",
+      "file": "WestCoseDesigns/Website/Design Services/Illustration Design/Left 4 dead.png",
       "export": true
     }
   ],
