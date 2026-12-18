@@ -1,4 +1,21 @@
 /* Phase 12: the cinematic sequence resolves into a calm, usable brief. */
+.wc-project-brief__reference {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--wc-brief-line);
+  font-size: .93rem;
+}
+
+.wc-project-brief__reference button {
+  font-size: .85rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .wc-scene-project-brief {
   --wc-brief-error: #7d2822;
   --wc-brief-line: rgb(12 12 11 / 24%);

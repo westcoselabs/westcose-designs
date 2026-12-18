@@ -48,6 +48,7 @@ export const projectInquirySchema = z
       .max(4_000, "Keep the project summary under 4,000 characters."),
     budget: optionalShortAnswer,
     timeline: optionalShortAnswer,
+    production: optionalShortAnswer,
     website: z.string().max(200).optional(),
   })
   .strict();
@@ -62,6 +63,7 @@ export const PROJECT_INQUIRY_FIELD_ORDER = [
   "projectSummary",
   "budget",
   "timeline",
+  "production",
 ] as const satisfies readonly (keyof ProjectInquiry)[];
 
 export type ProjectInquiryVisibleField =

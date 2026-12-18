@@ -1,62 +1,68 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
+import { ArrowUpRight, Sparkle } from "@phosphor-icons/react/ssr";
 import { ProjectBriefForm } from "@/components/forms/project-brief-form";
-import { PageHeading } from "@/components/interior/primitives";
-import { Stamp } from "@/components/interior/stamp";
+import { emailHref, studioContact } from "@/lib/contact";
+import { getContentProject } from "@/lib/content/repository";
+import { slugSchema } from "@/lib/content/model";
 import { inquiryTypeForService } from "@/lib/interior/inquiry";
-import { emailHref, introCallHref, studioContact } from "@/lib/contact";
+import { interiorPreviewEnabled } from "@/lib/interior/release";
+import "@/styles/studio-brief.css";
+
 export const metadata: Metadata = {
   title: "Start a Project",
+  description: "Tell Brandon Francis about your project and where the design will be used.",
   alternates: { canonical: "/start-a-project/" },
 };
+
 export default async function BriefPage({
   searchParams,
 }: {
-  searchParams: Promise<{ service?: string }>;
+  searchParams: Promise<{ service?: string; project?: string }>;
 }) {
-  const { service } = await searchParams;
+  const { service, project } = await searchParams;
+  const slug = slugSchema.safeParse(project);
+  const reference = slug.success ? await getContentProject(slug.data) : undefined;
+  const preview = interiorPreviewEnabled();
+  const initialProjectType = inquiryTypeForService(service ?? reference?.close.service) ?? "Not Sure Yet";
+
   return (
-    <div className="wi-paper wi-simple wi-brief-page">
-      <div className="wi-opening-stage" data-wi-stage>
-        <div className="wi-paper-grid" aria-hidden="true">
-          {Array.from({ length: 13 }, (_, index) => (
-            <span key={index} />
-          ))}
-        </div>
-        <div className="wi-wrap">
-          <PageHeading
-            ticket={[{ label: "Start a project" }]}
-            meta="The brief sheet · One business day"
-            eyebrow="The project brief"
-            title={"What are\nwe making"}
-          >
-            <p>
-              Tell us what you’re building, who it’s for and what needs to change.
-            </p>
-            <div className="wi-opening-actions">
-              <a className="wi-text-link" href={emailHref}>
-                Prefer email? {studioContact.email}
-              </a>
-              <a className="wi-text-link" href={introCallHref}>
-                Book an intro call ↗
-              </a>
-            </div>
-          </PageHeading>
-        </div>
-      </div>
-      <div className="wi-wrap">
-        <div className="wi-brief-stage">
-          <div className="wi-sheet" data-wi-static>
-            <ProjectBriefForm
-              initialProjectType={inquiryTypeForService(service)}
-            />
+    <div className="studio-brief wi-ink">
+      <div className="sb-layout">
+        <section className="sb-intro" aria-labelledby="brief-title">
+          <Image
+            className="sb-photo"
+            src={preview
+              ? "/api/proof-media/westcose-summer-2026-westcose-designs-studio.webp"
+              : "/experience/falling-studio/falling-cinema-portrait.webp"}
+            alt="" fill unoptimized priority
+          />
+          <div className="sb-copy">
+            <span className="sb-kicker"><Sparkle weight="fill" aria-hidden />Start a project</span>
+            <h1 id="brief-title" tabIndex={-1}>Tell me what<br />you need made<span>.</span></h1>
+            <p>A few lines are enough. I’ll read your brief and reply with a few questions or a quote if I have everything I need.</p>
+            <a className="sb-email" href={emailHref}>
+              <Image
+                src={preview ? "/api/proof-media/studio-headshot-small.webp" : "/brand/westcose-monogram-reversed.svg"}
+                alt="" width={48} height={48} unoptimized
+              />
+              <span>Email Brandon<small>{studioContact.email}</small></span>
+              <ArrowUpRight aria-hidden />
+            </a>
           </div>
-          <Stamp />
+        </section>
+        <div className="sb-composer">
+          <ProjectBriefForm
+            variant="studio"
+            initialProjectType={initialProjectType}
+            reference={reference && {
+              title: reference.title,
+              slug: reference.slug,
+              image: reference.hero.smallSrc ?? reference.hero.src,
+              surface: reference.surface,
+            }}
+          />
         </div>
-        <p className="wi-credit">
-          We use these details to respond to your inquiry.{" "}
-          <Link href="/privacy-policy/">Read the privacy policy.</Link>
-        </p>
       </div>
     </div>
   );

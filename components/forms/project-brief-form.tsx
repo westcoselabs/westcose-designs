@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useForm, type FieldErrors, type SubmitHandler } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
+import { StudioBriefFields, type ProjectReference } from "./studio-brief-fields";
 import {
   PROJECT_INQUIRY_FIELD_ORDER,
   PROJECT_TYPE_OPTIONS,
@@ -22,6 +23,7 @@ const FIELD_LABELS: Record<ProjectInquiryVisibleField, string> = {
   projectSummary: "Project summary",
   budget: "Budget",
   timeline: "Timeline",
+  production: "Production details",
 };
 
 type ContactResponse = {
@@ -41,9 +43,16 @@ const subscribeToHydration = () => () => {};
 
 export function ProjectBriefForm({
   initialProjectType,
+  reference,
+  variant = "classic",
 }: {
   initialProjectType?: ProjectInquiry["projectType"];
+  reference?: ProjectReference;
+  variant?: "classic" | "studio";
 } = {}) {
+  const [removed, setRemoved] = useState(false);
+  const project = removed ? undefined : reference;
+  const attribution = project ? `\n\nPortfolio reference: ${project.title} (/portfolio/${project.slug}/)` : "";
   const enhanced = useSyncExternalStore(
     subscribeToHydration,
     () => true,
@@ -54,22 +63,16 @@ export function ProjectBriefForm({
     signature: string;
   } | null>(null);
   const successRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   const [serverMessage, setServerMessage] = useState<string | null>(null);
   const [successContact, setSuccessContact] = useState<SuccessContact | null>(
     null,
   );
-  const {
-    formState: { errors, isSubmitting },
-    handleSubmit,
-    register,
-    setError,
-    setFocus,
-    setValue,
-  } = useForm<ProjectInquiry>({
+  const form = useForm<ProjectInquiry>({
     resolver: zodResolver(projectInquirySchema),
     mode: "onBlur",
     reValidateMode: "onChange",
-    shouldFocusError: true,
+    shouldFocusError: false,
     defaultValues: {
       projectType: initialProjectType,
       submissionId: "",
@@ -82,6 +85,10 @@ export function ProjectBriefForm({
       website: "",
     },
   });
+  const {
+    formState: { errors, isSubmitting },
+    handleSubmit, register, setError, setFocus, setValue,
+  } = form;
 
   useEffect(() => {
     setValue("submissionId", window.crypto.randomUUID(), {
@@ -104,15 +111,24 @@ export function ProjectBriefForm({
   });
 
   const focusField = (field: ProjectInquiryVisibleField) => {
+    if (variant === "studio") {
+      const element = formRef.current?.querySelector<HTMLElement>(`[name="${field}"]`);
+      const details = element?.closest("details");
+      if (details) details.open = true;
+      if (field === "projectType" && !element?.offsetWidth) {
+        formRef.current?.querySelector<HTMLButtonElement>(".sb-types [aria-pressed=true]")?.focus();
+        return;
+      }
+    }
     setFocus(field, { shouldSelect: true });
   };
 
   const handleInvalid = (fieldErrors: FieldErrors<ProjectInquiry>) => {
     setServerMessage(null);
 
-    const firstError = PROJECT_INQUIRY_FIELD_ORDER.find(
-      (field) => fieldErrors[field],
-    );
+    const firstError = variant === "studio" && fieldErrors.projectSummary
+      ? "projectSummary"
+      : PROJECT_INQUIRY_FIELD_ORDER.find((field) => fieldErrors[field]);
 
     if (firstError) {
       window.requestAnimationFrame(() => focusField(firstError));
@@ -122,8 +138,10 @@ export function ProjectBriefForm({
   const submitBrief: SubmitHandler<ProjectInquiry> = async (values) => {
     setServerMessage(null);
 
+    // Keep the contact contract and the user's editable answer separate.
+    const brief = { ...values, projectSummary: values.projectSummary + attribution };
     const signature = JSON.stringify(
-      PROJECT_INQUIRY_FIELD_ORDER.map((field) => values[field]),
+      PROJECT_INQUIRY_FIELD_ORDER.map((field) => brief[field]),
     );
     const submissionId =
       submissionAttempt?.signature === signature
@@ -131,7 +149,7 @@ export function ProjectBriefForm({
         : submissionAttempt
           ? window.crypto.randomUUID()
           : values.submissionId;
-    const submission = { ...values, submissionId };
+    const submission = { ...brief, submissionId };
 
     setSubmissionAttempt({ id: submissionId, signature });
     setValue("submissionId", submissionId, {
@@ -150,7 +168,7 @@ export function ProjectBriefForm({
         .json()
         .catch(() => ({}))) as ContactResponse;
 
-      if (!response.ok || !payload.ok) {
+      if (!response.ok || !payload.ok || payload.submissionId !== submissionId) {
         if (payload.fieldErrors) {
           for (const field of PROJECT_INQUIRY_FIELD_ORDER) {
             const message = payload.fieldErrors[field]?.[0];
@@ -177,8 +195,7 @@ export function ProjectBriefForm({
         return;
       }
 
-      if (payload.submissionId === submissionId)
-        emitStudioEvent("inquiry_accepted");
+      emitStudioEvent("inquiry_accepted");
       setSuccessContact({ email: submission.email, name: submission.name });
     } catch {
       setServerMessage(
@@ -188,6 +205,14 @@ export function ProjectBriefForm({
   };
 
   if (successContact) {
+    if (variant === "studio") {
+      return (
+        <div className="sb-received" tabIndex={-1} ref={successRef} role="status">
+          <h2>Brief received</h2>
+          <p>Thanks, {successContact.name}. I’ll review your brief and reply to <strong>{successContact.email}</strong> with any questions or a quote.</p>
+        </div>
+      );
+    }
     return (
       <div
         ref={successRef}
@@ -207,13 +232,14 @@ export function ProjectBriefForm({
 
   return (
     <form
+      ref={formRef}
       className="wc-project-brief"
       method="post"
       action="/api/contact/"
       aria-busy={isSubmitting}
       aria-labelledby="project-brief-form-title"
       noValidate
-      onSubmit={handleSubmit(submitBrief, handleInvalid)}
+      onSubmit={event => handleSubmit(submitBrief, handleInvalid)(event)}
       onFocusCapture={(event) => {
         if (!event.currentTarget.dataset.started) {
           event.currentTarget.dataset.started = "true";
@@ -221,6 +247,23 @@ export function ProjectBriefForm({
         }
       }}
     >
+      <input type="hidden" {...register("submissionId")} />
+      <div className="wc-project-brief__honeypot" aria-hidden="true">
+        <label htmlFor="project-brief-website">Leave this field empty</label>
+        <input id="project-brief-website" type="text" autoComplete="off" tabIndex={-1} {...register("website")} />
+      </div>
+
+      {variant === "studio" ? (
+        <StudioBriefFields
+          form={form}
+          project={project}
+          removeReference={() => setRemoved(true)}
+          attribution={attribution}
+          enhanced={enhanced}
+          serverMessage={serverMessage}
+        />
+      ) : (
+      <>
       <div className="wc-project-brief__header">
         <p className="wc-project-brief__eyebrow">Open a creative brief</p>
         <h3 id="project-brief-form-title">
@@ -258,19 +301,6 @@ export function ProjectBriefForm({
           {serverMessage}
         </p>
       ) : null}
-
-      <input type="hidden" {...register("submissionId")} />
-
-      <div className="wc-project-brief__honeypot" aria-hidden="true">
-        <label htmlFor="project-brief-website">Leave this field empty</label>
-        <input
-          id="project-brief-website"
-          type="text"
-          autoComplete="off"
-          tabIndex={-1}
-          {...register("website")}
-        />
-      </div>
 
       <div className="wc-project-brief__fields">
         <div className="wc-project-brief__field wc-project-brief__field--wide">
@@ -479,6 +509,8 @@ export function ProjectBriefForm({
           {isSubmitting ? "Sending brief..." : "Send project brief"}
         </Button>
       </div>
+      </>
+      )}
     </form>
   );
 }

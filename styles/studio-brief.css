@@ -1,0 +1,286 @@
+/* Studio Hours · standalone Start a Project page */
+.studio-brief.wi-ink {
+  --sb-paper: #101113;
+  --sb-field: #1b1c1f;
+  --sb-line: #3b3c40;
+  --sb-muted: #b3b4bb;
+  --sb-orange: #ff7742;
+  --sb-focus: #ff9566;
+  --sb-gap: clamp(16px, 2.4svh, 27px);
+  --sb-top: 124px;
+  --wc-brief-error: #ff9980;
+  --wc-brief-line: var(--sb-line);
+  background: var(--sb-paper);
+  color: #f8f6ee;
+  color-scheme: dark;
+  padding: var(--sb-top) 0 clamp(60px, 6vw, 102px);
+  font-weight: 500;
+}
+.sb-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  gap: clamp(46px, 5.4vw, 104px);
+  width: min(92.6%, 1510px);
+  margin: auto;
+  padding-right: 2%;
+  min-height: min(910px, 100svh - var(--sb-top) - 44px);
+}
+.studio-brief :is(button,a,input,select,textarea,summary) {
+  scroll-margin-block: var(--sb-top) 40px;
+  touch-action: manipulation;
+}
+.studio-brief :is(button,a,input,select,textarea,summary):focus-visible {
+  outline: 2px solid var(--sb-focus);
+  outline-offset: 3px;
+}
+.studio-brief svg { width: 1.22em; height: 1.22em; flex: none }
+.studio-brief :is(.sb-email,.sb-kicker,.sb-title,.sb-title a,.sb-types button,.sb-extra summary,.sb-actions button) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.sb-intro {
+  position: relative;
+  display: flex;
+  align-items: end;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 610px;
+  padding: clamp(30px, 3.3vw, 60px);
+  border-radius: 24px;
+  background: #1f1914;
+}
+.sb-photo { z-index: -2; object-fit: cover; object-position: 50% 27% }
+.sb-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg,#060607 1%,#080809ef 20%,#080809ac 42%,transparent 64%);
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #ffffff1a;
+}
+.sb-kicker {
+  font: 650 12px/1.4 var(--wc-font-mono);
+  text-transform: uppercase;
+  color: #ff915e;
+  letter-spacing: .1em;
+}
+.sb-kicker svg { width: 18px; height: 18px }
+.sb-copy h1 {
+  margin: .24em 0 .32em;
+  font: 700 clamp(44px,4.55vw,77px)/1.02 var(--wc-font-display);
+  text-transform: uppercase;
+  letter-spacing: -.035em;
+  text-wrap: initial;
+}
+.sb-copy h1 span, .sb-email svg { color: var(--sb-orange) }
+.sb-copy p { max-width: 48ch; color: #ece9e4; font-size: clamp(15px,1.15vw,19px); line-height: 1.6; letter-spacing: -.015em }
+.sb-copy .sb-email {
+  width: fit-content;
+  gap: 12px;
+  margin-top: 24px;
+  font: 700 16px/1.2 var(--wc-font-sans);
+  text-decoration: none;
+}
+.sb-email img { width: 48px; height: 48px; border-radius: 50%; border: 1px solid #ffffff4a; object-fit: cover; object-position: 50% 15%; background: #222 }
+.sb-email small { display: block; color: var(--sb-muted); margin-top: 5px; font-size: 13px; font-weight: 550 }
+.sb-email svg { margin-left: 4px }
+
+/* Keep the homepage form's visual rules separate. */
+.sb-composer {
+  align-self: center;
+  min-width: 0;
+  padding: clamp(14px, 2.5svh, 26px) 0;
+}
+.sb-composer .wc-project-brief {
+  display: grid;
+  gap: var(--sb-gap);
+  grid-template-columns: minmax(0,1fr);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sb-composer .sb-title { justify-content: space-between; margin-bottom: 6px; flex-wrap: wrap }
+.sb-composer h2 {
+  font: 700 clamp(30px, 2.5vw, 42px)/1.15 var(--wc-font-sans);
+  text-transform: none;
+  letter-spacing: -.05em;
+}
+.sb-title a {
+  color: var(--sb-muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.sb-title a:hover, .sb-email:hover span { color: var(--sb-focus) }
+.sb-composer :is(label,legend,.sb-extra summary) {
+  display: block;
+  font: 700 14px/1.48 var(--wc-font-sans);
+  letter-spacing: -.01em;
+}
+.sb-composer :is(input,textarea,select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--sb-line);
+  background: var(--sb-field);
+  color: inherit;
+  border-radius: 11px;
+  padding: 11px 14px;
+  margin-top: 8px;
+  font: 500 15px/1.5 var(--wc-font-sans);
+}
+.sb-composer input, .sb-composer select { height: 47px }
+.sb-composer textarea { resize: vertical; min-height: 134px; padding-bottom: 27px }
+.sb-composer :is(input,textarea)::placeholder { color: var(--sb-muted); opacity: 1 }
+.sb-composer :is(input,select,textarea):focus {
+  outline: none;
+  border-color: var(--sb-focus);
+  box-shadow: 0 0 0 2px #ff885733;
+}
+.sb-composer [aria-invalid=true] { border-color: var(--wc-brief-error) }
+.sb-field p, .sb-extra p, .sb-actions p { color: var(--sb-muted); font-size: 13px; line-height: 1.55 }
+.sb-field p { margin-top: 8px }
+.sb-field p + p { margin-top: 5px }
+.sb-composer .sb-error, .sb-failure p { color: var(--wc-brief-error) }
+.sb-writing { position: relative }
+.sb-writing span {
+  position: absolute;
+  bottom: 8px;
+  right: 18px;
+  color: var(--sb-muted);
+  font: 500 11px var(--wc-font-mono);
+  pointer-events: none;
+}
+.sb-types { min-width: 0; border: 0; padding: 0; margin: 0 }
+.sb-types select { display: none }
+.sb-types > div { margin-top: 12px; display: grid; grid-template-columns: repeat(3,1fr); gap: 8px }
+.sb-types button {
+  justify-content: center;
+  min-height: 41px;
+  padding: 0 8px;
+  border: 1px solid var(--sb-line);
+  background: transparent;
+  color: #dbdbdd;
+  border-radius: 9px;
+  font: 550 13px/1.35 var(--wc-font-sans);
+  transition: border-color .2s, background-color .2s;
+}
+.sb-types svg { width: 18px; height: 18px }
+.sb-types button:hover { border-color: var(--sb-muted) }
+.sb-types button[aria-pressed=true] { background: #ff73351a; border-color: var(--sb-orange); color: #ff996f }
+.sb-pair { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.08fr); gap: 15px }
+.sb-composer .sb-extra summary {
+  display: flex;
+  min-height: 51px;
+  border-block: 1px solid var(--sb-line);
+  cursor: pointer;
+  list-style: none;
+}
+.sb-extra summary::-webkit-details-marker { display: none }
+.sb-extra summary span { margin-left: auto; font-size: 12px; color: var(--sb-muted); font-weight: 500 }
+.sb-extra[open] summary svg { transform: rotate(45deg) }
+.sb-extra > div { display: grid; gap: 16px; padding: 18px 0 4px }
+.sb-extra p { margin-top: -8px }
+.sb-composer .wc-project-brief__reference {
+  border-radius: 11px;
+  background: var(--sb-field);
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  padding: 10px 12px;
+}
+.sb-composer .wc-project-brief__reference img { width: 54px; height: 50px; object-fit: contain; border-radius: 6px }
+.sb-composer .wc-project-brief__reference small { display: block; font: 600 11px var(--wc-font-mono); color: var(--sb-muted); text-transform: uppercase; letter-spacing: .09em; margin-bottom: 3px }
+.sb-composer .wc-project-brief__reference button { display: grid; place-items: center; margin-left: auto; width: 40px; height: 40px; flex: none }
+.sb-actions button[type=submit] {
+  width: 100%;
+  min-height: 53px;
+  background: var(--sb-orange);
+  color: #171613;
+  justify-content: center;
+  gap: 15px;
+  border-radius: 11px;
+  font: 700 16px var(--wc-font-sans);
+}
+.sb-actions button[type=submit]:hover { background: #ff895c }
+.sb-actions button:disabled { opacity: .65; cursor: wait }
+.sb-actions > p { margin-top: 10px; text-align: center }
+.sb-actions a { text-decoration: underline; color: #f8f6ee; margin-left: 4px; white-space: nowrap }
+.sb-failure { border-left: 2px solid var(--wc-brief-error); padding: 4px 14px; margin-bottom: 16px }
+.sb-failure button { font-size: 14px; font-weight: 650; margin-top: 8px }
+.sb-received { overflow-wrap: anywhere }
+.sb-received h2 { color: var(--sb-focus); margin-bottom: 18px }
+@media (prefers-reduced-motion:no-preference) {
+  .sb-actions svg, .sb-email svg, .sb-extra svg { transition: transform .2s }
+  .sb-actions button:hover svg, .sb-email:hover svg { transform: translate(2px,-2px) }
+}
+
+@media(min-width:981px) {
+  .sb-intro {
+    position: sticky;
+    top: var(--sb-top);
+    max-height: min(910px, 100svh - var(--sb-top) - 24px);
+  }
+}
+@media(min-width:981px) and (max-height:850px) {
+  .studio-brief.wi-ink { --sb-top: 114px; --sb-gap: 15px }
+  .sb-intro { padding: 34px }
+  .sb-copy h1 { font-size: clamp(46px,4vw,70px) }
+  .sb-composer { padding: 4px 0 }
+  .sb-composer textarea { min-height: 102px; height: 106px }
+  .sb-composer .sb-title { margin-bottom: 0 }
+  .sb-types button { min-height: 36px }
+  .sb-types > div { margin-top: 8px }
+  .sb-composer .sb-extra summary { min-height: 46px }
+}
+@media(min-width:981px) and (max-width:1180px) {
+  .sb-layout { grid-template-columns: minmax(0,.88fr) minmax(0,1fr); padding-right: 0; gap: 4% }
+  .sb-types button { font-size: 12px; gap: 5px; padding: 0 4px }
+  .sb-types svg { width: 14px; height: 14px }
+  .sb-title a { font-size: 12px }
+}
+@media(max-width:980px) {
+  .studio-brief.wi-ink { --sb-top: 96px; --sb-gap: 20px }
+  .sb-layout { grid-template-columns: minmax(0,1fr); gap: 30px; width: min(100% - 48px,690px); padding-right: 0; min-height: 0 }
+  .sb-intro { min-height: 0; padding: 30px }
+  .sb-intro::before { background: linear-gradient(90deg,#080809fa,#080809ce 54%,#15110f00 85%) }
+  .sb-intro img.sb-photo { width: 65% !important; margin-left: auto; object-position: center 42% }
+  .sb-copy { max-width: 60% }
+  .sb-copy h1 { font-size: clamp(35px,6vw,54px) }
+  .sb-copy .sb-email { margin-top: 16px }
+  .sb-composer { padding: 0 }
+  .sb-composer :is(input,select,textarea) { font-size: 16px }
+}
+@media(max-width:700px) {
+  .studio-brief.wi-ink { --sb-top: 90px; --sb-gap: 17px }
+  .sb-layout { width: 91%; gap: 24px }
+  .sb-intro { padding: 24px 19px; border-radius: 17px }
+  .sb-intro::before { background: linear-gradient(0deg,#09090a 0%,#090909df 36%,transparent 85%),linear-gradient(90deg,#080808f5,#08080800) }
+  .sb-intro img.sb-photo { width: 53% !important; height: 81% !important; object-position: 30% 31%; mask-image: linear-gradient(90deg,transparent,#000 42%) }
+  .sb-copy { max-width: 100% }
+  .sb-copy h1 { font-size: clamp(30px,8.1vw,49px) }
+  .sb-copy p { font-size: 14px; line-height: 1.55; max-width: 45ch }
+  .sb-copy .sb-email { font-size: 14px; gap: 9px }
+  .sb-email small { font-size: 12px; margin-top: 3px }
+  .sb-email img { width: 37px; height: 37px }
+  .sb-kicker { font-size: 10px }
+  .sb-composer h2 { font-size: clamp(21px,6vw,28px) }
+  .sb-composer .sb-title { margin-bottom: 0 }
+  .sb-title a { font-size: 12px; gap: 5px }
+  .sb-types > div, .sb-extra summary span { display: none }
+  .sb-types select { display: block; appearance: auto }
+  .sb-pair { grid-template-columns: minmax(0,1fr) }
+  .sb-field p, .sb-actions p, .sb-extra p { font-size: 12px }
+  .sb-composer textarea { min-height: 137px }
+  .sb-actions button[type=submit] { font-size: 15px }
+}
+@media(max-width:385px) {
+  .sb-title a { font-size: 11px }
+  .sb-title svg, .sb-email svg { display: none }
+  .sb-actions a { display: block; margin: 4px 0 0 }
+}
+@media (forced-colors:active) {
+  .sb-types button[aria-pressed=true] { outline: 2px solid Highlight }
+}
+

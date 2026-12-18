@@ -173,6 +173,7 @@ function buildInternalText(inquiry: ProjectInquiry) {
     `Email: ${inquiry.email}`,
     `Budget: ${present(inquiry.budget)}`,
     `Timeline: ${present(inquiry.timeline)}`,
+    `Production: ${present(inquiry.production)}`,
     "",
     "Project summary:",
     inquiry.projectSummary,
@@ -189,6 +190,7 @@ function buildInternalHtml(inquiry: ProjectInquiry) {
       ["Email", inquiry.email],
       ["Budget", inquiry.budget],
       ["Timeline", inquiry.timeline],
+      ["Production", inquiry.production],
     ] satisfies [string, string | undefined][]
   )
     .map(
@@ -200,11 +202,17 @@ function buildInternalHtml(inquiry: ProjectInquiry) {
   return `<main style="font-family:Arial,sans-serif;color:#0c0c0b;line-height:1.5"><h1 style="font-size:24px">New WestCose project brief</h1><table style="border-collapse:collapse">${rows}</table><h2 style="font-size:18px;margin-top:32px">Project summary</h2><p>${htmlValue(inquiry.projectSummary)}</p></main>`;
 }
 
+function confirmationLine(inquiry: ProjectInquiry) {
+  return inquiry.projectType === "Not Sure Yet"
+    ? "We received your project brief."
+    : `We received your ${inquiry.projectType.toLowerCase()} project brief.`;
+}
+
 function buildConfirmationText(inquiry: ProjectInquiry) {
   return [
     `Hi ${inquiry.name},`,
     "",
-    `We received your ${inquiry.projectType.toLowerCase()} project brief.`,
+    confirmationLine(inquiry),
     "",
     "We will review the details and reply with the right next questions.",
     "",
@@ -215,7 +223,7 @@ function buildConfirmationText(inquiry: ProjectInquiry) {
 }
 
 function buildConfirmationHtml(inquiry: ProjectInquiry) {
-  return `<main style="font-family:Arial,sans-serif;color:#0c0c0b;line-height:1.6"><p>Hi ${escapeHtml(inquiry.name)},</p><p>We received your ${escapeHtml(inquiry.projectType.toLowerCase())} project brief.</p><p>We will review the details and reply with the right next questions.</p><p style="color:#5f5d56;font-size:13px">Reference: ${escapeHtml(inquiry.submissionId)}</p><p>WestCose Designs</p></main>`;
+  return `<main style="font-family:Arial,sans-serif;color:#0c0c0b;line-height:1.6"><p>Hi ${escapeHtml(inquiry.name)},</p><p>${escapeHtml(confirmationLine(inquiry))}</p><p>We will review the details and reply with the right next questions.</p><p style="color:#5f5d56;font-size:13px">Reference: ${escapeHtml(inquiry.submissionId)}</p><p>WestCose Designs</p></main>`;
 }
 
 function readEmailEnvironment() {
