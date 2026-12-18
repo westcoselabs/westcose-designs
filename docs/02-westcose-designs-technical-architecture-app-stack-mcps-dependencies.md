@@ -1678,7 +1678,7 @@ Recommended application routes:
  /services/corporate-collateral
 
  /studio
- /process
+ /capabilities
 
  /insights
  /insights/[slug]

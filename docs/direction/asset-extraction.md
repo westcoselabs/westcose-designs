@@ -95,10 +95,12 @@ The paths below are relative to the client folder in iCloud Designs. Each select
 | Collection | Source and selection | Gallery folder |
 | --- | --- | --- |
 | Hillbilly Flannel ideas | `ideas-01.jpg` through `ideas-06.jpg` in source order | `ideas` |
-| Hillbilly Flannel finals | `Pattern 2.png` for the single hat pattern, plus `Final/Bottle Final.png`, `Final/Bottle No Words.png` and `Final/Last Night Final.png` | `final-artwork` |
+| Hillbilly Flannel finals | `Pattern 2.png` for the single hat pattern, plus `Final/Bottle Final.png` and `Final/Bottle No Words.png` for Liquid Courage | `final-artwork` |
 | Nutra Zone logos and apparel | The 14 individual JPGs in `Final Designs` and the garment views in `Mock Ups/Nutra Zone Mock Ups-05.jpg` inside that folder | `final-designs/marks` and `final-designs/mockups` |
 | Tren Twins meet-and-greet | `Final Tren Twins/Social Media`, with six individual `Tren Twins social-03.jpg` through `-08.jpg` graphics and three `Tren Twins social 2-01.png` through `-03.png` transparent shirt mockups | `tren-twins/social` and `tren-twins/mockups` |
 | Death Metal | `Death Metal`, with `Death Metal Social-02.jpg`, `Death Metal Social-04.jpg` and `Death Metal-01.jpg` | `death-metal` |
+
+Lead the Hillbilly Flannel identity with the blue and white Our Roots Run Deep badge (`ideas-04.jpg`). Keep Last Night and its off-white shirt proof out of the portfolio. The archive includes files that were stored with the wrong client.
 
 See [artwork organization](artwork-organization.md) for the output folders, naming rule and page integration.
 
@@ -141,7 +143,9 @@ Use `westcose-art-sunshine-shadows` and `westcose-art-surf-turf` for the stand-a
 
 ## Stationery and client artwork
 
-Use `npm run assets:showcase -- --brand westcose-stationery` to refresh the print selection. The flyer pages are 2, 3, 4, 6, 18, 22 and 30 of `Corporate Designs.pdf`. The signs use pages 8, 15 and 20 of that PDF and page 4 of `Presentation.pdf`. Both PDFs live in `WestCoseDesigns/Website/Stationary Portfolio`. The two plastic business card fronts come from `WestCoseDesigns/Promotional`.
+Use `npm run assets:showcase -- --brand westcose-stationery` to refresh the print selection. The 19 flyer pages are 2, 3, 4, 6, 9, 10, 11, 12, 13, 14, 16, 18, 19, 21, 22, 26, 28, 29 and 30 of `Corporate Designs.pdf`. Keep the page 10 treatment with the existing Proformance Dyno Night artwork. Simply Decorated uses `simply-flyer` separately.
+
+The signs use pages 8, 15 and 20 of that PDF and page 4 of `Presentation.pdf`. Both PDFs live in `WestCoseDesigns/Website/Stationary Portfolio`. The two plastic business card fronts come from `WestCoseDesigns/Promotional`.
 
 | Brand for the exporter | Selected artwork | Library |
 | --- | --- | --- |

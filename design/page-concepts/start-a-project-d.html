@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Start a project · Studio hours | WestCose Designs</title>
+  <link rel="icon" href="../../public/brand/westcose-logo.svg">
+  <link rel="stylesheet" href="assets/brief.css">
+</head>
+<body class="studio">
+  <a class="skip" href="#idea">Skip to the brief</a>
+  <header class="top">
+    <a class="logo" href="work-d.html" aria-label="WestCose Designs portfolio"><img src="../../public/brand/westcose-monogram-reversed.svg" alt="">WestCose</a>
+    <nav aria-label="Site">
+      <a href="work-d.html">Work</a><a href="services-a.html">Services</a><a href="studio-d.html">Studio</a>
+    </nav>
+    <a class="current" aria-current="page" href="#idea">Start a project <svg class="icon" aria-hidden="true"><use href="#wc-ArrowUpRight"></use></svg></a>
+    <details class="mobile">
+      <summary aria-label="Site menu"><svg class="icon" aria-hidden="true"><use href="#wc-List"></use></svg></summary>
+      <nav aria-label="Mobile site"><a href="work-d.html">Work</a><a href="services-a.html">Services</a><a href="studio-d.html">Studio</a></nav>
+    </details>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <img class="photo" alt="" src="../../content/proof-media/apparel/westcose-shop/summer-2026/campaign/westcose-summer-2026-westcose-designs-studio.webp">
+      <div class="copy">
+        <div class="key mono"><svg class="icon" aria-hidden="true"><use href="#wc-Sparkle"></use></svg> Start a project</div>
+        <h1 id="page-title">Tell me what<br>you need made<span>.</span></h1>
+        <p>A few lines are enough. I’ll read your brief and reply with a few questions or a quote if I have everything I need.</p>
+        <a class="email" href="mailto:hello@westcosedesigns.com"><img src="../../content/proof-media/editorial/studio/portraits/studio-headshot-small.webp" alt=""><span>Email Brandon<small>hello@westcosedesigns.com</small></span><svg class="icon" aria-hidden="true"><use href="#wc-ArrowUpRight"></use></svg></a>
+      </div>
+      
+    </section>
+
+    <section class="composer" aria-labelledby="brief-title">
+      <header class="form-head">
+        <h2 id="brief-title">Your project brief</h2>
+        <span class="draft-label"><svg class="icon" aria-hidden="true"><use href="#wc-PencilSimple"></use></svg> Email draft</span>
+      </header>
+      <noscript><p>This preview prepares drafts with JavaScript. <a href="mailto:hello@westcosedesigns.com">Email Brandon</a> directly to share your project.</p></noscript>
+      <form id="brief" method="post" action="mailto:hello@westcosedesigns.com" novalidate>
+        <div class="reference" hidden>
+          <img alt=""><span><small class="mono">Reference</small><strong></strong></span>
+          <button type="button" aria-label="Remove reference"><svg class="icon" aria-hidden="true"><use href="#wc-X"></use></svg></button>
+        </div>
+        <div class="field">
+          <label for="idea">What are you making?</label>
+          <div class="writing">
+            <textarea id="idea" name="projectSummary" rows="4" minlength="20" maxlength="4000" aria-describedby="example idea-error" required placeholder="We’re opening a coffee shop this spring. We have a name and a few sketches, and we’d love a logo for our sign and cups."></textarea>
+            <span class="meter" aria-hidden="true">0 / 4000</span>
+          </div>
+          <p id="idea-error" class="error" hidden></p>
+          <p id="example">Include a reference link if you have one.</p>
+        </div>
+        <fieldset class="types"><legend>Project type</legend><div><label><input type="radio" name="service" value="" checked><svg class="icon" aria-hidden="true"><use href="#wc-Sparkle"></use></svg>Not sure yet</label>
+              <label><input type="radio" name="service" value="brand-identity" ><svg class="icon" aria-hidden="true"><use href="#wc-Shapes"></use></svg>Brand identity</label>
+              <label><input type="radio" name="service" value="logo-design" ><svg class="icon" aria-hidden="true"><use href="#wc-PenNib"></use></svg>Logo design</label>
+              <label><input type="radio" name="service" value="illustration" ><svg class="icon" aria-hidden="true"><use href="#wc-PencilSimple"></use></svg>Illustration</label>
+              <label><input type="radio" name="service" value="apparel-merchandise" ><svg class="icon" aria-hidden="true"><use href="#wc-TShirt"></use></svg>Apparel & merch</label>
+              <label><input type="radio" name="service" value="packaging-labels" ><svg class="icon" aria-hidden="true"><use href="#wc-Package"></use></svg>Packaging & labels</label>
+              <label><input type="radio" name="service" value="print-design" ><svg class="icon" aria-hidden="true"><use href="#wc-Printer"></use></svg>Print design</label>
+              <label><input type="radio" name="service" value="web-interface" ><svg class="icon" aria-hidden="true"><use href="#wc-Globe"></use></svg>Web design</label>
+              <label><input type="radio" name="service" value="game-artwork" ><svg class="icon" aria-hidden="true"><use href="#wc-GameController"></use></svg>Game artwork</label></div></fieldset>
+        <div class="pair">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" name="name" id="name" autocomplete="name" placeholder="Full name" minlength="2" maxlength="100" aria-describedby="name-error" required>
+            <p id="name-error" class="error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input type="email" name="email" id="email" autocomplete="email" placeholder="you@company.com" maxlength="254" aria-describedby="email-error" required>
+            <p id="email-error" class="error" hidden></p>
+          </div>
+        </div>
+        <details class="extra">
+          <summary><svg class="icon" aria-hidden="true"><use href="#wc-Plus"></use></svg> Optional details <span>Company, timing, budget &amp; more</span></summary>
+          <div class="fields">
+            <label>Company<input name="company" autocomplete="organization" maxlength="120" placeholder="Studio or brand name"></label>
+            <div class="pair">
+              <label>Timing<input name="timeline" maxlength="160" placeholder="Target date or season"></label>
+              <label>Budget range<input name="budget" maxlength="160" placeholder="Approximate is fine"></label>
+            </div>
+            <label>Production details<input name="production" maxlength="160" aria-describedby="hint" placeholder="Specs, quantities or requirements"></label>
+            <p id="hint"></p>
+          </div>
+        </details>
+        <div class="send">
+          <button type="submit" disabled>Open email draft <svg class="icon" aria-hidden="true"><use href="#wc-ArrowUpRight"></use></svg></button>
+          <p>Review and send in your email app. <a href="https://westcosedesigns.com/privacy-policy/">Privacy policy</a></p>
+        </div>
+        <div class="prepared" hidden>
+          <p role="status" tabindex="-1">Draft prepared. Send it from your email app.</p>
+          <p>If it didn’t open, copy the brief and email <a href="mailto:hello@westcosedesigns.com">hello@westcosedesigns.com</a>.</p>
+          <button type="button">Copy brief</button>
+          <textarea aria-label="Prepared email" readonly rows="6" hidden></textarea>
+        </div>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <span>WestCose Designs &copy; 2026</span>
+    <a href="mailto:hello@westcosedesigns.com?subject=Intro%20call%20request">Request an intro call <svg class="icon" aria-hidden="true"><use href="#wc-ArrowUpRight"></use></svg></a>
+  </footer>
+  <script src="assets/brands.js"></script>
+  <script src="assets/work-catalog.js"></script>
+  <script src="assets/work-icons.js"></script>
+  <script src="assets/brief-draft.js"></script>
+</body>
+</html>

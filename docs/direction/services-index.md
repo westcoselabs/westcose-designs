@@ -42,7 +42,7 @@ Use two concrete examples and name the first useful conversation. A client commi
 
 ### 4. Start from a rough idea
 
-Close with **Start a project**. Tell visitors what to say in one or two lines and what happens after the brief arrives. **See the process** can answer questions about timing of decisions, approval and the handoff. [Process brief](process.md) · [Start a Project brief](start-a-project.md)
+Close with **Start a project**. Tell visitors what to say in one or two lines and what happens after the brief arrives. Keep approvals and handoff details with each service. Link **Explore capabilities** to examples of what Brandon prepares for production. [Capabilities brief](capabilities.md) · [Start a Project brief](start-a-project.md)
 
 ## Evidence for the next design pass
 

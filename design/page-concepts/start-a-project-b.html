@@ -327,7 +327,7 @@ function send() {
     <h2 class="qt" id="qt" tabindex="-1">On its way, ${esc(first)}.</h2><span class="proto">Prototype — nothing was sent</span>
     <p>On the live site the brief goes straight to the studio, and you’ll hear back with questions or an individual quote. Want it in your own outbox too? It opens as an email.</p>
     <div class="ctl" style="margin-top:14px"><a class="btn btn-accent" href="${B.mailto(inq, v)}">Open it as an email${WC.ARW}</a><button class="bk" type="button" id="again">Edit the brief</button>
-      ${sd ? `<a class="btn btn-line" href="${sd.url}" target="_blank" rel="noopener">${sd.t}${WC.EXT}</a>` : ""}<a class="bk" href="${href("process")}" style="display:inline-flex;align-items:center">How a project runs →</a></div></div>`;
+      ${sd ? `<a class="btn btn-line" href="${sd.url}" target="_blank" rel="noopener">${sd.t}${WC.EXT}</a>` : ""}<a class="bk" href="${href("capabilities")}" style="display:inline-flex;align-items:center">Explore capabilities →</a></div></div>`;
   $("#qt").focus({ preventScroll: true });
   if (scrollY > 40) WC.lenis ? WC.lenis.scrollTo(0, { duration: .6 }) : scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   $("#again").addEventListener("click", () => { i = steps.length - 1; render(-1); });

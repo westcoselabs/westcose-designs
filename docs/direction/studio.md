@@ -1,68 +1,122 @@
-# Studio & Capabilities · meet the person, see the work
+# Studio · You spelled “coast” wrong.
 
-**Page** `/studio/` · **Capabilities** `/studio/#capabilities` · **Inquiry** General project brief
+**Page** `/studio/` · **Menu** Studio → About Brandon · **Companion** [Capabilities](capabilities.md)
 
-Answer who will work on the project, what Brandon has done, and how far he can take the work. Put his portrait beside the work he made. Give the technical capabilities room on the same page by connecting each claim to a specific campaign, print file, garment, website or game asset.
+Introduce Brandon Francis before introducing the business. A visitor should be able to tell a friend how WestCose got its name, what Brandon does today and which studio to visit. Someone hiring him should be able to read his résumé in under a minute without playing through the story.
 
-## What the mockups leave out
+**Start with concept E, Studio Row.** The thread running through the page is a name that started on a wall, became a design studio and turned up on the walls of a game. Let the last image answer the first line.
 
-| Mockup | Carry forward | Change for the next pass |
+## Opening copy
+
+> **“You spelled coast wrong.”**
+>
+> I get that a lot.
+>
+> Cose was my graffiti tag back in the Midwest. When I moved to California, I put West in front of it. By the time I traded spray cans for a digital canvas, I already had a name for my studio. WestCose Designs.
+>
+> I’m Brandon Francis. I’m a designer, illustrator and developer in Bakersfield, California. These days I might be drawing a school seal, getting a shirt ready for print or building the software behind a website.
+
+Keep **Brandon Francis** as the page heading, large and live beside the [black-and-white portrait](../../content/proof-media/editorial/studio/portraits/studio-headshot.webp). Set the quote like a handwritten remark in the margin. Put **Read my résumé** (`#experience`) and **Meet the three studios** (`#studios`) beneath the name. The site header keeps **Start a project** visible.
+
+### The line that belongs on the deck
+
+> **Never Nothing.**
+>
+> When I was starting out, there were days when nobody was paying me to draw. I’d still spend hours on a design. Half the time I couldn’t tell you who it was for, what it would go on or if anybody would ever see it.
+>
+> I didn’t know what it was going to turn into. I just knew it was never nothing.
+
+Show the words close enough to read, then reveal the [whole deck](../../content/proof-media/illustration/westcose-world/boards/dead-coast-boards-never-nothing.webp). The gull has a mouthful of fries. Let the visitor discover that bit of humor as the picture widens. Caption it **“Never Nothing” · Dead Coast deck artwork for WestCose World**. The phrase came first. The deck is a later use of it.
+
+## E · Studio Row at golden hour
+
+**First frame.** Keep the Designs glass navigation and bold condensed type. A warm paper opening borrows the oversized name and thin rules from Brandon’s résumé. Let the portrait occupy the right half, with the backward cap intact. The orange and teal [WestCose wall lettering](../../content/proof-media/illustration/westcose-world/building-art/dead-coast-building-art-westcose-graffiti.webp) sits behind his shoulder, clear of his face and the copy.
+
+1. **See where the name came from.** Set **COSE** in type on the wall. As the origin paragraph comes into view, **WEST** slides into the space before it. **Replay the name** repeats that small movement. Let the actual mural fill the frame once. Label it as World artwork. An original Midwest tag photo can replace the typeset reconstruction if Brandon supplies one.
+2. **Walk up to the studios.** The wall becomes the end of a curving street in World. Use one continuous illustration with three converted storefronts, a glimpse of the pier and a low amber reflection on damp pavement. The horizon bends just enough to suggest the little planet. A warm light over the drafting table, a blue monitor and folded tees distinguish the windows even in a still.
+3. **Choose a window.** Keep all three names, purposes and destinations legible at once below the scene. Selecting a sign brings its window closer and reveals one object with Brandon’s note. The other signs stay within reach. **Show the whole street** returns to the wide view. A separate, named link opens each destination. Exploring a window never sends the visitor away.
+4. **Step inside the résumé.** A sheet pinned behind the Designs window lines up with the first dated entry below. Scrolling now moves through ordinary readable rows. Choosing a row changes the adjacent detail from a garment proof to a browser to software. Use the recessed edge and single focused panel of Labs. Keep every date and role visible as the detail changes.
+5. **Come back to the wall.** Show the Never Nothing passage and the full deck, followed by a real World capture and the same WestCose lettering from the opening. End with **See the artwork** and **Play WestCose World**. Let the visitor decide when to leave the site.
+
+This is a proposed scene inspired by World. Use the existing [Designs](../../public/experience/orbit/stills/designs.webp), [Labs](../../public/experience/orbit/stills/labs.webp) and [Shop](../../public/experience/orbit/stills/shop.webp) stills to prototype focus changes before producing a new street view. Preserve the homepage orbit as its own experience.
+
+## Three studios, one founder
+
+Give each window one sentence in Brandon’s voice, a concrete example and a useful exit. Keep the distinction between ordering custom artwork and buying a finished item especially clear.
+
+| Studio | What I do here | Window detail and action |
 | --- | --- | --- |
-| [Studio A · About Brandon](../../design/page-concepts/studio-a.html) | The portrait, concise experience and named client contributions. | Bring project evidence into the opening. Make the work history support the hiring decision after visitors see what Brandon can make. |
-| [Studio B · In his words](../../design/page-concepts/studio-b.html) | The first-person introduction and the question about how far a project can go through production. | Answer that production question with an example beside each capability. Use the voice of the interview without requiring six stops to reach the proof. |
-| [Capabilities A · Patch bay](../../design/page-concepts/capabilities-a.html) | The relationship between a tool, a deliverable and an example. | Let visitors start from what they need made. Keep the output and role visible without a pointer. |
-| [Capabilities B · Workspace](../../design/page-concepts/capabilities-b.html) | The working-file detail and the chance to inspect a real output. | Tie a single working detail to each finished result. Drop the repeated tool windows and service matrix so the capabilities read as part of Brandon’s story. |
+| **WestCose Designs** | “Bring me your school, company or clothing brand. I draw the marks, build the identity and prepare the artwork for where you’ll use it.” | Greenfield’s seal on a presentation sheet. **See my design work** → `/portfolio/` · **Start a project** → `/start-a-project/` |
+| **WestCose Labs** | “This is where I build websites, software and games. If you’re curious how this stuff works, I keep the builds and technical write-ups here.” | A real GitPress Forms or World project view. [Explore Labs projects](https://westcoselabs.com/projects) · [Discuss a website](https://westcoselabs.com/contact) |
+| **WestCose Shop** | “Want a WestCose piece of your own? This is where you’ll find my apparel, prints and studio goods.” | An approved WestCose product image or the Shop still. [Visit the shop](https://shop.westcose.com) · **Commission apparel** → `/services/apparel-merchandise/` |
 
-## Meet Brandon
+**WestCose World is the playable project.** Give it the full width below the three studios. Show a flat shirt graphic, then the skater wearing it in the game’s Shop. Offer the [build story at Labs](https://westcoselabs.com/projects/westcose-world), the artwork at `/portfolio/westcose-world/` and [Play WestCose World](https://world.westcose.com). Distinguish the in-game Shop from the physical store. Use product links only for confirmed items.
 
-Use the studio portrait beside a small selection of finished pieces. The Greenfield seal, MNT’s Golfing Bear on a shirt, and a WestCose World Loadout capture can establish the span from identity to illustration to digital. Move into the project proof from here. Place **Start a project** next to the introduction with **See capabilities** as an in-page link. [Studio portrait](../../content/proof-media/editorial/studio/portraits/studio-headshot.webp)
+## Interactive résumé · #experience
 
-> I’m Brandon Francis, a designer and illustrator in Bakersfield. I build identities, draw for apparel and print, and develop for the web and games. You’ll work with me from the first brief through the files your printer or developer opens.
+> **From getting shirts ready for press to running IT.**
+>
+> Working in a print shop meant thinking about what happened to my drawing after I sent the file. I still think about that. These days the person on the other end might be a printer, someone updating their website or a player picking a board.
 
-## Capabilities
+Start with the current role expanded. Under Citryn, three controls change the object on the desk. Present the progression within one employer and keep the paragraph below intact in text and print views.
 
-Use each finished result as the lead image and give it one working detail worth inspecting. Caption Brandon’s contribution, one decision the artifact reveals, and what a client could commission. Add software where it helps explain the work.
-
-| What you need | Finished work and a working detail | Where to go |
+| Control | Detail on the desk | Brandon’s note |
 | --- | --- | --- |
-| **An identity that works across uses** | Greenfield’s final district seal and its one-color version show how an identity is prepared for different applications. The presentation sheets show how the mark developed. | [Logo Design and Brand Identity](services.md#logo-design) |
-| **Original illustration and apparel** | Pair MNT’s Golfing Bear shirt proof with the Illustrator linework. Follow with Lafferty Daniels’ Waterbury polo and cap if the visitor wants to see pattern design as well. Name Photoshop or Procreate where the displayed source confirms their use. | [Illustration](services.md#illustration) · [Apparel & Merch](apparel-merch.md) |
-| **Print files a vendor can use** | Show a finished card, flyer or sign and a dimensioned proof with trim, bleed and finishing notes. Use a labeled studio study if a matching client production proof is unavailable. Link to packaging preflight as a deeper technical example. | [Print Design](print-design.md) · [Packaging & Labels](packaging-labels.md) |
-| **A website with a clear visitor path** | Pair Riley’s desktop service cards and phone dock. Explain the responsive decision next to the captures and link to Labs for technical details. | [Web Design](web-design.md) |
-| **Art and interfaces for a playable world** | Use a real WestCose World Loadout capture, coupled with a deck texture, shirt atlas or HUD icon to show how the artwork fits the experience. Identify World as a studio project and credit original artwork, implementation and adapted assets by contribution. | [Game Artwork](game-artwork.md) |
+| **Graphic design** | A campaign layout | “I started by drawing the marks and making the marketing pieces.” |
+| **Web development** | The same browser window at two widths | “Then I started building the sites those pieces sent people to.” |
+| **Running IT** | A design file, a website and a software project in the same open folder | “Now I’m responsible for all three.” |
 
-An **Inspect the work** button can reveal a vector artboard, design proof or texture beside the selected finished artwork. Keep the capability labels, credits and links in the normal page flow so a visitor can scan the whole page on a phone. The existing capability records can supply supporting language for descriptions of tools and production skills. [Capability records](../../content/capabilities.json)
+Use a studio illustration for these objects. A client screenshot needs permission and an accurate Citryn credit. Leave out internal systems, customer data and speculative promotion dates.
 
-## Experience and selected clients
-
-Use a concise work history after the capability proof. The archive identifies Brandon as the founder of WestCose Designs, describes websites and marketing materials at Citryn Marketing Agency and apparel design for clothing brands and sports teams at Incognito Designz, and lists a Digital Arts degree from Bakersfield College. Confirm formal names, dates and titles against the 2024 résumé document and 2025 résumé PDF before presenting dated entries.
-
-Give the finished examples short contribution captions with links to the relevant Work stories. Greenfield covers district and school identities, MNT covers character and garment art, Lafferty Daniels covers golf patterns and apparel, and Simply Decorated by Riley covers identity, printed communications and website design. WestCose World is Brandon’s studio work. Connect each case to its existing portfolio record. [Work inventory](work.md)
-
-## Who we serve
-
-A short section on Studio links directly to matching projects in Work. One brand can serve more than one audience. Use “corporate identity” in the sense Brandon intends here, for organizations commissioning a coordinated identity. The brand record supplies the tags used by both surfaces.
-
-| Audience label | Work filter | Starting example for editorial review |
+| Dates | Experience | First-person copy |
 | --- | --- | --- |
-| Streetwear brands | `/portfolio/?audience=streetwear` | Vested Clothing Co. and 86’D |
-| Golf brands | `/portfolio/?audience=golf` | Lafferty Daniels and 19th Hole |
-| Lifestyle brands | `/portfolio/?audience=lifestyle` | Strands California |
-| Corporate identity | `/portfolio/?audience=corporate` | West Coast Construction’s coordinated identity |
-| Industrial & trade | `/portfolio/?audience=industrial-trade` | Kern Energy, Lobos Construction and Boss Plumbing |
-| School districts & institutions | `/portfolio/?audience=education` | Greenfield Union School District |
+| March 2020 – present | **Citryn Marketing** · Bakersfield, CA | I started as a graphic designer at a marketing firm here in Bakersfield. I moved into web development, and today I run IT. That includes graphic design, web design and software development. |
+| February 2018 – March 2020 | **Incognito Designz** · Graphic designer | I was the main graphic designer at a print shop specializing in screen printing, embroidery and vehicle wraps. I designed apparel for businesses, clothing brands and schools, and set up the files for print. |
+| February 2014 – March 2018 | **West Cose Designs** · Early freelance work | I started my own design studio. I took on branding, illustration, custom apparel and motion graphics while I was figuring out where I wanted to take the work. |
+| January 2013 – February 2018 | **Home Depot** · Flooring specialist | I helped people choose flooring and worked through materials and installation options with them. |
 
-Keep the focus on the client’s actual market. A single golf illustration in a wider collection can be labeled by theme inside its chapter. That alone does not establish the client as a golf brand. The audience section and filters take over the role of the old Industries navigation.
+**Education · Bakersfield College.** Associate degree in Graphic Design, September 2015. Digital Art certification, December 2015. Let the overlapping freelance, college and retail dates stand. March 2018 closes the early freelance entry. WestCose Designs continues today.
 
-## From the Studio
+Use **Read as text** and **Print résumé** to show a simple, selectable sheet with the same name, location, history, education, selected work and current studio contact link. Include the Home Depot entry there. Keep private contact details from the source résumé off the page. Describe the current IT responsibility in Brandon’s words until a formal title is supplied.
 
-- **WestCose Labs** contains Brandon’s websites, original software and game development case studies. [WestCose Labs](https://westcoselabs.com/projects)
-- **WestCose Shop** is the destination for studio apparel and products. [WestCose Shop](https://shop.westcose.com)
-- **WestCose World** opens the playable game, where visitors can see the artwork in context. [WestCose World](https://world.westcose.com)
+### Selected work in my own words
 
-Close on **Start a project**. **See how projects work** can lead to the Process page for someone deciding how to begin. Keep Contact and Privacy available in the footer. [Process brief](process.md)
+Use three or four short captions with links to the full stories. Keep these distinct from employment history so the layout never assigns a project to an employer by proximity.
 
-## Route and evidence for the next design pass
+- **Greenfield Union School District** · I designed the district seal and the family of school marks. `/portfolio/greenfield/`
+- **MNT** · I drew the Golfing Bear and built the scene for the back of a shirt. `/portfolio/mnt/`
+- **Lafferty Daniels** · I designed the Waterbury repeat for a polo and used the flag as a small mark on a cap. `/portfolio/lafferty-daniels/`
+- **Simply Decorated by Riley** · I carried Riley’s identity from her estate-sale flyer to her website. `/portfolio/simply-decorated/`
 
-- Use `/studio/` as the canonical page. The menu’s Capabilities link jumps to `/studio/#capabilities`. When the combined page ships, send `/capabilities/` and its old HTML print-view entry to that anchor. Preserve the retired deck API response and update the menu, sitemap, internal links and retired-endpoint text during integration. [Site map](README.md)
-- Choose the portrait crop, substantiate the role and tool for each shown artifact, and verify the six audience links. Review the first viewport and capability anchor on phone and desktop with a direct path into the general inquiry. [Verification scenarios](implementation-and-acceptance.md)
+Keep **Who I work with** compact. Use six text links and show a matching thumbnail on focus. Take the labels from the [audience list](../../lib/interior/audiences.ts) and the examples from [Work](work.md).
+
+| Audience | Example | Destination |
+| --- | --- | --- |
+| Streetwear brands | Vested Clothing Co. | `/portfolio/?audience=streetwear` |
+| Golf brands | Lafferty Daniels | `/portfolio/?audience=golf` |
+| Lifestyle brands | Strands California | `/portfolio/?audience=lifestyle` |
+| Corporate identity | West Coast Construction | `/portfolio/?audience=corporate` |
+| Industrial & trade | Kern Energy | `/portfolio/?audience=industrial-trade` |
+| School districts & institutions | Greenfield Union School District | `/portfolio/?audience=education` |
+
+Close with **Explore capabilities** → `/capabilities/` and **Start a project** → `/start-a-project/`.
+
+## F · Brandon’s desktop
+
+An alternate direction for the same copy. Open inside a tactile Labs desktop with a changing World wallpaper. Brandon’s portrait and the line **“You spelled coast wrong.”** sit on an oversized paper résumé. Just three things are openable on the desk, each with a plain-language label.
+
+- **The name** lifts a corner of the sheet to uncover the mural and the Cose story. An optional `whoami` shortcut goes to the same passage.
+- **Experience** opens the full dated sheet. Selecting a role puts the relevant first-person note in the margin. A single column on phones borrows the large controls of Pocket OS.
+- **Never Nothing** brings the deck forward at full height. The three studio destinations stay in a strip beneath the desk. Selecting one changes the wallpaper to its window and puts the correct link in focus within the panel.
+
+Choose F if people arriving from Labs want to scan the résumé first. E gives the graffiti story and the three studios more room. Keep each prototype faithful to one idea.
+
+## Art direction and review
+
+- Carry the portrait and interview voice from [A](../../design/page-concepts/studio-a.html) and [B](../../design/page-concepts/studio-b.html), the registration detail from [C](../../design/page-concepts/studio-c.html) and the sense of scale from [D](../../design/page-concepts/studio-d.html). Move the tool demonstrations into [Capabilities](capabilities.md).
+- Borrow World’s sun-faded plaster, steel-blue shade and warm shop windows. Reserve Labs blue for a focused control. Keep the WestCose typography, ink, paper and glass header consistent across both routes.
+- On a phone, show a portrait, name and résumé link immediately. Stack the three signs with their links. Use one inline detail at a time. No required drag, hover, sound, pinned scroll or game download.
+- Make `#studios` and `#experience` work on first load. With reduced motion or scripts off, the complete story, résumé, studio links and credited artwork remain in reading order. Print from that same content.
+- Review at 390 and 1440 pixels. Can someone find the current role, explain the name and choose between custom apparel and a WestCose product without opening an overlay?
+
+**Editorial sources.** The first-person passages are draft copy based on Brandon’s account of Cose, Never Nothing, his present responsibilities and his education. Dates come from both pages of his 2025 résumé. Keep the original PDF private. For visual references use the sibling projects’ `westcose-world/docs/world/STYLE.md`, `COASTAL_LAYOUT.md`, `MATERIALS_AND_LIGHTING.md`, `westcose-labs/DESIGN.md` and `westcose-labs/docs/PERSONALITY_EGGS.md`. Check artwork and credits against the [asset guide](asset-extraction.md) before publication.

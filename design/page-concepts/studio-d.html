@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio &amp; Capabilities — Concept D · Studio Wall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{--accent:#ff6a3d;--wall:#121311;--wall2:#191a17;--lamp:#ffcf8a;--tagbg:#f4efe2}
+body{background:var(--wall)}
+
+/* ================= the wall ================= */
+.wall{position:relative;background:var(--wall)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;z-index:1;background:var(--wall);
+  background-image:radial-gradient(rgba(255,255,255,.025) 1px,transparent 1.4px);background-size:9px 9px}
+.cam{position:absolute;left:0;top:0;width:10px;height:10px;transform-origin:0 0;will-change:transform}
+.it{position:absolute}
+.it .fr{position:absolute;inset:0;background:var(--bg,#1d1e1b);box-shadow:0 30px 70px rgba(0,0,0,.55),0 6px 16px rgba(0,0,0,.4);overflow:hidden}
+.it .fr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.it .fr.pad>img{object-fit:contain;padding:7%}
+.it::after{content:"";position:absolute;inset:-2px;background:var(--wall);opacity:var(--dim,0);pointer-events:none;transition:opacity .7s}
+.it.dim{--dim:.74}
+.it .lbl{transition:opacity .7s}.it.dim .lbl{opacity:.3}
+.it .pin{position:absolute;left:50%;top:-14px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9a76,var(--accent) 55%,#7a2610);box-shadow:0 6px 10px rgba(0,0,0,.5);z-index:2}
+.it .lbl{position:absolute;left:0;top:calc(100% + 18px);display:flex;gap:12px;align-items:baseline;white-space:nowrap;font-family:var(--mono);font-size:21px;letter-spacing:.06em;text-transform:uppercase;color:#a9a497}
+.it .lbl em{font-style:normal;padding:4px 10px;border-radius:6px;background:var(--tagbg);color:var(--wall);font-weight:600}
+.it.det .lbl em{background:var(--accent)}
+.it .lbl b{font-family:var(--display);font-size:30px;font-weight:600;letter-spacing:0;color:var(--bone)}
+.it .ring{position:absolute;border:4px solid var(--accent);border-radius:14px;box-shadow:0 0 0 6px rgba(255,106,61,.2);opacity:var(--r,0)}
+.it .ring i{position:absolute;left:-18px;top:-18px;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--wall);display:grid;place-items:center;font-style:normal;font-family:var(--mono);font-size:19px;font-weight:700}
+.it .ring em{position:absolute;left:50%;top:calc(100% + 10px);translate:-50% 0;white-space:nowrap;font-style:normal;font-family:var(--mono);font-size:19px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:7px;background:var(--accent);color:var(--wall)}
+.tee{position:absolute;inset:0;overflow:hidden}
+.tee img{position:absolute;max-width:none;width:250%;height:auto;left:-125%;top:0}
+.cmp .lw{position:absolute;inset:0;background:#fff;clip-path:inset(0 calc(100% - var(--w,100%)) 0 0)}
+.cmp .lw img{position:absolute;max-width:none;transform-origin:0 0}
+.cmp .hd{position:absolute;top:0;bottom:0;left:var(--w,100%);width:4px;margin-left:-2px;background:var(--accent)}
+.cmp .lab{position:absolute;top:14px;padding:5px 10px;border-radius:6px;font-family:var(--mono);font-size:17px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,253,248,.94);color:var(--wall)}
+.cmp .lab.l{left:14px}.cmp .lab.r{right:14px;background:var(--wall);color:var(--bone)}
+.wt{position:absolute;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:150px;line-height:.85;color:transparent;-webkit-text-stroke:2px rgba(236,232,220,.16);white-space:nowrap;pointer-events:none}
+.wt i{font-style:normal;-webkit-text-stroke:0;color:var(--accent);font-size:60px;vertical-align:top;margin-right:18px;font-family:var(--mono);font-weight:600}
+.lamp{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,207,138,.16),rgba(255,207,138,.05) 55%,transparent);pointer-events:none;opacity:var(--o,.55);transition:opacity .8s}
+.lamp.on{--o:1}
+.wires{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.wires path{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:calc(var(--len) * (1 - var(--r,0)))}
+.wires circle{fill:var(--accent);opacity:var(--r,0)}
+.pfit{position:absolute;inset:0}
+.pfit .pf{width:100%}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(14,15,13,.97) 0,rgba(14,15,13,.93) 35%,rgba(14,15,13,.55) 42%,rgba(14,15,13,0) 50%),linear-gradient(0deg,rgba(14,15,13,.6),transparent 14%)}
+.hud{position:absolute;right:var(--gut);bottom:22px;z-index:3;display:flex;align-items:flex-end;gap:14px}
+.hud .now{transition:opacity .5s}.hud.h0 .now{opacity:0}
+.hud .now{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#a9a497}
+.hud .now b{font-family:var(--display);font-size:22px;letter-spacing:0;color:var(--bone)}
+.mini{width:170px;height:auto;border-radius:10px;background:rgba(20,21,19,.8);border:1px solid var(--line2);padding:8px;backdrop-filter:blur(8px)}
+.mini rect.m{fill:rgba(236,232,220,.2)}.mini rect.m.on{fill:var(--accent)}
+.mini rect.v{fill:none;stroke:var(--bone);stroke-width:30}
+.cue{position:absolute;left:50%;bottom:24px;translate:-50% 0;z-index:3;display:none}
+
+/* ================= steps ================= */
+.steps{position:relative;z-index:2;margin-top:-100svh;width:min(540px,38vw);padding-left:var(--gut)}
+.step{position:relative;min-height:170svh}
+.step.hero{min-height:118svh}
+.step.ov{min-height:150svh}
+.step.out{min-height:130svh}
+.step.ov,.step.cap,.step.out{padding-top:30svh}
+.card{position:sticky;top:96px;padding:6px 0 30px}
+.step.hero .card{top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:80px}
+.kick{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.kick span{color:#8f8b80}
+.hero h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(58px,6.4vw,118px);line-height:.86;margin:16px 0 22px}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.03em}.hero h1 .ln>span{display:inline-block}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.intro{font-size:clamp(17px,1.35vw,20px);line-height:1.55;color:#dcd7ca;max-width:42ch;margin-bottom:26px}
+.intro b{color:var(--bone);font-weight:600}
+.scrollcue{display:flex;align-items:center;gap:10px;margin-top:26px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#8f8b80}
+.scrollcue i{width:22px;height:34px;border-radius:12px;border:1.5px solid currentColor;position:relative}
+.scrollcue i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--accent);animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{60%{transform:translateY(9px);opacity:0}}
+.ov h2,.cap h2{font-family:var(--display);font-weight:700;text-transform:uppercase;line-height:.9}
+.ov h2{font-size:clamp(46px,5vw,86px);margin:14px 0 18px}
+.ov h2 em,.cap h2 em{font-style:normal;color:var(--accent)}
+.ov p{color:#c9c5b8;max-width:42ch}
+.nd{list-style:none;margin-top:22px;border-top:1px solid var(--line2)}
+.nd button{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:14px 0;border-bottom:1px solid var(--line);text-align:left;transition:padding .35s var(--ease),color .3s}
+.nd button:hover{padding-left:10px;color:var(--accent)}
+.nd i{font-style:normal;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--accent)}
+.nd b{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:clamp(19px,1.6vw,25px);line-height:1}
+.nd span{font-family:var(--mono);font-size:16px}
+.cap h2{font-size:clamp(32px,3vw,52px);margin:10px 0 12px}
+.fin{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#a9a497;margin-bottom:14px}
+.fin em{font-style:normal;padding:3px 8px;border-radius:5px;background:var(--tagbg);color:var(--wall);font-weight:600}
+.fin.d em{background:var(--accent)}
+.fin b{font-family:var(--display);font-size:16px;letter-spacing:0;color:var(--bone)}
+.insp{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:999px;background:var(--bone);color:var(--wall);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px;transition:background .3s}
+.insp:hover{background:var(--accent)}
+.insp svg{width:16px;height:16px;transition:transform .5s var(--ease)}
+.insp[aria-pressed="true"]{background:var(--accent)}
+.insp[aria-pressed="true"] svg{transform:rotate(45deg)}
+.cap dl{display:grid;border-top:1px solid var(--line2)}
+.cap dt{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8f8b80;padding-top:10px}
+.cap dd{font-size:14.5px;line-height:1.48;color:#d6d1c4;padding:2px 0 10px;border-bottom:1px solid var(--line)}
+.cap dd.dec{font-size:clamp(17px,1.3vw,19px);color:var(--bone);font-weight:500}
+.cap dd.dec b{color:var(--lamp);font-weight:600}
+.tl{display:flex;flex-wrap:wrap;gap:6px}
+.tl span{padding:4px 9px;border-radius:6px;background:rgba(236,232,220,.08);font-family:var(--mono);font-size:10.5px;color:#d6d1c4}
+.cr{list-style:none;display:grid;gap:7px}
+.cr li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;font-size:13px;line-height:1.4;color:#c9c5b8}
+.cr b{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--bone);padding-top:2px}
+.lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.lk .btn{height:42px;padding:0 16px;font-size:10.5px}
+.lk .st{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:1.5px solid currentColor;padding:4px 0}
+.nt{font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:#8f8b80;margin-top:10px}
+.nt::before{content:"Note · ";color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
+.out h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(44px,4.8vw,84px);line-height:.9;margin:14px 0 18px}
+.out h2 em{font-style:normal;color:var(--accent)}
+.out p{color:#c9c5b8;max-width:40ch;margin-bottom:22px}
+
+/* ================= experience ================= */
+.xp{position:relative;padding:clamp(100px,11vw,170px) var(--gut);background:#0c0c0b;border-top:1px solid var(--line)}
+.xp-g{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,90px)}
+.xp-p{position:sticky;top:100px;align-self:start}
+.xp-p .fr{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.xp-p img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1)}
+.xp-p .lbl{display:flex;gap:10px;align-items:baseline;margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#a9a497}
+.xp-p .lbl em{font-style:normal;padding:3px 8px;border-radius:5px;background:var(--tagbg);color:var(--wall);font-weight:600}
+.xp-p .lbl b{font-family:var(--display);font-size:17px;letter-spacing:0;color:var(--bone)}
+.hist{list-style:none;margin-top:clamp(26px,3vw,40px)}
+.hist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:end;padding:clamp(22px,2.6vw,34px) 0;border-top:1px solid var(--line2);opacity:.32;transition:opacity .6s}
+.hist li.on{opacity:1}
+.hist i{grid-column:1/-1;font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.hist b{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(36px,4.6vw,78px);line-height:.88}
+.hist p{grid-column:1;font-size:16px;color:#c9c5b8;max-width:44ch}
+.hist a{grid-column:2;grid-row:2/4;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:1.5px solid currentColor;white-space:nowrap;align-self:center}
+.rv{font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:#8f8b80;margin-top:18px;padding-top:14px;border-top:1px solid var(--line2)}
+.rv::before{content:"Review note · ";color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
+
+/* ================= clients ================= */
+.cl{padding:clamp(90px,10vw,150px) 0;background:var(--wall)}
+.cl .sec-head{padding:0 var(--gut)}
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--gut) 26px;scrollbar-width:none;cursor:grab}
+.reel::-webkit-scrollbar{display:none}
+.reel.drag{cursor:grabbing;scroll-snap-type:none}
+.rc{flex:none;width:min(440px,78vw);scroll-snap-align:start;display:flex;flex-direction:column;border-radius:6px;overflow:hidden;background:#1b1c19;border:1px solid var(--line)}
+.rc .im{aspect-ratio:1;background:var(--bg);display:grid;place-items:center;overflow:hidden}
+.rc .im img{width:82%;height:82%;object-fit:contain;transition:transform .9s var(--ease);pointer-events:none}
+.rc:hover .im img{transform:scale(1.06)}
+.rc .tx{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.rc em{font-style:normal;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.rc b{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(26px,2.3vw,36px);line-height:.95}
+.rc p{font-size:14.5px;color:#c9c5b8;flex:1}
+.rc span{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:8px}
+.rc.own{border:2px dashed var(--accent)}
+.reel-ctl{display:flex;gap:8px;padding:0 var(--gut);align-items:center}
+.reel-ctl button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:background .25s}
+.reel-ctl button:hover{background:var(--bone);color:var(--wall)}
+.reel-ctl button svg{width:16px;height:16px}
+.reel-ctl .bar{flex:1;height:2px;background:var(--line2);position:relative;max-width:260px;margin-left:8px}
+.reel-ctl .bar i{position:absolute;left:0;top:0;bottom:0;width:20%;background:var(--accent)}
+
+/* ================= who we serve ================= */
+.who{padding:clamp(100px,11vw,170px) var(--gut);background:#0c0c0b}
+.aud{list-style:none;border-top:1px solid var(--line2);margin-top:10px}
+.aud a{position:relative;display:grid;grid-template-columns:50px minmax(0,1.2fr) minmax(0,1fr) auto;gap:20px;align-items:center;padding:clamp(18px,2vw,26px) 12px;border-bottom:1px solid var(--line2);overflow:hidden;isolation:isolate}
+.aud a::before{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleY(0);transform-origin:50% 100%;transition:transform .55s var(--ease);z-index:-1}
+.aud a.on::before,.aud a:hover::before{transform:scaleY(1)}
+.aud a.on>*,.aud a:hover>*{color:var(--wall)}
+.aud i{font-style:normal;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--accent);transition:color .3s}
+.aud b{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(30px,3.6vw,62px);line-height:.92;transition:color .3s}
+.aud p{font-size:15px;color:#c9c5b8;transition:color .3s}
+.aud p small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:2px}
+.aud .th{display:flex;align-items:center;gap:0}
+.aud .th img{width:58px;height:58px;border-radius:50%;object-fit:contain;padding:5px;background:var(--b);box-shadow:0 0 0 3px #0c0c0b;margin-left:-12px;transform:translateX(calc(var(--k) * 14px)) rotate(calc(var(--k) * -8deg));transition:transform .5s var(--ease)}
+.aud a.on .th img,.aud a:hover .th img{transform:none;box-shadow:0 0 0 3px var(--accent)}
+.aud .go{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;margin-left:16px}
+.aud-n{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:22px;font-size:14px;color:#a9a497}
+.aud-n b{color:var(--bone);font-weight:600}
+
+/* ================= from the studio ================= */
+.fts{padding:clamp(100px,11vw,170px) var(--gut);background:var(--wall)}
+.portals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.po{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(78svh,620px);border-radius:6px;overflow:hidden;padding:24px;isolation:isolate;border:1px solid var(--line)}
+.po .bgi{position:absolute;inset:-12% 0;z-index:-2}
+.po .bgi img{width:100%;height:100%;object-fit:cover}
+.po::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,10,9,.95) 18%,rgba(10,10,9,.2) 70%)}
+.po em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.po b{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(32px,3vw,50px);line-height:.92;margin:8px 0}
+.po b svg{width:28px;height:28px;flex:none;transform:rotate(-45deg);transition:transform .4s var(--ease)}
+.po:hover b svg{transform:rotate(-45deg) translateX(6px)}
+.po p{font-size:15px;color:#d8d3c6}
+
+/* ================= start: a blank frame on the wall ================= */
+.start{position:relative;padding:clamp(100px,11vw,170px) var(--gut);background:var(--wall);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:center;overflow:hidden}
+.start .lamp2{position:absolute;right:8%;top:-10%;width:70vw;height:120%;background:radial-gradient(closest-side,rgba(255,207,138,.14),transparent);pointer-events:none}
+.blank{position:relative;aspect-ratio:4/5;width:min(100%,460px);justify-self:center;border:3px dashed rgba(236,232,220,.35);border-radius:4px;display:grid;place-items:center;text-align:center;padding:30px}
+.blank .pin{position:absolute;left:50%;top:-14px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9a76,var(--accent) 55%,#7a2610)}
+.blank b{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(30px,3vw,46px);line-height:.92;color:rgba(236,232,220,.5)}
+.blank .lbl{position:absolute;left:0;top:calc(100% + 14px);display:flex;gap:10px;align-items:baseline;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#a9a497}
+.blank .lbl em{font-style:normal;padding:3px 8px;border-radius:5px;background:var(--accent);color:var(--wall);font-weight:600}
+.start h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(50px,6.4vw,118px);line-height:.86;margin:16px 0 20px}
+.start h2 em{font-style:normal;color:var(--accent)}
+.start p{font-size:clamp(16px,1.3vw,19px);color:#c9c5b8;max-width:40ch;margin-bottom:26px}
+
+@media (max-width:980px){
+  .stage{height:58svh;z-index:3;box-shadow:0 18px 30px rgba(0,0,0,.45)}
+  .stage::after{background:linear-gradient(0deg,rgba(14,15,13,.85),transparent 18%)}
+  .hud{right:12px;bottom:10px}.hud .now b{display:none}.mini{display:none}
+  .steps{margin-top:0;width:auto;padding:0 var(--gut)}
+  .step,.step.hero,.step.ov,.step.cap,.step.out{min-height:0;padding:26px 0 30svh}
+  .step.hero{padding-bottom:22svh}
+  .card,.step.hero .card{position:relative;top:0;min-height:0;padding:0}
+  .hero h1{font-size:clamp(50px,14vw,84px);margin:10px 0 14px}
+  .xp-g{grid-template-columns:1fr}.xp-p{position:relative;top:0;width:min(300px,80%)}
+  .hist li{grid-template-columns:1fr}.hist a{grid-column:1;grid-row:auto;justify-self:start}
+  .aud a{grid-template-columns:34px minmax(0,1fr);gap:6px 12px}.aud p,.aud .th{grid-column:2}.aud .go{display:none}
+  .portals{grid-template-columns:1fr}.po{min-height:380px}
+  .start{grid-template-columns:1fr;row-gap:64px}.blank{width:min(80%,340px)}
+}
+</style>
+</head>
+<body data-page="studio" data-concept="d" data-names="Portrait|In his words" data-tone="dark">
+<header class="sh"></header>
+
+<main>
+<!-- ============ Meet Brandon + Capabilities: one wall, one camera ============ -->
+<section class="wall" id="top" data-tone="dark" aria-label="Meet Brandon and his capabilities">
+  <div class="stage" id="stage">
+    <div class="cam" id="cam"></div>
+    <div class="hud" aria-hidden="true"><div class="now"><span id="hudK">The wall</span><b id="hudT">Brandon Francis</b></div><svg class="mini" id="mini"></svg></div>
+  </div>
+
+  <div class="steps" id="steps">
+    <article class="step hero" data-f="hero">
+      <div class="card">
+        <p class="kick">Studio <span>· Bakersfield, CA</span></p>
+        <h1><span class="ln"><span>Meet</span></span><span class="ln"><span><em>Brandon.</em></span></span></h1>
+        <p class="intro" id="intro"></p>
+        <div class="cta-row"><a class="btn btn-accent" data-page-link="start-a-project" data-btn>Start a project</a><a class="btn btn-line" href="#capabilities" data-jump="1">See capabilities ↓</a></div>
+        <p class="scrollcue"><i></i>Scroll to walk the wall</p>
+      </div>
+    </article>
+    <article class="step ov" id="capabilities" data-f="all">
+      <div class="card">
+        <p class="kick">Capabilities <span>· the whole wall</span></p>
+        <h2>What do you <em>need made?</em></h2>
+        <p>Everything on this wall was made by the person you’ll brief. Pick the job, or keep scrolling. Each stop shows the finished work first, then slides one working detail out beside it.</p>
+        <ul class="nd" id="nd"></ul>
+      </div>
+    </article>
+    <!-- five capability steps are added here -->
+    <article class="step out" data-f="allOpen">
+      <div class="card">
+        <p class="kick">The span <span>· identity to illustration to digital</span></p>
+        <h2>One wall. <em>One designer.</em></h2>
+        <p>From a district seal to a texture a game engine loads, the same person carries the work from the first brief to the final file.</p>
+        <div class="cta-row"><a class="btn btn-accent" data-page-link="start-a-project" data-btn>Start a project</a><a class="btn btn-line" href="#experience">Experience ↓</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ Experience ============ -->
+<section class="xp" id="experience" data-tone="dark" aria-labelledby="xH">
+  <div class="xp-g">
+    <figure class="xp-p"><div class="fr"><img id="xpImg" alt="Brandon Francis, studio portrait" loading="lazy"></div><figcaption class="lbl"><em>Studio portrait</em><b>Brandon Francis</b></figcaption></figure>
+    <div>
+      <p class="eyebrow mono">Experience</p>
+      <h2 class="h2" id="xH" data-split style="margin-top:14px">Who’s behind <em>the wall</em></h2>
+      <ol class="hist" id="hist"></ol>
+      <p class="rv" id="rv"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Selected clients ============ -->
+<section class="cl" id="clients" data-tone="dark" aria-labelledby="cH">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">Selected clients</p><h2 class="h2" id="cH" data-split style="margin-top:14px">What I made <em>for them</em></h2></div>
+    <p class="lede">Swipe or drag. Each card names my part and opens the story in Work.</p>
+  </div>
+  <div class="reel" id="reel"></div>
+  <div class="reel-ctl"><button id="rPrev" aria-label="Previous client"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button><button id="rNext" aria-label="Next client"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><span class="bar"><i id="rBar"></i></span></div>
+</section>
+
+<!-- ============ Who we serve ============ -->
+<section class="who" id="who" data-tone="dark" aria-labelledby="wH">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">Who we serve</p><h2 class="h2" id="wH" data-split style="margin-top:14px">Find your <em>shelf</em></h2></div>
+    <p class="lede">Six kinds of client. Each line opens the matching projects in Work.</p>
+  </div>
+  <ul class="aud" id="aud"></ul>
+  <div class="aud-n"><p><b>One brand, more than one audience.</b> A brand can sit under several labels.</p><p><b>Corporate identity</b> means an organization commissioning a coordinated identity.</p></div>
+</section>
+
+<!-- ============ From the Studio ============ -->
+<section class="fts" id="from-the-studio" data-tone="dark" aria-labelledby="fH">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">From the Studio</p><h2 class="h2" id="fH" data-split style="margin-top:14px">Three doors <em>off this site</em></h2></div>
+    <p class="lede">Each opens in a new tab.</p>
+  </div>
+  <div class="portals" id="portals"></div>
+</section>
+
+<!-- ============ Start ============ -->
+<section class="start" id="start" data-tone="dark" aria-labelledby="sH">
+  <span class="lamp2" aria-hidden="true"></span>
+  <div class="blank" aria-hidden="true"><span class="pin"></span><b>Your project<br>goes here</b><span class="lbl"><em>Next</em>Commissioned · Studio wall</span></div>
+  <div>
+    <p class="eyebrow mono">Work with Brandon</p>
+    <h2 id="sH" data-split>There’s room <em>on the wall.</em></h2>
+    <p>Bring the brief. You’ll work with Brandon from the first conversation to the files your printer or developer opens.</p>
+    <div class="cta-row"><a class="btn btn-accent" data-page-link="start-a-project" data-btn>Start a project</a><a class="btn btn-line" data-page-link="capabilities" data-btn>Explore capabilities</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="sf" data-tape="Brandon Francis|Designer & illustrator|Bakersfield, CA|One wall, one designer"></footer>
+
+<script src="assets/libs.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/brands.js"></script>
+<script src="assets/print-pieces.js"></script>
+<script src="assets/studio.js"></script>
+<script>
+(() => {
+const { $, $$, reduce, clamp, lerp, href, splitReveal, rise, magnets, ARW, EXT } = WC;
+const S = window.STUDIO, B = Object.fromEntries(WC_BRANDS.map(b => [b.s, b])), C = Object.fromEntries(S.CAPS.map(c => [c.k, c]));
+const story = (s, ch) => `${href("work")}?story=${s}${ch ? "#" + ch : ""}`;
+const PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16M4 12h16"/></svg>';
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+$("#intro").textContent = S.INTRO;
+
+/* ===================== the wall (units are wall pixels before the camera scales them) ===================== */
+const REG = S.REG, regStyle = `left:${REG.tx / REG.FW * 100}%;top:${REG.ty / REG.FH * 100}%;width:${REG.w * REG.sx / REG.FW * 100}%;height:${REG.h * REG.sy / REG.FH * 100}%;transform:rotate(${REG.rot}deg)`;
+const ITEMS = [
+  { id: "portrait", cl: "hero", x: 1800, y: 1080, w: 1100, h: 1100, html: `<img src="${S.PORTRAIT.src}" alt="${S.PORTRAIT.alt}" style="filter:grayscale(1)">`, bg: "#000", lbl: ["Studio portrait", "Brandon Francis"] },
+  // 01 identity
+  { id: "seal", cl: "identity", role: "lead", x: 1800, y: 380, w: 560, h: 560, pad: 1, bg: C.identity.lead.bg, html: `<img src="${C.identity.lead.src}" alt="${C.identity.lead.alt}">`, lbl: ["Finished", "District seal"] },
+  { id: "mono", cl: "identity", role: "det", of: "seal", x: 1160, y: 380, w: 560, h: 560, pad: 1, bg: "#fff", html: `<img src="${C.identity.detail.src}" alt="${C.identity.detail.alt}">`, lbl: ["Working detail", "One-color seal"] },
+  { id: "sheet", cl: "identity", x: 560, y: 330, w: 470, h: 608, bg: "#fff", html: `<img src="${S.md("logo-design/greenfield/gf-early-seal")}" alt="Greenfield presentation sheet, round one">`, lbl: ["Round one", "Presentation sheet"] },
+  // 02 illustration
+  { id: "tee", cl: "illustration", role: "lead", x: 2440, y: 380, w: 448, h: 560, bg: C.illustration.lead.bg, html: `<div class="tee"><img src="${C.illustration.lead.src}" alt="${C.illustration.lead.alt}"></div>`, lbl: ["Finished", "Shirt proof"] },
+  { id: "line", cl: "illustration", role: "det", of: "tee", x: 2968, y: 380, w: 438, h: 560, bg: "#fff", cls: "cmp",
+    html: `<img src="${C.illustration.detail.final}" alt="Finished Golfing Bear in color"><div class="lw"><img src="${C.illustration.detail.src}" alt="${C.illustration.detail.alt}" style="${regStyle}"></div><span class="hd"></span><span class="lab l">Linework</span><span class="lab r">Final color</span>`, lbl: ["Working detail", "Illustrator linework"] },
+  { id: "polo", cl: "illustration", x: 3486, y: 420, w: 480, h: 480, pad: 1, bg: "#fff", html: `<img src="${S.md("logo-design/lafferty-daniels/lafferty-polo")}" alt="Lafferty Daniels Waterbury repeat on the polo and cap">`, lbl: ["Also", "Lafferty Daniels pattern"] },
+  // 03 print
+  { id: "flyer", cl: "print", role: "lead", x: 640, y: 2060, w: 470, h: 608, bg: C.print.lead.bg, html: `<img src="${C.print.lead.src}" alt="${C.print.lead.alt}">`, lbl: ["Finished", "Estate-sale flyer"] },
+  { id: "proof", cl: "print", role: "det", of: "flyer", x: 1190, y: 2040, w: 510, h: 630, bg: "#f4efe2", html: `<div class="pfit"></div>`, lbl: ["Studio study", "Dimensioned proof"] },
+  // 04 web
+  { id: "desk", cl: "web", role: "lead", x: 1800, y: 2300, w: 780, h: 699, bg: "#ddd8cf", html: `<img src="${C.web.lead.src}" alt="${C.web.lead.alt}">${C.web.rings.desk.map((q, i) => `<span class="ring" style="left:${q[0] * 100}%;top:${q[1] * 100}%;width:${q[2] * 100}%;height:${q[3] * 100}%"><i>${i + 1}</i></span>`).join("")}`, lbl: ["Finished", "Desktop · service cards"] },
+  { id: "phone", cl: "web", role: "det", of: "desk", x: 2660, y: 2300, w: 322, h: 700, bg: "#ddd8cf", html: `<img src="${C.web.detail.src}" alt="${C.web.detail.alt}">${C.web.rings.phone.map((q, i) => `<span class="ring" style="left:${q[0] * 100}%;top:${q[1] * 100}%;width:${q[2] * 100}%;height:${q[3] * 100}%"><i>${i + 1}</i></span>`).join("")}`, lbl: ["Working detail", "Phone · dock"] },
+  // 05 game
+  { id: "loadout", cl: "game", role: "lead", x: 520, y: 1100, w: 1200, h: 750, bg: "#1d2422", html: `<img src="${C.game.lead.src}" alt="${C.game.lead.alt}"><span class="ring" style="left:${C.game.spots.shirt[0] * 100}%;top:${C.game.spots.shirt[1] * 100}%;width:${C.game.spots.shirt[2] * 100}%;height:${C.game.spots.shirt[3] * 100}%"><em>Back print</em></span>`, lbl: ["In-game capture", "The Loadout"] },
+  { id: "atlas", cl: "game", role: "det", of: "loadout", x: -60, y: 1190, w: 540, h: 540, bg: "#2a2c2a", html: `<img src="${C.game.detail.src}" alt="${C.game.detail.alt}"><span class="ring" style="left:57%;top:27%;width:33%;height:60%"><em>Stored upside down</em></span>`, lbl: ["Working detail", "Shirt texture atlas"] }
+];
+const WT = [["01", "Identity", 560, 120], ["02", "Illustration", 2440, 170], ["05", "Game", -60, 960], ["03", "Print", 640, 2760], ["04", "Web", 1800, 3090]];
+const LAMPS = [["hero", 2350, 1630, 1900], ["identity", 1450, 650, 1900], ["illustration", 3200, 660, 1700], ["print", 1170, 2360, 1500], ["web", 2390, 2650, 1600], ["game", 760, 1470, 1800]];
+const I = Object.fromEntries(ITEMS.map(t => [t.id, t]));
+const cam = $("#cam");
+cam.innerHTML = LAMPS.map(([cl, x, y, d]) => `<span class="lamp" data-cl="${cl}" style="left:${x - d / 2}px;top:${y - d / 2}px;width:${d}px;height:${d}px"></span>`).join("") +
+  WT.map(([n, t, x, y]) => `<span class="wt" style="left:${x}px;top:${y}px"><i>${n}</i>${t}</span>`).join("") +
+  `<svg class="wires" id="wires" width="10" height="10"></svg>` +
+  ITEMS.map(t => `<figure class="it ${t.role === "det" ? "det" : ""}" id="w-${t.id}" data-cl="${t.cl}" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;z-index:${t.role === "det" ? 1 : 2}">
+    <div class="fr ${t.pad ? "pad" : ""} ${t.cls || ""}" style="--bg:${t.bg}">${t.html}</div>${t.role !== "det" ? '<span class="pin"></span>' : ""}
+    <figcaption class="lbl"><em>${t.lbl[0]}</em><b>${t.lbl[1]}</b></figcaption></figure>`).join("");
+S.proof($("#w-proof .pfit"));
+
+/* wires: working detail ↔ where it lands in the finished piece (unit coordinates) */
+const ctr = (id, fx = .5, fy = .5) => [I[id].x + I[id].w * fx, I[id].y + I[id].h * fy];
+const WIRES = [
+  { cl: "web", pts: C.web.rings.desk.map((q, i) => [ctr("desk", q[0] + q[2] / 2, q[1] + q[3]), ctr("phone", C.web.rings.phone[i][0] + C.web.rings.phone[i][2] / 2, C.web.rings.phone[i][1] + C.web.rings.phone[i][3])]) },
+  { cl: "game", pts: [[ctr("loadout", C.game.spots.shirt[0], C.game.spots.shirt[1] + C.game.spots.shirt[3] / 2), ctr("atlas", .9, .57)]] },
+  { cl: "illustration", pts: [[ctr("tee", .72, .38), ctr("line", .08, .38)]] },
+  { cl: "identity", pts: [[ctr("seal", .02, .5), ctr("mono", .98, .5)]] }
+];
+$("#wires").innerHTML = WIRES.map(w => w.pts.map(([a, b]) => { const mx = (a[0] + b[0]) / 2, my = Math.max(a[1], b[1]) + 120 + Math.abs(a[0] - b[0]) * .08, len = Math.hypot(b[0] - a[0], b[1] - a[1]) * 1.25;
+  return `<g data-cl="${w.cl}"><path d="M${a[0]} ${a[1]}Q${mx} ${my} ${b[0]} ${b[1]}"/><circle cx="${a[0]}" cy="${a[1]}" r="9"/><circle cx="${b[0]}" cy="${b[1]}" r="9"/></g>`; }).join("")).join("");
+
+$$("#wires path").forEach(p => p.style.setProperty("--len", Math.ceil(p.getTotalLength()) + 2));
+
+/* frames: what the camera should hold (unit bounding boxes) */
+const box = (ids, pad = .1, below = 70) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; ids.forEach(id => { const t = I[id]; x0 = Math.min(x0, t.x); y0 = Math.min(y0, t.y); x1 = Math.max(x1, t.x + t.w); y1 = Math.max(y1, t.y + t.h + below); });
+  const w = x1 - x0, h = y1 - y0, p = Math.max(w, h) * pad; return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: w + p * 2, h: h + p * 2 }; };
+const ORDER = ["identity", "illustration", "print", "web", "game"];
+const LEAD = { identity: "seal", illustration: "tee", print: "flyer", web: "desk", game: "loadout" };
+const DET = { identity: "mono", illustration: "line", print: "proof", web: "phone", game: "atlas" };
+const FR = { hero: box(["portrait", "seal", "tee", "loadout"], .05), all: box(ITEMS.map(t => t.id), .04), close: box(["portrait"], .02, 0) };
+ORDER.forEach(k => { FR["lead-" + k] = box([LEAD[k]], .14); FR["open-" + k] = box([LEAD[k], DET[k]], .07); });
+
+/* steps for the five capabilities */
+$("#steps .out").insertAdjacentHTML("beforebegin", ORDER.map(k => { const c = C[k];
+  const tools = c.tools.length && !c.credits ? `<dt>Tools</dt><dd><div class="tl">${c.tools.map(t => `<span>${t}</span>`).join("")}</div></dd>` : "";
+  const credits = c.credits ? `<dt>Credits</dt><dd><ul class="cr">${c.credits.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join("")}</ul></dd>` : "";
+  const dec = c.decision.replace(/^([^.]+\.)/, "<b>$1</b>");
+  const links = c.go.map(([g, t]) => `<a class="btn btn-solid" data-page-link="${g}" data-btn>${t}</a>`).join("") +
+    (c.labs ? `<a class="btn btn-line" href="${c.labs[0]}" target="_blank" rel="noopener" data-btn="ext">${c.labs[1]}</a>` : "") +
+    (c.play ? `<a class="btn btn-line" href="${c.play[0]}" target="_blank" rel="noopener" data-btn="ext">${c.play[1]}</a>` : "") +
+    (c.deeper ? `<a class="st" data-page-link="${c.deeper[0]}">${c.deeper[1]} →</a>` : "") +
+    (c.also ? `<a class="st" href="${story(...c.also.story)}">Pattern design · Lafferty Daniels →</a>` : "") +
+    `<a class="st" href="${story(c.story[0], c.story[1])}">${c.story[2]} →</a>`;
+  const note = k === "print" ? `<p class="nt">${c.detail.note} ${c.lead.credit}</p>` : k === "identity" ? `<p class="nt">The presentation sheet beside it shows how the mark developed.</p>` : "";
+  return `<article class="step cap" id="cap-${k}" data-f="${k}">
+    <div class="card">
+      <p class="kick">${c.n} <span>· ${c.short} · ${c.lead.who}</span></p>
+      <h2>${c.need}</h2>
+      <p class="fin"><em>Finished</em><b>${c.lead.t}</b><span>${c.lead.kind}</span></p>
+      <button class="insp" aria-pressed="false" data-k="${k}">${PLUS}<span>Inspect the work</span></button>
+      <dl><dt>My part</dt><dd>${c.part}</dd><dt>What it reveals</dt><dd class="dec">${dec}</dd><dt>You could commission</dt><dd>${c.commission}</dd>${tools}${credits}</dl>
+      ${note}<div class="lk">${links}</div>
+    </div></article>`; }).join(""));
+$$("#steps [data-page-link]").forEach(a => a.href = href(a.dataset.pageLink));
+$$("#steps [data-btn]").forEach(a => { if (!a.querySelector("svg")) a.insertAdjacentHTML("beforeend", a.dataset.btn === "ext" ? EXT : ARW); });
+$("#nd").innerHTML = ORDER.map((k, i) => `<li><button data-go="${i + 2}"><i>${C[k].n}</i><b>${C[k].need}</b><span>→</span></button></li>`).join("");
+
+/* mini-map */
+const ALL = FR.all, mm0 = { x: ALL.cx - ALL.w / 2, y: ALL.cy - ALL.h / 2 };
+$("#mini").setAttribute("viewBox", `${mm0.x} ${mm0.y} ${ALL.w} ${ALL.h}`);
+$("#mini").innerHTML = ITEMS.map(t => `<rect class="m" data-id="${t.id}" data-cl="${t.cl}" x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" rx="20"/>`).join("") + `<rect class="v" id="mv" rx="40"/>`;
+
+/* ===================== the camera ===================== */
+const steps = $$("#steps .step"), N = steps.length;
+let tops = [];
+const desk = () => innerWidth > 980;
+const P = () => desk() ? { A: .8, B: .1, C: -.2, D: -.62 } : { A: 1.02, B: .66, C: .5, D: .12 };
+const measure = () => { tops = steps.map(s => s.getBoundingClientRect().top + scrollY); };
+const region = () => { const st = $("#stage"), H = st.clientHeight, W = innerWidth;
+  return desk() ? { x: W * .45, y: 96, w: W * .55 - Math.max(24, W * .035), h: H - 96 - 84 } : { x: 14, y: 82, w: W - 28, h: H - 82 - 44 }; };
+const fit = (f, R) => { const s = Math.min(R.w / f.w, R.h / f.h); return { cx: f.cx, cy: f.cy, s }; };
+const mix = (a, b, t) => ({ cx: lerp(a.cx, b.cx, t), cy: lerp(a.cy, b.cy, t), s: Math.exp(lerp(Math.log(a.s), Math.log(b.s), t)) });
+const stepCam = (i, r, R) => { const f = steps[i].dataset.f;
+  if (f === "hero") return fit(FR.hero, R); if (f === "all" || f === "allOpen") return fit(FR.all, R);
+  return mix(fit(FR["lead-" + f], R), fit(FR["open-" + f], R), r); };
+const rT = new Array(N).fill(0), rC = new Array(N).fill(0);
+let posC = 0, intro = reduce ? 1 : 0, first = true;
+const camEl = cam, mv = $("#mv");
+function targets() {
+  const y = scrollY, vh = innerHeight, p = P(); let pos = 0;
+  for (let i = 0; i < N; i++) { const t = tops[i] - y;
+    if (i > 0) pos += ease(clamp((p.A * vh - t) / ((p.A - p.B) * vh)));
+    rT[i] = clamp((p.C * vh - t) / ((p.C - p.D) * vh)); }
+  if (reduce) { pos = Math.round(pos); for (let i = 0; i < N; i++) rT[i] = rT[i] >= .5 ? 1 : 0; }
+  return pos;
+}
+function render(dt = 1 / 60) {
+  if (!tops.length) return;
+  const posT = targets(), k = reduce || first ? 1 : 1 - Math.exp(-dt * 7.5);
+  posC += (posT - posC) * k; for (let i = 0; i < N; i++) rC[i] += (rT[i] - rC[i]) * (reduce || first ? 1 : 1 - Math.exp(-dt * 6));
+  first = false;
+  const R = region(), a = Math.min(N - 1, Math.floor(posC)), b = Math.min(N - 1, a + 1), t = posC - a;
+  let c = mix(stepCam(a, rC[a], R), stepCam(b, rC[b], R), t);
+  // long pans pull back a little in the middle, like a camera on a dolly
+  const ca = stepCam(a, rC[a], R), cb = stepCam(b, rC[b], R), dist = Math.hypot(ca.cx - cb.cx, ca.cy - cb.cy);
+  c.s *= 1 - Math.min(.42, dist / 5200) * Math.sin(Math.PI * t);
+  if (intro < 1) c = mix(fit(FR.close, R), c, ease(intro));
+  const tx = R.x + R.w / 2 - c.cx * c.s, ty = R.y + R.h / 2 - c.cy * c.s;
+  camEl.style.transform = `translate3d(${tx}px,${ty}px,0) scale(${c.s})`;
+  // working details slide out from behind their finished piece
+  steps.forEach((st, i) => { const f = st.dataset.f; if (!DET[f]) return; const r = ease(clamp(rC[i])), d = I[DET[f]], l = I[LEAD[f]], el = $("#w-" + d.id);
+    const dx = (l.x + l.w / 2) - (d.x + d.w / 2), dy = (l.y + l.h / 2) - (d.y + d.h / 2);
+    el.style.transform = `translate(${dx * (1 - r)}px,${dy * (1 - r)}px) rotate(${-6 * (1 - r)}deg) scale(${.82 + .18 * r})`;
+    el.style.opacity = clamp(r * 5); el.style.setProperty("--r", r);
+    $("#w-" + l.id).style.setProperty("--r", clamp((r - .55) / .45));
+    $$(`#wires g[data-cl="${f}"]`).forEach(g => g.style.setProperty("--r", clamp((r - .6) / .4)));
+    if (f === "illustration") $("#w-line .fr").style.setProperty("--w", (100 - 48 * clamp((r - .45) / .55)) + "%");
+    const btn = $(`.insp[data-k="${f}"]`), on = r > .5; if (btn.getAttribute("aria-pressed") !== String(on)) { btn.setAttribute("aria-pressed", on); $("span", btn).textContent = on ? "Back to the finished piece" : "Inspect the work"; } });
+  // focus: dim what isn't on this stop
+  const fi = steps[Math.round(posC)].dataset.f, focus = fi === "hero" ? ["portrait", "seal", "tee", "loadout"] : (fi === "all" || fi === "allOpen") ? null : ITEMS.filter(t => t.cl === fi).map(t => t.id);
+  if (focus !== render.lastFocus && String(focus) !== String(render.lastFocus)) { render.lastFocus = focus;
+    ITEMS.forEach(t => $("#w-" + t.id).classList.toggle("dim", !!focus && !focus.includes(t.id)));
+    $$(".lamp").forEach(l => l.classList.toggle("on", !focus || l.dataset.cl === fi || (fi === "hero" && l.dataset.cl === "hero")));
+    $$("#mini .m").forEach(m => m.classList.toggle("on", !!focus && focus.includes(m.dataset.id)));
+    $(".hud").classList.toggle("h0", fi === "hero");
+    const c2 = C[fi]; $("#hudK").textContent = c2 ? `${c2.n} / 05 · ${c2.short}` : fi === "hero" ? "Meet Brandon" : "The whole wall"; $("#hudT").textContent = c2 ? c2.lead.who : fi === "hero" ? "Brandon Francis" : "Identity → Digital"; }
+  // mini-map view box
+  const st = $("#stage"); mv.setAttribute("x", -tx / c.s); mv.setAttribute("y", -ty / c.s); mv.setAttribute("width", st.clientWidth / c.s); mv.setAttribute("height", st.clientHeight / c.s);
+}
+const ready = () => { measure(); render(); };
+gsap.ticker.add((t, dt) => render(Math.min(.05, dt / 1000)));
+addEventListener("resize", () => { measure(); first = true; });
+ScrollTrigger.addEventListener("refresh", measure);
+new ResizeObserver(measure).observe($("#steps"));
+measure();
+// the opening: the camera starts on the portrait and pulls back to the work beside it
+if (!reduce) (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+  gsap.to({ v: 0 }, { v: 1, duration: 2.2, delay: .25, ease: "power2.inOut", onUpdate() { intro = this.targets()[0].v; } });
+  gsap.from(".hero h1 .ln>span", { yPercent: 110, duration: 1.2, stagger: .1, ease: "expo.out", delay: .4 });
+  gsap.from(".hero .kick,.hero .intro,.hero .cta-row,.hero .scrollcue", { y: 22, autoAlpha: 0, duration: 1, stagger: .08, ease: "power3.out", delay: .8 });
+});
+
+/* jumping: needs, inspect buttons and in-page anchors scroll to the matching camera position */
+const yFor = (i, reveal) => { const p = P(), vh = innerHeight; return tops[i] - (reveal ? p.D - .04 : desk() ? p.C + .01 : (p.B + p.C) / 2) * vh; };
+window.__yFor = (i, r) => { measure(); return yFor(i, r); };
+const go = y => WC.lenis ? WC.lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+$("#nd").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(yFor(+b.dataset.go, false)); });
+$$(".insp").forEach(b => b.addEventListener("click", () => { const i = steps.indexOf(b.closest(".step")); go(yFor(i, b.getAttribute("aria-pressed") !== "true")); }));
+document.addEventListener("click", e => { const a = e.target.closest('a[href^="#cap-"],a[href="#capabilities"]'); if (!a) return; const i = steps.indexOf($(a.getAttribute("href")));
+  if (i < 0) return; e.preventDefault(); e.stopPropagation(); go(yFor(i, false)); }, true);
+
+/* ===================== experience: the spotlight moves down the list ===================== */
+$("#xpImg").src = S.PORTRAIT.src;
+$("#hist").innerHTML = S.HISTORY.map(h => `<li><i>${h.role}</i><b>${h.org}</b><p>${h.d}</p>${h.link ? `<a data-page-link="${h.link[0]}">${h.link[1]} →</a>` : ""}</li>`).join("");
+$("#rv").textContent = S.HISTORY_NOTE;
+$$("#hist [data-page-link]").forEach(a => a.href = href(a.dataset.pageLink));
+$$("#hist li").forEach(li => reduce ? li.classList.add("on") : ScrollTrigger.create({ trigger: li, start: "top 68%", end: "bottom 32%", toggleClass: "on" }));
+
+/* ===================== clients: a draggable reel ===================== */
+const reel = $("#reel");
+reel.innerHTML = S.CLIENTS.map(c => `<a class="rc ${c.own ? "own" : ""}" href="${story(c.s, c.ch)}" draggable="false"><div class="im" style="--bg:${c.bg}"><img src="${c.img}" alt="${c.t}" loading="lazy" draggable="false"></div>
+  <div class="tx"><em>${c.own ? "Studio work" : "Client"}</em><b>${c.t}</b><p>${c.d}</p><span>Open the story →</span></div></a>`).join("");
+(() => { let down = null, moved = 0;
+  reel.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; down = { x: e.clientX, s: reel.scrollLeft }; moved = 0; });
+  addEventListener("pointermove", e => { if (!down) return; const d = e.clientX - down.x; moved = Math.max(moved, Math.abs(d)); if (moved > 4) reel.classList.add("drag"); reel.scrollLeft = down.s - d; });
+  addEventListener("pointerup", () => { if (!down) return; down = null; setTimeout(() => reel.classList.remove("drag"), 0); });
+  reel.addEventListener("click", e => { if (moved > 6) { e.preventDefault(); moved = 0; } }, true);
+  const step = () => reel.querySelector(".rc").offsetWidth + 16;
+  $("#rPrev").onclick = () => reel.scrollBy({ left: -step(), behavior: "smooth" }); $("#rNext").onclick = () => reel.scrollBy({ left: step(), behavior: "smooth" });
+  const bar = () => { const m = reel.scrollWidth - reel.clientWidth, f = m > 0 ? reel.scrollLeft / m : 0; $("#rBar").style.width = (reel.clientWidth / reel.scrollWidth * 100) + "%"; $("#rBar").style.left = f * (100 - reel.clientWidth / reel.scrollWidth * 100) + "%"; };
+  reel.addEventListener("scroll", bar, { passive: true }); addEventListener("resize", bar); bar();
+  if (!reduce) gsap.from("#reel .rc", { x: 120, autoAlpha: 0, stagger: .08, duration: 1, ease: "expo.out", scrollTrigger: { trigger: "#reel", start: "top 85%" } }); })();
+
+/* ===================== who we serve: rows light up as they pass ===================== */
+$("#aud").innerHTML = S.AUDIENCES.map((a, i) => `<li><a href="${href("work")}?audience=${a.k}#all"><i>${String(i + 1).padStart(2, "0")}</i><b>${a.t}</b>
+  <p><small>Start with</small>${a.ex}</p><span class="th">${a.s.map((s, j) => `<img src="${S.sm(B[s].cover.f)}" alt="" loading="lazy" style="--b:${B[s].bg};--k:${j}">`).join("")}<span class="go">See the work →</span></span></a></li>`).join("");
+$$("#aud a").forEach(a => !reduce && ScrollTrigger.create({ trigger: a, start: "top 52%", end: "bottom 52%", toggleClass: "on" }));
+
+/* ===================== from the studio ===================== */
+$("#portals").innerHTML = S.ELSEWHERE.map(e => `<a class="po" href="${e.url}" target="_blank" rel="noopener"><span class="bgi"><img src="${e.img}" alt="" loading="lazy"></span><em>${e.host}</em><b>${e.t}${EXT}</b><p>${e.d}</p></a>`).join("");
+if (!reduce) $$(".po .bgi").forEach(b => gsap.fromTo(b, { yPercent: -8 }, { yPercent: 8, ease: "none", scrollTrigger: { trigger: b.parentElement, start: "top bottom", end: "bottom top", scrub: true } }));
+
+/* ===================== start ===================== */
+if (!reduce) gsap.from(".blank", { rotation: -6, y: 60, autoAlpha: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: "#start", start: "top 75%" } });
+
+splitReveal(); rise(); magnets(".hero .btn,.start .btn");
+const settle = () => { ScrollTrigger.sort(); ScrollTrigger.refresh(); measure(); };
+settle(); addEventListener("load", settle);
+let rt = 0; document.addEventListener("load", e => { if (e.target.tagName === "IMG") { clearTimeout(rt); rt = setTimeout(() => { ScrollTrigger.refresh(); measure(); }, 250); } }, true);
+})();
+</script>
+</body>
+</html>

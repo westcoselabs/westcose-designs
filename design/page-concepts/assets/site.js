@@ -20,20 +20,19 @@ const CHEV = '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-
 /* ===== the site map, as agreed in docs/direction/README.md =====
    a/b: the two proposals in this folder · done: an approved or finished concept elsewhere in design/ */
 const PAGES = {
-  "work":                { t: "Work", route: "/portfolio/", a: "work-a.html", b: "work-b.html" },
+  "work":                { t: "Work", route: "/portfolio/", a: "work-a.html", b: "work-b.html", c: "work-c.html", e: "work-d.html", r2: "Design in Use|Dashboard" },
   "services":            { t: "All services", route: "/services/", a: "services-a.html", b: "services-b.html" },
   "logo-design":         { t: "Logo Design", route: "/logo-design/", done: "../logo-concepts/f-design-rounds.html", d: "Design rounds narrowed to one final mark" },
   "brand-identity":      { t: "Brand Identity", route: "/services/brand-identity/", done: "../brand-identity-concepts/index.html", d: "Lockups, palettes, patterns and the kit" },
   "illustration":        { t: "Illustration", route: "/illustration-design/", done: "../illustration-concepts/01-ink-flow.html", d: "Detailed drawings for apparel and print" },
-  "web-design":          { t: "Web Design", route: "/website-design/", a: "web-design-a.html", b: "web-design-b.html", d: "Responsive websites, built at WestCose Labs" },
+  "web-design":          { t: "Web Design", route: "/website-design/", a: "web-design-a.html", b: "web-design-b.html", c: "web-design-c.html", e: "web-design-d.html", x: "web-design-e.html", r2: "One Browser|Coast Highway|Liquid Glass", d: "Responsive websites, built at WestCose Labs" },
   "game-artwork":        { t: "Game Artwork", route: "/services/game-artwork/", a: "game-artwork-a.html", b: "game-artwork-b.html", c: "game-artwork-c.html", e: "game-artwork-d.html", r2: "Counter|Night Shift", d: "Textures, sprites and props, checked in-game" },
   "apparel-merchandise": { t: "Apparel & Merch", route: "/services/apparel-merchandise/", a: "apparel-a.html", b: "apparel-b.html", c: "apparel-c.html", e: "apparel-d.html", x: "apparel-e.html", r2: "Everywhere|After Hours|Sundown", d: "Garment artwork, proofs and DTF printing" },
-  "packaging-labels":    { t: "Packaging & Labels", route: "/services/packaging-labels/", a: "packaging-a.html", b: "packaging-b.html", d: "Dielines, color setup and preflight" },
+  "packaging-labels":    { t: "Packaging & Labels", route: "/services/packaging-labels/", a: "packaging-a.html", b: "packaging-b.html", c: "packaging-c.html", e: "packaging-d.html", r2: "Light Booth|Exploded View", d: "Cartons, labels and approval proofs" },
   "print-design":        { t: "Business Cards, Flyers & Signs", route: "/services/print-design/", a: "print-a.html", b: "print-b.html", d: "Cards, flyers and signs, ready for the printer" },
-  "studio":              { t: "About Brandon", route: "/studio/", a: "studio-a.html", b: "studio-b.html" },
-  "process":             { t: "Process", route: "/process/", a: "process-a.html", b: "process-b.html" },
-  "capabilities":        { t: "Capabilities", route: "/capabilities/", a: "capabilities-a.html", b: "capabilities-b.html" },
-  "start-a-project":     { t: "Start a Project", route: "/start-a-project/", a: "start-a-project-a.html", b: "start-a-project-b.html" }
+  "studio":              { t: "About Brandon", route: "/studio/", a: "studio-a.html", b: "studio-b.html", c: "studio-c.html", e: "studio-d.html", x: "studio-e.html", f: "studio-f.html", g: "studio-g.html", h: "studio-h.html", r2: "Proof Sheet|Studio Wall|Studio Row|Desktop|After Hours|Fresh Paint" },
+  "capabilities":        { t: "Capabilities", route: "/capabilities/", a: "capabilities-a.html", b: "capabilities-b.html", c: "capabilities-c.html", e: "capabilities-d.html", x: "capabilities-e.html", r2: "Proof Table|Back Print|I Can Make That" },
+  "start-a-project":     { t: "Start a Project", route: "/start-a-project/", a: "start-a-project-a.html", b: "start-a-project-b.html", c: "start-a-project-c.html", e: "start-a-project-d.html", r2: "Print Ticket|Studio Hours" }
 };
 const GROUPS = [
   ["Identity", ["logo-design", "brand-identity"]],
@@ -45,11 +44,11 @@ const EXTERNAL = {
   shop: { t: "WestCose Shop", url: "https://shop.westcose.com", d: "Studio apparel and products" },
   world: { t: "WestCose World", url: "https://world.westcose.com", d: "The playable game, artwork in context" }
 };
-const href = k => { const p = PAGES[k]; return p ? (p.x || p.c || p.a || p.done) : "#"; }; // x / c: newer rounds, opened first
+const href = k => { const p = PAGES[k]; return k === "work" ? p.e : p ? (p.x || p.c || p.a || p.done) : "#"; };
 const body = document.body;
 const PAGE = body.dataset.page || "", CONCEPT = body.dataset.concept || "";
 const SERVICE_OF = { "web-design": "web-interface", "apparel-merchandise": "apparel-merchandise", "print-design": "print-design" };
-const inquiry = slug => `${PAGES["start-a-project"].a}?service=${encodeURIComponent(slug)}`;
+const inquiry = slug => `${href("start-a-project")}?service=${encodeURIComponent(SERVICE_OF[slug] || slug)}`;
 
 /* ===== header ===== */
 function header() {
@@ -63,11 +62,10 @@ function header() {
       <a class="${cur("work")}" href="${href("work")}">Work</a>
       <div class="sh-dd"><button aria-expanded="false" aria-controls="ddSvc" class="${PAGES[PAGE] && (GROUPS.some(g => g[1].includes(PAGE)) || PAGE === "services") ? "cur" : ""}">Services ${CHEV}</button>
         <div class="sh-panel svc" id="ddSvc">${svcLinks}<a class="sh-all" href="${href("services")}"><span>All services · how each one works</span>${ARW.replace("<svg", '<svg class="ico"')}</a></div></div>
-      <div class="sh-dd"><button aria-expanded="false" aria-controls="ddStd" class="${["studio", "process", "capabilities"].includes(PAGE) ? "cur" : ""}">Studio ${CHEV}</button>
+      <div class="sh-dd"><button aria-expanded="false" aria-controls="ddStd" class="${["studio", "capabilities"].includes(PAGE) ? "cur" : ""}">Studio ${CHEV}</button>
         <div class="sh-panel std" id="ddStd">
           <div class="sh-grp"><h6>Studio</h6>
-            <a class="${cur("studio")}" href="${href("studio")}"><b>About Brandon</b><span>Résumé, clients and who we serve</span></a>
-            <a class="${cur("process")}" href="${href("process")}"><b>Process</b><span>Four steps from brief to handoff</span></a>
+            <a class="${cur("studio")}" href="${href("studio")}"><b>About Brandon</b><span>Résumé and the WestCose studios</span></a>
             <a class="${cur("capabilities")}" href="${href("capabilities")}"><b>Capabilities</b><span>Tools, paired with what they make</span></a></div>
           <div class="sh-grp"><h6>From the Studio</h6>${Object.values(EXTERNAL).map(e => `<a href="${e.url}" target="_blank" rel="noopener"><b>${e.t} ${EXT}</b><span>${e.d}</span></a>`).join("")}</div>
         </div></div>
@@ -89,7 +87,7 @@ function header() {
   /* phone sheet */
   const sheet = document.createElement("div"); sheet.className = "sh-sheet"; sheet.setAttribute("aria-label", "Menu");
   sheet.innerHTML = `<a href="${href("work")}">Work</a>${GROUPS.map(([g, ks]) => `<div class="sub"><h6>${g}</h6>${ks.map(k => `<a href="${href(k)}">${PAGES[k].t}</a>`).join("<br>")}</div>`).join("")}
-    <a href="${href("services")}">All services</a><div class="sub"><h6>Studio</h6><a href="${href("studio")}">About Brandon</a><br><a href="${href("process")}">Process</a><br><a href="${href("capabilities")}">Capabilities</a></div>
+    <a href="${href("services")}">All services</a><div class="sub"><h6>Studio</h6><a href="${href("studio")}">About Brandon</a><br><a href="${href("capabilities")}">Capabilities</a></div>
     <div class="sub"><h6>From the Studio</h6>${Object.values(EXTERNAL).map(e => `<a href="${e.url}" target="_blank" rel="noopener">${e.t} ↗</a>`).join("<br>")}</div>
     <a class="btn btn-accent" style="align-self:flex-start" href="${href("start-a-project")}">Start a Project</a>`;
   document.body.appendChild(sheet);
@@ -112,7 +110,7 @@ function footer() {
         <p class="mono" style="margin-top:22px;color:var(--muted)">Bakersfield, CA · <a href="mailto:hello@westcosedesigns.com" style="color:var(--soft)">hello@westcosedesigns.com</a></p></div>
       <div><h6>Work</h6><ul><li><a href="${href("work")}">All brands</a></li><li><a href="${href("work")}#featured">Featured work</a></li><li><a href="${href("services")}">All services</a></li></ul></div>
       <div><h6>Services</h6><ul>${GROUPS.flatMap(g => g[1]).map(k => `<li><a href="${href(k)}">${PAGES[k].t}</a></li>`).join("")}</ul></div>
-      <div><h6>Studio</h6><ul><li><a href="${href("studio")}">About Brandon</a></li><li><a href="${href("process")}">Process</a></li><li><a href="${href("capabilities")}">Capabilities</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy</a></li></ul></div>
+      <div><h6>Studio</h6><ul><li><a href="${href("studio")}">About Brandon</a></li><li><a href="${href("capabilities")}">Capabilities</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy</a></li></ul></div>
       <div><h6>From the Studio</h6><ul>${Object.values(EXTERNAL).map(e => `<li><a href="${e.url}" target="_blank" rel="noopener">${e.t} ↗</a></li>`).join("")}</ul></div>
     </div>
     <div class="sf-base mono"><span>© 2026 WestCose Designs</span><span>${(PAGES[PAGE] || {}).t || ""} — ${document.title.split("·").pop().trim()}</span></div>`;
@@ -124,7 +122,10 @@ function switcher() {
   const el = document.createElement("nav"); el.className = "cx"; el.setAttribute("aria-label", "Concept switcher");
   const names = (body.dataset.names || "A|B").split("|");
   el.innerHTML = `<a class="idx" href="index.html" title="All page concepts">▦ Index</a><span class="pg">${p.t} · ${p.route}</span>
-    <a class="${CONCEPT === "a" ? "on" : ""}" href="${p.a}" title="${names[0]}">A<span class="nm"> · ${names[0]}</span></a><a class="${CONCEPT === "b" ? "on" : ""}" href="${p.b}" title="${names[1]}">B<span class="nm"> · ${names[1]}</span></a>${p.c ? `<span class="r2">Round 2</span><a class="${CONCEPT === "c" ? "on" : ""}" href="${p.c}" title="${p.r2.split("|")[0]}">C<span class="nm"> · ${p.r2.split("|")[0]}</span></a><a class="${CONCEPT === "d" ? "on" : ""}" href="${p.e}" title="${p.r2.split("|")[1]}">D<span class="nm"> · ${p.r2.split("|")[1]}</span></a>${p.x ? `<a class="${CONCEPT === "e" ? "on" : ""}" href="${p.x}" title="${p.r2.split("|")[2]}">E<span class="nm"> · ${p.r2.split("|")[2]}</span></a>` : ""}` : ""}
+    <a class="${CONCEPT === "a" ? "on" : ""}" href="${p.a}" title="${names[0]}">A<span class="nm"> · ${names[0]}</span></a><a class="${CONCEPT === "b" ? "on" : ""}" href="${p.b}" title="${names[1]}">B<span class="nm"> · ${names[1]}</span></a>${p.c ? `<span class="r2">Round 2</span><a class="${CONCEPT === "c" ? "on" : ""}" href="${p.c}" title="${p.r2.split("|")[0]}">C<span class="nm"> · ${p.r2.split("|")[0]}</span></a>${p.e ? `<a class="${CONCEPT === "d" ? "on" : ""}" href="${p.e}" title="${p.r2.split("|")[1]}">D<span class="nm"> · ${p.r2.split("|")[1]}</span></a>` : ""}${p.x ? `<a class="${CONCEPT === "e" ? "on" : ""}" href="${p.x}" title="${p.r2.split("|")[2]}">E<span class="nm"> · ${p.r2.split("|")[2]}</span></a>` : ""}` : ""}
+    ${p.f ? `<a href="${p.f}" title="${p.r2.split("|")[3]}">F<span class="nm"> · ${p.r2.split("|")[3]}</span></a>` : ""}
+    ${p.g ? `<a href="${p.g}" title="${p.r2.split("|")[4]}">G<span class="nm"> · ${p.r2.split("|")[4]}</span></a>` : ""}
+    ${p.h ? `<a href="${p.h}" title="${p.r2.split("|")[5]}">H<span class="nm"> · ${p.r2.split("|")[5]}</span></a>` : ""}
     <button class="cx-min" aria-label="Minimise switcher">–</button>`;
   document.body.appendChild(el);
   $(".cx-min", el).addEventListener("click", () => el.classList.toggle("min"));

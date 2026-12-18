@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capabilities · I can make that | E · WestCose Designs</title>
+<meta name="description" content="Logos, illustration, apparel, packaging, print, websites and game artwork, and the programs Brandon Francis makes them in.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://westcosedesigns.com/capabilities/">
+<link rel="icon" href="../images/westcose-logos/monogram.svg">
+<link rel="stylesheet" href="assets/studio/common.css">
+<link rel="stylesheet" href="assets/studio/footer.css">
+<link rel="stylesheet" href="assets/studio/night.css">
+<!-- The HTML & CSS stage spells the logo out of this stylesheet, so it stays in the page. -->
+<style id="sheet">
+@font-face { font-family: Script; src: url(../../app/fonts/yellowtail-latin.woff2); font-display: swap; }
+:root { --spread: cubic-bezier(.16, 1, .3, 1); --desk: clamp(272px, 34svh, 380px); --tabs: 48px; }
+.night main { overflow-x: clip; }
+.mono { font: 600 11px/1.35 Code, monospace; letter-spacing: .07em; text-transform: uppercase; }
+
+/* one sticky screen: the logo on top, the words underneath */
+.make { position: relative; background: var(--wc-black); }
+.pin { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) var(--tabs) var(--desk); height: 100svh; min-height: 560px; overflow: clip; }
+.flow .pin { position: sticky; top: 0; }
+.band { position: relative; overflow: hidden; background: #111; }
+.band canvas, .band .still { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.band .still { object-fit: cover; }
+.band canvas { touch-action: pan-y; user-select: none; -webkit-user-select: none; opacity: 0; transition: opacity .5s; }
+.band canvas.up { opacity: 1; }
+.band[data-can="open"] canvas { cursor: pointer; }
+.band[data-can="draw"] canvas { cursor: crosshair; }
+.band[data-can="grab"] canvas { cursor: default; }
+.band[data-can="grab"] canvas.over { cursor: grab; }
+.band[data-can="turn"] canvas { cursor: grab; }
+.band canvas.held { cursor: grabbing !important; }
+.hint { position: absolute; right: var(--pad); bottom: 18px; display: flex; align-items: center; gap: 9px; padding: 9px 14px; border-radius: 99px; background: #0c0c0be0; color: var(--wc-bone); opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .5s var(--spread); pointer-events: none; }
+.hint::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.hint.up { opacity: 1; transform: none; }
+
+/* the tabs sit under their own slice, then settle into a row */
+.tabs { position: relative; display: flex; border-bottom: 1px solid var(--line); background: var(--wc-black); }
+.tabs a { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: center; padding-left: 14px; color: var(--wc-stone-300); white-space: nowrap; overflow: hidden; transition: color .25s; }
+.live .tabs a { position: absolute; top: 0; bottom: 0; left: 0; }
+.tabs a::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 11px; background: #ece8dc59; }
+.tabs a::after { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--spread); }
+.tabs a:hover, .tabs a[aria-current], .tabs a.lit { color: var(--wc-bone); }
+.tabs a[aria-current]::after, .tabs a.lit::after { transform: none; }
+.tabs a:focus-visible { outline-offset: -4px; }
+.tabs img { display: none; }
+
+/* the words */
+.desk { position: relative; }
+.say { display: grid; align-items: center; gap: 4%; padding: 0 var(--pad); }
+.live .say { position: absolute; inset: 0; visibility: hidden; opacity: 0; transform: translateY(22px); transition: opacity .22s, transform .3s, visibility 0s .3s; }
+.live .say.on { visibility: visible; opacity: 1; transform: none; transition: opacity .4s .08s, transform .65s var(--spread) .05s; }
+.say h1, .say h2 { white-space: nowrap; line-height: 1; }
+.say p { text-wrap: pretty; }
+.opening { grid-template-columns: auto minmax(270px, 1fr); }
+.opening h1 { font-size: min(8.9vw, 17svh, 190px); }
+.opening h1 em, .say h2 i { font-style: normal; color: var(--accent); }
+.opening p { max-width: 36ch; margin-bottom: 18px; }
+.opening .cta { font: 600 12px/1.25 Code, monospace; letter-spacing: .06em; text-transform: uppercase; }
+.opening .actions { gap: 10px 24px; }
+.where { display: flex; align-items: center; gap: 14px; margin-bottom: clamp(8px, 1.6svh, 18px); color: var(--aqua); }
+.where::before { content: ""; width: 14px; height: 14px; background: var(--accent); clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%); }
+.tool { grid-template-columns: minmax(0, 36fr) minmax(0, 31fr) minmax(0, 29fr); }
+.tool h2 { font-size: min(5.9vw, 14svh, 132px); }
+.tool p { font-size: clamp(15px, 1.2vw, 19px); }
+.uses { display: flex; flex-wrap: wrap; gap: 4px 0; margin-top: 14px; list-style: none; color: var(--aqua); }
+.uses li + li::before { content: "/"; margin: 0 .7em; color: #ece8dc59; }
+.tool > .still { display: none; }
+
+/* the dials */
+.dial { display: grid; gap: 12px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: #141513; }
+.dial > div:first-child { display: flex; justify-content: space-between; gap: 12px; color: var(--wc-bone); }
+.dial output { color: var(--wc-signal-bright); font-variant-numeric: tabular-nums; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.dial button { min-height: 44px; padding: 0 15px; border: 1px solid var(--line); border-radius: 99px; color: var(--wc-text-warm); font-size: 14px; font-weight: 600; transition: background .2s, color .2s, border-color .2s; }
+.dial button:hover { border-color: var(--wc-bone); color: var(--wc-bone); }
+.dial button[aria-pressed="true"] { background: var(--wc-bone); border-color: var(--wc-bone); color: var(--wc-black); }
+.dial button:disabled { opacity: .4; pointer-events: none; }
+.dial .dot { width: 44px; padding: 0; display: grid; place-items: center; border-color: transparent; background: none !important; }
+.dial .dot::before { content: ""; width: 28px; height: 28px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px #fff3; transition: box-shadow .2s; }
+.dial .dot[aria-pressed="true"]::before { box-shadow: 0 0 0 3px #141513, 0 0 0 5px var(--wc-bone); }
+.dial input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: -6px 0; background: none; cursor: pointer; touch-action: pan-y; }
+.dial input::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--accent) var(--at, 0%), #ece8dc3d var(--at, 0%)); }
+.dial input::-moz-range-track { height: 3px; border-radius: 3px; background: #ece8dc3d; }
+.dial input::-moz-range-progress { height: 3px; background: var(--accent); }
+.dial input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -10.5px; border: 0; border-radius: 50%; background: var(--wc-bone); box-shadow: 0 2px 8px #0009; }
+.dial input::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--wc-bone); }
+.dial small { font-size: 13.5px; line-height: 1.45; color: var(--wc-stone-300); }
+.layers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.layers button { display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 9px; font-size: 13.5px; }
+.layers .icon { width: 17px; height: 17px; }
+.layers button[aria-pressed="false"] { opacity: .62; }
+.layers button[aria-pressed="false"] .icon { opacity: .25; }
+.inks { display: grid; grid-template-columns: repeat(4, auto); gap: 6px; }
+.inks button { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 8px; font-size: 13px; }
+.inks button::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px #8886; }
+.css { font: 500 14px/1.3 Code, monospace; color: var(--wc-stone-300); letter-spacing: 0; text-transform: none; }
+.css b { font-weight: 500; color: var(--aqua); }
+.css > div { display: flex; align-items: center; gap: 10px; padding-left: 2ch; }
+.css input { flex: 1; min-width: 60px; }
+
+/* what to hire me for */
+.hire { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 41%); gap: 0 6%; padding: clamp(90px, 11vw, 170px) var(--pad) clamp(70px, 8vw, 120px); }
+.hire > h2, .fluent > header { grid-column: 1 / -1; margin-bottom: clamp(34px, 4.5vw, 70px); }
+.hire h2 em, .fluent h2 em, .yours h2 em { font-style: normal; color: var(--accent); }
+.jobs { list-style: none; }
+.job { border-top: 1px solid var(--line); padding: clamp(26px, 2.6vw, 42px) 0 clamp(30px, 3vw, 48px); }
+.job h3 { font: 700 clamp(30px, 3.7vw, 62px)/1.02 Display, sans-serif; letter-spacing: -.025em; text-transform: uppercase; color: #ece8dc9e; transition: color .35s; }
+.job h3 a { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.job h3 .icon { width: .62em; height: .62em; color: var(--accent); opacity: 0; transform: translate(-8px, 8px); transition: opacity .3s, transform .5s var(--spread); }
+.job.on h3, .job h3 a:hover { color: var(--wc-bone); }
+.job.on h3 .icon { opacity: 1; transform: none; }
+.job > p { margin: 12px 0 16px; max-width: 44ch; }
+.job dl { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 6px 14px; font-size: 15px; color: var(--wc-text-warm); }
+.job dt { padding-top: 4px; color: var(--wc-stone-300); }
+.job figure { display: none; }
+.shelf { position: relative; }
+.shelf > div { position: sticky; top: max(108px, calc(50svh - 21vw + 30px)); aspect-ratio: 1 / 1.06; max-height: calc(100svh - 150px); width: 100%; overflow: hidden; border-radius: 10px; background: #151613; isolation: isolate; }
+.shelf figure, .job figure { --bg: #151613; background: var(--bg); overflow: hidden; }
+.shelf figure { position: absolute; inset: 0; }
+.shelf figure img, .job figure img { width: 100%; height: 100%; object-fit: var(--fit, cover); object-position: var(--pos, 50% 50%); padding: var(--in, 0); transform: scale(var(--zoom, 1)); transform-origin: var(--from, 50% 50%); }
+.shelf figcaption, .job figcaption { position: absolute; left: 14px; bottom: 14px; padding: 8px 12px; border-radius: 99px; background: #0c0c0bd9; color: var(--wc-bone); }
+
+/* fluent in */
+.fluent { padding: clamp(70px, 8vw, 120px) var(--pad) clamp(90px, 11vw, 170px); border-top: 1px solid var(--line); }
+.fluent > header { display: grid; grid-template-columns: 1fr minmax(0, 41%); gap: 20px 6%; align-items: end; }
+.fluent > header p { max-width: 40ch; }
+.fluent > header strong { color: var(--wc-bone); font-weight: 700; }
+.shelves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 5%; }
+.shelves h3 { padding-bottom: 14px; color: var(--aqua); }
+.shelves ul { list-style: none; }
+.shelves li { padding: 17px 0 19px; border-top: 1px solid var(--line); }
+.shelves b, .shelves li a { display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 600 clamp(22px, 1.95vw, 32px)/1.15 Display, sans-serif; letter-spacing: -.01em; text-transform: uppercase; color: var(--wc-bone); }
+.shelves li a span { transition: color .2s; }
+.shelves li a:hover span { color: var(--wc-signal-bright); }
+.shelves li a .icon { width: 20px; height: 20px; color: var(--accent); }
+.shelves li p { margin-top: 5px; font-size: 15px; color: var(--wc-stone-300); }
+
+/* your turn */
+.yours { position: relative; background: var(--wc-black); }
+.yours .band { height: clamp(250px, 54svh, 600px); }
+.yours .ask { display: grid; grid-template-columns: auto minmax(300px, 1fr); gap: 20px 6%; align-items: center; padding: clamp(34px, 4vw, 64px) var(--pad) clamp(110px, 11vw, 170px); }
+.yours h2 { font-size: min(8.9vw, 17svh, 160px); white-space: nowrap; }
+.yours label { display: block; margin-bottom: 8px; color: var(--aqua); }
+.yours input { width: 100%; padding: 6px 0 10px; border: 0; border-bottom: 2px solid var(--wc-bone); border-radius: 0; background: none; color: var(--wc-bone); font: 600 clamp(26px, 2.9vw, 46px)/1.2 Display, sans-serif; letter-spacing: -.01em; }
+.yours input::placeholder { color: #ece8dc59; }
+.yours input:focus { outline: 0; border-color: var(--accent); }
+.yours .ask p { margin: 14px 0 20px; max-width: 46ch; font-size: clamp(15px, 1.2vw, 19px); }
+
+.versions { position: fixed; z-index: 60; left: 14px; bottom: 14px; display: flex; align-items: center; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 99px; background: #0c0c0be6; color: var(--wc-stone-300); transition: transform .4s var(--ease); }
+.scrolled .versions { transform: translateY(70px); }
+.versions a { min-width: 32px; height: 32px; display: grid; place-items: center; border-radius: 99px; }
+.versions a:hover { color: var(--wc-bone); }
+.versions a[aria-current] { background: var(--wc-bone); color: var(--wc-black); }
+
+@media (min-width: 821px) and (max-width: 1180px) {
+  .tabs a { padding-left: 9px; font-size: 10px; letter-spacing: .02em; }
+  .tool { grid-template-columns: minmax(0, 30fr) minmax(0, 34fr) minmax(0, 33fr); gap: 3%; }
+  .tool h2 { font-size: min(4.7vw, 11svh); }
+  .dial { padding: 14px; }
+  .layers { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 820px) {
+  :root { --desk: clamp(330px, 45svh, 420px); --tabs: 50px; }
+  .pin { min-height: 0; }
+  .tabs a { padding: 8px 2px 6px; }
+  .tabs a::before { display: none; }
+  .tabs span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tabs img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; opacity: .6; transition: opacity .25s; }
+  .tabs a:is([aria-current], .lit) img { opacity: 1; }
+  .say { align-content: center; gap: 12px; }
+  .live .say { align-content: start; padding-top: clamp(14px, 2.6svh, 26px); }
+  .opening, .tool { grid-template-columns: minmax(0, 1fr); }
+  .opening h1 { font-size: min(13.4vw, 11svh); }
+  .opening p { margin: 2px 0 14px; max-width: 42ch; font-size: 16px; }
+  .where { margin-bottom: 8px; }
+  .tool h2 { font-size: min(11.6vw, 7svh); }
+  .tool p { font-size: 15.5px; line-height: 1.42; }
+  .uses { display: none; }
+  .dial { gap: 7px; padding: 12px 14px; }
+  .layers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .layers button { gap: 6px; padding: 0 9px; font-size: 13px; }
+  .hint { right: 12px; bottom: 12px; font-size: 10px; }
+  .hire { display: block; }
+  .shelf { display: none; }
+  .job { padding: 0 0 40px; border: 0; }
+  .job h3 { color: var(--wc-bone); font-size: clamp(30px, 9vw, 46px); }
+  .job h3 .icon { opacity: 1; transform: none; }
+  .job figure { position: relative; display: block; aspect-ratio: 1.18; margin-bottom: 18px; border-radius: 10px; }
+  .fluent > header { grid-template-columns: 1fr; }
+  .shelves { grid-template-columns: 1fr; gap: 46px; }
+  .yours .band { height: 40svh; }
+  .yours .ask { grid-template-columns: minmax(0, 1fr); padding-bottom: 130px; }
+  .yours h2 { font-size: 13.6vw; }
+  .versions { bottom: 6px; left: 8px; }
+}
+@media (max-width: 820px) and (max-height: 640px) {
+  .dial small { display: none; }
+}
+
+@media (min-width: 560px) and (max-height: 559px) {
+  .live .pin { min-height: 0; grid-template: minmax(0, 1fr) 40px / minmax(0, 1fr) minmax(0, 1fr); }
+  .live .band { grid-area: 1 / 1; }
+  .live .desk { grid-area: 1 / 2; }
+  .live .tabs { grid-area: 2 / 1 / auto / -1; border: 0; }
+  .live .say { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 8px; padding: 0 20px; }
+  .live .opening h1, .live .tool h2 { font-size: min(5.6vw, 14svh); }
+  .live .say p { font-size: 14.5px; line-height: 1.4; margin-bottom: 10px; }
+  .live .tool p { margin: 0; }
+  .live .uses, .live .dial small { display: none; }
+  .live .dial { padding: 10px 14px; gap: 6px; }
+  .live .layers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .live .layers button { padding: 0 8px; gap: 5px; font-size: 12.5px; }
+  .yours .band { height: 70svh; }
+}
+
+/* without the renderer: the seven tools in reading order, with stills */
+.make:not(.live) .pin { display: block; height: auto; }
+.make:not(.live) .band { height: 60svh; }
+.make:not(.live) .tabs { height: var(--tabs); }
+.make:not(.live) .desk { display: grid; gap: 70px; padding: 50px 0 80px; }
+.make:not(.live) .tool { grid-template-columns: 1fr 1fr; }
+.make:not(.live) .tool > .still { display: block; grid-column: 1 / -1; width: 100%; border-radius: 10px; }
+.make:not(.live) :is(.dial, .hint), .make:not(.live) ~ .yours :is(.band, label, input, .ask p) { display: none; }
+@media (prefers-reduced-motion: reduce) { .live .say { transform: none; } }
+@media print { .make, .yours, .shelf, .versions, .bar { display: none !important; } .hire, .shelves { display: block; } .job h3, .shelves b, .shelves li a { color: #171714; } }
+</style>
+</head>
+<body class="night" id="top">
+<script src="assets/studio/icons.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="studio-i.html"><img src="../images/westcose-logos/monogram-white.svg" width="40" height="40" alt="">WestCose</a>
+  <nav id="menu" aria-label="Main">
+    <a href="work-d.html">Work</a><a href="services-a.html">Services</a>
+    <details class="dropdown"><summary>Studio <svg aria-hidden="true" class="icon"><use href="#i-CaretDown"/></svg></summary>
+      <div><a href="studio-i.html">About Brandon</a><a href="studio-i.html#studios">The three studios</a><a href="studio-i.html#experience">Experience</a><a aria-current="page" href="#top">Capabilities</a></div>
+    </details>
+  </nav>
+  <div class="end"><a href="start-a-project-d.html" class="cta">Start a Project <svg aria-hidden="true" class="icon"><use href="#i-ArrowUpRight"/></svg></a><button class="hamb" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true" class="icon"><use href="#i-List"/></svg></button></div>
+</header>
+
+<main id="main">
+<section class="make" id="make" aria-label="One logo, seven ways">
+  <div class="pin">
+    <div class="band" data-host="logo">
+      <img class="still" src="assets/capabilities/make/all.webp" alt="The WestCose logo cut into seven slices: pencil sketch, vector outline, neon on brick, ink plates, embroidery, polished metal and code" width="1440" height="560">
+      <canvas id="stage" aria-hidden="true"></canvas>
+      <span class="hint mono" aria-hidden="true"></span>
+    </div>
+    <nav class="tabs mono" aria-label="Choose a program">
+      <a href="#procreate"><img src="assets/capabilities/make/tab-0.webp" width="132" height="102" alt=""><span>Procreate</span></a>
+      <a href="#illustrator"><img src="assets/capabilities/make/tab-1.webp" width="132" height="102" alt=""><span>Illustrator</span></a>
+      <a href="#photoshop"><img src="assets/capabilities/make/tab-2.webp" width="132" height="102" alt=""><span>Photoshop</span></a>
+      <a href="#print-setup"><img src="assets/capabilities/make/tab-3.webp" width="132" height="102" alt=""><span>Print setup</span></a>
+      <a href="#embroidery"><img src="assets/capabilities/make/tab-4.webp" width="132" height="102" alt=""><span>Embroidery</span></a>
+      <a href="#threejs"><img src="assets/capabilities/make/tab-5.webp" width="132" height="102" alt=""><span>Three.js</span></a>
+      <a href="#html-css"><img src="assets/capabilities/make/tab-6.webp" width="132" height="102" alt=""><span>HTML & CSS</span></a>
+    </nav>
+    <div class="desk">
+      <div class="say opening on">
+        <div><span class="where mono">Capabilities</span><h1>I can make <em>that.</em></h1></div>
+        <div>
+          <p>I draw it, build it and get it ready to print, stitch or ship. That’s my own logo up there, made seven ways.</p>
+          <div class="actions"><a class="cta" href="#procreate">Watch it change <svg aria-hidden="true" class="icon"><use href="#i-ArrowDown"/></svg></a><a class="link" href="#services">See services</a></div>
+        </div>
+      </div>
+
+      <article class="say tool" id="procreate">
+        <img class="still" loading="lazy" src="assets/capabilities/make/0.webp" alt="The logo as a pencil sketch on paper">
+        <h2>Procreate<i>.</i></h2>
+        <div><p>Most things start as a drawing. I work out the lettering, the pose and the layout by hand, then build on top of it.</p>
+          <ul class="uses mono"><li>Sketches</li><li>Linework</li><li>Illustration</li></ul></div>
+        <div class="dial"><div class="mono"><span>The paper’s live. Draw on it.</span></div>
+          <div class="row" role="group" aria-label="Pencil color"><button class="dot" style="--c:#2a2c31" data-ink="#26282c" aria-pressed="true" aria-label="Graphite"></button><button class="dot" style="--c:#f15a17" data-ink="#e2500f" aria-pressed="false" aria-label="Orange"></button><button class="dot" style="--c:#159a93" data-ink="#0f8580" aria-pressed="false" aria-label="Teal"></button><button data-wipe disabled>Clear</button></div></div>
+      </article>
+
+      <article class="say tool" id="illustrator">
+        <img class="still" loading="lazy" src="assets/capabilities/make/1.webp" alt="The logo as a vector shape with its anchor points showing">
+        <h2>Illustrator<i>.</i></h2>
+        <div><p>Then I rebuild it as clean vector so it stays sharp at any size. You’re looking at every point in my logo. Go ahead, grab one.</p>
+          <ul class="uses mono"><li>Logos</li><li>Lettering</li><li>Patterns</li><li>Dielines</li></ul></div>
+        <div class="dial"><div class="mono"><label for="tail">Stretch the tail</label><output id="points"></output></div>
+          <input id="tail" type="range" min="0" max="100" value="0">
+          <div class="row"><button data-undo disabled>Put it back</button><small data-carry hidden>Your change carries into every program after this.</small></div></div>
+      </article>
+
+      <article class="say tool" id="photoshop">
+        <img class="still" loading="lazy" src="assets/capabilities/make/2.webp" alt="The logo as a neon sign on a brick wall">
+        <h2>Photoshop<i>.</i></h2>
+        <div><p>This is where the art gets light, texture and somewhere to live. Turn the layers off and you’ll see what each one does.</p>
+          <ul class="uses mono"><li>Mockups</li><li>Product images</li><li>Textures</li></ul></div>
+        <div class="dial"><div class="mono"><span>Layers</span></div>
+          <div class="layers" role="group" aria-label="Layers"></div></div>
+      </article>
+
+      <article class="say tool" id="print-setup">
+        <img class="still" loading="lazy" src="assets/capabilities/make/3.webp" alt="The logo printed in four inks with registration marks">
+        <h2>Print setup<i>.</i></h2>
+        <div><p>A press lays down one ink at a time. I split the art into plates, add the trim and bleed, and make sure it all lines up before it goes to the printer.</p>
+          <ul class="uses mono"><li>Screen print</li><li>DTF</li><li>Packaging</li><li>Cards & signs</li></ul></div>
+        <div class="dial"><div class="mono"><label for="register">Line up the plates</label><output id="off"></output></div>
+          <input id="register" type="range" min="0" max="100" value="100">
+          <div class="row inks" role="group" aria-label="Ink plates"><button style="--c:#1c9a98" data-plate="0" aria-pressed="true">Teal</button><button style="--c:#f8c42f" data-plate="1" aria-pressed="true">Yellow</button><button style="--c:#e5402f" data-plate="2" aria-pressed="true">Red</button><button style="--c:#1b191b" data-plate="3" aria-pressed="true">Black</button></div></div>
+      </article>
+
+      <article class="say tool" id="embroidery">
+        <img class="still" loading="lazy" src="assets/capabilities/make/4.webp" alt="The logo sewn in raised satin stitch on black twill">
+        <h2>Embroidery<i>.</i></h2>
+        <div><p>I draw the art and size it for thread, then a digitizer turns it into stitches. These are the real ones from my cap, in sewing order.</p>
+          <ul class="uses mono"><li>Caps</li><li>Patches</li><li>Polos</li></ul></div>
+        <div class="dial"><div class="mono"><label for="sew">Stitches</label><output id="count"></output></div>
+          <input id="sew" type="range" min="0" max="1000" value="1000">
+          <div class="row" role="group" aria-label="Thread color"><button class="dot" style="--c:#ece5d4" data-thread=".93,.90,.83" aria-pressed="true" aria-label="Bone thread"></button><button class="dot" style="--c:#f15a17" data-thread=".98,.36,.09" aria-pressed="false" aria-label="Orange thread"></button><button class="dot" style="--c:#35b5ac" data-thread=".16,.70,.66" aria-pressed="false" aria-label="Teal thread"></button><button class="dot" style="--c:#e0a63a" data-thread=".90,.62,.18" aria-pressed="false" aria-label="Gold thread"></button></div></div>
+      </article>
+
+      <article class="say tool" id="threejs">
+        <img class="still" loading="lazy" src="assets/capabilities/make/5.webp" alt="The logo as a polished metal 3D model">
+        <h2>Three.js<i>.</i></h2>
+        <div><p>Same vector, now with depth. I fit artwork onto 3D models for games and the web, then check it where a player would see it.</p>
+          <ul class="uses mono"><li>Game textures</li><li>Shirts & decks</li><li>3D for the web</li></ul></div>
+        <div class="dial"><div class="mono"><label for="turn">Turn it</label><output id="deg"></output></div>
+          <input id="turn" type="range" min="-60" max="60" value="0">
+          <div class="row" role="group" aria-label="Surface"><button data-wire="0" aria-pressed="true">Metal</button><button data-wire="1" aria-pressed="false">Wireframe</button></div></div>
+      </article>
+
+      <article class="say tool" id="html-css">
+        <img class="still" loading="lazy" src="assets/capabilities/make/6.webp" alt="The logo spelled out of lines of code">
+        <h2>HTML & CSS<i>.</i></h2>
+        <div><p>I build the websites too. Those letters are spelled out of this page’s own stylesheet. Change a value and watch.</p>
+          <ul class="uses mono"><li>Websites</li><li>Next.js</li><li>WordPress</li></ul></div>
+        <div class="dial css"><span><b>.westcose</b> {</span>
+          <div role="group" aria-label="Accent color"><b>color:</b><button class="dot" style="--c:#f15a17" data-accent="#f15a17,#ff7a3c" aria-pressed="true" aria-label="Orange"></button><button class="dot" style="--c:#35b5ac" data-accent="#35b5ac,#5fd2c9" aria-pressed="false" aria-label="Teal"></button><button class="dot" style="--c:#e0a63a" data-accent="#e0a63a,#f0bd5c" aria-pressed="false" aria-label="Gold"></button></div>
+          <div><label for="cell"><b>font-size:</b></label><input id="cell" type="range" min="5" max="16" step=".5" value="6"><output id="size"></output></div><span>}</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="hire" id="services">
+  <h2>What you can <em>hire me for.</em></h2>
+  <ol class="jobs">
+    <li class="job" data-fig="0"><h3><a href="../logo-concepts/f-design-rounds.html">Logo design <svg aria-hidden="true" class="icon"><use href="#i-ArrowUpRight"/></svg></a></h3>
+      <p>One mark that holds up on a pen, a patch and the side of a building.</p>
+      <dl><dt class="mono">You get</dt><dd>Vector master, color and one-color versions, print and screen files</dd><dt class="mono">Made in</dt><dd>Procreate, Illustrator</dd></dl></li>
+    <li class="job" data-fig="1"><h3><a href="../brand-identity-concepts/04-pop-up.html">Brand identity <svg aria-hidden="true" class="icon"><use href="#i-ArrowUpRight"/></svg></a></h3>
+      <p>Everything around the logo, so your cap, your card and your website look like the same company.</p>
+      <dl><dt class="mono">You get</dt><dd>A logo family, colors, type, patterns and where to use them</dd><dt class="mono">Made in</dt><dd>Illustrator, Photoshop</dd></dl></li>
+    <li class="job" data-fig="2"><h3><a href="../illustration-concepts/01-ink-flow.html">Illustration <svg aria-hidden="true" class="icon"><use href="#i-ArrowUpRight"/></svg></a></h3>
+      <p>Big, detailed drawings for shirt backs, posters and walls.</p>
+      <dl><dt class="mono">You get</dt><dd>Final art sized for where it’s going, plus a mockup to approve</dd><dt class="mono">Made in</dt><dd>Procreate, Illustrator, Photoshop</dd></dl></li>
+    <li class="job" data-fig="3"><h3><a href="web-design-a.html">Web design <svg aria-hidden="true" class="icon"><use href="#i-ArrowUpRight"/></svg></a></h3>
+      <p>Websites that work on a phone first and don’t look like a template.</p>
+      <dl><dt class="mono">You get</dt><dd>A designed and built site, with a walkthrough for updating it</dd><dt class="mono">Made in</dt><dd>HTML & CSS, Next.js, WordPress</dd></dl></li>
+    <li class="job" data-fig="4"><h3><a href="game-artwork-c.html">Game artwork <svg aria-hidden="true" class="icon"><use href="#i-ArrowUpRight"/></svg></a></h3>
+      <p>Signs, shirts, decks and menus that hold up when a player walks right up to them.</p>
+      <dl><dt class="mono">You get</dt><dd>Textures fitted to your models, checked in the game</dd><dt class="mono">Made in</dt><dd>Illustrator, Photoshop, Three.js</dd></dl></li>
+    <li class="job" data-fig="5"><h3><a href="apparel-e.html">Apparel & merch <svg aria-hidden="true" class="icon"><use href="#i-ArrowUpRight"/></svg></a></h3>
+      <p>Tees, hoodies and hats, from the first drawing to the file your printer asks for.</p>
+      <dl><dt class="mono">You get</dt><dd>Sized print files, separations, placement proofs and mockups</dd><dt class="mono">Made in</dt><dd>Illustrator, Photoshop, print setup</dd></dl></li>
+    <li class="job" data-fig="6"><h3><a href="packaging-d.html">Packaging & labels <svg aria-hidden="true" class="icon"><use href="#i-ArrowUpRight"/></svg></a></h3>
+      <p>Art built on your printer’s template, with the folds and cuts already worked out.</p>
+      <dl><dt class="mono">You get</dt><dd>A proof with measurements and a production PDF</dd><dt class="mono">Made in</dt><dd>Illustrator, print setup</dd></dl></li>
+    <li class="job" data-fig="7"><h3><a href="print-a.html">Cards, flyers & signs <svg aria-hidden="true" class="icon"><use href="#i-ArrowUpRight"/></svg></a></h3>
+      <p>The everyday printed stuff, designed well and set up right the first time.</p>
+      <dl><dt class="mono">You get</dt><dd>Print-ready PDFs with bleed, color and finishing notes</dd><dt class="mono">Made in</dt><dd>Illustrator, print setup</dd></dl></li>
+  </ol>
+  <div class="shelf"><div>
+    <figure style="--bg:#f15a17;--fit:contain;--in:13%"><img src="../images/westcose-logos/patch.svg" alt="Round WestCose patch"><figcaption class="mono">WestCose patch</figcaption></figure>
+    <figure style="--bg:#fff;--zoom:1.3"><img loading="lazy" src="../../content/proof-media/service-designs/service-identity-cap-heather.webp" alt="White WestCose script on a heather gray cap"><figcaption class="mono">Cap mockup</figcaption></figure>
+    <figure style="--bg:#0f1111;--fit:contain;--in:5%"><img loading="lazy" src="../../content/proof-media/illustration/westcose-world/apparel/shirt-art.webp" alt="Low Tide, High Risk illustration with West Cose lettering"><figcaption class="mono">Low Tide, High Risk</figcaption></figure>
+    <figure style="--pos:0 30%"><img loading="lazy" src="assets/capabilities/make/web.webp" alt="WestCose Designs homepage"><figcaption class="mono">This website</figcaption></figure>
+    <figure style="--pos:52% 50%;--zoom:1.07;--from:50% 0"><img loading="lazy" src="../../content/proof-media/illustration/westcose-world/game-captures/shop-front.webp" alt="The WestCose shop inside WestCose World"><figcaption class="mono">WestCose World, in the game</figcaption></figure>
+    <figure><img loading="lazy" src="../../content/proof-media/apparel/westcose-shop/summer-2026/mockups/westcose-summer-2026-westcose-designs-sign-flat-lay.webp" alt="Black WestCose Designs sign tee laid flat on a desk"><figcaption class="mono">Shirt mockup</figcaption></figure>
+    <figure style="--bg:#d9d2c3;--fit:contain;--in:9%"><img loading="lazy" src="assets/capabilities/sticker-fold.png" alt="Dead Coast Sticker Pack carton"><figcaption class="mono">Studio concept</figcaption></figure>
+    <figure style="--pos:100% 50%"><img loading="lazy" src="../../content/proof-media/print-design/westcose-stationery/business-cards/westcose-stationery-plastic-card-red.webp" alt="Red and black marbled WestCose card"><figcaption class="mono">WestCose card</figcaption></figure>
+  </div></div>
+</section>
+
+<section class="fluent" id="programs">
+  <header><h2>What I’m <em>fluent in.</em></h2><p>There are more than <strong>1,600 Illustrator files</strong> in my archive. Here’s the rest of what I work in, and what I use it for.</p></header>
+  <div class="shelves">
+    <div><h3 class="mono">Draw and design</h3><ul>
+      <li><a href="#illustrator"><span>Illustrator</span> <svg aria-hidden="true" class="icon"><use href="#i-ArrowUp"/></svg></a><p>Logos, lettering, repeat patterns and packaging.</p></li>
+      <li><a href="#photoshop"><span>Photoshop</span> <svg aria-hidden="true" class="icon"><use href="#i-ArrowUp"/></svg></a><p>Mockups, product images, textures and separations.</p></li>
+      <li><a href="#procreate"><span>Procreate</span> <svg aria-hidden="true" class="icon"><use href="#i-ArrowUp"/></svg></a><p>Sketches, linework and finished drawings.</p></li>
+      <li><b>After Effects</b><p>Logo reveals and short promo clips.</p></li></ul></div>
+    <div><h3 class="mono">Print and production</h3><ul>
+      <li><a href="#print-setup"><span>Color separations</span> <svg aria-hidden="true" class="icon"><use href="#i-ArrowUp"/></svg></a><p>Spot color and halftone plates for screen printing.</p></li>
+      <li><b>Dielines and preflight</b><p>Trim, bleed, folds and your printer’s PDF spec.</p></li>
+      <li><b>DTF files</b><p>Set up to your print shop’s spec, ready to run.</p></li>
+      <li><a href="#embroidery"><span>Embroidery artwork</span> <svg aria-hidden="true" class="icon"><use href="#i-ArrowUp"/></svg></a><p>Cleaned up and sized, ready for the digitizer.</p></li></ul></div>
+    <div><h3 class="mono">Build</h3><ul>
+      <li><a href="#html-css"><span>HTML, CSS & JavaScript</span> <svg aria-hidden="true" class="icon"><use href="#i-ArrowUp"/></svg></a><p>Everything on this page.</p></li>
+      <li><b>React & Next.js</b><p>Full websites and the tools behind them.</p></li>
+      <li><b>WordPress & Divi</b><p>Sites the owner can update without calling me.</p></li>
+      <li><a href="#threejs"><span>Three.js</span> <svg aria-hidden="true" class="icon"><use href="#i-ArrowUp"/></svg></a><p>3D for the web, and the engine under WestCose World.</p></li></ul></div>
+  </div>
+</section>
+
+<section class="yours" id="yours">
+  <div class="band" data-host="name"></div>
+  <div class="ask">
+    <h2>Now try <em>yours.</em></h2>
+    <div>
+      <label class="mono" for="who">Type your name or your company’s</label>
+      <input id="who" maxlength="18" autocomplete="off" spellcheck="false" placeholder="Your Name">
+      <p>That’s a stock script font so you can play with it. Yours would be drawn from scratch.</p>
+      <div class="actions"><a class="cta" href="start-a-project-d.html">Start a project <svg aria-hidden="true" class="icon"><use href="#i-ArrowUpRight"/></svg></a><a class="link" href="work-d.html">See finished work <svg aria-hidden="true" class="icon"><use href="#i-ArrowUpRight"/></svg></a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wc-site-footer" data-site-footer>
+  <a class="wc-site-footer__tape" href="start-a-project-d.html" aria-label="Start a project">
+    <span class="wc-site-footer__tape-track" aria-hidden="true"><span class="wc-site-footer__tape-group"><span>Start a project<i>✦</i></span><span>Logos<i>✦</i></span><span>Identity systems<i>✦</i></span><span>Illustration<i>✦</i></span><span>Apparel graphics<i>✦</i></span><span>Websites<i>✦</i></span><span>Merch<i>✦</i></span><span>Start a project<i>✦</i></span><span>Logos<i>✦</i></span><span>Identity systems<i>✦</i></span><span>Illustration<i>✦</i></span><span>Apparel graphics<i>✦</i></span><span>Websites<i>✦</i></span><span>Merch<i>✦</i></span></span><span class="wc-site-footer__tape-group"><span>Start a project<i>✦</i></span><span>Logos<i>✦</i></span><span>Identity systems<i>✦</i></span><span>Illustration<i>✦</i></span><span>Apparel graphics<i>✦</i></span><span>Websites<i>✦</i></span><span>Merch<i>✦</i></span><span>Start a project<i>✦</i></span><span>Logos<i>✦</i></span><span>Identity systems<i>✦</i></span><span>Illustration<i>✦</i></span><span>Apparel graphics<i>✦</i></span><span>Websites<i>✦</i></span><span>Merch<i>✦</i></span></span></span>
+  </a>
+  <div class="wc-site-footer__inner">
+    <div class="wc-site-footer__top">
+      <div class="wc-site-footer__brand" data-footer-reveal>
+        <a class="wc-site-footer__lockup" href="#top"><span class="wc-site-footer__mark" aria-hidden="true"></span>WestCose Designs</a>
+        <p class="wc-site-footer__tagline">Independent graphic design studio in Bakersfield, California. Brand identity, illustration, apparel graphics and visual systems.</p>
+        <a class="wc-site-footer__email" href="mailto:hello@westcosedesigns.com">hello@westcosedesigns.com <svg aria-hidden="true" class="icon"><use href="#i-ArrowUpRight"/></svg></a>
+      </div>
+      <div class="wc-site-footer__columns">
+        <nav aria-label="Explore" class="wc-site-footer__nav" data-footer-reveal><p class="wc-site-footer__nav-label">Explore</p>
+<ul><li><a href="work-d.html">Work</a></li><li><a href="services-a.html">Services</a></li><li><a href="studio-i.html">About Brandon</a></li><li><a href="#top" aria-current="page">Capabilities</a></li><li><a href="mailto:hello@westcosedesigns.com">Contact</a></li></ul></nav>
+        <nav aria-label="Ecosystem" class="wc-site-footer__nav" data-footer-reveal><p class="wc-site-footer__nav-label">Ecosystem</p>
+<ul><li><a href="https://westcoselabs.com">WestCose Labs</a></li><li><a href="https://shop.westcose.com">WestCose Shop</a></li><li><a href="https://world.westcose.com">WestCose World</a></li></ul></nav>
+        <nav aria-label="Start" class="wc-site-footer__nav" data-footer-reveal><p class="wc-site-footer__nav-label">Start</p>
+<ul><li><a href="start-a-project-d.html">Start a project</a></li><li><a href="mailto:hello@westcosedesigns.com?subject=Intro%20call%20%7C%20WestCose%20Designs&body=Hi%20WestCose%2C%0A%0AI%E2%80%99d%20like%20to%20book%20a%2020-minute%20intro%20call.%0A%0ATimes%20that%20work%20for%20me%3A%0A%0AWhat%20it%E2%80%99s%20about%3A">Book an intro call</a></li></ul></nav>
+      </div>
+    </div>
+    <div class="wc-site-footer__base">
+      <p>© 2026 WestCose Designs</p><p>Bakersfield, California</p><a href="https://westcosedesigns.com/privacy-policy/">Privacy</a><a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+  <p class="wc-site-footer__wordmark" aria-hidden="true"><span data-footer-letter>W</span><span data-footer-letter>e</span><span data-footer-letter>s</span><span data-footer-letter>t</span><span data-footer-letter>C</span><span data-footer-letter>o</span><span data-footer-letter>s</span><span data-footer-letter>e</span></p>
+</footer>
+<nav class="versions mono" aria-label="Capabilities concepts"><a href="capabilities-a.html">A</a><a href="capabilities-b.html">B</a><a href="capabilities-c.html">C</a><a href="capabilities-d.html">D</a><a href="#top" aria-current="page">E</a></nav>
+<script src="assets/capabilities/mark.js"></script>
+<script src="assets/capabilities/three-mark.min.js"></script>
+<script src="assets/capabilities/stage.js"></script>
+<script src="assets/capabilities/make.js"></script>
+</body></html>

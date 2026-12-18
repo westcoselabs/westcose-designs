@@ -25,7 +25,7 @@ Use the local captures as a responsive design study. Verify the pictured version
 
 Make one useful comparison. Highlight **Home Staging** in the desktop service row and in the mobile dock, with a direct way to switch widths and read the matching captions. Explain what the shorter mobile treatment makes easier to reach and show that **Contact Riley** is easy to find in both captures. Use the actual images in full at each width with small annotations for the changed elements. On a phone, a stacked comparison or explicit width switch keeps both views legible.
 
-Follow that decision with a short description of the engagement. Agree on what the visitor needs to do and who will update the site, design the structure and responsive layouts, build and test the agreed site, then show the owner how to update the content. Name deliverables and maintenance scope in the proposal. [Process brief](process.md)
+Follow that decision with a short description of the engagement. Agree on what the visitor needs to do and who will update the site, design the structure and responsive layouts, build and test the agreed site, then show the owner how to update the content. Name deliverables and maintenance scope in the proposal. [Capabilities brief](capabilities.md)
 
 ### 3. Step into WestCose Labs
 

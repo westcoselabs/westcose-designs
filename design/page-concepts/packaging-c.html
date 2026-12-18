@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packaging &amp; Labels — Concept C · Light Booth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pack.css">
+<style>
+/* Concept C · Light Booth — the package is lit like a product shot, opened on the same stage into the printer's template,
+   then checked at the label edge and signed off on paper. Daylight colorway of the Dead Coast Sticker Pack. */
+:root{--accent:#d8322a;--booth:#e9e7e1;--paper:#f6f3eb;--sheet:#fffdf8;--cut:#d8322a;--fold:#17866a;--glue:#e2a92a;--navy:#15293b;--serif:"Instrument Serif",Georgia,serif;--rule:rgba(12,12,11,.12)}
+body{background:var(--booth);color:var(--ink)}
+.light{color:var(--ink)}
+.src.concept::before{content:"Studio concept · "}
+
+/* ================= 1 · see the package ================= */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(16px,3vw,48px);align-items:center;height:100svh;min-height:700px;padding:92px var(--gut) 22px;overflow:hidden;
+  background:radial-gradient(90% 85% at 68% 46%,#fdfcf8 0%,#f1efe9 42%,#e2dfd7 78%,#d8d5cc 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,rgba(170,160,140,.13));pointer-events:none}
+.hero-copy{position:relative;z-index:3}
+.hero .eyebrow{color:#6d695f}
+.hero .h1{font-size:clamp(54px,5.9vw,112px);margin:16px 0 22px}
+.hero .h1 em{font-style:normal;color:var(--accent)}
+.voice{font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.65vw,27px);line-height:1.26;color:#2b2925;max-width:30ch;margin-bottom:28px}
+.cap{display:flex;align-items:center;gap:10px;margin-top:26px;color:#77736a;text-transform:none;letter-spacing:.04em;font-size:10.5px}
+.cap i{width:22px;height:22px;border-radius:50%;flex:none;background:conic-gradient(from 200deg,var(--accent),#f4b223,#ef7a2b,var(--accent));box-shadow:inset 0 0 0 4px #f6f3ec}
+.hero-stage{position:relative;height:100%;min-height:0;z-index:2}
+.hero-stage .carton{position:absolute;inset:0;cursor:grab}
+.hero-stage .carton:active{cursor:grabbing}
+.leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:4}
+.leaders path{fill:none;stroke:#3b3a35;stroke-width:1;stroke-dasharray:2 3}
+.leaders circle{fill:#3b3a35}
+.ptag{position:absolute;z-index:5;display:flex;flex-direction:column;gap:1px;padding:7px 11px 8px;border-radius:10px;background:rgba(255,253,248,.88);box-shadow:0 6px 18px rgba(40,30,15,.1),inset 0 0 0 1px rgba(12,12,11,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none}
+.ptag i{font-style:normal;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.ptag b{font-family:var(--display);font-weight:600;font-size:15px;text-transform:uppercase;line-height:1.05}
+.ptag[data-a="p:front"]{left:2%;top:58%}
+.ptag[data-a="p:sideB"]{right:3%;bottom:16%}
+.ptag[data-a="p:lid"]{left:8%;top:12%}
+.detail{position:absolute;z-index:6;right:1%;top:2%;width:clamp(150px,15.5vw,236px);margin:0}
+.detail-ring{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fbfaf6,#e8e5dd);box-shadow:0 0 0 6px #fffdf8,0 0 0 7px rgba(12,12,11,.1),0 26px 50px rgba(40,30,15,.22)}
+.detail-ring .carton{position:absolute;inset:0}
+.detail figcaption{margin-top:14px;text-align:center;position:relative;z-index:2;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5b5850}
+.detail figcaption b{display:block;font-family:var(--display);font-size:15px;letter-spacing:0;color:var(--ink);margin-bottom:2px}
+.liner{position:absolute;z-index:5;left:4%;bottom:3%;width:clamp(170px,15vw,240px);margin:0;transform:rotate(-7deg)}
+.liner svg{width:100%;height:auto;filter:drop-shadow(0 14px 18px rgba(40,30,15,.2))}
+.liner figcaption{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#6d695f;margin:8px 0 0 6px}
+.drag{position:absolute;z-index:5;right:3%;bottom:3%;display:flex;align-items:center;gap:8px;color:#77736a;pointer-events:none}
+.drag::before{content:"";width:34px;height:12px;background:radial-gradient(circle,#77736a 2px,transparent 2.5px) 0 50%/11px 12px repeat-x;animation:dr 2.4s ease-in-out infinite}
+@keyframes dr{50%{transform:translateX(8px)}}
+
+/* ================= 2 · open up the carton ================= */
+.open{background:linear-gradient(#e6e4dd,#ecebe5)}
+.open-pin{position:relative;height:100svh;min-height:680px;display:grid;grid-template-columns:minmax(300px,.66fr) minmax(0,1.34fr);grid-template-rows:auto 1fr;gap:18px clamp(20px,3vw,48px);padding:92px var(--gut) 26px}
+.open-head{grid-column:1;grid-row:1}
+.open-head .h2{font-size:clamp(40px,4.5vw,80px);margin:14px 0 14px}
+.open-head .lede{font-size:clamp(15px,1.1vw,17px);color:#47453f;max-width:40ch}
+.views{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;margin-top:20px;padding:4px;border-radius:999px;background:#dcd9d0;box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+.views button{position:relative;z-index:1;height:42px;padding:0 20px;border-radius:999px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5b5850;transition:color .35s}
+.views button[aria-pressed="true"]{color:var(--bone)}
+.views .thumb{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--ink);transition:transform .5s var(--ease)}
+.views[data-v="1"] .thumb{transform:translateX(100%)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.legend button{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line-d2);font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#3b3a35;transition:background .25s,color .25s,border-color .25s}
+.legend button[aria-pressed="true"]{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.legend i{width:20px;height:0;border-top:2.6px solid var(--cut)}
+.legend i.lf{border-top:2.4px dashed var(--fold)}
+.legend i.lg{height:11px;border:0;background:repeating-linear-gradient(-45deg,var(--glue) 0 2.4px,transparent 2.4px 5px);box-shadow:inset 0 0 0 1px var(--glue)}
+.calls{grid-column:1;grid-row:2;align-self:end;list-style:none;display:grid;gap:8px}
+.call{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:13px 14px;border-radius:14px;background:rgba(255,253,248,.7);box-shadow:inset 0 0 0 1px rgba(12,12,11,.07);transition:background .3s,box-shadow .3s,transform .4s var(--ease)}
+.call.on{background:#fffdf8;box-shadow:inset 0 0 0 1.5px var(--accent),0 12px 28px rgba(40,30,15,.1);transform:translateX(6px)}
+.call>i{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--display);font-weight:700;font-size:15px}
+.call b{display:block;font-family:var(--display);font-weight:600;font-size:18px;text-transform:uppercase;line-height:1.05}
+.call p{font-size:13.5px;line-height:1.45;color:#55534c;margin-top:4px;display:grid;grid-template-rows:0fr;overflow:hidden;transition:grid-template-rows .45s var(--ease)}
+.call p>span{min-height:0}
+.call.on p{grid-template-rows:1fr}
+.call{cursor:pointer}
+.open-stage{grid-column:2;grid-row:1/3;position:relative;min-height:0;border-radius:26px;overflow:hidden;
+  background:radial-gradient(80% 70% at 50% 42%,#fdfcf9,#efede7 70%,#e5e2da);box-shadow:inset 0 0 0 1px rgba(12,12,11,.06)}
+.open-stage::before{content:"";position:absolute;inset:0;opacity:var(--tp,0);background-image:linear-gradient(rgba(23,134,106,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(23,134,106,.09) 1px,transparent 1px),linear-gradient(rgba(23,134,106,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(23,134,106,.05) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;transition:opacity .2s}
+.open-stage .carton{position:absolute;inset:0}
+.st-tag{position:absolute;left:18px;bottom:16px;z-index:6;display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:999px;background:rgba(255,253,248,.92);box-shadow:inset 0 0 0 1px rgba(12,12,11,.08);color:#3b3a35}
+.st-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.st-src{position:absolute;right:20px;top:18px;z-index:6;max-width:46%;text-align:right}
+.pins{position:absolute;inset:0;z-index:5;pointer-events:none}
+.pin{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:15px;box-shadow:0 0 0 4px rgba(255,253,248,.85),0 8px 18px rgba(0,0,0,.25);opacity:0;scale:.4;transition:opacity .3s,scale .45s var(--ease);pointer-events:auto;cursor:pointer}
+.pin.on{opacity:1;scale:1}
+.pin::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1.5px solid var(--accent);opacity:.0;animation:ping 2.2s ease-out infinite}
+.pin.on::after{opacity:1}
+@keyframes ping{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+.pair{display:none}
+/* layer highlight from the legend (overrides the scroll-driven opacity) */
+[data-hl] .fl-art{opacity:.28!important}
+[data-hl] .fl-cut,[data-hl] .fl-fold,[data-hl] .fl-glue{opacity:.12!important}
+[data-hl] .fl-names,[data-hl] .fl-seal,[data-hl] .fl-safe{opacity:0!important}
+[data-hl="cut"] .fl-cut,[data-hl="fold"] .fl-fold,[data-hl="glue"] .fl-glue{opacity:1!important}
+[data-hl="cut"] .fl-cut{stroke-width:4.5}[data-hl="fold"] .fl-fold{stroke-width:4}
+
+/* ================= 3 · the label at the edge ================= */
+.edge{background:var(--paper)}
+.edge .sec-head{margin-bottom:clamp(30px,4vw,54px)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(260px,.62fr);gap:clamp(14px,2vw,28px);align-items:start}
+.tile{margin:0;display:flex;flex-direction:column;gap:12px}
+.tile-svg{border-radius:22px;overflow:hidden;background:#f6f3ea;box-shadow:0 0 0 1px rgba(12,12,11,.07),0 24px 50px rgba(40,30,15,.1)}
+.tile-svg svg{display:block;width:100%;height:auto}
+.tile figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:0 4px}
+.tile figcaption b{font-family:var(--display);font-weight:600;font-size:clamp(20px,1.6vw,26px);text-transform:uppercase}
+.tile figcaption span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#77736a}
+.verdict{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;padding:12px 14px;border-radius:14px;background:#fffdf8;box-shadow:inset 0 0 0 1px rgba(12,12,11,.08);font-size:14px;line-height:1.45;color:#3b3a35;min-height:76px}
+.verdict i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;color:#fff;background:var(--fold)}
+.verdict.bad i{background:var(--accent)}
+.verdict b{display:block;font-family:var(--display);font-weight:600;font-size:17px;text-transform:uppercase;color:var(--ink);margin-bottom:2px}
+.ctl{display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:22px;background:#fffdf8;box-shadow:inset 0 0 0 1px rgba(12,12,11,.07)}
+.seg2>span{display:block;margin-bottom:8px;color:#6d695f}
+.seg2>div{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:14px;background:#eeebe2}
+.seg2 button{min-height:40px;padding:6px 8px;border-radius:11px;font-size:13px;font-weight:600;line-height:1.2;color:#55534c;transition:background .3s,color .3s,box-shadow .3s}
+.seg2 button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(40,30,15,.12)}
+.actual{display:flex;align-items:center;gap:14px;padding-top:14px;border-top:1px solid var(--rule)}
+.actual .disc{width:1.5in;height:1.5in;flex:none;border-radius:50%;box-shadow:0 6px 14px rgba(40,30,15,.2)}
+.actual .disc svg{width:100%;height:100%}
+.actual b{display:block;font-family:var(--display);font-weight:600;font-size:17px;text-transform:uppercase}
+.actual p{font-size:12.5px;line-height:1.4;color:#6d695f;margin-top:3px}
+.specs{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(14px,2vw,28px);margin-top:clamp(40px,5vw,70px)}
+.spec{position:relative;padding:clamp(20px,2.4vw,32px);border-radius:24px;background:#fffdf8;box-shadow:inset 0 0 0 1px rgba(12,12,11,.07)}
+.spec .k{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#77736a}
+.spec .k{max-width:none}
+.spec .k em{font-style:normal;color:var(--accent)}
+.spec h3{font-family:var(--display);font-weight:700;font-size:clamp(26px,2.4vw,40px);text-transform:uppercase;line-height:.95;margin:12px 0 12px}
+.spec p{font-size:15px;line-height:1.5;color:#47453f;max-width:52ch}
+.stock{display:flex;gap:12px;margin-top:20px}
+.stock>span{flex:1;height:104px;border-radius:14px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(12,12,11,.08)}
+.stock svg{position:absolute;inset:0;width:100%;height:100%}
+.stock .paper1{background:linear-gradient(135deg,#ffffff,#f3f1ea);}
+.stock .paper1::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.9) 45%,transparent 60%)}
+.stock small{position:absolute;z-index:2;left:10px;bottom:8px;padding:2px 6px;border-radius:4px;background:rgba(255,253,248,.9);font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#77736a}
+.sw3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.sw3 figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.sw3 .s{position:relative;height:104px;border-radius:14px;overflow:hidden;display:grid;place-items:center}
+.sw3 .s i{width:58%;height:56%;border-radius:8px;background:#d8322a}
+.sw3 .scr{background:#141518;box-shadow:inset 0 0 0 5px #26272b}
+.sw3 .scr i{box-shadow:0 0 34px rgba(216,50,42,.7),inset 0 0 12px rgba(255,255,255,.18);background:#e3342b}
+.sw3 .brd{background:#efe9da;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.025) 0 1px,transparent 1px 3px)}
+.sw3 .brd i{background:#cf3229;mix-blend-mode:multiply;filter:saturate(.92)}
+.sw3 .lbl{background:linear-gradient(135deg,#fff,#f1efe8)}
+.sw3 .lbl i{background:#d3312a;box-shadow:inset 8px 6px 14px rgba(255,255,255,.28)}
+.sw3 figcaption{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5b5850;line-height:1.4}
+.sw3 figcaption em{display:block;font-style:normal;color:#8a8579;font-weight:500}
+.confirm{display:flex;align-items:center;gap:18px;margin-top:18px}.confirm .fine{margin-top:0}
+.stamp{flex:none;display:inline-block;padding:7px 11px;border:2px solid var(--fold);border-radius:8px;color:var(--fold);font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;transform:rotate(4deg);background:rgba(255,253,248,.9)}
+.spec .fine{margin-top:16px;font-size:13px;color:#6d695f}
+.platesw{margin-top:clamp(28px,3vw,44px);display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.platesw .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.plates{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;width:100%}
+.plates[hidden]{display:none}
+.plate{margin:0;display:flex;flex-direction:column;gap:8px}
+.plate svg{width:100%;height:auto;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(12,12,11,.08)}
+.plate figcaption b{display:block;font-family:var(--display);font-weight:600;font-size:16px;text-transform:uppercase}
+.plate figcaption span{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#77736a}
+.note{font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:#6d695f;max-width:80ch}
+.note::before{content:"Note · ";color:var(--accent);text-transform:uppercase;letter-spacing:.1em}
+.studies{display:flex;flex-wrap:wrap;gap:8px}
+.studies a{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:#ece8dd;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:background .25s}
+.studies a:hover{background:#e2ddd0}
+
+/* ================= 4 · the proof and the handoff ================= */
+.proofs{background:radial-gradient(90% 70% at 50% 30%,#f3f1ec,#e3e0d8)}
+.desk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.86fr);gap:clamp(18px,2.6vw,40px);align-items:start}
+.pv{margin:0;position:relative}
+.pv svg{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 1px 0 #e1dccf,0 34px 70px rgba(40,30,15,.18),0 6px 14px rgba(40,30,15,.08)}
+.pv figcaption,.pdf figcaption,.pf figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#6d695f}
+.pv figcaption b,.pdf figcaption b,.pf figcaption b{font-family:var(--display);font-size:16px;letter-spacing:0;color:var(--ink)}
+.desk-side{display:flex;flex-direction:column;gap:clamp(18px,2vw,28px)}
+.pdf,.pf{margin:0}
+.pdfc{position:relative;border-radius:6px;background:#fffefb;box-shadow:0 1px 0 #e1dccf,0 22px 44px rgba(40,30,15,.14);overflow:hidden}
+.pdfc::before{content:"";position:absolute;right:0;top:0;width:34px;height:34px;background:linear-gradient(225deg,#e3e0d8 50%,#f7f5ef 50%);box-shadow:-2px 2px 4px rgba(0,0,0,.06)}
+.pdfh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--rule)}
+.pdfh i{font-style:normal;padding:3px 6px;border-radius:4px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.08em}
+.pdfh span{font-family:var(--mono);font-size:10.5px;font-weight:600;color:#3b3a35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdfb{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;padding:16px}
+.pdfb .th{border-radius:4px;background:#f3f0e7;box-shadow:inset 0 0 0 1px rgba(12,12,11,.06);padding:6px}
+.pdfb .th svg{width:100%;height:auto;display:block}
+.pdfb dl{display:grid;gap:5px;align-content:start}
+.pdfb dt{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#8a8579}
+.pdfb dd{font-size:12.5px;font-weight:600;line-height:1.3;color:var(--ink);margin-bottom:3px}
+.pfc{border-radius:6px;background:#fffefb;box-shadow:0 1px 0 #e1dccf,0 22px 44px rgba(40,30,15,.14);overflow:hidden}
+.pfc svg{display:block;width:100%;height:auto}
+.pfc ol{list-style:none;display:grid;gap:0;padding:6px 16px 10px}
+.pfc li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--rule);font-size:13px;line-height:1.4;color:#47453f}
+.pfc li:first-child{border-top:0}
+.pfc li i{width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--display);font-weight:700;font-size:11px;margin-top:1px}
+.pfc li b{color:var(--ink)}
+.checks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(14px,2vw,28px);margin-top:clamp(44px,5vw,76px)}
+.ck{padding:clamp(20px,2.4vw,32px);border-radius:24px;background:#fffdf8;box-shadow:inset 0 0 0 1px rgba(12,12,11,.07)}
+.ck.you{background:var(--ink);color:var(--bone)}
+.ck h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:var(--display);font-weight:700;font-size:clamp(24px,2.2vw,34px);text-transform:uppercase;line-height:1;margin-bottom:16px}
+.ck h3 span{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--accent)}
+.ck ul{list-style:none;display:grid;gap:0}
+.ck.file ul{grid-template-columns:1fr 1fr;column-gap:24px}
+.ck li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
+.ck.you li{border-color:rgba(236,232,220,.14)}
+.ck li svg{width:24px;height:24px}
+.ck li svg circle{fill:none;stroke:currentColor;stroke-width:1.5;opacity:.3}
+.ck li svg path{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:var(--d,0)}
+.ck.file li svg path{stroke:var(--fold)}
+.ck li b{display:block;font-family:var(--display);font-weight:600;font-size:18px;text-transform:uppercase;line-height:1.05}
+.ck li span{font-size:13.5px;line-height:1.4;color:#55534c}
+.ck.you li span{color:#b9b5a8}
+.scope{margin-top:22px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:#6d695f}
+.scope::before{content:"Scope · ";color:var(--accent);text-transform:uppercase;letter-spacing:.1em}
+
+/* ================= start ================= */
+.start{position:relative;background:var(--ink);color:var(--bone);padding:clamp(100px,11vw,170px) var(--gut) clamp(80px,9vw,130px);overflow:hidden}
+.start::before{content:"";position:absolute;right:-10%;top:-20%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(216,50,42,.22),transparent);pointer-events:none}
+.start-g{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,70px);align-items:center}
+.start .h2{font-size:clamp(52px,7vw,128px);margin:16px 0 22px}
+.start .lede{color:var(--soft)}
+.start .cta-row{margin-top:28px}
+.start-carton{position:relative;height:clamp(300px,34vw,520px)}
+.start-carton .carton{position:absolute;inset:0}
+.ticket{position:relative;margin-top:clamp(40px,5vw,70px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);border-radius:22px;background:#f7f4ec;color:var(--ink);overflow:hidden}
+.ticket::before,.ticket::after{content:"";position:absolute;left:calc(65% - 14px);width:28px;height:28px;border-radius:50%;background:var(--ink)}
+.ticket::before{top:-14px}.ticket::after{bottom:-14px}
+.tq{padding:clamp(20px,2.4vw,32px);border-right:2px dashed rgba(12,12,11,.18)}
+.tq h3,.tb h3{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.tq ol{list-style:none;counter-reset:q;display:grid;grid-template-columns:1fr 1fr;gap:4px 26px}
+.tq li{counter-increment:q;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:12px 0;border-top:1px solid var(--rule)}
+.tq li::before{content:"0" counter(q);font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent);padding-top:3px}
+.tq li b{display:block;font-family:var(--display);font-weight:600;font-size:19px;text-transform:uppercase;line-height:1.05}
+.tq li span{font-size:13.5px;color:#55534c}
+.tb{padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:12px}
+.tb ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.tb li{padding:6px 11px;border-radius:999px;background:#ebe6d9;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.tb p{font-size:14px;line-height:1.5;color:#47453f}
+.tb .btn{margin-top:auto;align-self:flex-start}
+.review{margin-top:22px;font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:#8f8b80;max-width:70ch}
+.review::before{content:"Review note · ";color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
+
+@media (max-height:780px) and (min-width:981px){.open-head .lede{display:none}.call p{display:none}.ptag{display:none}}
+@media (max-width:1180px) and (min-width:981px){.cmp{grid-template-columns:1fr 1fr}.ctl{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:start}.actual{grid-column:1/-1}}
+@media (max-width:980px){
+  .hero{display:flex;flex-direction:column;align-items:stretch;height:auto;min-height:0;padding:100px var(--gut) 18px;gap:8px}
+  .hero .h1{font-size:clamp(50px,14vw,88px);margin:12px 0 14px}
+  .voice{font-size:19px;max-width:none;margin-bottom:20px}
+  .cap{margin-top:16px}
+  .hero-stage{height:min(62svh,520px);margin:0 calc(var(--gut) * -1)}
+  .detail{width:112px;right:14px;top:10px}.detail figcaption{font-size:8.5px;margin-top:8px}.detail figcaption b{font-size:12px}
+  .liner{width:128px;left:10px;bottom:6px}.liner figcaption{display:none}
+  .ptag,.leaders,.drag{display:none}
+  .open-pin{display:none}
+  .open .pair{display:grid;gap:16px;padding:0 var(--gut)}
+  .open-m{padding:clamp(80px,14vw,120px) var(--gut) 20px}
+  .open-m .h2{font-size:clamp(44px,12vw,76px);margin:12px 0 12px}
+  .pair figure{margin:0;position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(80% 70% at 50% 42%,#fdfcf9,#ebe8e1);box-shadow:inset 0 0 0 1px rgba(12,12,11,.06)}
+  .pair .fin{height:min(92vw,440px)}.pair .fin .carton{position:absolute;inset:0}
+  .pair .flt{padding:10px 8px 6px}.pair .flt svg{display:block;width:100%;height:auto}
+  .pair figcaption{position:absolute;left:12px;top:12px;z-index:3;padding:6px 10px;border-radius:999px;background:rgba(255,253,248,.92);box-shadow:inset 0 0 0 1px rgba(12,12,11,.08);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .pair .pin{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:12px;opacity:1;scale:1}
+  .open .calls{padding:16px var(--gut) clamp(70px,12vw,110px)}
+  .call.on{transform:none}.call{cursor:default}.call p{grid-template-rows:1fr}
+  .cmp{grid-template-columns:1fr}.ctl{display:flex}
+  .specs,.desk,.checks,.start-g{grid-template-columns:1fr}
+  .plates{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ck.file ul{grid-template-columns:1fr}
+  .pdfb{grid-template-columns:1fr}
+  .ticket{grid-template-columns:1fr}.ticket::before,.ticket::after{display:none}.tq{border-right:0;border-bottom:2px dashed rgba(12,12,11,.18)}
+  .tq ol{grid-template-columns:1fr}
+  .start-carton{height:340px;order:-1}
+}
+@media (min-width:981px){.open-m{display:none}}
+/* reduced motion on desktop: the brief's static pair, side by side */
+@media (prefers-reduced-motion: reduce) and (min-width:981px){
+  .open-pin{display:none}
+  .open-m{display:block;padding:clamp(80px,9vw,130px) var(--gut) 24px}
+  .open-m .h2{font-size:clamp(44px,5vw,84px);margin:12px 0}
+  .open .pair{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;padding:0 var(--gut);align-items:stretch}
+  .pair figure{margin:0;position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(80% 70% at 50% 42%,#fdfcf9,#ebe8e1);box-shadow:inset 0 0 0 1px rgba(12,12,11,.06)}
+  .pair .fin{min-height:440px}.pair .fin .carton{position:absolute;inset:0}
+  .pair .flt{display:flex;align-items:center;padding:44px 14px 12px}.pair .flt>div:first-of-type{width:100%}.pair .flt svg{display:block;width:100%;height:auto}
+  .pair figcaption{position:absolute;left:14px;top:14px;z-index:3;padding:6px 10px;border-radius:999px;background:rgba(255,253,248,.92);box-shadow:inset 0 0 0 1px rgba(12,12,11,.08);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .pair .pin{width:28px;height:28px;margin:-14px 0 0 -14px;font-size:13px;opacity:1;scale:1}
+  .open .calls{grid-template-columns:repeat(3,minmax(0,1fr));padding:18px var(--gut) clamp(70px,8vw,110px)}
+  .call p{grid-template-rows:1fr}.call.on{transform:none}
+}
+@media (max-width:560px){.sw3{grid-template-columns:1fr 1fr 1fr;gap:8px}.sw3 .s{height:78px}.stock span{height:70px}.actual .disc{width:1.2in;height:1.2in}}
+</style>
+</head>
+<body data-page="packaging-labels" data-concept="c" data-names="Dieline|Label Wall" data-tone="light">
+<header class="sh"></header>
+<main>
+
+<!-- ============ 1 · See the package before it goes to press ============ -->
+<section class="hero" id="top" data-tone="light" aria-labelledby="hH">
+  <div class="hero-copy">
+    <p class="eyebrow mono" data-intro>Packaging &amp; Labels</p>
+    <h1 class="h1" id="hH" aria-label="See how it will print, cut and fold."><span class="ln"><span>See how</span></span><span class="ln"><span>it will print,</span></span><span class="ln"><span><em>cut and fold.</em></span></span></h1>
+    <p class="voice" id="voice" data-intro></p>
+    <div class="cta-row" data-intro><a class="btn btn-ink" data-inquiry="packaging-labels" href="#" data-btn>Start a packaging project</a><a class="btn btn-line" href="#open">Inspect the dieline ↓</a></div>
+    <p class="cap mono" id="cap" data-intro><i></i><span></span></p>
+  </div>
+  <div class="hero-stage" id="heroStage">
+    <div class="carton" id="hc" role="img" aria-label="The Dead Coast Sticker Pack: an assembled tuck-end carton with a red seal label over the top flap. Front, side and top carry the artwork. Drag to turn it."></div>
+    <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+    <span class="ptag" data-a="p:lid"><i>Top</i><b>Reads from the front</b></span>
+    <span class="ptag" data-a="p:front"><i>Front</i><b>Gull, sun &amp; stripe</b></span>
+    <span class="ptag" data-a="p:sideB"><i>Side</i><b>What’s inside</b></span>
+    <figure class="detail" id="detail"><div class="detail-ring"><div class="carton" id="lc" aria-hidden="true"></div></div><figcaption><b>Close detail</b>The seal wraps over the tuck flap</figcaption></figure>
+    <figure class="liner" id="liner" aria-label="Two seal labels on their liner"></figure>
+    <p class="drag mono">Drag to turn</p>
+  </div>
+</section>
+
+<!-- ============ 2 · Open up the carton ============ -->
+<section class="open" id="open" data-tone="light" aria-labelledby="oH">
+  <div class="open-m">
+    <p class="eyebrow mono">01 — Open up the carton</p>
+    <h2 class="h2">Finished. <em>Then flat.</em></h2>
+    <p class="lede d">The same carton, as it ships and as the printer’s template. Matching letters mark one decision in each view.</p>
+    <div class="legend" data-legend><button aria-pressed="false" data-l="cut"><i></i>Cut</button><button aria-pressed="false" data-l="fold"><i class="lf"></i>Fold</button><button aria-pressed="false" data-l="glue"><i class="lg"></i>Glue</button></div>
+  </div>
+  <div class="open-pin" id="openPin">
+    <div class="open-head">
+      <p class="eyebrow mono">01 — Open up the carton</p>
+      <h2 class="h2" id="oH" data-split>Finished.<br><em>Then flat.</em></h2>
+      <p class="lede">Switch views or keep scrolling. The carton opens into the printer’s template, with the lines that cut, fold and glue it.</p>
+      <div class="views" id="views" data-v="0" role="group" aria-label="Carton view"><i class="thumb"></i><button aria-pressed="true" data-v="0">Finished</button><button aria-pressed="false" data-v="1">Flat template</button></div>
+      <div class="legend" data-legend><button aria-pressed="false" data-l="cut"><i></i>Cut</button><button aria-pressed="false" data-l="fold"><i class="lf"></i>Fold</button><button aria-pressed="false" data-l="glue"><i class="lg"></i>Glue</button></div>
+    </div>
+    <div class="open-stage" id="openStage">
+      <div class="carton" id="oc" role="img" aria-label="The carton, unfolding from its finished shape into the flat printer's template with cut, fold and glue lines"></div>
+      <div class="pins" id="pins"></div>
+      <span class="st-tag mono" id="stTag">Finished · as it ships</span>
+      <p class="src concept st-src">Dead Coast Sticker Pack · illustrative dieline; the printer supplies the production template</p>
+    </div>
+    <ol class="calls" id="calls"></ol>
+  </div>
+  <div class="pair" id="pair">
+    <figure class="fin"><figcaption>Finished</figcaption><div class="carton" id="pc" role="img" aria-label="The finished carton with callouts A, B and C"></div><div class="pins" id="pinsF"></div></figure>
+    <figure class="flt"><figcaption>Flat template</figcaption><div id="pflat"></div><div class="pins" id="pinsT"></div></figure>
+  </div>
+</section>
+
+<!-- ============ 3 · Check the label at the edge ============ -->
+<section class="edge sec light" id="edge" data-tone="light" aria-labelledby="eH">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">02 — Check the label at the edge</p><h2 class="h2" id="eH" data-split>Art past the trim.<br><em>Copy inside it.</em></h2></div>
+    <p class="lede d">A cutter can land a little off its line. Here is the seal label cut on the nominal trim and at an exaggerated offset: the reason background art runs into the bleed and copy stays inside the safe area.</p>
+  </div>
+  <div class="cmp">
+    <figure class="tile" id="tileA"><div class="tile-svg"></div><figcaption><b>Nominal trim</b><span>The cut lands on the line</span></figcaption></figure>
+    <figure class="tile" id="tileB"><div class="tile-svg"></div><figcaption><b>Offset cut</b><span>0.050 in · illustrative</span></figcaption><p class="verdict" id="verdict" aria-live="polite"></p></figure>
+    <aside class="ctl" aria-label="Label setup">
+      <div class="seg2"><span class="mono">Background art</span><div role="group"><button aria-pressed="true" data-k="bleed" data-v="1">Into the bleed</button><button aria-pressed="false" data-k="bleed" data-v="0">Stops at the trim</button></div></div>
+      <div class="seg2"><span class="mono">Ring copy</span><div role="group"><button aria-pressed="true" data-k="edge" data-v="0">Inside the safe area</button><button aria-pressed="false" data-k="edge" data-v="1">Near the edge</button></div></div>
+      <div><button class="chip" aria-pressed="true" id="guides">Show guides</button></div>
+      <div class="actual"><span class="disc" id="actual" aria-hidden="true"></span><div><b>Actual size</b><p>Ø 1.500 in at 100% zoom on a standard display. Dimensions on the drawing are example values.</p></div></div>
+    </aside>
+  </div>
+  <div class="specs">
+    <article class="spec" id="specSub"></article>
+    <article class="spec" id="specCol"></article>
+  </div>
+  <div class="platesw">
+    <div class="row"><button class="btn btn-line" id="platesBtn" aria-expanded="false" aria-controls="plates">Show plate detail</button><span class="studies"><a href="../print-studies/label.svg">Blank label study ↗</a><a href="../print-studies/carton.svg">Blank carton study ↗</a></span></div>
+    <div class="plates" id="plates" hidden></div>
+    <p class="note" id="platesNote"></p>
+  </div>
+</section>
+
+<!-- ============ 4 · Approve the proof and hand it off ============ -->
+<section class="proofs sec" id="proof" data-tone="light" aria-labelledby="pH">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">03 — Approve the proof</p><h2 class="h2" id="pH" data-split>Sign the proof.<br><em>Send a checked file.</em></h2></div>
+    <p class="lede d">You approve a dimensioned proof of the worked example. The vendor receives a print-ready PDF that has already been through preflight.</p>
+  </div>
+  <div class="desk">
+    <figure class="pv" id="pv" data-rise><div id="proofSheet"></div><figcaption><b>Dimensioned approval proof</b><span>Sample proof</span></figcaption></figure>
+    <div class="desk-side">
+      <figure class="pdf" data-rise><div class="pdfc" id="pdfc"></div><figcaption><b>Vendor-ready PDF</b><span>Cover page · example</span></figcaption></figure>
+      <figure class="pf" data-rise><div class="pfc" id="pfc"></div><figcaption><b>Preflight detail</b><span>Front and side corner</span></figcaption></figure>
+    </div>
+  </div>
+  <div class="checks" id="checks">
+    <div class="ck you"><h3>You check the proof <span>On paper</span></h3><ul id="ckYou"></ul></div>
+    <div class="ck file"><h3>Brandon checks the file <span>Before it ships</span></h3><ul id="ckFile"></ul></div>
+  </div>
+  <p class="scope" id="scope"></p>
+</section>
+
+<!-- ============ Start a packaging project ============ -->
+<section class="start" id="start" data-tone="dark" aria-labelledby="sH">
+  <div class="start-g">
+    <div>
+      <p class="eyebrow mono">Packaging &amp; Labels</p>
+      <h2 class="h2" id="sH" data-split>Start a packaging <em>project.</em></h2>
+      <p class="lede">Bring an approved design or a package that still needs its look. Artwork development and production setup are scoped to the job.</p>
+      <div class="cta-row"><a class="btn btn-accent" data-inquiry="packaging-labels" href="#" data-btn>Start a packaging project</a></div>
+    </div>
+    <div class="start-carton"><div class="carton" id="sc" aria-hidden="true"></div></div>
+  </div>
+  <div class="ticket" data-rise>
+    <div class="tq"><h3>What helps at the start</h3><ol id="ask"></ol></div>
+    <div class="tb"><h3>Send these if you have them</h3><ul id="bring"></ul><p id="early"></p><a class="btn btn-ink" data-inquiry="packaging-labels" href="#" data-btn>Start a packaging project</a></div>
+  </div>
+  <p class="review">Link an approved packaging project from Work once one is verified. Conspiracy Cards is documented as identity and packaging work; confirm the package artwork and credit before featuring it beyond its project story.</p>
+</section>
+</main>
+<footer class="sf" data-tape="Start a packaging project|Cartons|Labels|Dielines|Bleed|Spot color|Approval proofs|Preflight"></footer>
+
+<script src="assets/libs.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/pack.js"></script>
+<script>
+(() => {
+const { $, $$, clamp, lerp, reduce, heroIntro, splitReveal, rise, magnets } = WC;
+const P = PACK, T = "day", CP = P.COPY, ease = P.ease, seg = P.seg;
+const MOTION = "(prefers-reduced-motion: no-preference)";
+const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17.2 8.6"/></svg>';
+P.mountDefs(T);
+
+/* ===================== 1 · hero: the finished pack on a turntable ===================== */
+$("#voice").textContent = CP.hero.lede;
+$("#cap span").textContent = CP.hero.caption;
+$("#liner").innerHTML = `<svg viewBox="0 0 270 130"><rect x="2" y="2" width="266" height="126" rx="8" fill="#f7f1df"/><rect x="2" y="2" width="266" height="126" rx="8" fill="none" stroke="rgba(12,12,11,.08)"/>
+  <circle cx="74" cy="65" r="49" fill="none" stroke="rgba(12,12,11,.14)" stroke-dasharray="3 3"/><circle cx="196" cy="65" r="49" fill="none" stroke="rgba(12,12,11,.14)" stroke-dasharray="3 3"/>
+  <g transform="translate(74 65) scale(.62)"><use href="#pk-seal-${T}"/></g>
+  <g transform="translate(206 58) rotate(14) scale(.62)" style="filter:drop-shadow(0 6px 5px rgba(0,0,0,.25))"><use href="#pk-seal-${T}"/></g></svg><figcaption>Seal label · Ø 1.5 in · its own template</figcaption>`;
+const hc = P.Carton($("#hc"), { theme: T, fitClosed: .6, fitClosedW: .5, state: { rx: -14, ry: -30 } });
+const lc = P.Carton($("#lc"), { theme: T, maxZoom: 3.6, shadow: false, fitClosed: .6, state: { focus: [162.5, 2, 0], zoom: 3.2, rx: -36, ry: -24 } });
+const tags = $$(".ptag"), leaders = $("#leaders"), stage = $("#heroStage"), detail = $("#detail");
+function drawLeaders() {
+  if (innerWidth <= 980) return;
+  const sr = stage.getBoundingClientRect(); let s = "";
+  tags.forEach(t => { const a = hc.at(t.dataset.a); if (!a) return; const r = t.getBoundingClientRect();
+    const tx = r.left - sr.left, ty = r.top - sr.top, cx = clamp(a.x, tx, tx + r.width), cy = clamp(a.y, ty, ty + r.height);
+    const ex = a.x < tx ? tx : a.x > tx + r.width ? tx + r.width : cx, ey = a.y < ty ? ty : a.y > ty + r.height ? ty + r.height : cy;
+    t.style.opacity = a.vis ? 1 : .35; if (a.vis) s += `<path d="M${ex} ${ey}L${a.x} ${a.y}"/><circle cx="${a.x}" cy="${a.y}" r="3"/>`; });
+  const sa = hc.at("seal"), lr = detail.querySelector(".detail-ring").getBoundingClientRect();
+  if (sa) { const cx = lr.left - sr.left + lr.width / 2, cy = lr.top - sr.top + lr.height / 2, ang = Math.atan2(sa.y - cy, sa.x - cx), R = lr.width / 2 + 7;
+    s += `<path d="M${cx + Math.cos(ang) * R} ${cy + Math.sin(ang) * R}L${sa.x} ${sa.y}" style="stroke:#d8322a;stroke-dasharray:none"/><circle cx="${sa.x}" cy="${sa.y}" r="4" style="fill:#d8322a"/>`; }
+  leaders.innerHTML = s;
+}
+let yaw = 0, yawV = 0, drag = null, heroVis = true, raf = 0; const t0 = performance.now();
+function heroFrame(now) {
+  const t = (now - t0) / 1000;
+  if (!drag) { yaw += yawV; yawV *= .93; yaw *= .992; }
+  const swing = reduce ? 0 : Math.sin(t * .42) * 15;
+  hc.set({ ry: -30 + swing + yaw, rx: -14 + (reduce ? 0 : Math.sin(t * .27) * 2.4), ox: innerWidth > 980 ? -stage.clientWidth * .07 : 0, oy: innerWidth > 980 ? stage.clientHeight * .03 : stage.clientHeight * .04 });
+  lc.set({ ry: -24 + swing * .3 + yaw * .15 });
+  drawLeaders();
+  if (heroVis && !reduce) raf = requestAnimationFrame(heroFrame);
+}
+const hcEl = $("#hc");
+hcEl.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: yaw, lx: e.clientX }; hcEl.setPointerCapture(e.pointerId); });
+hcEl.addEventListener("pointermove", e => { if (!drag) return; yawV = (e.clientX - drag.lx) * .35; drag.lx = e.clientX; yaw = drag.y + (e.clientX - drag.x) * .4; if (reduce) heroFrame(performance.now()); });
+const endDrag = () => { drag = null; }; hcEl.addEventListener("pointerup", endDrag); hcEl.addEventListener("pointercancel", endDrag);
+new IntersectionObserver(([en]) => { heroVis = en.isIntersecting; cancelAnimationFrame(raf); if (heroVis) raf = requestAnimationFrame(heroFrame); }).observe($("#top"));
+heroFrame(performance.now());
+addEventListener("resize", () => requestAnimationFrame(drawLeaders));
+heroIntro($("#top"));
+if (!reduce) {
+  gsap.from("#hc", { y: 50, opacity: 0, duration: 1.4, ease: "expo.out", delay: .2 });
+  gsap.fromTo(hc.S, { seal: 0, sealLift: 1 }, { seal: 1, sealLift: 0, duration: .7, ease: "back.out(2)", delay: 1.15, onUpdate: () => hc.render() });
+  gsap.from("#detail", { scale: .6, opacity: 0, duration: 1, ease: "back.out(1.6)", delay: 1.5 });
+  gsap.from("#liner", { y: 40, rotation: -20, opacity: 0, duration: 1.1, ease: "expo.out", delay: 1.3 });
+  gsap.from(".ptag", { opacity: 0, y: 10, duration: .8, stagger: .12, ease: "power3.out", delay: 1.8 });
+}
+
+/* ===================== 2 · open up the carton ===================== */
+$("#calls").innerHTML = P.CALLOUTS.map(c => `<li class="call" data-c="${c.id}"><i>${c.id}</i><div><b>${c.t}</b><p><span>${c.d}</span></p></div></li>`).join("");
+const calls = $$("#calls .call");
+{ const list = $("#calls"), home = $("#openPin"), mq = matchMedia("(max-width:980px), (prefers-reduced-motion: reduce)");
+  const place = () => { if (mq.matches) $("#pair").after(list); else home.appendChild(list); };
+  place(); mq.addEventListener("change", () => { place(); ScrollTrigger.refresh(); }); }
+const hot = id => { calls.forEach(c => c.classList.toggle("on", c.dataset.c === id)); };
+calls.forEach(c => c.addEventListener("click", () => hot(c.dataset.c))); hot("A");
+const makePins = host => P.CALLOUTS.map(c => { const b = document.createElement("button"); b.className = "pin"; b.textContent = c.id; b.setAttribute("aria-label", `Callout ${c.id}: ${c.t}`);
+  b.addEventListener("pointerenter", () => hot(c.id)); b.addEventListener("focus", () => hot(c.id)); b.addEventListener("click", () => hot(c.id)); host.appendChild(b); return b; });
+const flatOpts = { label: "#0c0c0b", labelBg: "rgba(255,253,248,.94)", safe: "#ffffff", sealGuide: "#ffffff" };
+const oc = P.Carton($("#oc"), { theme: T, flat: true, flatId: "ofl", flatOpts, fitClosed: .62, fitClosedW: .5, fitFlatW: .95, fitFlatH: .86, state: { rx: -16, ry: -32 } });
+const FL = oc.flat, fsv = FL.querySelector("svg");
+const L = n => fsv.querySelector(".fl-" + n);
+const cutP = L("cut"), cutLen = cutP.getTotalLength();
+cutP.style.strokeDasharray = cutLen;
+const pins = makePins($("#pins")), stTag = $("#stTag"), views = $("#views"), ostage = $("#openStage");
+let OP = 0;
+function openSet(p) {
+  OP = p;
+  const lift = seg(p, .04, .14), u = ease(seg(p, .14, .74)), tp = seg(p, .72, .92);
+  oc.set({ f: 1 - u, seal: 1 - lift, sealLift: lift, rx: lerp(-16, 0, u), ry: lerp(-32, 0, u) });
+  FL.style.opacity = tp > 0 ? 1 : 0;
+  L("art").style.opacity = seg(tp, 0, .25); L("board").style.opacity = seg(tp, 0, .25);
+  cutP.style.strokeDashoffset = cutLen * (1 - seg(tp, .08, .55));
+  L("fold").style.opacity = seg(tp, .35, .6); L("glue").style.opacity = seg(tp, .5, .7);
+  L("names").style.opacity = seg(tp, .65, .9); L("seal").style.opacity = L("safe").style.opacity = seg(tp, .8, 1); L("dims").style.opacity = seg(tp, .7, 1);
+  ostage.style.setProperty("--tp", seg(p, .6, .9));
+  const v = p > .5 ? 1 : 0; views.dataset.v = v; $$("button", views).forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.v === v)));
+  stTag.textContent = p < .05 ? "Finished · as it ships" : p < .14 ? "Lifting the seal" : p < .74 ? "Opening the carton" : "Flat template · as the printer sends it";
+  placePins();
+}
+function placePins() {
+  const fin = OP < .05, fl = OP > .9;
+  P.CALLOUTS.forEach((c, i) => { let pos = null;
+    if (fin) { const a = oc.at(c.id); if (a && a.vis) pos = a; } else if (fl) pos = oc.flatAt(...c.flat);
+    pins[i].classList.toggle("on", !!pos); if (pos) pins[i].style.transform = `translate(${pos.x}px,${pos.y}px)`; });
+}
+let openST = null;
+const goView = v => {
+  if (openST) { const y = openST.start + (openST.end - openST.start) * (v ? .985 : 0); WC.lenis ? WC.lenis.scrollTo(y, { duration: 1.3 }) : scrollTo({ top: y, behavior: "smooth" }); }
+  else openSet(v ? 1 : 0);
+};
+$$("button", views).forEach(b => b.addEventListener("click", () => goView(+b.dataset.v)));
+// legend: isolate one line type on every flat template on the page
+const flats = () => [fsv, $("#pflat svg")].filter(Boolean);
+$$("[data-legend]").forEach(lg => lg.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  const on = b.getAttribute("aria-pressed") !== "true";
+  $$("[data-legend] button").forEach(x => x.setAttribute("aria-pressed", String(on && x.dataset.l === b.dataset.l)));
+  flats().forEach(s => on ? s.setAttribute("data-hl", b.dataset.l) : s.removeAttribute("data-hl"));
+  if (on && openST && OP < .9) goView(1); }));
+const mm = gsap.matchMedia();
+mm.add({ d: "(min-width: 981px)", motion: MOTION }, ctx => {
+  const { d, motion } = ctx.conditions;
+  if (!d) return;
+  openSet(0);
+  if (!motion) return;
+  openST = ScrollTrigger.create({ trigger: "#openPin", start: "top top", end: "+=240%", pin: true, scrub: .6, onUpdate: s => openSet(s.progress) });
+  return () => { openST = null; };
+});
+addEventListener("resize", () => requestAnimationFrame(placePins));
+// phones and reduced motion: the two views as a static pair with matching letters
+const pc = P.Carton($("#pc"), { theme: T, fitClosed: .64, fitClosedW: .62, state: { rx: -15, ry: -31 } });
+$("#pflat").innerHTML = P.flatSVG(T, "pfl", flatOpts);
+const pinsF = makePins($("#pinsF")), pinsT = makePins($("#pinsT"));
+function placePair() {
+  if (innerWidth > 980 && !reduce) return;
+  P.CALLOUTS.forEach((c, i) => { const a = pc.at(c.id); pinsF[i].style.transform = a ? `translate(${a.x}px,${a.y}px)` : ""; pinsF[i].style.opacity = a && a.vis ? 1 : 0;
+    const svg = $("#pflat svg"), r = svg.getBoundingClientRect(), h = $("#pflat").parentElement.getBoundingClientRect(), [vx, vy, vw, vh] = P.VB;
+    pinsT[i].style.transform = `translate(${r.left - h.left + (c.flat[0] - vx) / vw * r.width}px,${r.top - h.top + (c.flat[1] - vy) / vh * r.height}px)`; });
+}
+new ResizeObserver(placePair).observe($("#pair")); setTimeout(placePair, 300);
+
+/* ===================== 3 · the label at the edge ===================== */
+const LS = { bleed: true, edge: false, guides: true };
+const VERD = {
+  "10": ["ok", "Clean edge, clear copy", "The 0.050 in shift landed inside the bleed, and the ring copy kept its margin from the cut."],
+  "00": ["bad", "White edge", "The red stops at the trim, so the shift exposes bare paper along the top right of the label."],
+  "11": ["bad", "Letters clipped", "The bleed keeps the edge red, but copy set near the edge loses its outer letters on the lower left."],
+  "01": ["bad", "White edge and clipped letters", "No bleed and copy near the edge: the shift shows bare paper on one side and cuts into the words on the other."]
+};
+function drawTiles() {
+  $("#tileA .tile-svg").innerHTML = P.labelSVG(T, "la", { ...LS, dims: true });
+  $("#tileB .tile-svg").innerHTML = P.labelSVG(T, "lb", { ...LS, shift: [4, -3] });
+  const [k, b, p] = VERD[`${+LS.bleed}${+LS.edge}`];
+  const v = $("#verdict"); v.className = "verdict" + (k === "bad" ? " bad" : ""); v.innerHTML = `<i>${k === "bad" ? "!" : "✓"}</i><span><b>${b}</b>${p}</span>`;
+}
+$$(".seg2 button").forEach(b => b.addEventListener("click", () => { const k = b.dataset.k; LS[k] = b.dataset.v === "1";
+  $$(`.seg2 button[data-k="${k}"]`).forEach(x => x.setAttribute("aria-pressed", String(x === b))); drawTiles(); }));
+$("#guides").addEventListener("click", e => { LS.guides = !LS.guides; e.currentTarget.setAttribute("aria-pressed", String(LS.guides)); drawTiles(); });
+drawTiles();
+$("#actual").innerHTML = `<svg viewBox="-75 -75 150 150"><use href="#pk-seal-${T}"/></svg>`;
+const S1 = CP.substrate, C1 = CP.color;
+$("#specSub").innerHTML = `<p class="k"><span>${S1.k}</span><em>${S1.ex}</em></p><h3>${S1.t}</h3><p>${S1.d}</p>
+  <div class="stock"><span class="paper1"><small>Coated face</small></span><span><svg viewBox="0 0 200 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="104" fill="#173a52"/><rect y="50" width="200" height="54" fill="#f7e3c4"/><path d="M0 50H200" stroke="#0c0c0b" stroke-opacity=".25"/>
+    <clipPath id="tearA"><path d="M40 50L52 44L60 53L70 45L80 54L92 46L102 55L112 47L122 54L132 46L144 53L156 45L162 50V104H40Z"/></clipPath><clipPath id="tearB"><path d="M40 50L52 44L60 53L70 45L80 54L92 46L102 55L112 47L122 54L132 46L144 53L156 45L162 50V0H40Z"/></clipPath>
+    <g clip-path="url(#tearA)"><circle cx="101" cy="50" r="40" fill="#d8322a"/><circle cx="101" cy="50" r="32" fill="none" stroke="#f6ecd6" stroke-width="1.2"/></g>
+    <g clip-path="url(#tearB)" transform="translate(6 -14) rotate(-9 101 50)"><circle cx="101" cy="50" r="40" fill="#d8322a"/><circle cx="101" cy="50" r="32" fill="none" stroke="#f6ecd6" stroke-width="1.2"/></g>
+    <path d="M40 50L52 44L60 53L70 45L80 54L92 46L102 55L112 47L122 54L132 46L144 53L156 45L162 50" fill="none" stroke="#fff" stroke-width="1.6" stroke-opacity=".9"/></svg><small>Tears on opening</small></span></div>`;
+$("#specCol").innerHTML = `<p class="k"><span>${C1.k}</span><em>${C1.ex}</em></p><h3>${C1.t}</h3><p>${C1.d}</p>
+  <div class="sw3"><figure><span class="s scr"><i></i></span><figcaption>Screen preview<em>${C1.screen}</em></figcaption></figure>
+  <figure><span class="s brd"><i></i></span><figcaption>Carton board<em>Spot red · simulated</em></figcaption></figure>
+  <figure><span class="s lbl"><i></i></span><figcaption>Label paper<em>Spot red · simulated</em></figcaption></figure></div><div class="confirm"><span class="stamp">Proof confirms</span><p class="fine">${C1.note}</p></div>`;
+$("#platesNote").textContent = CP.plates;
+$("#platesBtn").addEventListener("click", e => { const pl = $("#plates"), open = pl.hidden;
+  if (open && !pl.innerHTML) pl.innerHTML = P.platesMarkup(T, "plc");
+  pl.hidden = !open; e.currentTarget.setAttribute("aria-expanded", String(open)); e.currentTarget.firstChild.textContent = open ? "Hide plate detail" : "Show plate detail";
+  if (open && !reduce) gsap.from("#plates .plate", { y: 24, opacity: 0, duration: .6, stagger: .06, ease: "power3.out" });
+  ScrollTrigger.refresh(); });
+
+/* ===================== 4 · proof and handoff ===================== */
+$("#proofSheet").innerHTML = P.proofSVG(T, "pr");
+$("#pdfc").innerHTML = `<div class="pdfh"><i>PDF</i><span>${CP.pdf.file}</span></div>
+  <div class="pdfb"><div class="th">${P.flatSVG(T, "pdft", { label: "#0c0c0b" }).replace('<g class="fl-names">', '<g class="fl-names" style="display:none">').replace('<g class="fl-dims"', '<g class="fl-dims" style="display:none"').replace('<g class="fl-seal"', '<g class="fl-seal" style="display:none"').replace('<g class="fl-safe"', '<g class="fl-safe" style="display:none"')}</div>
+  <dl>${CP.pdf.rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>`;
+$("#pfc").innerHTML = P.preflightSVG(T, "pf") + `<ol>${P.PREFLIGHT.map(p => `<li><i>${p.n}</i><span><b>${p.k}.</b> ${p.v}</span></li>`).join("")}</ol>`;
+$("#ckYou").innerHTML = CP.client.map(([b, s]) => `<li>${CHECK}<div><b>${b}</b><span>${s}</span></div></li>`).join("");
+$("#ckFile").innerHTML = CP.file.map(([b, s]) => `<li>${CHECK}<div><b>${b}</b><span>${s}</span></div></li>`).join("");
+$("#scope").textContent = CP.scope;
+if (!reduce) {
+  $$(".ck li").forEach(li => li.style.setProperty("--d", 20));
+  $$(".ck").forEach(ck => ScrollTrigger.create({ trigger: ck, start: "top 75%", once: true, onEnter: () => gsap.to($$("li", ck), { "--d": 0, duration: .5, stagger: .12, ease: "power2.out" }) }));
+  gsap.from("#pv svg", { rotation: -3, y: 60, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: "#pv", start: "top 85%" } });
+}
+
+/* ===================== start ===================== */
+$("#ask").innerHTML = CP.ask.map(([b, s]) => `<li><div><b>${b}</b><span>${s}</span></div></li>`).join("");
+$("#bring").innerHTML = CP.bring.map(b => `<li>${b}</li>`).join("");
+$("#early").textContent = CP.early;
+const sc = P.Carton($("#sc"), { theme: T, fitClosed: .66, fitClosedW: .6, state: { rx: -12, ry: -30 } });
+let scVis = false, scRaf = 0;
+const scFrame = now => { sc.set({ ry: -30 + Math.sin(now / 1000 * .5) * 28, rx: -12 + Math.sin(now / 1000 * .33) * 3 }); if (scVis && !reduce) scRaf = requestAnimationFrame(scFrame); };
+new IntersectionObserver(([en]) => { scVis = en.isIntersecting; cancelAnimationFrame(scRaf); if (scVis) scRaf = requestAnimationFrame(scFrame); }).observe($("#sc"));
+
+splitReveal(); rise(); magnets(".hero .btn,.start .btn");
+addEventListener("load", () => { ScrollTrigger.refresh(); placePair(); drawLeaders(); });
+})();
+</script>
+</body>
+</html>

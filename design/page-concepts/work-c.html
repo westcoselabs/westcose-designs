@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Work · Design in use | WestCose Designs</title>
+  <link rel="icon" href="../../public/brand/westcose-logo.svg">
+  <link rel="stylesheet" href="assets/work.css">
+  <style>
+    body{background-image:url("../../public/experience/paper-grain.svg")}
+    .wrap{width:min(90%,1600px);margin-inline:auto}
+    .mast{height:84px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid var(--line)}
+    .mast .pill{justify-self:end}
+    .main-nav,.main-nav summary,.main-nav>a{display:flex;align-items:center}
+    .main-nav{gap:38px;font-weight:700;font-size:15px}
+    .main-nav summary,.main-nav>a{gap:7px;height:44px;cursor:pointer;position:relative}
+    summary::-webkit-details-marker{display:none}
+    .main-nav summary .icon{font-size:13px}
+    .main-nav>a:after{content:"";position:absolute;inset:auto 0 3px;height:3px;background:var(--accent)}
+    .main-nav details{position:relative}
+    .main-nav details[open] summary .icon{transform:rotate(180deg)}
+    .menu{position:absolute;top:100%;left:-20px;display:grid;min-width:250px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;z-index:8;box-shadow:0 15px 45px #3829161a}
+    .menu a{padding:10px 14px;border-radius:7px;font-size:14px}
+    .menu a:hover{background:var(--wash)}
+    .lead{display:grid;grid-template-columns:34% 66%;align-items:center;padding:clamp(26px,3.4vw,62px) 0 clamp(28px,2.8vw,52px)}
+    .copy{position:relative;z-index:1;padding-bottom:2%}
+    .kicker{display:flex;align-items:center;gap:12px}
+    .kicker .icon{color:var(--accent);font-size:23px}
+    .kicker b{color:var(--muted)}
+    h1{font:700 clamp(74px,9.25vw,168px)/.95 var(--display);letter-spacing:-.036em;text-transform:uppercase;margin:.165em 0 .23em -.035em;transform:skewX(-5deg);transform-origin:bottom left}
+    h1 span{color:var(--accent)}
+    .copy p{max-width:34ch;font-size:clamp(16px,1.26vw,21px);font-weight:550;line-height:1.55;color:#4d4b44}
+    .actions{display:flex;align-items:center;gap:clamp(14px,1.7vw,36px);flex-wrap:wrap;margin-top:clamp(24px,2vw,40px)}
+    .actions .pill{padding-inline:20px}
+    .under{display:inline-flex;gap:7px;align-items:center;font-size:14px;font-weight:700;border-bottom:1px solid;padding-block:5px;white-space:nowrap}
+    .under:hover{border-color:var(--accent)}
+    .proof{position:relative}
+    .stage{display:grid;grid-template-columns:50% 50%;align-items:center;position:relative;aspect-ratio:1.88;overflow:clip;overflow-clip-margin:3.8vw}
+    .stage>a{display:grid;place-items:center;position:relative;height:100%;min-height:0}
+    .artwork{z-index:1}
+    .artwork img{position:absolute;height:99%;width:100%;object-fit:contain;transform:rotate(-5deg) translateX(1%);filter:drop-shadow(0 14px 9px #42312026);transition:transform .5s var(--ease)}
+    .artwork:not([data-show="2"]){mix-blend-mode:multiply}
+    .artwork:not([data-show="2"]) img{filter:none}
+    .artwork:hover img{transform:rotate(-2deg) scale(1.035)}
+    .shirt{transform:translateX(-2%) rotate(9deg) scale(.91);filter:drop-shadow(3px 14px 10px #2e231f40);transition:transform .55s var(--ease)}
+    .shirt:hover{transform:translateX(-2%) rotate(5deg) scale(.94)}
+    .shirt img{position:absolute;width:100%;height:auto;max-width:none;transform:scale(2.55) translate(-19.35%,24%);clip-path:polygon(65.9% 3.4%,69% 3.65%,73.3% 3.5%,75.2% 4.7%,78.45% 6.1%,81.8% 7.4%,83.25% 8.45%,88.55% 19.5%,86% 20.9%,82% 22.2%,80.7% 20.4%,79.9% 23%,79.45% 30%,79.6% 40%,79.4% 48%,77% 48.6%,70% 48.85%,61.5% 48.6%,59% 48%,59.15% 33%,58.8% 24%,58.2% 20.3%,56.7% 22%,54% 21.4%,50% 19.65%,54.6% 9.9%,55.7% 8.2%,57.2% 7.25%,61.8% 5.6%,64.2% 4.5%)}
+    .shirt.front img{transform:scale(2.5) translate(22.3%,24%);clip-path:polygon(23.3% 3%,25% 4.1%,27.5% 4.45%,30% 4%,31.9% 3%,40.7% 6.5%,42.5% 8.4%,47.5% 19%,45% 20.1%,41% 21.2%,39.2% 18%,38% 27%,37.7% 33%,38% 40%,38.3% 47.55%,36.5% 48.1%,30% 48.65%,19% 48.3%,17% 47.8%,17.1% 33%,16.55% 22%,16.45% 18.2%,14.45% 21.1%,10.5% 19.9%,7.8% 18.8%,13% 8%,15.1% 6.1%)}
+    .settings{display:grid;grid-template-columns:1fr 1fr;margin-top:3%;align-items:center}
+    .settings>div{display:flex;gap:3px;align-items:center;justify-content:center}
+    .settings button{font-weight:700;font-size:12px;padding:9px 13px;border-radius:99px;transition:background .25s}
+    .settings button:hover{background:var(--wash)}
+    .settings button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+    .settings .mono{font-size:10px;margin-right:11px}
+    .more{border-block:1px solid var(--line);padding:24px 0 42px;scroll-margin-top:15px}
+    .more-head,.row-ends{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .more-head{margin-bottom:19px}
+    .more-head h2{font:700 clamp(25px,2.2vw,38px)/1 var(--display);text-transform:uppercase;letter-spacing:-.015em}
+    .toggle{display:flex;align-items:center;gap:8px}
+    .story-rail{display:grid;grid-auto-columns:calc((100% - 2 * var(--gap))/3);grid-auto-flow:column;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px;margin:-4px}
+    .story-rail>a{scroll-snap-align:start;display:block}
+    .story-rail .panel{aspect-ratio:1.88;position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;border-radius:var(--r)}
+    .story-rail .panel img{position:absolute;object-fit:contain;transition:scale .55s var(--ease)}
+    .story-rail a:hover .panel img{scale:1.055}
+    .district{background:radial-gradient(ellipse at 36% 0,#2d7968,#004239 80%)}
+    .district:after,.water:after,.decks:after{position:absolute;content:"";inset:0;background:url("../images/logo-service/paper-grain.webp") center/cover;mix-blend-mode:overlay;opacity:.38;pointer-events:none}
+    .district img:first-child{width:132%;height:185%;opacity:.16;filter:brightness(0) invert(1);transform:rotate(-18deg)}
+    .district img+img{width:100%;height:84%;filter:drop-shadow(0 8px 8px #071f1880)}
+    .water{background:#b8dce6 url("../../content/proof-media/logo-design/lafferty-daniels/lafferty-pattern-small.webp") center/65%;background-blend-mode:multiply}
+    .water img{height:144%;max-width:none;top:-1%;transform:rotate(-9deg) translateX(19%);clip-path:polygon(12% 17%,14% 6%,17% 4%,34% 4%,40% 7%,41% 20%,38% 25%,35% 25%,39% 31%,47% 37%,52% 56%,45% 58%,44% 55%,44% 88%,19% 91%,10% 88%,10% 56%,2% 57%,0 53%,6% 36%,18% 28%,18% 25%,13% 24%,11% 21%)}
+    .decks{background:#f5b92e}
+    .decks img{height:153%;transform:rotate(25deg);filter:drop-shadow(5px 6px 4px #653d1370)}
+    .decks img:first-child{left:6%;top:-44%}
+    .decks img:last-child{right:7%;bottom:-42%}
+    .row-ends{margin:16px 0 5px;font-size:clamp(18px,1.55vw,28px);letter-spacing:-.04em;font-weight:700}
+    .story-rail small{color:var(--muted);display:block;font-size:14px;line-height:1.55;max-width:44ch}
+    #archive{padding-top:clamp(52px,5vw,90px);scroll-margin-top:8px}
+    .directory-title{margin-bottom:28px;display:flex;justify-content:space-between;align-items:center}
+    .directory-title h2{font:700 clamp(48px,5.5vw,96px)/1 var(--display);letter-spacing:-.045em;text-transform:uppercase}
+    .directory-title h2 sup{font:600 15px var(--mono);letter-spacing:0;vertical-align:top}
+    .directory-title .search{width:min(31%,360px)}
+    .filters{border-bottom:1px solid var(--line);padding-bottom:18px}
+    @media(min-width:1050px){.actions{width:max-content;flex-wrap:nowrap}}
+    @media(max-width:1330px){
+      .lead{grid-template-columns:35% 65%}
+      .actions{gap:10px 17px}
+      .actions .pill{font-size:13px;padding-inline:16px;gap:8px}
+      .under{font-size:13px}
+      .stage{aspect-ratio:1.72}
+      .settings .mono{display:none}
+      .settings button{padding-inline:10px}
+      .mast{height:76px}
+    }
+    @media(max-width:940px){
+      .lead{grid-template-columns:36% 64%}
+      .main-nav{gap:24px}
+      .stage{aspect-ratio:1.55}
+      .main-nav,.copy p{font-size:14px}
+      .story-rail{grid-auto-columns:44%}
+      .settings button{font-size:11px;padding:9px}
+      .mast .pill{font-size:13px;padding:0 16px}
+      .kicker{gap:7px}
+    }
+    @media(max-width:740px){
+      .mast{height:69px;display:flex;gap:12px;position:relative;z-index:5}
+      .mast .pill{margin-left:auto;font-size:12px;padding-inline:14px;min-height:38px}
+      .mast .menu-key{display:grid}
+      .main-nav{display:none}
+      .main-nav.visible{display:grid;position:absolute;top:100%;left:0;right:0;background:var(--surface);padding:18px;gap:8px;border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 35px #0002;max-height:78dvh;overflow:auto}
+      .main-nav>a{width:max-content}
+      .menu{position:static;box-shadow:none;border:0;padding-block:0}
+      .lead{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:28px 0}
+      .copy{display:contents}
+      h1{font-size:15.1vw;line-height:1;margin:12px 0 0 -.02em;white-space:nowrap}
+      h1 br{display:none}
+      .copy p{order:3;text-align:center;font-size:14px;margin:22px auto 0;max-width:36ch}
+      .actions{order:4;justify-content:center;margin-top:16px;gap:10px 16px}
+      .proof{order:2;margin-top:16px}
+      .stage{aspect-ratio:1.65}
+      .shirt{scale:1.08;filter:drop-shadow(2px 6px 5px #2e231f40)}
+      .settings{grid-template-columns:auto auto;justify-content:space-between;margin-top:12px}
+      .settings button{padding:9px clamp(6px,2.2vw,12px);font-size:clamp(10px,2.85vw,13px);min-height:36px}
+      .story-rail{grid-auto-columns:82%}
+      .directory-title{display:grid;gap:24px;margin-bottom:10px}
+      .directory-title .search{width:90vw}
+      .more{padding-top:18px;padding-bottom:26px}
+      .more-head h2{font-size:clamp(19px,6vw,26px)}
+      .kicker{font-size:10px;gap:9px}
+      .kicker .icon{font-size:18px}
+    }
+  </style>
+</head>
+<body class="paper" data-concept="c">
+  <a class="skip" href="#archive">Skip to all work</a>
+  <header class="mast wrap" id="top">
+    <a class="brand" href="work-c.html"><img src="../../public/brand/westcose-monogram.svg" alt="">WestCose<br>Designs</a>
+    <nav class="main-nav" aria-label="Main" id="mainNav">
+      <a href="#archive" aria-current="page">Work</a>
+      <details><summary>Services <i data-icon="CaretDown"></i></summary>
+        <div class="menu">
+          <a href="services-a.html">All services</a>
+          <a href="../logo-concepts/f-design-rounds.html">Logo Design</a>
+          <a href="../brand-identity-concepts/index.html">Brand Identity</a>
+          <a href="../illustration-concepts/01-ink-flow.html">Illustration</a>
+          <a href="web-design-a.html">Web Design</a>
+          <a href="game-artwork-c.html">Game Artwork</a>
+          <a href="apparel-e.html">Apparel &amp; Merch</a>
+          <a href="packaging-c.html">Packaging &amp; Labels</a>
+          <a href="print-a.html">Cards, Flyers &amp; Signs</a>
+        </div>
+      </details>
+      <details><summary>Studio <i data-icon="CaretDown"></i></summary>
+        <div class="menu">
+          <a href="studio-c.html">About Brandon</a>
+          <a href="capabilities-a.html">Capabilities</a>
+          <a href="https://westcoselabs.com">WestCose Labs</a>
+          <a href="https://shop.westcose.com">Shop</a>
+          <a href="https://world.westcose.com">Play WestCose World</a>
+        </div>
+      </details>
+    </nav>
+    <a class="pill" href="start-a-project-c.html">Start a project <i data-icon="ArrowUpRight"></i></a>
+    <button class="menu-key" aria-label="Menu" aria-controls="mainNav" aria-expanded="false"><i data-icon="List"></i></button>
+  </header>
+  <main class="wrap">
+    <section class="lead" aria-labelledby="title">
+      <div class="copy">
+        <div class="kicker mono"><i data-icon="AsteriskSimple"></i> Featured work <b>/</b> MNT</div>
+        <h1 id="title">Golfing<br> Bear<span>.</span></h1>
+        <p>Illustration and apparel artwork by Brandon&nbsp;Francis for MNT.</p>
+        <div class="actions">
+          <a class="pill orange" href="/portfolio/mnt/#golfing-bear" data-story="mnt">See the Golfing Bear story <i data-icon="ArrowUpRight"></i></a>
+          <a class="under" href="#archive">Browse all work <i data-icon="ArrowDown"></i></a>
+        </div>
+      </div>
+      <div class="proof">
+        <div class="stage">
+          <a class="artwork" data-show="2" data-story="mnt" href="/portfolio/mnt/" aria-label="Open the MNT story">
+            <img src="../../content/proof-media/illustration/mnt/mnt-golf.webp" fetchpriority="high" alt="Golfing Bear swinging in front of pine trees and a red sunset">
+          </a>
+          <a class="shirt" data-story="mnt" href="/portfolio/mnt/#golfing-bear" aria-label="See the MNT shirt proof">
+            <img src="../../content/proof-media/illustration/mnt/mnt-tee.webp" fetchpriority="high" alt="Golfing Bear back print on a black T-shirt mockup">
+          </a>
+        </div>
+        <div class="settings js">
+          <div role="group" aria-label="Illustration stages">
+            <button data-layer="0" aria-pressed="false">Linework</button>
+            <button data-layer="1" aria-pressed="false">Color</button>
+            <button data-layer="2" aria-pressed="true">Final art</button>
+          </div>
+          <div role="group" aria-label="Shirt mockup">
+            <span class="mono">Shirt mockup</span>
+            <button data-side="front" aria-pressed="false">Front</button>
+            <button data-side="back" aria-pressed="true">Back</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="more" id="featured" aria-labelledby="moreTitle">
+      <div class="more-head">
+        <h2 id="moreTitle">More project stories</h2>
+        <div class="toggle js">
+          <button class="round" data-shift="-1" aria-label="Previous stories"><i data-icon="ArrowLeft"></i></button>
+          <button class="round" data-shift="1" aria-label="Next stories"><i data-icon="ArrowRight"></i></button>
+        </div>
+      </div>
+      <div class="story-rail">
+        <a href="/portfolio/greenfield/#district-concepts" data-story="greenfield">
+          <span class="panel district">
+            <img src="../../content/proof-media/logo-design/greenfield/greenfield-mono-small.webp" alt="">
+            <img src="../../content/proof-media/logo-design/greenfield/greenfield-seal-small.webp" alt="Greenfield district seal">
+          </span>
+          <span class="row-ends">Greenfield <i data-icon="ArrowUpRight"></i></span>
+          <small>Four rounds shaped the district seal and a family of six school identities.</small>
+        </a>
+        <a href="/portfolio/lafferty-daniels/#waterbury" data-story="lafferty-daniels">
+          <span class="panel water"><img src="../../content/proof-media/logo-design/lafferty-daniels/lafferty-polo.webp" alt="Flag pattern, Waterbury polo and cap proof"></span>
+          <span class="row-ends">Lafferty Daniels <i data-icon="ArrowUpRight"></i></span>
+          <small>A repeating flag on the Waterbury polo gives way to a single mark on the cap.</small>
+        </a>
+        <a href="/portfolio/westcose-world/#deck-graphics" data-story="westcose-world">
+          <span class="panel decks">
+            <img src="assets/game/decks/wave-rider.webp" alt="">
+            <img src="assets/game/decks/seagull-mascot.webp" alt="Dead Coast deck graphics">
+            <img src="assets/game/decks/keep-out.webp" alt="">
+          </span>
+          <span class="row-ends">WestCose World <i data-icon="ArrowUpRight"></i></span>
+          <small>Studio project. Pick a deck in the Loadout and see how the art fits the board.</small>
+        </a>
+      </div>
+    </section>
+    <section id="archive" aria-labelledby="archiveTitle">
+      <div class="directory-title">
+        <h2 id="archiveTitle">All work <sup data-total></sup></h2>
+        <label class="search js"><i data-icon="MagnifyingGlass"></i><input type="search" placeholder="Find a brand or project" aria-label="Find a brand or project"><kbd>/</kbd></label>
+      </div>
+      <div class="filters js">
+        <div class="selects">
+          <select id="collection" aria-label="Collection"><option value="">All collections</option></select>
+          <select id="service" aria-label="Discipline"><option value="">All disciplines</option></select>
+          <select id="audience" aria-label="Audience"><option value="">All audiences</option></select>
+          <select id="owner" aria-label="Work type"><option value="">All work types</option><option value="client">Client work</option><option value="studio">Studio work</option></select>
+        </div>
+        <div class="views" role="group" aria-label="View">
+          <button data-view="grid" aria-label="Grid view"><i data-icon="SquaresFour"></i></button>
+          <button data-view="list" aria-label="List view"><i data-icon="Rows"></i></button>
+        </div>
+      </div>
+      <div class="matches js"><span role="status"></span><button data-clear>Clear filters <i data-icon="X"></i></button></div>
+      <div id="projects">
+        <article class="card" data-slug="greenfield">
+          <a href="/portfolio/greenfield/" data-story="greenfield">
+            <span class="tile" style="--ground:#e2e7db"><img loading="lazy" decoding="async" src="../../content/proof-media/logo-design/greenfield/greenfield-seal-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Greenfield Union School District</strong><small>District seal and school identities</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="conspiracy-cards">
+          <a href="/portfolio/conspiracy-cards/" data-story="conspiracy-cards">
+            <span class="tile cover" style="--ground:#172632"><img loading="lazy" decoding="async" src="../../content/proof-media/logo-design/conspiracy-cards/conspiracy-cards-selected-2-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Conspiracy Cards</strong><small>Retail display and box graphics</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="strands-co">
+          <a href="/portfolio/strands-co/" data-story="strands-co">
+            <span class="tile pair" style="--ground:#faf9f8"><img loading="lazy" decoding="async" src="../../content/proof-media/logo-design/strands-co/strands-suit-small.webp" alt=""><img loading="lazy" decoding="async" src="../../content/proof-media/logo-design/strands-co/strands-co-study-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Strands California</strong><small>Coastal graphics and headwear</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="westcose-illustration">
+          <a href="/portfolio/westcose-illustration/" data-story="westcose-illustration">
+            <span class="tile cover" style="--ground:#181817"><img loading="lazy" decoding="async" src="../../content/proof-media/apparel/westcose-shop/summer-2026/campaign/westcose-summer-2026-westcose-designs-night-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">WestCose Illustration</strong><small>Poster art and apparel collections</small><span class="owner">Studio</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="yorba">
+          <a href="/portfolio/yorba/" data-story="yorba">
+            <span class="tile cover" style="--ground:#ece8dc"><img loading="lazy" decoding="async" src="../../content/proof-media/logo-design/yorba/yorba-selected-1-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Yorba</strong><small>Terrain symbols and type studies</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="lafferty-daniels">
+          <a href="/portfolio/lafferty-daniels/" data-story="lafferty-daniels">
+            <span class="tile" style="--ground:#b9dce4"><img loading="lazy" decoding="async" src="../../content/proof-media/logo-design/lafferty-daniels/lafferty-script-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Lafferty Daniels</strong><small>Golf identity and polo patterns</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="mnt">
+          <a href="/portfolio/mnt/" data-story="mnt">
+            <span class="tile" style="--ground:#efdfbb"><img loading="lazy" decoding="async" src="../../content/proof-media/illustration/mnt/mnt-golf-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">MNT</strong><small>Golfing Bear and shirt artwork</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="hillbilly-flannel">
+          <a href="/portfolio/hillbilly-flannel/" data-story="hillbilly-flannel">
+            <span class="tile" style="--ground:#1a1512"><img loading="lazy" decoding="async" src="../../content/proof-media/logo-design/hillbilly-flannel/final-artwork/hillbilly-flannel-last-night-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Hillbilly Flannel</strong><small>Hat pattern and illustrated marks</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="nutra-zone">
+          <a href="/portfolio/nutra-zone/" data-story="nutra-zone">
+            <span class="tile" style="--ground:#000"><img loading="lazy" decoding="async" src="../../content/proof-media/logo-design/nutra-zone/final-designs/marks/nutra-zone-globe-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Nutra Zone</strong><small>Athletics marks and event graphics</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="westcose-world">
+          <a href="/portfolio/westcose-world/" data-story="westcose-world">
+            <span class="tile cover" style="--ground:#0f1716"><img loading="lazy" decoding="async" src="../../content/proof-media/illustration/westcose-world/game-captures/start-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">WestCose World</strong><small>Game apparel, skate decks and signage</small><span class="owner">Studio</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="kern-energy">
+          <a href="/portfolio/kern-energy/" data-story="kern-energy">
+            <span class="tile pair" style="--ground:#101417"><img loading="lazy" decoding="async" src="../../content/proof-media/illustration/kern-energy/kern-poster-small.webp" alt=""><img loading="lazy" decoding="async" src="../../content/proof-media/illustration/kern-energy/kern-dark-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Kern Energy</strong><small>Hydrogen Recovery poster studies</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="simply-decorated">
+          <a href="/portfolio/simply-decorated/" data-story="simply-decorated">
+            <span class="tile" style="--ground:#e7e5dc"><img loading="lazy" decoding="async" src="../../content/proof-media/logo-design/simply-decorated/simply-mark-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Simply Decorated by Riley</strong><small>Birdcage logo, flyers and website</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="runnin-rowdy">
+          <a href="/portfolio/runnin-rowdy/" data-story="runnin-rowdy">
+            <span class="tile" style="--ground:#f2efe9"><img loading="lazy" decoding="async" src="../../content/proof-media/logo-design/runnin-rowdy/runnin-rowdy-study-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Runnin’ Rowdy</strong><small>Racing script and illustrated badges</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="west-coast-construction">
+          <a href="/portfolio/west-coast-construction/" data-story="west-coast-construction">
+            <span class="tile" style="--ground:#bec5ca"><img loading="lazy" decoding="async" src="../../content/proof-media/logo-design/west-coast-construction/wcc-icon-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">West Coast Construction</strong><small>Saw blade identity and workwear</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="grape">
+          <a href="/portfolio/grape/" data-story="grape">
+            <span class="tile" style="--ground:#201b17"><img loading="lazy" decoding="async" src="../../content/proof-media/illustration/grape/grape-study-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">GRAPE</strong><small>Solar Project lettering and illustration</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="cal-coast">
+          <a href="/portfolio/cal-coast/" data-story="cal-coast">
+            <span class="tile pair" style="--ground:#000"><img loading="lazy" decoding="async" src="../../content/proof-media/illustration/cal-coast/calcoast-art-small.webp" alt=""><img loading="lazy" decoding="async" src="../../content/proof-media/illustration/cal-coast/cal-coast-study-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Cal Coast Acidizing</strong><small>60th anniversary truck illustration</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="purple-riot">
+          <a href="/portfolio/purple-riot/" data-story="purple-riot">
+            <span class="tile" style="--ground:#000"><img loading="lazy" decoding="async" src="../../content/proof-media/illustration/purple-riot/purple-riot-selected-1-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Purple Riot</strong><small>Band lettering and shirt graphics</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="lobos">
+          <a href="/portfolio/lobos/" data-story="lobos">
+            <span class="tile" style="--ground:#000"><img loading="lazy" decoding="async" src="../../content/proof-media/illustration/lobos/lobos-selected-1-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Lobos Construction</strong><small>Wolf and tools identity</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="boss-plumbing">
+          <a href="/portfolio/boss-plumbing/" data-story="boss-plumbing">
+            <span class="tile cover" style="--ground:#ece8dc"><img loading="lazy" decoding="async" src="../../content/proof-media/logo-design/boss-plumbing/boss-plumbing-selected-2-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Boss Plumbing</strong><small>Monogram and van wrap proof</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="hog">
+          <a href="/portfolio/hog/" data-story="hog">
+            <span class="tile" style="--ground:#000"><img loading="lazy" decoding="async" src="../../content/proof-media/illustration/hog/hog-selected-1-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Line Hawg</strong><small>Lineman artwork and patch</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="lamberts-mobile-mechanic">
+          <a href="/portfolio/lamberts-mobile-mechanic/" data-story="lamberts-mobile-mechanic">
+            <span class="tile" style="--ground:#000"><img loading="lazy" decoding="async" src="../../content/proof-media/logo-design/lamberts-mobile-mechanic/lamberts-mobile-mechanic-selected-1-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Lamberts Mobile Mechanic</strong><small>Mechanic badge and monogram</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="puck-heads">
+          <a href="/portfolio/puck-heads/" data-story="puck-heads">
+            <span class="tile cover" style="--ground:#d6d9db"><img loading="lazy" decoding="async" src="../../content/proof-media/illustration/puck-heads/puckheads-mascot-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Puck Heads</strong><small>Hockey mascot and jersey proof</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="eightysixd">
+          <a href="/portfolio/eightysixd/" data-story="eightysixd">
+            <span class="tile" style="--ground:#ffc53a"><img loading="lazy" decoding="async" src="../../content/proof-media/service-designs/service-logo-eightysixd-head.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">86’D</strong><small>Helmet and headwear marks</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="proformance">
+          <a href="/portfolio/proformance/" data-story="proformance">
+            <span class="tile" style="--ground:#000"><img loading="lazy" decoding="async" src="../../content/proof-media/logo-design/proformance/proformance-mark-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Proformance Diesel</strong><small>Turbo illustration and event flyer</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="vested">
+          <a href="/portfolio/vested/" data-story="vested">
+            <span class="tile" style="--ground:#fff"><img loading="lazy" decoding="async" src="../../content/proof-media/logo-design/vested/vested-study-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Vested Clothing Co.</strong><small>Barber shirt and clothing marks</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="nineteenth-hole">
+          <a href="/portfolio/nineteenth-hole/" data-story="nineteenth-hole">
+            <span class="tile" style="--ground:#e6e3da"><img loading="lazy" decoding="async" src="../../content/proof-media/logo-design/nineteenth-hole/nineteenth-hole-study-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">19th Hole</strong><small>Golf flag and shield patch</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="full-cycle-glass">
+          <a href="/portfolio/full-cycle-glass/" data-story="full-cycle-glass">
+            <span class="tile" style="--ground:#e8e6df"><img loading="lazy" decoding="async" src="../../content/proof-media/logo-design/full-cycle-glass/full-cycle-glass-study-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Full Cycle Glass</strong><small>Script lettering and colorways</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="burgersfield">
+          <a href="/portfolio/burgersfield/" data-story="burgersfield">
+            <span class="tile" style="--ground:#ffaf69"><img loading="lazy" decoding="async" src="../../content/proof-media/illustration/burgersfield/final-artwork/burgersfield-lowrider-composition-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Burgersfield</strong><small>Lowrider illustration and lettering</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="bellefield">
+          <a href="/portfolio/bellefield/" data-story="bellefield">
+            <span class="tile" style="--ground:#171917"><img loading="lazy" decoding="async" src="../../content/proof-media/illustration/bellefield/final-artwork/bellefield-desert-rattlesnake-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Bellefield</strong><small>Desert illustration and shirt graphics</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="blue-collar">
+          <a href="/portfolio/blue-collar/" data-story="blue-collar">
+            <span class="tile" style="--ground:#143e31"><img loading="lazy" decoding="async" src="../../content/proof-media/logo-design/blue-collar/final-marks/blue-collar-skeleton-lockup-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Blue Collar Country Club</strong><small>Skeleton golfer and club marks</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="finish-fx">
+          <a href="/portfolio/finish-fx/" data-story="finish-fx">
+            <span class="tile cover" style="--ground:#211e1a"><img loading="lazy" decoding="async" src="../../content/proof-media/illustration/finish-fx/van/finish-fx-van-flames-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Finish FX</strong><small>Apparel graphics and van wrap</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="getting-fishy">
+          <a href="/portfolio/getting-fishy/" data-story="getting-fishy">
+            <span class="tile" style="--ground:#132936"><img loading="lazy" decoding="async" src="../../content/proof-media/illustration/getting-fishy/bluefin/getting-fishy-bluefin-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Getting Fishy</strong><small>Bluefin character illustration</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="gutter-raised">
+          <a href="/portfolio/gutter-raised/" data-story="gutter-raised">
+            <span class="tile" style="--ground:#151719"><img loading="lazy" decoding="async" src="../../content/proof-media/illustration/gutter-raised/living-in-sin/gutter-raised-living-in-sin-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Gutter Raised</strong><small>Living in Sin apparel graphics</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+        <article class="card" data-slug="glove-up">
+          <a href="/portfolio/glove-up/" data-story="glove-up">
+            <span class="tile" style="--ground:#ae3c39"><img loading="lazy" decoding="async" src="../../content/proof-media/illustration/glove-up/final-artwork/glove-up-boxer-small.webp" alt=""></span>
+            <span class="card-copy"><strong class="card-name">Glove Up</strong><small>Boxer character and framing</small><span class="owner">Client</span></span>
+          </a>
+        </article>
+      </div>
+      <div class="empty" hidden><h3>No matching projects</h3><button class="pill" data-clear>Show all work</button></div>
+    </section>
+    <footer>
+      <a class="pill orange" href="start-a-project-c.html">Start a project <i data-icon="ArrowUpRight"></i></a>
+      <a href="services-a.html">Explore services</a>
+      <a href="work-d.html">Dashboard view <i data-icon="SquaresFour"></i></a>
+      <a href="#top" aria-label="Back to top"><i data-icon="ArrowUp"></i></a>
+    </footer>
+  </main>
+  <script src="assets/brands.js"></script>
+  <script src="assets/work-catalog.js"></script>
+  <script src="assets/work-icons.js"></script>
+  <script src="assets/work.js"></script>
+</body>
+</html>

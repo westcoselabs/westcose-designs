@@ -2,6 +2,8 @@
 
 Start in the [logo design library](../../content/proof-media/logo-design/) or the [illustration library](../../content/proof-media/illustration/). Each folder inside identifies a client or studio collection. These are the website’s private review images. The same image can appear on several pages.
 
+Use [the portfolio selection](../../content/portfolio-preview.json) to arrange work by finished design or brief. Keep related variants and mockups together and preserve Dead Coast as a single game collection. Individual illustration projects appear in the grid, while the original collection URL still serves existing links.
+
 | Looking for | Location |
 | --- | --- |
 | Logo concepts, lettering, identity systems and their applications | [Logo design → client](../../content/proof-media/logo-design/) |

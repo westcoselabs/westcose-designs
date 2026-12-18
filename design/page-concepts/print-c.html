@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Cards, Flyers &amp; Signs | WestCose Designs · Concept C</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../../public/brand/westcose-logo.svg">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../../app/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  --forest: #183b34;
+  --pine: #122d29;
+  --cream: #fff4dc;
+  --peach: #ffa26b;
+  --accent: var(--peach);
+  --desk: #191816;
+  --grain: url("../images/logo-service/paper-grain.webp");
+  --gutter: clamp(20px, 6vw, 94px);
+  --space: clamp(60px, 7.8vw, 120px);
+  --shadow: 0 2px 3px #3015054d, 2px 8px 12px #30150540, 4px 17px 24px #30150522;
+}
+body { background: var(--desk); color: var(--cream); }
+.sh.glass { background-color: #171715e6; }
+.sh[data-tone="light"] { background-color: #faf4e9ec; }
+.sh-sheet .btn { font: 600 12px var(--mono); }
+.sh-sheet { overscroll-behavior: contain; }
+main :is(button, a, summary, input) { scroll-margin-block: 92px 32px; }
+section { scroll-margin-top: 68px; }
+main .btn { font-size: clamp(11px, 1vw, 13px); letter-spacing: .055em; }
+main .btn:focus-visible, .light :focus-visible { outline-color: var(--forest); }
+main .btn:focus-visible { box-shadow: 0 0 0 4px white; }
+.wrap { width: min(1280px, 100% - 2 * var(--gutter)); margin: auto; padding-block: var(--space); }
+.h2 { line-height: 1.01; font-size: clamp(40px, 5.7vw, 88px); text-wrap: balance; }
+.lede { text-wrap: pretty; }
+.h2 + .lede { margin-top: 20px; }
+.label { display: flex; align-items: center; gap: 12px; color: var(--soft); margin-bottom: 16px; }
+.label span { color: var(--accent); }
+.light { background-color: #f4efe4; }
+.light .label { color: #59554e; }
+.light .label span { color: var(--forest); }
+.paper { background-image: var(--grain); background-size: 460px; }
+.light.paper, .proof, .brief-list, .invite-text {
+  background-image: linear-gradient(#fffaf0b3, #fffaf0b3), var(--grain);
+}
+.sf-big { line-height: 1.02; }
+.sf-big a { border-bottom: 0; }
+@media (max-width: 740px) {
+  .h2 { font-size: clamp(38px, 10.8vw, 58px); }
+  .label { margin-bottom: 12px; }
+  .h2 + .lede { margin-top: 15px; }
+  .sf-in { gap: 26px 16px; }
+}
+
+/* Pin board. Only the artwork overlaps. The headline and note stay in flow. */
+.hero { padding: 88px clamp(8px, 1.45vw, 26px) 0; }
+.cork {
+  --edge: clamp(6px, .9vw, 15px);
+  background-color: #c99660;
+  background-image: radial-gradient(ellipse at 42% 24%, #ffe5b329, #461b0033),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.32' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.72' d='M0 0h220v220H0z'/%3E%3C/svg%3E"),
+    var(--grain);
+  background-size: 100% 100%, 270px 270px, 440px;
+  background-blend-mode: normal, overlay, multiply;
+  border: var(--edge) solid #785031;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 2px #47280ea6, inset 0 5px 20px #36180469, 0 1px 0 #be9062;
+}
+.board {
+  overflow: hidden;
+  display: grid;
+  align-content: center;
+  min-height: min(100svh - 110px, 980px);
+  padding: clamp(42px, 4vw, 74px) 0;
+}
+.board-inner {
+  width: min(90%, 1480px, max(990px, 146svh));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  grid-template-areas: "heading samples" "note samples";
+  gap: clamp(28px, 3vw, 46px) 3%;
+  align-items: center;
+}
+.headline { grid-area: heading; container-type: inline-size; }
+.headline h1 {
+  display: grid;
+  justify-items: start;
+  gap: .09em;
+  font: 700 14.55cqw/1.05 var(--display);
+  letter-spacing: -.018em;
+  text-transform: uppercase;
+  color: #171712;
+}
+.strip {
+  --pin: #dc5637;
+  position: relative;
+  padding: .065em .24em .105em;
+  background-color: #fffaf0;
+  box-shadow: var(--shadow);
+  rotate: -2.6deg;
+  white-space: nowrap;
+}
+.strip:nth-child(2) { rotate: 2deg; margin-left: 12%; background-color: var(--forest); color: var(--cream); --pin: #ffb742; }
+.strip:nth-child(3) { rotate: -1.6deg; background-color: var(--peach); --pin: #2d917b; }
+.pinned::before, .strip::before, .strip::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 2%;
+  width: clamp(11px, 1.3vw, 21px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 33% 24%, #fffdec, transparent 27%),
+    radial-gradient(circle at 36% 30%, var(--pin, #dd593c) 27%, #0007 80%), var(--pin, #dd593c);
+  box-shadow: 1px 2px 2px #30130280, 3px 5px 5px #30130266;
+  pointer-events: none;
+}
+.strip::before { left: .21em; }
+.strip::after { left: auto; right: .07em; }
+.note {
+  grid-area: note;
+  --pin: #398a73;
+  position: relative;
+  width: min(96%, 490px);
+  margin-left: 3%;
+  padding: 24px clamp(18px, 2vw, 32px);
+  background: repeating-linear-gradient(transparent 0 25px, #3d769c29 25px 26px) 0 0 / 100% 26px, #fffdf4;
+  color: #24231f;
+  rotate: -.8deg;
+  box-shadow: var(--shadow);
+}
+.note p { max-width: 42ch; font-size: clamp(16px, 1.28vw, 19px); line-height: 26px; font-weight: 500; }
+.note .btn { margin-top: 16px; }
+.samples {
+  grid-area: samples;
+  position: relative;
+  aspect-ratio: 1.14;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sample { position: absolute; transform-origin: 50% 2%; rotate: var(--tilt); box-shadow: var(--shadow); }
+.sample > * { pointer-events: none; }
+.sample.fly { left: 2%; top: 2%; width: 50%; --tilt: -5deg; --pin: #ea5842; }
+.sample.face { left: 58%; top: 6%; width: 41%; --tilt: 5deg; --pin: #eeb535; }
+.sample.contact { left: 58%; top: 39%; width: 40%; --tilt: -4deg; --pin: #de5439; }
+.sample.direction { left: 34%; top: 77%; width: 64%; --tilt: 2.5deg; --pin: #369784; }
+.seal {
+  position: absolute;
+  width: 21%;
+  left: 7%;
+  top: 77%;
+  rotate: -13deg;
+  border: clamp(2px, .32vw, 5px) solid #fffcf3;
+  background: #fffcf3;
+  border-radius: 50%;
+  box-shadow: 1px 3px 6px #30150561;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sample { cursor: grab; touch-action: pan-y pinch-zoom; }
+  .sample:active { cursor: grabbing; }
+  .strip { animation: settle .55s var(--ease) backwards; }
+  .strip:nth-child(2) { animation-delay: .08s; }
+  .strip:nth-child(3) { animation-delay: .16s; }
+  @keyframes settle { from { transform: translateY(-16px) rotate(-3deg); opacity: .1; } }
+}
+@media (max-width: 840px) {
+  .hero { padding-top: 84px; }
+  .board { padding-block: 34px; min-height: 0; }
+  .board-inner {
+    width: min(87%, 460px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "samples" "note";
+    gap: clamp(20px, 3svh, 30px);
+  }
+  .headline { width: min(100%, 43svh); min-width: 78%; justify-self: center; }
+  .headline h1 { padding-left: 4%; }
+  .samples { width: min(99%, 39svh); min-width: 78%; justify-self: center; }
+  .note { width: 100%; margin: 0; padding: 19px 17px 17px; background-size: 100% 23px; background-image: repeating-linear-gradient(transparent 0 22px, #3d769c29 22px 23px); }
+  .note p { font-size: 15px; line-height: 23px; }
+  .note .btn { width: 100%; height: 48px; margin-top: 14px; padding-inline: 8px; }
+}
+@media (max-width: 840px) and (max-height: 740px) {
+  .board { padding-block: 26px; }
+  .board-inner { gap: 18px; }
+  .headline { width: min(100%, 40svh); }
+  .samples { min-width: 0; width: min(94%, 33svh); }
+}
+@media (max-width: 840px) and (max-height: 650px) {
+  .board-inner { grid-template-areas: "heading" "note" "samples"; gap: 26px; }
+  .samples { width: 95%; }
+}
+@media (min-width: 620px) and (max-height: 540px) {
+  .hero { padding-top: 78px; }
+  .board { padding-block: 18px; min-height: 0; }
+  .board-inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-areas: "heading samples" "note samples";
+    width: min(93%, 900px);
+    gap: 16px 3%;
+  }
+  .headline { width: min(100%, 218px); min-width: 0; justify-self: center; }
+  .samples { width: min(100%, 318px); justify-self: center; }
+  .note { width: 100%; margin: 0; padding: 12px; background: #fffdf4; }
+  .note p { font-size: 14px; line-height: 19px; }
+  .note .btn { height: 44px; width: 100%; margin-top: 8px; }
+}
+
+/* One set of artwork for the board, format comparison and proof. */
+.piece {
+  container-type: inline-size;
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  color: var(--cream);
+  line-height: 1;
+  background-color: var(--pine);
+  isolation: isolate;
+}
+.piece::after { content: ""; position: absolute; inset: 0; background: var(--grain) center / cover; pointer-events: none; }
+.piece b { font: 700 16.7cqw/1 var(--display); text-transform: uppercase; letter-spacing: -.025em; }
+.flyer { aspect-ratio: 8.5/11; background-color: #0b2421; text-align: center; }
+.flyer .wave { position: absolute; width: 74%; left: 13%; top: 13.5%; mix-blend-mode: screen; }
+.flyer b { position: absolute; left: 0; right: 0; top: 5%; color: var(--peach); }
+.flyer .event { position: absolute; left: 4%; right: 4%; bottom: 5%; display: grid; gap: 2.3cqw; }
+.event strong { font: 600 8cqw/1 var(--display); text-transform: uppercase; }
+.event small { font: 600 4.8cqw/1.3 var(--mono); color: var(--peach); text-transform: uppercase; }
+.event span { font-size: 4.8cqw; }
+.sign { aspect-ratio: 3; background-color: var(--peach); color: var(--pine); }
+.sign div { position: absolute; inset: 6%; left: 2%; right: 2%; border: .9cqw solid; display: flex; align-items: center; justify-content: space-evenly; }
+.sign b { font-size: 12.5cqw; }
+.sign strong { font: 700 21cqw/1 var(--mono); margin-top: -1cqw; }
+.card { aspect-ratio: 3.5/2; }
+.card-front { display: grid; place-items: center; background-color: var(--forest); }
+.card-front::before { content: ""; position: absolute; inset: 0; background: url("../brand-identity-concepts/assets/wc/pattern-dark-tile.svg") center / 42%; opacity: .47; }
+.card-front img { position: relative; width: 68%; }
+.card-back { background-color: var(--cream); color: var(--pine); }
+.card-back img { position: absolute; width: 20%; right: 8%; top: 31%; filter: brightness(0); }
+.card-back div { position: absolute; inset: 14% 8%; display: flex; flex-direction: column; gap: 1.5cqw; font-size: 3.64cqw; font-weight: 600; }
+.card-back b { font-size: 7.6cqw; }
+.card-back small { font: 500 3cqw/1.2 var(--mono); text-transform: uppercase; margin-bottom: auto; }
+/* The brief */
+.split { display: grid; grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr); align-items: center; gap: clamp(34px, 7vw, 118px); }
+.clipboard {
+  position: relative;
+  padding: 24px 12px 12px;
+  background: #825835 var(--grain);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 2px #ffdbad87, 0 18px 48px #0004;
+}
+.clipboard::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: min(35%, 148px);
+  height: 42px;
+  left: 50%;
+  translate: -50%;
+  border-radius: 9px;
+  background: linear-gradient(#999, #faf8f6 12%, #979694 16%, #d3d1cb 63%, #777571 78%, #bebcb8);
+  box-shadow: inset 0 0 0 1px #1112, 0 4px 6px #0004;
+}
+.brief-list { list-style: none; background-color: #fffaf0; color: var(--desk); padding: 20px clamp(14px, 2vw, 32px) 10px; }
+.brief-list li + li { border-top: 1px solid var(--line-d); }
+.brief-list label { display: flex; gap: 14px; cursor: pointer; padding-block: 14px; }
+.brief-list input { width: 21px; height: 21px; accent-color: var(--forest); flex: none; margin-top: 2px; }
+.brief-list input:focus-visible { outline-color: var(--forest); }
+.brief-list strong { display: block; color: var(--forest); font: 600 20px/1.2 var(--display); text-transform: uppercase; margin-bottom: 4px; }
+.brief-list span { font-size: 15px; line-height: 1.45; }
+
+/* Format switch. The three artboards occupy the same space at every breakpoint. */
+.study.paper { background-image: linear-gradient(#eee8dabf, #eee8dabf), var(--grain); }
+.comparison {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  grid-template-rows: 1fr auto 1fr;
+  grid-template-areas: "title art" "options art" "caption art";
+  column-gap: 6%;
+}
+.study-title { grid-area: title; align-self: end; }
+.study-title .h2 { color: var(--pine); }
+.options {
+  grid-area: options;
+  display: flex;
+  width: min(100%, 440px);
+  border-radius: 8px;
+  padding: 4px;
+  gap: 4px;
+  background: #dcd5c5;
+  margin-block: 28px;
+}
+.options button {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 5px;
+  font: 600 clamp(17px, 1.4vw, 21px)/1.3 var(--display);
+  color: var(--forest);
+  text-transform: uppercase;
+  min-height: 48px;
+  transition: color .2s, background-color .2s;
+}
+.options button:hover { background-color: #fff9; }
+.options button[aria-pressed="true"] { background: var(--forest); color: var(--cream); box-shadow: 0 2px 4px #16100830; }
+.artboard {
+  grid-area: art;
+  display: grid;
+  place-items: center;
+  background-color: #e2daca;
+  background-image: linear-gradient(#fff5 1px, transparent 1px), linear-gradient(90deg, #fff5 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center;
+  padding: 30px 7%;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px #2d1c0712;
+}
+.artboard > div { grid-area: 1/1; width: 100%; }
+.artboard [aria-hidden="true"] { visibility: hidden; }
+.artboard .piece { box-shadow: var(--shadow); }
+.artboard [data-piece="flyer"] { width: min(85%, 41svh, 394px); }
+.artboard [data-piece="duplex"] { display: grid; justify-items: center; gap: 16px; width: min(88%, 45svh, 430px); }
+.caption { grid-area: caption; align-self: start; max-width: 42ch; }
+.caption .mono { display: block; color: #655f53; margin-bottom: 8px; }
+.caption h3 { color: var(--forest); font-size: clamp(23px, 2.2vw, 36px); line-height: 1.15; }
+.caption p { margin-top: 9px; color: #47453e; font-size: clamp(16px, 1.25vw, 18px); text-wrap: pretty; }
+@media (max-width: 619px), (max-width: 760px) and (min-height: 541px) {
+  .split, .comparison { grid-template-columns: minmax(0, 1fr); }
+  .comparison { grid-template-areas: "title" "options" "art" "caption"; grid-template-rows: auto; }
+  .options { margin-block: 20px 16px; width: 100%; }
+  .artboard { padding: 20px 5%; }
+  .artboard [data-piece="flyer"] { width: min(76%, max(182px, 30svh), 306px); }
+  .artboard [data-piece="duplex"] { width: min(85%, max(198px, 33svh), 332px); gap: 10px; }
+  .caption { margin-top: 20px; max-width: 52ch; }
+  .caption p { margin-top: 6px; }
+}
+@media (min-width: 620px) and (max-height: 540px) {
+  .comparison { gap: 0 4%; padding-block: 36px; }
+  .study-title .h2 { font-size: 33px; }
+  .options { margin-block: 14px; }
+  .artboard { padding: 18px 6%; }
+  .artboard [data-piece="flyer"] { width: min(95%, 218px); }
+  .artboard [data-piece="duplex"] { width: min(100%, 234px); }
+  .caption p { font-size: 15px; }
+}
+
+/* Digital proof and file setup */
+.delivery { background-color: var(--pine); }
+.delivery .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.07fr);
+  grid-template-areas: "proof heading" "proof copy";
+  gap: 24px 8%;
+}
+.delivery .intro { grid-area: heading; align-self: end; }
+.steps { grid-area: copy; }
+.steps dt { color: var(--accent); font: 600 22px/1.2 var(--display); text-transform: uppercase; }
+.steps dd { color: #f0ecdc; font-size: clamp(16px, 1.2vw, 18px); margin-top: 6px; text-wrap: pretty; max-width: 46ch; }
+.steps dd + dt { margin-top: 20px; }
+.proof {
+  grid-area: proof;
+  align-self: center;
+  padding: clamp(18px, 2.6vw, 42px);
+  background-color: #fffaf0;
+  color: var(--pine);
+  box-shadow: 0 2px #c2bdb1, 0 5px #eee9df, 0 6px #c2bdb1, 0 12px 36px #010e0b66;
+}
+.proof-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line-d2); }
+.proof-top h3 { font-size: clamp(20px, 1.85vw, 28px); }
+.proof-top .mono { letter-spacing: .03em; }
+.preview { margin-block: 22px; display: grid; justify-items: center; gap: 13px; perspective: 1200px; }
+.bleed { width: 100%; padding: calc(100% / 30); position: relative; }
+.turn { box-shadow: 0 0 0 1px #0002, 1px 5px 10px #17181426; transition: transform .5s var(--ease-io); transform-style: preserve-3d; }
+.turn .piece { backface-visibility: hidden; }
+.turn .card-back { position: absolute; inset: 0; transform: rotateY(180deg); }
+.proof.back .turn { transform: rotateY(180deg); }
+.proof.guides .bleed { background: linear-gradient(#ff88478c, #ff88478c), var(--forest); }
+.proof.guides.back .bleed { background-color: var(--cream); }
+.proof.guides .turn { box-shadow: none; }
+.proof.guides .bleed::after {
+  content: "";
+  position: absolute;
+  inset: 11.111% 6.667%;
+  border: 1.5px dashed var(--cream);
+  pointer-events: none;
+}
+.proof.guides.back .bleed::after { border-color: var(--pine); }
+.proof-actions { display: flex; justify-content: center; gap: 8px; }
+.proof-actions button { flex: 1; min-height: 46px; border: 1px solid #183b346b; border-radius: 6px; font-size: 15px; font-weight: 700; }
+.proof-actions button:hover { background-color: #193d3010; }
+.proof-actions button[aria-pressed="true"] { background: var(--forest); color: var(--cream); }
+.proof :focus-visible { outline-color: var(--forest); }
+.proof figcaption { border-top: 1px solid var(--line-d2); padding-top: 16px; margin-top: 18px; font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+.proof figcaption b { display: block; font: 600 12px/1.5 var(--mono); margin-bottom: 6px; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .delivery .wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "proof" "copy"; gap: 30px; }
+  .proof { width: min(100%, 500px); justify-self: center; }
+  .proof .mono { font-size: 10px; }
+  .proof-actions button { font-size: 14px; }
+}
+
+/* Selected work */
+.work { padding-block: var(--space); }
+.work-head { display: flex; align-items: end; justify-content: space-between; gap: 14px; padding-block: 0; margin-bottom: clamp(26px, 4vw, 52px); }
+.work-nav { display: flex; gap: 8px; }
+.work-nav button {
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line2);
+}
+.work-nav button:enabled:hover { background-color: var(--cream); color: var(--ink); }
+.work-nav button:disabled { opacity: .4; cursor: default; }
+.work-nav svg { width: 22px; }
+.work-nav button:first-child svg { rotate: 180deg; }
+.rack {
+  --inset: max(var(--gutter), (100% - 1280px) / 2);
+  --gap: clamp(14px, 2vw, 30px);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * var(--gap)) / 4);
+  gap: var(--gap);
+  padding-inline: var(--inset);
+  scroll-padding-inline: var(--inset);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.rack figure { scroll-snap-align: start; }
+.rack a { display: grid; place-items: center; aspect-ratio: 8.5/11; background: #2d2b26 var(--grain); cursor: zoom-in; overflow: hidden; border-radius: 4px; }
+.rack a:focus-visible { outline-offset: -3px; }
+.rack img { width: 100%; height: 100%; object-fit: contain; transition: transform .45s var(--ease); }
+.rack a:hover img { transform: scale(1.04); }
+.rack .plastic img { width: 84%; height: auto; rotate: -6deg; border-radius: 4%; box-shadow: var(--shadow); }
+.rack .display img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.34); }
+.rack figcaption { color: #bcb8ab; margin-top: 14px; font-size: 14px; }
+.rack figcaption b { display: block; color: var(--cream); font: 600 21px/1.2 var(--display); text-transform: uppercase; margin-bottom: 3px; }
+dialog { background: transparent; border: 0; margin: auto; max-width: 96vw; max-height: 96svh; color: white; }
+dialog::backdrop { background: #11100ff2; }
+dialog img { max-height: 84svh; max-width: 94vw; margin: auto; }
+dialog form { display: flex; justify-content: end; padding: 4px 4px 12px; }
+dialog button { padding: 10px 20px; min-height: 44px; color: var(--ink); background: var(--cream); border-radius: 30px; }
+body:has(dialog[open]) { overflow: hidden; }
+@media (max-width: 980px) { .rack { grid-auto-columns: calc((100% - 2 * var(--gap)) / 3); } }
+@media (max-width: 740px) {
+  .rack { grid-auto-columns: min(89%, 330px); }
+  .work-head { align-items: center; }
+  .work-nav button { width: 44px; height: 44px; }
+}
+.faq .h2 { color: var(--pine); }
+.faq summary { line-height: 1.24; padding-block: 20px; }
+.faq details p { padding-right: 12px; }
+.faq a { text-decoration: underline; text-underline-offset: 3px; }
+.closing { padding: clamp(38px, 5vw, 80px) var(--gutter); }
+.closing .cork { padding: clamp(30px, 5vw, 76px) 5%; }
+.invite { position: relative; margin: auto; max-width: 700px; text-align: center; color: var(--pine); rotate: -1deg; filter: drop-shadow(0 8px 8px #30150545); }
+.invite-text { background-color: #fffaf0; padding: clamp(28px, 3.7vw, 52px) 6% 26px; }
+.invite h2 { font-size: clamp(36px, 5vw, 70px); }
+.invite p { margin: 16px auto 20px; max-width: 43ch; text-wrap: pretty; }
+.invite .btn { padding-inline: 14px; }
+.tabs { display: flex; border-top: 2px dashed #706e63; }
+.tabs button {
+  background: var(--grain), #fffaf0;
+  flex: 1;
+  min-width: 44px;
+  height: 126px;
+  writing-mode: vertical-rl;
+  font: 600 10px var(--mono);
+  border-right: 1px dashed #706e63;
+}
+.tabs button:last-child { border: 0; }
+.tabs button:hover { background-color: var(--peach); }
+.tabs button:focus-visible { outline: 2px solid var(--pine); outline-offset: -4px; }
+@media (max-width: 680px) { .tabs button:nth-child(n+7) { display: none; } }
+@media (max-width: 380px) { .tabs button:nth-child(n+5) { display: none; } }
+.cx { position: static; width: fit-content; margin: 12px auto; }
+.cx .pg { display: none; }
+.sf-base { padding-bottom: 20px; }
+@media (max-width: 1020px) {
+  .cx .nm { display: none; }
+  .cx a, .cx-min { height: 44px; min-width: 44px; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+}
+</style>
+</head>
+<body data-page="print-design" data-concept="c" data-names="Step Back|Pin Board">
+<header class="sh"></header>
+<main>
+  <section class="hero" id="top">
+    <div class="board cork">
+      <div class="board-inner">
+        <div class="headline">
+          <h1>
+            <span class="strip paper">Hand it out.</span>
+            <span class="strip paper">Pin it up.</span>
+            <span class="strip paper">Hang it high.</span>
+          </h1>
+        </div>
+        <div class="samples" role="img" aria-label="Open Studio design study with a wave illustration on the flyer, both sides of a business card and a directional sign">
+          <div class="sample fly pinned" data-piece="flyer"></div>
+          <div class="sample face pinned" data-piece="front"></div>
+          <div class="sample contact pinned" data-piece="back"></div>
+          <div class="sample direction pinned" data-piece="sign"></div>
+          <img class="seal" src="../images/logo-service/patch-logo.webp" alt="" draggable="false">
+        </div>
+        <div class="note pinned">
+          <p>I design <strong>business cards, flyers and signs.</strong> You get print-ready PDFs to send to your printer.</p>
+          <a class="btn btn-ink" data-inquiry="print-design" href="start-a-project-c.html?service=print-design" data-btn>Start a print project</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="brief" aria-labelledby="brief-title">
+    <div class="wrap split">
+      <div>
+        <p class="label mono"><span>01</span> The brief</p>
+        <h2 class="h2" id="brief-title">What to <em>bring.</em></h2>
+        <p class="lede">A single card or a whole event? Tell me what people should notice first and where they’ll see it. Rough notes are fine.</p>
+      </div>
+      <div class="clipboard">
+        <ul class="brief-list paper" aria-label="Project checklist">
+          <li><label><input type="checkbox"><span><strong>Format and size</strong>What you need and where it will go.</span></label></li>
+          <li><label><input type="checkbox"><span><strong>Wording</strong>Names, dates, contact details and the offer.</span></label></li>
+          <li><label><input type="checkbox"><span><strong>Artwork</strong>Your logo, photos and brand colors.</span></label></li>
+          <li><label><input type="checkbox"><span><strong>Printer’s specs</strong>A template or file requirements, if you have them.</span></label></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="study light paper" id="ladder" data-tone="light" aria-labelledby="study-title">
+    <div class="wrap comparison">
+      <div class="study-title">
+        <p class="label mono"><span>02</span> Open Studio design study</p>
+        <h2 class="h2" id="study-title">One event.<br>Three designs.</h2>
+      </div>
+      <div class="options" role="group" aria-label="Compare Open Studio designs">
+        <button type="button" aria-pressed="true" data-format="flyer">Flyer</button>
+        <button type="button" aria-pressed="false" data-format="sign">Sign</button>
+        <button type="button" aria-pressed="false" data-format="duplex">Card</button>
+      </div>
+      <div class="artboard">
+        <div data-piece="flyer"></div>
+        <div data-piece="sign" aria-hidden="true"></div>
+        <div data-piece="duplex" aria-hidden="true"></div>
+      </div>
+      <div class="caption" aria-live="polite" aria-atomic="true">
+        <div data-info="flyer">
+          <span class="mono">Event flyer · 8.5 × 11 in</span>
+          <h3 class="h3">Why should I go?</h3>
+          <p>The wave shows the kind of art visitors will see. The date and time sit right below it.</p>
+        </div>
+        <div data-info="sign" hidden>
+          <span class="mono">Directional sign · 36 × 12 in</span>
+          <h3 class="h3">Which way is it?</h3>
+          <p>From across the street, visitors need the event name and a big arrow. I leave the details on the flyer.</p>
+        </div>
+        <div data-info="duplex" hidden>
+          <span class="mono">Business card · 3.5 × 2 in</span>
+          <h3 class="h3">How do I get in touch?</h3>
+          <p>The logo helps visitors remember the studio. My name, email and website are together on the back for later.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="delivery" id="approve" data-tone="dark" aria-labelledby="proof-title">
+    <div class="wrap">
+      <div class="intro">
+        <p class="label mono"><span>03</span> Proof and file setup</p>
+        <h2 class="h2" id="proof-title">What you <em>get.</em></h2>
+      </div>
+      <figure class="proof paper">
+        <div class="proof-top">
+          <h3 class="h3">Sample proof</h3>
+          <span class="mono">Card · 3.5 × 2 in</span>
+        </div>
+        <div class="preview">
+          <div class="bleed"><div class="turn" data-piece="duplex"></div></div>
+          <span class="mono side" aria-live="polite">Front</span>
+        </div>
+        <div class="proof-actions">
+          <button type="button" id="flip">Flip card</button>
+          <button type="button" id="guides" aria-pressed="false" aria-controls="setup">Show guides</button>
+        </div>
+        <figcaption aria-live="polite">
+          <div id="example"><b>open-studio-card.pdf</b>One print-ready PDF with the front and back on separate pages.</div>
+          <div id="setup" hidden><b>Example setup · ⅛ in bleed</b>The orange edge shows where the background extends past the card. Text stays inside the dashed line.</div>
+        </figcaption>
+      </figure>
+      <dl class="steps">
+        <dt>A digital proof</dt>
+        <dd>I send you the layout to review. Check the wording, contact details and size before you approve it.</dd>
+        <dt>Print-ready PDFs</dt>
+        <dd>Once you approve the design, I set up each file to match your printer’s template, bleed and color requirements.</dd>
+        <dt>You choose the printer</dt>
+        <dd>You send the files to your print shop or sign maker. They handle printing and delivery.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="wrap work-head">
+      <div>
+        <p class="label mono"><span>04</span> Selected work</p>
+        <h2 class="h2" id="work-title">Off the <em>board.</em></h2>
+      </div>
+      <div class="work-nav">
+        <button type="button" aria-label="Previous design" aria-controls="rack" disabled></button>
+        <button type="button" aria-label="Next design" aria-controls="rack"></button>
+      </div>
+    </div>
+    <div class="rack" id="rack" aria-label="Print design portfolio" role="region"></div>
+    <dialog aria-label="Enlarged artwork" data-lenis-prevent>
+      <form method="dialog"><button>Close</button></form>
+      <img alt="">
+    </dialog>
+  </section>
+
+  <section class="light paper" data-tone="light" id="questions" aria-labelledby="faq-title">
+    <div class="wrap faq">
+      <div>
+        <p class="label mono"><span>05</span> Questions</p>
+        <h2 class="h2" id="faq-title">Before you<br> order.</h2>
+      </div>
+      <div>
+        <details>
+          <summary>Do you print business cards?<i></i></summary>
+          <p>No. I design the card and prepare the files. You order the cards directly from your printer. Flyers and signs work the same way.</p>
+        </details>
+        <details>
+          <summary>Do I need a printer picked out?<i></i></summary>
+          <p>We can start with the design. Before I export your final files, send me your printer’s template or a link to the product you plan to order.</p>
+        </details>
+        <details>
+          <summary>Can I start with just one piece?<i></i></summary>
+          <p>Yes. We can start with a single flyer, card or sign and adapt the design to other sizes later.</p>
+        </details>
+        <details>
+          <summary>Can I reuse the files?<i></i></summary>
+          <p>Yes. If the size and printer’s requirements stay the same, you can send the approved PDFs again for a reprint.</p>
+        </details>
+        <details>
+          <summary>What about labels or boxes?<i></i></summary>
+          <p>For artwork that fits a label template or a carton dieline, see <a href="packaging-c.html" data-page-link="packaging-labels">Packaging &amp; Labels</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" id="start" data-tone="dark">
+    <div class="cork">
+      <div class="invite pinned">
+        <div class="invite-text paper">
+          <h2 class="h2">Let’s get it<br> ready for print.</h2>
+          <p>Tell me what you need designed, where it’ll go and when you need the files.</p>
+          <a class="btn btn-ink" data-inquiry="print-design" href="start-a-project-c.html?service=print-design" data-btn>Start a print project</a>
+        </div>
+        <div class="tabs"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="sf" data-tape="Print design|Business cards|Flyers|Signs|Digital proofs|Print-ready PDFs"></footer>
+
+<!-- Reuse the same artwork at every scale. All three designs are examples. -->
+<template id="flyer">
+  <div class="piece flyer">
+    <img class="wave" src="../../content/proof-media/illustration/westcose-portfolio/studio-marks/westcose-art-wavey.webp" alt="WestCose Designs wave and palm tree illustration" fetchpriority="high">
+    <b>Open Studio</b>
+    <div class="event">
+      <strong>Meet the artist</strong>
+      <small>Sat, June 12 · 10 AM to 4 PM</small>
+      <span>Bakersfield, CA</span>
+    </div>
+  </div>
+</template>
+<template id="sign">
+  <div class="piece sign"><div><b>Open Studio</b><strong aria-label="to the right">→</strong></div></div>
+</template>
+<template id="front">
+  <div class="piece card card-front">
+    <img src="../brand-identity-concepts/assets/wc/script-white.svg" alt="WestCose Design Company">
+  </div>
+</template>
+<template id="back">
+  <div class="piece card card-back">
+    <img src="../brand-identity-concepts/assets/wc/mono.svg" alt="">
+    <div>
+      <b>Brandon Francis</b>
+      <small>Designer &amp; Illustrator</small>
+      <span>hello@westcosedesigns.com</span>
+      <span>westcosedesigns.com</span>
+    </div>
+  </div>
+</template>
+
+<script src="assets/libs.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(() => {
+  const { $, $$, reduce, ARW, inquiry, PM } = WC;
+
+  // Keep the other concepts and the shared navigation unchanged.
+  const current = document.createElement("a");
+  current.href = "print-c.html";
+  current.className = "on";
+  current.setAttribute("aria-current", "page");
+  current.innerHTML = 'C<span class="nm"> · Print-ready</span>';
+  $(".cx-min").before(current);
+  $(".sh-brand").href = WC.href("work");
+  $(".sh-brand").setAttribute("aria-label", "WestCose Designs portfolio");
+  $(".cx .idx").href = WC.href("services");
+  $(".cx .idx").textContent = "Services";
+  $(".cx .idx").title = "All services";
+  const [contact, privacy] = $$('.sf a[href="#"]');
+  contact.href = "mailto:hello@westcosedesigns.com";
+  privacy.href = "https://westcosedesigns.com/privacy-policy/";
+  for (const link of $$('a[href="print-a.html"]:not(.cx a)')) link.href = current.href;
+  for (const link of $$('.sf-big a, .sh-sheet .btn')) link.href = inquiry("print-design");
+
+  for (const mount of $$("[data-piece]")) {
+    const pieces = mount.dataset.piece === "duplex" ? ["front", "back"] : [mount.dataset.piece];
+    for (const piece of pieces) mount.append(document.getElementById(piece).content.cloneNode(true));
+  }
+
+  // Swing from the pin without taking over vertical swipes or running an idle animation.
+  if (!reduce) {
+    for (const item of $$(".sample")) {
+      let origin, angle;
+      item.addEventListener("pointerdown", event => {
+        if (!event.isPrimary || event.button !== 0) return;
+        item.getAnimations().forEach(animation => animation.cancel());
+        origin = event.clientX;
+        angle = 0;
+        item.setPointerCapture(event.pointerId);
+      });
+      item.addEventListener("pointermove", event => {
+        if (!item.hasPointerCapture(event.pointerId)) return;
+        angle = WC.clamp((origin - event.clientX) * .24, -16, 16);
+        item.style.transform = "rotate(" + angle + "deg)";
+      });
+      item.addEventListener("lostpointercapture", event => {
+        item.style.transform = "";
+        const start = angle || 6;
+        item.animate([start, -.55 * start, .24 * start, -.1 * start, 0].map(a => ({
+          transform: "rotate(" + a + "deg)", easing: "ease-in-out"
+        })), { duration: 950 });
+      });
+    }
+  }
+
+  const formats = $$(".options button");
+  for (const button of formats) {
+    button.addEventListener("click", () => {
+      const key = button.dataset.format;
+      if (button.getAttribute("aria-pressed") === "true") return;
+      formats.forEach(option => option.setAttribute("aria-pressed", String(option === button)));
+      for (const art of $$(".artboard [data-piece]")) {
+        const selected = art.dataset.piece === key;
+        art.setAttribute("aria-hidden", String(!selected));
+        if (selected && !reduce) art.animate([
+          { opacity: .2, transform: "translateY(8px) rotate(-2deg)" },
+          { opacity: 1, transform: "none" }
+        ], { duration: 320, easing: "ease-out" });
+      }
+      for (const text of $$("[data-info]")) text.hidden = text.dataset.info !== key;
+    });
+  }
+
+  const proof = $(".proof");
+  const showSide = () => {
+    const back = proof.classList.contains("back");
+    $(".side").textContent = back ? "Back" : "Front";
+    $(".turn .card-front").setAttribute("aria-hidden", String(back));
+    $(".turn .card-back").setAttribute("aria-hidden", String(!back));
+  };
+  showSide();
+  $("#flip").addEventListener("click", () => {
+    proof.classList.toggle("back");
+    showSide();
+  });
+  $("#guides").addEventListener("click", event => {
+    const on = proof.classList.toggle("guides");
+    event.currentTarget.setAttribute("aria-pressed", String(on));
+    event.currentTarget.textContent = on ? "Hide guides" : "Show guides";
+    $("#example").hidden = on;
+    $("#setup").hidden = !on;
+  });
+
+  // Native swipe and keyboard navigation, with full artwork in a modal.
+  const designs = [
+    ["flyers", "open-house-flyer", "Open house", "Event flyer"],
+    ["business-cards", "plastic-card-red", "WestCose", "Business card artwork"],
+    ["signs", "industrial-safety-display", "American Safety", "Display mockup"],
+    ["flyers", "london-photo-flyer", "London Photo Studio", "Studio flyer"],
+    ["flyers", "moving-sale-flyer", "Moving sale", "Event flyer"],
+    ["signs", "real-estate-banners", "Dream House Lending", "Banner layouts"],
+    ["flyers", "dyno-night-flyer", "Dyno Night", "Event flyer"],
+    ["business-cards", "plastic-card-blue", "WestCose", "Vertical card artwork"],
+    ["signs", "eagle-window-graphics", "Eagle", "Window graphics"],
+    ["flyers", "kitchen-remodel-flyer", "Kitchen remodel", "Services flyer"],
+    ["flyers", "painstop-flyer", "Pain Stop", "Clinic flyer"],
+    ["signs", "green-information-banners", "Aspire", "Banner layouts"],
+    ["flyers", "invisalign-flyer", "Superior Smiles", "Event flyer"],
+    ["flyers", "home-services-flyer", "Home services", "Services flyer"]
+  ];
+  const rack = $("#rack");
+  const modal = $("dialog");
+  const large = $("img", modal);
+  rack.innerHTML = designs.map(([type, slug, title, kind]) => {
+    const src = PM + "print-design/westcose-stationery/" + type + "/westcose-stationery-" + slug;
+    const style = type === "business-cards" ? "plastic" : type === "signs" ? "display" : "";
+    return `<figure class="${style}">
+      <a href="${src}-full.webp" aria-haspopup="dialog" aria-label="Enlarge ${title} ${kind}">
+        <img src="${src}-small.webp" loading="lazy" alt="${title}, ${kind}">
+      </a>
+      <figcaption><b>${title}</b>${kind}</figcaption>
+    </figure>`;
+  }).join("");
+  const [prev, next] = $$(".work-nav button");
+  prev.innerHTML = next.innerHTML = ARW;
+  function updateButtons() {
+    prev.disabled = rack.scrollLeft < 2;
+    next.disabled = rack.scrollLeft >= rack.scrollWidth - rack.clientWidth - 2;
+  }
+  for (const button of [prev, next]) {
+    button.addEventListener("click", () => {
+      const step = rack.children[1].offsetLeft - rack.children[0].offsetLeft;
+      rack.scrollBy({ left: button === prev ? -step : step, behavior: reduce ? "instant" : "smooth" });
+    });
+  }
+  rack.addEventListener("scroll", updateButtons, { passive: true });
+  new ResizeObserver(updateButtons).observe(rack);
+  rack.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    large.src = link.href;
+    large.alt = $("img", link).alt;
+    modal.showModal();
+  });
+  modal.addEventListener("click", event => {
+    if (event.target === modal) modal.close();
+  });
+
+  // The tear-off tabs are a small callback to the original pin board.
+  const tabs = $(".tabs");
+  for (let i = 0; i < 10; i++) {
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.textContent = "westcosedesigns.com";
+    tab.setAttribute("aria-label", "Tear off a westcosedesigns.com tab");
+    tab.addEventListener("click", () => {
+      tab.disabled = true;
+      if (reduce) tab.style.visibility = "hidden";
+      else tab.animate([
+        { transform: "rotate(0)" },
+        { transform: "translateY(80px) rotate(16deg)", opacity: 0 }
+      ], { duration: 420, easing: "ease-in", fill: "forwards" });
+    });
+    tabs.append(tab);
+  }
+})();
+</script>
+</body>
+</html>

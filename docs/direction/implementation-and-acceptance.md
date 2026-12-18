@@ -1,12 +1,12 @@
 # Future implementation and acceptance
 
-**Current handoff.** Brandon approved Ink Flow for the Illustration service. Its local implementation uses the existing content and media release controls. Other page designs await approval.
+**Current handoff.** The [site map](README.md) records which designs are in the local site. [Studio](studio.md) and [Capabilities](capabilities.md) have independent briefs and routes. Their new designs await review.
 
 The Illustration integration reconciled retired service references in the shared project and editorial records so navigation, the MNT story and the inquiry form can load. Site-wide acceptance and publication are separate milestones.
 
 ## Before restarting page development
 
-Review representative compositions that answer different design questions. The Work landing shows how featured projects relate to the full archive. The Lafferty brand story shows how much room artwork and excerpts receive. The phone drawer shows whether the work reads at both heights. Logo Design shows how a service can teach a process. Studio shows how the portrait, project proof and capabilities fit together. Brandon will settle typography, palette, spacing, framing, image treatment and motion before those choices are applied across pages.
+Review representative compositions that answer different design questions. The Work landing shows how featured projects relate to the full archive. The Lafferty brand story shows how much room artwork and excerpts receive. The phone drawer shows whether the work reads at both heights. Logo Design shows how a service can teach a process. Studio connects a portrait and work history to three studios. Capabilities shows one production decision at a time. Review typography, palette, spacing, framing, image treatment and motion on each page.
 
 The site map records the routing decisions and links to the briefs. Review the path from a featured Work story or service to the short inquiry alongside each page’s visual direction. [Site map and page briefs](README.md)
 
@@ -17,7 +17,7 @@ The site map records the routing decisions and links to the briefs. Review the p
 | 1. Reconcile the paused branch or checkout | Review its diff against the pre-existing work. Resolve retired service identifiers in project records, related links, inquiry validation, navigation and release checks. Remove active dependencies on the retired deck. Keep historical work and authorship exclusions. | All 31 project records and eight service records validate. Type checking and a local build succeed. |
 | 2. Prove four brand stories | Assemble Greenfield, Lafferty Daniels, MNT and WestCose World from their source selections. Review covers, chapter order, captions and high-resolution details with Brandon. | Four readable stories with matching source files and explicit attribution. Any missing item has a named owner/source question. |
 | 3. Complete Work across devices | Implement the landing page and canonical brand pages from the approved design. Share the same project content between the popup, phone drawer and standalone view. | All 27 links work through the directory and as direct URLs. Return and sharing behave as described below. |
-| 4. Deliver Services, Studio and the inquiry | Apply the service index and detail briefs, combine Studio and Capabilities, build the Process case study, and connect project and service actions to the short brief form. Update header, footer, inquiry options and sitemap together. | Each offer has a useful demonstration and the correct next action. Incoming service choices carry through to the brief, and the general path is easy to start. Legacy capability links resolve to Studio. |
+| 4. Connect the studios, skills and services | Apply the Studio and Capabilities designs at their own URLs. Keep scope, approvals and delivery with each service. Connect project and service actions to the short brief. | Each offer has a useful demonstration and the correct next action. Both Studio menu entries, their canonical URLs, the footer and the sitemap agree. |
 | 5. Migrate and verify | Apply the route decisions, check old inbound links, resolve retired PDF/Insights/Industries checks and perform keyboard, phone, browser and release verification. | The evidence belongs to the new candidate. Existing private-preview and content approvals continue to govern publication. |
 
 ## Work acceptance scenarios
@@ -48,8 +48,9 @@ The site map records the routing decisions and links to the briefs. Review the p
 - Walk through Greenfield’s design rounds, MNT’s linework-to-shirt comparison, Lafferty’s repeat-to-polo example and the World shirt-atlas sequence. Check that text, stage labels and captions refer to the visible artwork.
 - On Brand Identity, a visitor can use WestCose’s own kit to choose a script for a light or dark cap, recognize the monogram in the patch and repeat, and find what the optional package delivers. Check that any stacked-lockup or typography example matches an approved WestCose source. [Brand Identity brief](services.md#brand-identity)
 - Compare the same packaging artwork folded and flat, and check the trim example, dimensioned proof and **Start a packaging project** link. For Print, verify the sign, flyer and card comparison at each scale and confirm that the print inquiry opens preselected.
-- From Studio, open selected client links, all six audience results and the Capabilities anchor. Verify that each capability has a named artifact and credit, and check the portrait and résumé details with Brandon. The old Capabilities URL and HTML print-view links should land at the anchor.
-- On Process, verify the Greenfield sequence, the distinction between archival work and sample project documents, the eight service pathways and the general inquiry.
+- From Studio, check the portrait, current and previous roles, résumé shortcut and print version. Identify Designs, Labs and Shop without interacting. Open World as a playable project. Test the selected client links, all six audience results and the separate Capabilities link.
+- From Capabilities, open a comparison by keyboard, inspect a named detail on a phone and follow the correct commissioning path. Check authorship, studio study labels and deliverables. The HTML print link keeps the Capabilities canonical URL.
+- Confirm the removed Process URL returns 404 and has no header, footer, sitemap or page links. Preserve project-specific decisions and handoff details on the relevant services.
 - Verify Labs, Shop, World, and the route from Labs to GitHub in a live browser before release. Keeping a link in this plan does not establish current network availability.
 - Test the retired offers, industry pages, four articles, legacy category aliases and former PDF endpoint. Verify the final destination, response status and canonical URL. Keep past-order support and the previously recorded product-retirement responses.
 - Check desktop, phone and keyboard behavior at ordinary and reduced-motion settings. Recheck responsive image sizes, first visible artwork, layout shift and legibility on the approved designs. A later hosted preview requires its own evidence.

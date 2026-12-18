@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cards, Flyers, Signs &amp; Stickers | WestCose Designs · Concept D</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../../public/brand/westcose-logo.svg">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../../app/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  --cream: #fff6e5;
+  --accent: #ff783e;
+  --desk: #101010;
+  --grain: url("../images/logo-service/paper-grain.webp");
+  --gutter: clamp(20px, 6vw, 94px);
+  --space: clamp(60px, 7.8vw, 120px);
+  --shadow: 0 2px 3px #3015054d, 2px 8px 12px #30150540, 4px 17px 24px #30150522;
+}
+body { background: var(--desk); color: var(--cream); }
+.sh.glass { background-color: #171715e6; }
+.sh[data-tone="light"] { background-color: #faf4e9ec; }
+.sh-sheet .btn { font: 600 12px var(--mono); }
+.sh-sheet { overscroll-behavior: contain; }
+main :is(button, a, summary, input) { scroll-margin-block: 92px 32px; }
+section { scroll-margin-top: 68px; }
+main .btn { font-size: clamp(11px, 1vw, 13px); letter-spacing: .055em; }
+main .btn:focus-visible, .light :focus-visible { outline-color: var(--ink); }
+main .btn:focus-visible { box-shadow: 0 0 0 4px white; }
+.wrap { width: min(1280px, 100% - 2 * var(--gutter)); margin: auto; padding-block: var(--space); }
+.h2 { line-height: 1.01; font-size: clamp(40px, 5.7vw, 88px); text-wrap: balance; }
+.lede { text-wrap: pretty; }
+.h2 + .lede { margin-top: 20px; }
+.label { display: flex; align-items: center; gap: 12px; color: var(--soft); margin-bottom: 16px; }
+.label span { color: var(--accent); }
+.light { background-color: #f4efe4; }
+.light .label { color: #59554e; }
+.light .label span { color: var(--ink); }
+.paper { background-image: var(--grain); background-size: 460px; }
+.light.paper, .proof, .brief-list, .invite-text {
+  background-image: linear-gradient(#fffaf0b3, #fffaf0b3), var(--grain);
+}
+.sf-big { line-height: 1.02; }
+.sf-big a { border-bottom: 0; }
+@media (max-width: 740px) {
+  .h2 { font-size: clamp(38px, 10.8vw, 58px); }
+  .label { margin-bottom: 12px; }
+  .h2 + .lede { margin-top: 15px; }
+  .sf-in { gap: 26px 16px; }
+}
+
+/* The headline and the landing area each get their own space above the inquiry. */
+.hero {
+  --landing: clamp(122px, min(14vw, 21svh), 270px);
+  display: grid;
+  grid-template-rows: minmax(max(445px, 36vw), 1fr) auto;
+  min-height: 100svh;
+  background: #090909;
+  isolation: isolate;
+}
+.wall {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  padding: 96px 5vw var(--landing);
+  display: grid;
+  touch-action: pan-y pinch-zoom;
+}
+.wall::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--grain) center / 680px;
+  opacity: .37;
+  pointer-events: none;
+}
+.poster { position: relative; container-type: size; }
+.poster h1 {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  top: 49%;
+  translate: 0 -50%;
+  font: 700 min(13.35cqw, 34cqh)/.952 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -.02em;
+  color: var(--cream);
+  white-space: nowrap;
+}
+.poster .line { display: block; }
+.poster .outline {
+  color: transparent;
+  -webkit-text-stroke: clamp(1.4px, .15vw, 3px) var(--cream);
+  margin-left: .89em;
+}
+.poster .stop { color: var(--accent); }
+.replay {
+  position: absolute;
+  right: 1%;
+  top: 49%;
+  translate: 0 -50%;
+  width: min(25cqw, 79cqh);
+  display: grid;
+  justify-items: center;
+  touch-action: manipulation;
+  z-index: 2;
+  -webkit-tap-highlight-color: transparent;
+}
+.replay img {
+  width: 100%;
+  height: auto;
+  rotate: 9deg;
+  filter: drop-shadow(3px 9px 4px #0009);
+  transition: transform .3s var(--ease);
+}
+.replay span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  position: relative;
+  margin-top: -5%;
+  rotate: -6deg;
+  background: var(--accent) var(--grain);
+  background-size: 380px;
+  box-shadow: 0 3px 6px #0009;
+  color: var(--ink);
+  padding: .65em 1em;
+  font: 700 clamp(12px, 1.13vw, 20px)/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: -.03em;
+  transition: rotate .3s var(--ease);
+}
+.replay svg { width: 1.28em; height: 1.28em; }
+.replay:focus-visible { outline-color: var(--accent); }
+@media (hover: hover) {
+  .replay:hover img { transform: translateY(-3%) rotate(-7deg) scale(1.04); }
+  .replay:hover span { rotate: 0deg; }
+}
+.replay:active img { transform: scale(.93); }
+.fall-zone { position: absolute; inset: 78px 0 0; pointer-events: none; overflow: hidden; }
+.landing { position: absolute; height: var(--landing); bottom: 0; }
+.decal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(1px 3px 1px #0006) drop-shadow(2px 7px 5px #0005);
+}
+.decal img {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: scale .2s var(--ease);
+}
+.decal[data-held] { cursor: grabbing; z-index: 3; filter: drop-shadow(2px 16px 12px #0009); }
+.decal[data-held] img { scale: 1.08; }
+.decal.badge img { background: #fffdf7; border-radius: 50%; padding: 3%; }
+.decal.wordmark img { background: #fffdf7; border-radius: 8% / 18%; padding: 5% 7%; }
+.decal.outlined img, .replay img {
+  --rim: clamp(2px, .26vw, 5px);
+  filter: drop-shadow(var(--rim) 0 #fffdf7) drop-shadow(calc(-1 * var(--rim)) 0 #fffdf7)
+          drop-shadow(0 var(--rim) #fffdf7) drop-shadow(0 calc(-1 * var(--rim)) #fffdf7)
+          drop-shadow(1px 4px 4px #0007);
+}
+.decal.dark img { background: #111; border: 3px solid #fffdf7; padding: 5%; border-radius: 8%; }
+.decal.lettering img { background: #111; border: 3px solid #fffdf7; border-radius: 50%; padding: 9%; }
+img[src*="dead-coast-stickers-pier-pressure-"] { clip-path: url(#pier-edge); }
+.hero-foot {
+  position: relative;
+  background: var(--cream);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(18px, 2vw, 38px) 5vw;
+}
+.hero-foot p { font-size: clamp(16px, 1.24vw, 22px); line-height: 1.42; max-width: 50ch; font-weight: 500; text-wrap: pretty; }
+.hero-foot p strong { font-weight: 700; }
+.hero-foot .mono { text-align: center; font-size: clamp(10px, .79vw, 14px); font-weight: 600; letter-spacing: .04em; }
+.hero-foot .btn { flex-shrink: 0; background: var(--accent); }
+.hero-foot .btn:hover { background: var(--ink); color: var(--cream); }
+@media (max-width: 1050px) {
+  .hero-foot .mono { display: none; }
+}
+@media (min-width: 741px) and (max-aspect-ratio: 1/1) {
+  .hero { --landing: 24vw; grid-template-rows: minmax(660px, 1fr) auto; }
+  .poster h1 { top: 48%; font-size: min(18.3cqw, 27cqh); }
+  .poster .first span { display: block; }
+  .poster .outline { margin-left: 0; }
+  .replay { top: 30%; right: 3%; width: 34cqw; }
+}
+@media (max-width: 740px) {
+  .hero { --landing: clamp(108px, min(39vw, 20svh), 200px); grid-template-rows: minmax(calc(102px + min(80vw, 362px) + var(--landing)), 1fr) auto; }
+  .wall { padding: 92px 5.5vw var(--landing); }
+  .poster h1 { top: 48%; font-size: min(18.6cqw, 20.4cqh); line-height: .982; }
+  .poster .first { font-size: 1.145em; }
+  .poster .first span { display: block; font-size: 1.27em; }
+  .poster .outline { margin-left: .45em; font-size: 1.18em; }
+  .replay { top: 27%; right: 0; width: min(34cqw, 35cqh); }
+  .replay span { padding: .66em .85em; font-size: clamp(10px, 2.6vw, 13px); white-space: nowrap; }
+  .hero-foot { flex-direction: column; padding: 19px 5.5vw 22px; align-items: stretch; gap: 14px; }
+  .hero-foot p { max-width: none; font-size: 16px; }
+  .hero-foot .btn { height: 50px; }
+}
+@media (max-width: 740px) and (max-height: 740px) {
+  .hero {
+    --landing: min(35vw, 18svh);
+    grid-template-rows: minmax(calc(92px + min(70vw, 262px) + var(--landing)), 1fr) auto;
+  }
+  .hero-foot { padding-block: 13px 16px; gap: 11px; }
+  .hero-foot p { font-size: 15px; line-height: 1.32; }
+  .hero-foot .btn { height: 44px; }
+}
+@media (min-width: 568px) and (max-height: 540px) {
+  .hero { --landing: clamp(80px, 22svh, 116px); grid-template-rows: minmax(284px, 1fr) auto; }
+  .wall { padding-top: 88px; }
+  .poster h1 { top: 47%; font-size: min(9.75cqw, 34cqh); line-height: .94; scale: 1.36 1; transform-origin: left; }
+  .poster .first, .poster .first span, .poster .outline { font-size: 1em; }
+  .poster .first span { display: inline; }
+  .replay { top: 48%; right: 5%; width: min(22cqw, 72cqh); }
+  .replay span { font-size: 10px; }
+  .hero-foot { padding-block: 9px; flex-direction: row; align-items: center; }
+  .hero-foot p { font-size: 14px; line-height: 1.32; }
+  .hero-foot .btn { font-size: 10px; height: 44px; padding: 0 15px; }
+}
+
+/* Pinned examples and tear-off invitation */
+.cork {
+  --edge: clamp(6px, .9vw, 15px);
+  background-color: #c99660;
+  background-image: radial-gradient(ellipse at 42% 24%, #ffe5b329, #461b0033),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.32' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.72' d='M0 0h220v220H0z'/%3E%3C/svg%3E"),
+    var(--grain);
+  background-size: 100% 100%, 270px 270px, 440px;
+  background-blend-mode: normal, overlay, multiply;
+  border: var(--edge) solid #785031;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 2px #47280ea6, inset 0 5px 20px #36180469, 0 1px 0 #be9062;
+}
+.pinned::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 2%;
+  width: clamp(11px, 1.3vw, 21px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 33% 24%, #fffdec, transparent 27%),
+    radial-gradient(circle at 36% 30%, var(--pin, #dd593c) 27%, #0007 80%), var(--pin, #dd593c);
+  box-shadow: 1px 2px 2px #30130280, 3px 5px 5px #30130266;
+  pointer-events: none;
+}
+
+/* One set of artwork for the board, format comparison and proof. */
+.piece {
+  container-type: inline-size;
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  color: var(--cream);
+  line-height: 1;
+  background-color: var(--ink);
+  isolation: isolate;
+}
+.piece::after { content: ""; position: absolute; inset: 0; background: var(--grain) center / cover; pointer-events: none; }
+.piece b { font: 700 16.7cqw/1 var(--display); text-transform: uppercase; letter-spacing: -.025em; }
+.flyer { aspect-ratio: 8.5/11; background-color: #101010; text-align: center; }
+.flyer .wave { position: absolute; width: 74%; left: 13%; top: 13.5%; mix-blend-mode: screen; }
+.flyer b { position: absolute; left: 0; right: 0; top: 5%; color: var(--accent); }
+.flyer .event { position: absolute; left: 4%; right: 4%; bottom: 5%; display: grid; gap: 2.3cqw; }
+.event strong { font: 600 8cqw/1 var(--display); text-transform: uppercase; }
+.event small { font: 600 4.8cqw/1.3 var(--mono); color: var(--accent); text-transform: uppercase; }
+.event span { font-size: 4.8cqw; }
+.sign { aspect-ratio: 3; background-color: var(--accent); color: var(--ink); }
+.sign div { position: absolute; inset: 6%; left: 2%; right: 2%; border: .9cqw solid; display: flex; align-items: center; justify-content: space-evenly; }
+.sign b { font-size: 12.5cqw; }
+.sign strong { font: 700 21cqw/1 var(--mono); margin-top: -1cqw; }
+.card { aspect-ratio: 3.5/2; }
+.card-front { display: grid; place-items: center; background-color: var(--ink); }
+.card-front::before { content: ""; position: absolute; inset: 0; background: url("../brand-identity-concepts/assets/wc/pattern-dark-tile.svg") center / 42%; filter: invert(1); opacity: .08; }
+.card-front img { position: relative; width: 68%; }
+.card-back { background-color: var(--cream); color: var(--ink); }
+.card-back img { position: absolute; width: 20%; right: 8%; top: 31%; filter: brightness(0); }
+.card-back div { position: absolute; inset: 14% 8%; display: flex; flex-direction: column; gap: 1.5cqw; font-size: 3.64cqw; font-weight: 600; }
+.card-back b { font-size: 7.6cqw; }
+.card-back small { font: 500 3cqw/1.2 var(--mono); text-transform: uppercase; margin-bottom: auto; }
+/* The brief */
+.split { display: grid; grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr); align-items: center; gap: clamp(34px, 7vw, 118px); }
+.clipboard {
+  position: relative;
+  padding: 24px 12px 12px;
+  background: #825835 var(--grain);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 2px #ffdbad87, 0 18px 48px #0004;
+}
+.clipboard::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: min(35%, 148px);
+  height: 42px;
+  left: 50%;
+  translate: -50%;
+  border-radius: 9px;
+  background: linear-gradient(#999, #faf8f6 12%, #979694 16%, #d3d1cb 63%, #777571 78%, #bebcb8);
+  box-shadow: inset 0 0 0 1px #1112, 0 4px 6px #0004;
+}
+.brief-list { list-style: none; background-color: #fffaf0; color: var(--desk); padding: 20px clamp(14px, 2vw, 32px) 10px; }
+.brief-list li + li { border-top: 1px solid var(--line-d); }
+.brief-list label { display: flex; gap: 14px; cursor: pointer; padding-block: 14px; }
+.brief-list input { width: 21px; height: 21px; accent-color: var(--accent); flex: none; margin-top: 2px; }
+.brief-list input:focus-visible { outline-color: var(--ink); }
+.brief-list strong { display: block; color: var(--ink); font: 600 20px/1.2 var(--display); text-transform: uppercase; margin-bottom: 4px; }
+.brief-list span { font-size: 15px; line-height: 1.45; }
+
+/* Format switch. The three artboards occupy the same space at every breakpoint. */
+.study.paper { background-image: linear-gradient(#eee8dabf, #eee8dabf), var(--grain); }
+.comparison {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  grid-template-rows: 1fr auto 1fr;
+  grid-template-areas: "title art" "options art" "caption art";
+  column-gap: 6%;
+}
+.study-title { grid-area: title; align-self: end; }
+.study-title .h2 { color: var(--ink); }
+.options {
+  grid-area: options;
+  display: flex;
+  width: min(100%, 440px);
+  border-radius: 8px;
+  padding: 4px;
+  gap: 4px;
+  background: #dcd5c5;
+  margin-block: 28px;
+}
+.options button {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 5px;
+  font: 600 clamp(17px, 1.4vw, 21px)/1.3 var(--display);
+  color: var(--ink);
+  text-transform: uppercase;
+  min-height: 48px;
+  transition: color .2s, background-color .2s;
+}
+.options button:hover { background-color: #fff9; }
+.options button[aria-pressed="true"] { background: var(--ink); color: var(--cream); box-shadow: 0 2px 4px #16100830; }
+.artboard {
+  grid-area: art;
+  display: grid;
+  place-items: center;
+  --edge: clamp(6px, .75vw, 11px);
+  padding: 36px 7%;
+}
+.artboard > div { grid-area: 1/1; width: 100%; position: relative; }
+.artboard [data-piece="flyer"] { rotate: -2deg; }
+.artboard [data-piece="sign"] { rotate: 2deg; }
+.artboard .pinned { position: relative; width: 100%; }
+.artboard [data-piece="duplex"] .pinned:first-child { rotate: 2deg; }
+.artboard [data-piece="duplex"] .pinned:last-child { rotate: -2deg; }
+.artboard [data-piece="sticker"] { width: min(70%, 38svh, 365px); rotate: -10deg; }
+.giveaway { height: auto; border-radius: 50%; background: #fffdf7; padding: 3%; box-shadow: var(--shadow); }
+.artboard [aria-hidden="true"] { visibility: hidden; }
+.artboard .piece { box-shadow: var(--shadow); }
+.artboard [data-piece="flyer"] { width: min(85%, 41svh, 394px); }
+.artboard [data-piece="duplex"] { display: grid; justify-items: center; gap: 16px; width: min(88%, 45svh, 430px); }
+@media (max-width: 370px) {
+  .options button { font-size: 15px; }
+  .cx { gap: 0; }
+}
+.caption { grid-area: caption; align-self: start; max-width: 42ch; }
+.caption .mono { display: block; color: #655f53; margin-bottom: 8px; }
+.caption h3 { color: var(--ink); font-size: clamp(23px, 2.2vw, 36px); line-height: 1.15; }
+.caption p { margin-top: 9px; color: #47453e; font-size: clamp(16px, 1.25vw, 18px); text-wrap: pretty; }
+@media (max-width: 619px), (max-width: 760px) and (min-height: 541px) {
+  .split, .comparison { grid-template-columns: minmax(0, 1fr); }
+  .comparison { grid-template-areas: "title" "options" "art" "caption"; grid-template-rows: auto; }
+  .options { margin-block: 20px 16px; width: 100%; }
+  .artboard { padding: 23px 6%; }
+  .artboard [data-piece="flyer"] { width: min(76%, max(182px, 30svh), 306px); }
+  .artboard [data-piece="duplex"] { width: min(85%, max(198px, 33svh), 332px); gap: 10px; }
+  .caption { margin-top: 20px; max-width: 52ch; }
+  .caption p { margin-top: 6px; }
+}
+@media (min-width: 620px) and (max-height: 540px) {
+  .comparison { gap: 0 4%; padding-block: 36px; }
+  .study-title .h2 { font-size: 33px; }
+  .options { margin-block: 14px; }
+  .artboard { padding: 18px 6%; }
+  .artboard [data-piece="flyer"] { width: min(95%, 194px); }
+  .artboard [data-piece="duplex"] { width: min(100%, 206px); }
+  .caption p { font-size: 15px; }
+}
+
+/* Digital proof and file setup */
+.delivery { background-color: var(--ink); }
+.delivery .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.07fr);
+  grid-template-areas: "proof heading" "proof copy";
+  gap: 24px 8%;
+}
+.delivery .intro { grid-area: heading; align-self: end; }
+.steps { grid-area: copy; }
+.steps dt { color: var(--accent); font: 600 22px/1.2 var(--display); text-transform: uppercase; }
+.steps dd { color: #f0ecdc; font-size: clamp(16px, 1.2vw, 18px); margin-top: 6px; text-wrap: pretty; max-width: 46ch; }
+.steps dd + dt { margin-top: 20px; }
+.proof {
+  grid-area: proof;
+  align-self: center;
+  padding: clamp(18px, 2.6vw, 42px);
+  background-color: #fffaf0;
+  color: var(--ink);
+  box-shadow: 0 2px #c2bdb1, 0 5px #eee9df, 0 6px #c2bdb1, 0 12px 36px #0006;
+}
+.proof-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line-d2); }
+.proof-top h3 { font-size: clamp(20px, 1.85vw, 28px); }
+.proof-top .mono { letter-spacing: .03em; }
+.preview { margin-block: 22px; display: grid; justify-items: center; gap: 13px; perspective: 1200px; }
+.bleed { width: 100%; padding: calc(100% / 30); position: relative; }
+.turn { box-shadow: 0 0 0 1px #0002, 1px 5px 10px #17181426; transition: transform .5s var(--ease-io); transform-style: preserve-3d; }
+.turn .piece { backface-visibility: hidden; }
+.turn .card-back { position: absolute; inset: 0; transform: rotateY(180deg); }
+.proof.back .turn { transform: rotateY(180deg); }
+.proof.guides .bleed { background: linear-gradient(#ff88478c, #ff88478c), var(--ink); }
+.proof.guides.back .bleed { background-color: var(--cream); }
+.proof.guides .turn { box-shadow: none; }
+.proof.guides .bleed::after {
+  content: "";
+  position: absolute;
+  inset: 11.111% 6.667%;
+  border: 1.5px dashed var(--cream);
+  pointer-events: none;
+}
+.proof.guides.back .bleed::after { border-color: var(--ink); }
+.proof-actions { display: flex; justify-content: center; gap: 8px; }
+.proof-actions button { flex: 1; min-height: 46px; border: 1px solid #1116; border-radius: 6px; font-size: 15px; font-weight: 700; }
+.proof-actions button:hover { background-color: #1111; }
+.proof-actions button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+.proof :focus-visible { outline-color: var(--ink); }
+.proof figcaption { border-top: 1px solid var(--line-d2); padding-top: 16px; margin-top: 18px; font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+.proof figcaption b { display: block; font: 600 12px/1.5 var(--mono); margin-bottom: 6px; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .delivery .wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "proof" "copy"; gap: 30px; }
+  .proof { width: min(100%, 500px); justify-self: center; }
+  .proof .mono { font-size: 10px; }
+  .proof-actions button { font-size: 14px; }
+}
+
+/* Selected work */
+.work { padding-block: var(--space); border-top: 1px solid var(--line); }
+.work-head { display: flex; align-items: end; justify-content: space-between; gap: 14px; padding-block: 0; margin-bottom: 0; }
+.wrap.work-filter { padding-block: 18px 0; }
+.work-nav { display: flex; gap: 8px; }
+.work-nav button {
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line2);
+}
+.work-nav button:enabled:hover { background-color: var(--cream); color: var(--ink); }
+.work-nav button:disabled { opacity: .4; cursor: default; }
+.work-nav svg { width: 22px; }
+.work-nav button:first-child svg { rotate: 180deg; }
+.rack {
+  --inset: max(var(--gutter), (100% - 1280px) / 2);
+  --gap: clamp(14px, 2vw, 30px);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * var(--gap)) / 4);
+  gap: var(--gap);
+  padding-inline: var(--inset);
+  scroll-padding-inline: var(--inset);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.rack figure { scroll-snap-align: start; }
+.rack a { display: grid; place-items: center; aspect-ratio: 8.5/11; background: #2d2b26 var(--grain); cursor: zoom-in; overflow: hidden; border-radius: 4px; }
+.rack a:focus-visible { outline-offset: -3px; }
+.rack img { width: 100%; height: 100%; object-fit: contain; transition: transform .45s var(--ease); }
+.rack a:hover img { transform: scale(1.04); }
+.rack .plastic img { width: 84%; height: auto; rotate: -6deg; border-radius: 4%; box-shadow: var(--shadow); }
+.rack .display img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.34); }
+.rack figcaption { color: #bcb8ab; margin-top: 14px; font-size: 14px; }
+.rack figcaption b { display: block; color: var(--cream); font: 600 21px/1.2 var(--display); text-transform: uppercase; margin-bottom: 3px; }
+.work-filter { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 22px; }
+.work-filter button { min-height: 44px; border-bottom: 2px solid transparent; color: #c8c4ba; font-weight: 600; }
+.work-filter [aria-pressed="true"] { color: var(--cream); border-bottom-color: var(--accent); }
+.work-filter button:hover { color: var(--accent); }
+.rack .sticker a {
+  background-color: #272727;
+  background-image: radial-gradient(#fff2 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.rack .sticker img { width: 86%; height: 86%; filter: drop-shadow(0 9px 6px #0005); }
+dialog { background: transparent; border: 0; margin: auto; max-width: 96vw; max-height: 97svh; color: var(--cream); }
+dialog::backdrop { background: #0c0c0bf7; }
+dialog img { max-height: 80svh; max-width: 94vw; margin: auto; }
+dialog form { display: flex; justify-content: end; gap: 12px; padding: 6px 6px 14px; }
+dialog button { padding: 9px 17px; min-height: 44px; color: var(--ink); background: var(--cream); border-radius: 30px; font-weight: 600; font-size: 14px; }
+dialog button[aria-pressed="true"] { background-color: var(--accent); }
+dialog button:focus-visible { outline-color: var(--accent); }
+dialog .art { position: relative; width: fit-content; margin: auto; }
+dialog .art.sticker { margin-block: 12px; }
+dialog .sticker img { width: min(79vw, 62svh * var(--ratio), 700px); max-height: 62svh; }
+dialog .art svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; display: none; }
+dialog .art.trace svg { display: block; }
+.trace path { stroke: #111; stroke-width: 6; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-dasharray: 1; animation: trace .9s var(--ease) both; }
+.trace path + path { stroke: var(--accent); stroke-width: 3; }
+@keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+dialog figcaption { margin: 22px auto 6px; width: min(87vw, 440px); text-align: center; font-size: 15px; text-wrap: balance; }
+dialog figcaption b { display: block; margin-bottom: 8px; font: 600 24px/1.15 var(--display); text-transform: uppercase; }
+body:has(dialog[open]) { overflow: hidden; }
+@media (max-width: 980px) { .rack { grid-auto-columns: calc((100% - 2 * var(--gap)) / 3); } }
+@media (max-width: 740px) {
+  .rack { grid-auto-columns: min(89%, 330px); }
+  .work-head { align-items: center; }
+  .work-nav button { width: 44px; height: 44px; }
+}
+.faq .h2 { color: var(--ink); }
+.faq summary { line-height: 1.24; padding-block: 20px; }
+.faq details p { padding-right: 12px; }
+.faq a { text-decoration: underline; text-underline-offset: 3px; }
+.closing { padding: clamp(38px, 5vw, 80px) var(--gutter); }
+.closing .cork { padding: clamp(30px, 5vw, 76px) 5%; }
+.invite { position: relative; margin: auto; max-width: 700px; text-align: center; color: var(--ink); rotate: -1deg; filter: drop-shadow(0 8px 8px #30150545); }
+.invite-text { background-color: #fffaf0; padding: clamp(28px, 3.7vw, 52px) 6% 26px; }
+.invite h2 { font-size: clamp(36px, 5vw, 70px); }
+.invite p { margin: 16px auto 20px; max-width: 43ch; text-wrap: pretty; }
+.invite .btn { padding-inline: 14px; }
+.tabs { display: flex; border-top: 2px dashed #706e63; }
+.tabs button {
+  background: var(--grain), #fffaf0;
+  flex: 1;
+  min-width: 44px;
+  height: 126px;
+  writing-mode: vertical-rl;
+  font: 600 10px var(--mono);
+  border-right: 1px dashed #706e63;
+}
+.tabs button:last-child { border: 0; }
+.tabs button:hover { background-color: var(--accent); }
+.tabs button:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+@media (max-width: 680px) { .tabs button:nth-child(n+7) { display: none; } }
+@media (max-width: 380px) { .tabs button:nth-child(n+5) { display: none; } }
+.cx { position: static; width: fit-content; margin: 12px auto; }
+.cx .pg { display: none; }
+.sf-base { padding-bottom: 20px; }
+@media (max-width: 1020px) {
+  .cx .nm { display: none; }
+  .cx a, .cx-min { height: 44px; min-width: 44px; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+}
+</style>
+</head>
+<body data-page="print-design" data-concept="d" data-names="Step Back|Pin Board">
+<header class="sh"></header>
+<main>
+  <section class="hero" id="top" aria-labelledby="headline">
+    <div class="wall">
+      <div class="poster">
+        <h1 id="headline">
+          <span class="line first"><span>Good</span> design</span>
+          <span class="line outline">ends up</span>
+          <span class="line">everywhere<span class="stop">.</span></span>
+        </h1>
+        <button type="button" class="replay" aria-label="Drop again" title="Drop the stickers again">
+          <img src="../../content/proof-media/illustration/westcose-world/stickers/dead-coast-stickers-diving-gull-small.webp" alt="" width="640" height="640" draggable="false" fetchpriority="high">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>Drop again</span>
+        </button>
+      </div>
+      <div class="fall-zone" aria-hidden="true"><div class="landing"></div></div>
+    </div>
+    <div class="hero-foot">
+      <p>I design <strong>business cards, flyers, signs and stickers.</strong> You get print&#8209;ready files for the printer you choose.</p>
+      <span class="mono">Drag to toss · Click to add</span>
+      <a class="btn btn-accent" data-inquiry="print-design" href="start-a-project-c.html?service=print-design" data-btn>Start a print project</a>
+    </div>
+  </section>
+
+  <section id="brief" aria-labelledby="brief-title">
+    <div class="wrap split">
+      <div>
+        <p class="label mono"><span>01</span> The brief</p>
+        <h2 class="h2" id="brief-title">What to <em>bring.</em></h2>
+        <p class="lede">A single sticker or a whole event? Tell me what people should notice first and where they’ll see it. Rough notes are fine.</p>
+      </div>
+      <div class="clipboard">
+        <ul class="brief-list paper" aria-label="Project checklist">
+          <li><label><input type="checkbox"><span><strong>Format and size</strong>What you need and where it will go.</span></label></li>
+          <li><label><input type="checkbox"><span><strong>Wording</strong>Names, dates, contact details and the offer.</span></label></li>
+          <li><label><input type="checkbox"><span><strong>Artwork</strong>Your logo, photos and brand colors.</span></label></li>
+          <li><label><input type="checkbox"><span><strong>Printer’s specs</strong>A template or file requirements, if you have them.</span></label></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="study light paper" id="ladder" data-tone="light" aria-labelledby="study-title">
+    <div class="wrap comparison">
+      <div class="study-title">
+        <p class="label mono"><span>02</span> Open Studio design study</p>
+        <h2 class="h2" id="study-title">One event.<br>Four designs.</h2>
+      </div>
+      <div class="options" role="group" aria-label="Compare Open Studio designs">
+        <button type="button" aria-pressed="true" data-format="flyer">Flyer</button>
+        <button type="button" aria-pressed="false" data-format="sign">Sign</button>
+        <button type="button" aria-pressed="false" data-format="duplex">Card</button>
+        <button type="button" aria-pressed="false" data-format="sticker">Sticker</button>
+      </div>
+      <div class="artboard cork">
+        <div data-piece="flyer"></div>
+        <div data-piece="sign" aria-hidden="true"></div>
+        <div data-piece="duplex" aria-hidden="true"></div>
+        <div data-piece="sticker" aria-hidden="true"></div>
+      </div>
+      <div class="caption" aria-live="polite" aria-atomic="true">
+        <div data-info="flyer">
+          <span class="mono">Event flyer · 8.5 × 11 in</span>
+          <h3 class="h3">Why should I go?</h3>
+          <p>The wave shows the kind of art visitors will see. The date and time sit right below it.</p>
+        </div>
+        <div data-info="sign" hidden>
+          <span class="mono">Directional sign · 36 × 12 in</span>
+          <h3 class="h3">Which way is it?</h3>
+          <p>From across the street, visitors need the event name and a big arrow. I leave the details on the flyer.</p>
+        </div>
+        <div data-info="sticker" hidden>
+          <span class="mono">Round sticker · 3 in</span>
+          <h3 class="h3">What can I take home?</h3>
+          <p>A bold studio badge works on a laptop or water bottle. I keep the lettering clear of the cut line.</p>
+        </div>
+        <div data-info="duplex" hidden>
+          <span class="mono">Business card · 3.5 × 2 in</span>
+          <h3 class="h3">How do I get in touch?</h3>
+          <p>The logo helps visitors remember the studio. My name, email and website are together on the back for later.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="delivery" id="approve" data-tone="dark" aria-labelledby="proof-title">
+    <div class="wrap">
+      <div class="intro">
+        <p class="label mono"><span>03</span> Proof and file setup</p>
+        <h2 class="h2" id="proof-title">What you <em>get.</em></h2>
+      </div>
+      <figure class="proof paper">
+        <div class="proof-top">
+          <h3 class="h3">Sample proof</h3>
+          <span class="mono">Card · 3.5 × 2 in</span>
+        </div>
+        <div class="preview">
+          <div class="bleed"><div class="turn" data-piece="duplex"></div></div>
+          <span class="mono side" aria-live="polite">Front</span>
+        </div>
+        <div class="proof-actions">
+          <button type="button" id="flip">Flip card</button>
+          <button type="button" id="guides" aria-pressed="false" aria-controls="setup">Show guides</button>
+        </div>
+        <figcaption aria-live="polite">
+          <div id="example"><b>open-studio-card.pdf</b>One print-ready PDF with the front and back on separate pages.</div>
+          <div id="setup" hidden><b>Example setup · ⅛ in bleed</b>The orange edge shows where the background extends past the card. Text stays inside the dashed line.</div>
+        </figcaption>
+      </figure>
+      <dl class="steps">
+        <dt>A digital proof</dt>
+        <dd>I send you the layout to review. Check the wording, contact details and size before you approve it.</dd>
+        <dt>Print-ready PDFs</dt>
+        <dd>Once you approve the design, I set up each file to match your printer’s template, bleed and color requirements.</dd>
+        <dt>You choose the printer</dt>
+        <dd>You send the files to your print shop or sign maker. They handle printing and delivery.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="wrap work-head">
+      <div>
+        <p class="label mono"><span>04</span> Selected work</p>
+        <h2 class="h2" id="work-title">Off the <em>board.</em></h2>
+      </div>
+      <div class="work-nav">
+        <button type="button" aria-label="Previous design" aria-controls="rack" disabled></button>
+        <button type="button" aria-label="Next design" aria-controls="rack"></button>
+      </div>
+    </div>
+    <div class="wrap work-filter" role="group" aria-label="Portfolio collection">
+      <button type="button" aria-pressed="true" data-collection="print">Cards, flyers &amp; signs</button>
+      <button type="button" aria-pressed="false" data-collection="stickers">Stickers</button>
+    </div>
+    <div class="rack" id="rack" aria-label="Print design portfolio" role="region"></div>
+    <dialog aria-label="Enlarged artwork" data-lenis-prevent>
+      <form method="dialog">
+        <button type="button" class="trace-button" aria-pressed="false" hidden>Show cut path</button>
+        <button autofocus>Close</button>
+      </form>
+      <figure>
+        <div class="art"><img alt=""><svg aria-hidden="true"><path pathLength="1"/><path pathLength="1"/></svg></div>
+        <figcaption hidden><b></b><span>This sample cut path shows your printer where the sticker ends.</span></figcaption>
+      </figure>
+    </dialog>
+  </section>
+
+  <section class="light paper" data-tone="light" id="questions" aria-labelledby="faq-title">
+    <div class="wrap faq">
+      <div>
+        <p class="label mono"><span>05</span> Questions</p>
+        <h2 class="h2" id="faq-title">Before you<br> order.</h2>
+      </div>
+      <div>
+        <details>
+          <summary>Do you print business cards?<i></i></summary>
+          <p>No. I design the card and prepare the files. You order the cards directly from your printer. Flyers, signs and stickers work the same way.</p>
+        </details>
+        <details>
+          <summary>Do I need a printer picked out?<i></i></summary>
+          <p>We can start with the design. Before I export your final files, send me your printer’s template or a link to the product you plan to order.</p>
+        </details>
+        <details>
+          <summary>Can I start with just one piece?<i></i></summary>
+          <p>Yes. We can start with a single flyer, card, sign or sticker and adapt the design to other sizes later.</p>
+        </details>
+        <details>
+          <summary>Can you set up a custom-shaped sticker?<i></i></summary>
+          <p>Yes. I prepare the artwork and cut path to match your sticker printer’s template. Send the finished size and any file instructions they’ve given you.</p>
+        </details>
+        <details>
+          <summary>Can I reuse the files?<i></i></summary>
+          <p>Yes. If the size and printer’s requirements stay the same, you can send the approved PDFs again for a reprint.</p>
+        </details>
+        <details>
+          <summary>What about labels or boxes?<i></i></summary>
+          <p>For artwork that fits a label template or a carton dieline, see <a href="packaging-c.html" data-page-link="packaging-labels">Packaging &amp; Labels</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" id="start" data-tone="dark">
+    <div class="cork">
+      <div class="invite pinned">
+        <div class="invite-text paper">
+          <h2 class="h2">Let’s get it<br> ready for print.</h2>
+          <p>Tell me what you need designed, where it’ll go and when you need the files.</p>
+          <a class="btn btn-ink" data-inquiry="print-design" href="start-a-project-c.html?service=print-design" data-btn>Start a print project</a>
+        </div>
+        <div class="tabs"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="sf" data-tape="Print design|Business cards|Flyers|Signs|Stickers|Digital proofs|Print-ready PDFs"></footer>
+
+<!-- Reuse the same artwork at every scale. All four designs are examples. -->
+<template id="sticker">
+  <img class="giveaway" src="../images/westcose-logos/patch.svg" width="1080" height="1080" alt="WestCose Designs circular monogram sticker with a gold rim">
+</template>
+<template id="flyer">
+  <div class="piece flyer">
+    <img class="wave" src="../../content/proof-media/illustration/westcose-portfolio/studio-marks/westcose-art-wavey.webp" alt="WestCose Designs wave and palm tree illustration" fetchpriority="high">
+    <b>Open Studio</b>
+    <div class="event">
+      <strong>Meet the artist</strong>
+      <small>Sat, June 12 · 10 AM to 4 PM</small>
+      <span>Bakersfield, CA</span>
+    </div>
+  </div>
+</template>
+<template id="sign">
+  <div class="piece sign"><div><b>Open Studio</b><strong aria-label="to the right">→</strong></div></div>
+</template>
+<template id="front">
+  <div class="piece card card-front">
+    <img src="../brand-identity-concepts/assets/wc/script-white.svg" alt="WestCose Design Company">
+  </div>
+</template>
+<template id="back">
+  <div class="piece card card-back">
+    <img src="../brand-identity-concepts/assets/wc/mono.svg" alt="">
+    <div>
+      <b>Brandon Francis</b>
+      <small>Designer &amp; Illustrator</small>
+      <span>hello@westcosedesigns.com</span>
+      <span>westcosedesigns.com</span>
+    </div>
+  </div>
+</template>
+
+<!-- Pier Pressure has a disconnected white border at the bottom of the source.
+     Trace the connected artwork before expanding the edge (400 px grid, 4 px offset). -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <clipPath id="pier-edge" clipPathUnits="objectBoundingBox">
+      <path transform="scale(.001 0.0013245033112582781)" d="M431.3 -8.8C450.8 -9.6 504.2 -4.2 526.3 1.3C548.3 6.7 553.8 16.3 563.8 23.8C573.8 31.3 563.8 42.5 586.3 46.3C608.8 50.0 673.8 43.8 698.8 46.3C723.8 48.8 725.4 55.4 736.3 61.3C747.1 67.1 752.5 70.4 763.8 81.3C775.0 92.1 792.9 122.1 803.8 126.3C814.6 130.4 820.0 109.6 828.8 106.3C837.5 102.9 848.3 103.3 856.3 106.3C864.2 109.2 871.3 114.6 876.3 123.8C881.3 132.9 884.2 140.8 886.3 161.3C888.3 181.7 886.7 228.8 888.8 246.3C890.8 263.8 897.1 258.8 898.8 266.3C900.4 273.8 895.0 284.6 898.8 291.3C902.5 297.9 917.1 298.3 921.3 306.3C925.4 314.2 921.3 330.4 923.8 338.8C926.3 347.1 934.6 347.5 936.3 356.3C937.9 365.0 936.3 383.3 933.8 391.3C931.3 399.2 922.9 392.5 921.3 403.8C919.6 415.0 919.2 446.7 923.8 458.8C928.3 470.8 944.6 470.8 948.8 476.3C952.9 481.7 947.1 487.1 948.8 491.3C950.4 495.4 956.7 495.0 958.8 501.3C960.8 507.5 959.2 521.7 961.3 528.8C963.3 535.8 969.6 537.1 971.3 543.8C972.9 550.4 972.9 562.1 971.3 568.8C969.6 575.4 962.5 577.5 961.3 583.8C960.0 590.0 965.0 599.2 963.8 606.3C962.5 613.3 952.9 617.5 953.8 626.3C954.6 635.0 966.3 650.8 968.8 658.8C971.3 666.7 971.7 666.7 968.8 673.8C965.8 680.8 957.1 695.4 951.3 701.3C945.4 707.1 941.3 707.5 933.8 708.8C926.3 710.0 913.8 705.0 906.3 708.8C898.8 712.5 897.5 727.1 888.8 731.3C880.0 735.4 862.1 731.7 853.8 733.8C845.4 735.8 847.9 742.1 838.8 743.8C829.6 745.4 812.9 745.4 798.8 743.8C784.6 742.1 767.1 733.3 753.8 733.8C740.4 734.2 729.6 744.2 718.8 746.3C707.9 748.3 699.2 748.8 688.8 746.3C678.3 743.8 672.9 733.3 656.3 731.3C639.6 729.2 602.9 735.0 588.8 733.8C574.6 732.5 583.3 725.0 571.3 723.8C559.2 722.5 529.6 728.3 516.3 726.3C502.9 724.2 502.5 711.7 491.3 711.3C480.0 710.8 462.9 721.7 448.8 723.8C434.6 725.8 417.5 725.0 406.3 723.8C395.0 722.5 387.9 716.3 381.3 716.3C374.6 716.3 373.8 722.5 366.3 723.8C358.8 725.0 344.6 721.7 336.3 723.8C327.9 725.8 327.1 734.2 316.3 736.3C305.4 738.3 283.8 738.3 271.3 736.3C258.8 734.2 257.9 724.6 241.3 723.8C224.6 722.9 186.3 732.1 171.3 731.3C156.3 730.4 162.1 720.8 151.3 718.8C140.4 716.7 116.7 721.3 106.3 718.8C95.8 716.3 101.3 705.4 88.8 703.8C76.3 702.1 44.2 710.4 31.3 708.8C18.3 707.1 15.4 705.4 11.3 693.8C7.1 682.1 5.4 650.8 6.3 638.8C7.1 626.7 16.3 627.1 16.3 621.3C16.3 615.4 7.9 610.8 6.3 603.8C4.6 596.7 3.3 587.1 6.3 578.8C9.2 570.4 20.8 562.9 23.8 553.8C26.7 544.6 20.4 533.3 23.8 523.8C27.1 514.2 41.7 505.4 43.8 496.3C45.8 487.1 37.5 479.6 36.3 468.8C35.0 457.9 34.6 441.3 36.3 431.3C37.9 421.3 45.0 432.1 46.3 408.8C47.5 385.4 37.5 317.5 43.8 291.3C50.0 265.0 69.6 261.3 83.8 251.3C97.9 241.3 123.3 237.9 128.8 231.3C134.2 224.6 118.8 219.6 116.3 211.3C113.8 202.9 111.3 190.4 113.8 181.3C116.3 172.1 120.4 161.3 131.3 156.3C142.1 151.3 165.0 147.9 178.8 151.3C192.5 154.6 205.0 173.3 213.8 176.3C222.5 179.2 227.5 174.6 231.3 168.8C235.0 162.9 231.7 150.0 236.3 141.3C240.8 132.5 244.2 123.8 258.8 116.3C273.3 108.8 310.8 106.7 323.8 96.3C336.7 85.8 329.2 67.1 336.3 53.8C343.3 40.4 354.2 24.2 366.3 16.3C378.3 8.3 397.9 10.4 408.8 6.3C419.6 2.1 411.7 -7.9 431.3 -8.8Z"/>
+    </clipPath>
+  </defs>
+</svg>
+<script src="assets/libs.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/merch/merch-data.js"></script>
+<script>
+(() => {
+  const { $, $$, reduce, ARW, inquiry, PM } = WC;
+
+  // Keep the other concepts and the shared navigation unchanged.
+  const prior = document.createElement("a");
+  prior.href = "print-c.html";
+  prior.innerHTML = 'C<span class="nm"> · Print-ready</span>';
+  const current = document.createElement("a");
+  current.href = "print-d.html";
+  current.className = "on";
+  current.setAttribute("aria-current", "page");
+  current.innerHTML = 'D<span class="nm"> · Sticker wall</span>';
+  $(".cx-min").before(prior, current);
+  $(".sh-brand").href = WC.href("work");
+  $(".sh-brand").setAttribute("aria-label", "WestCose Designs portfolio");
+  $(".cx .idx").href = WC.href("services");
+  $(".cx .idx").textContent = "Services";
+  $(".cx .idx").title = "All services";
+  const [contact, privacy] = $$('.sf a[href="#"]');
+  contact.href = "mailto:hello@westcosedesigns.com";
+  privacy.href = "https://westcosedesigns.com/privacy-policy/";
+  for (const link of $$('a[href="print-a.html"]:not(.cx a)')) {
+    link.href = current.href;
+    (link.querySelector("b") || link).textContent = "Cards, Flyers, Signs & Stickers";
+    const description = link.querySelector("span");
+    if (description) description.textContent = "Design and file setup for your printer";
+  }
+  $(".sf-base span:last-child").textContent = "Print design · Concept D";
+  for (const link of $$('.sf-big a, .sh-sheet .btn')) link.href = inquiry("print-design");
+
+  for (const mount of $$("[data-piece]")) {
+    const pieces = mount.dataset.piece === "duplex" ? ["front", "back"] : [mount.dataset.piece];
+    for (const piece of pieces) mount.append(document.getElementById(piece).content.cloneNode(true));
+  }
+
+  // Sticker art and outlines share the same identifiers as the Dead Coast collection.
+  const coast = PM + "illustration/westcose-world/stickers/dead-coast-stickers-";
+  const logos = "../images/westcose-logos/";
+  const cuts = {
+    ...window.MERCH_DATA?.cuts,
+    "pier-pressure": { vb: [1000, 755], d: $("#pier-edge path").getAttribute("d") }
+  };
+  const names = {
+    "gullty-as-charged": "Gullty as Charged", "local-menace": "Local Menace",
+    "off-duty": "Off Duty", "pier-pressure": "Pier Pressure", "fish-chips": "Fish & Chips",
+    "beware-of-the-locals": "Beware of the Locals", "fishbones": "Fishbones",
+    "gull-in-sunglasses": "Gull in Sunglasses", "dead-coast-pier": "Dead Coast Pier",
+    "drunk-seagull-social-club": "Drunk Seagull Social Club", "beach-chair": "Beach Chair",
+    "spilled-drink": "Spilled Drink", "cooler-raid": "Cooler Raid", "gull-with-a-can": "Gull with a Can",
+    "diving-gull": "Diving Gull", "dead-coast-lettering": "Dead Coast Lettering"
+  };
+
+  function stickerWall() {
+    const wall = $(".wall"), field = $(".fall-zone"), landing = $(".landing");
+    const west = [
+      ["patch.svg", "badge", 1], ["script.svg", "wordmark", 2.35],
+      ["monogram-gold.svg", "outlined", .96], ["arrow-badge.svg", "outlined", 1.67],
+      ["patch-black-white.svg", "badge", 1], ["never-nothing.svg", "dark", 1.48]
+    ].map(([file, style, ratio]) => ({ src: logos + file, style, ratio }));
+    const dead = Object.keys(names).map(key => {
+      const [w, h] = cuts[key]?.vb || [1, 1];
+      const style = key === "diving-gull" ? "outlined" : key === "dead-coast-lettering" ? "lettering" : "";
+      return { src: coast + key + "-small.webp", style, ratio: w/h };
+    });
+
+    // Coordinates are CSS pixels. The contact radius allows paper edges to overlap.
+    const dt = 1/120;
+    const bodies = [];
+    let W = 0, H = 0, band = 0, count = 0, edition = 0, extra = 0;
+    let raf = 0, last = 0, elapsed = 0, visible = true, held = null;
+    const { clamp } = WC;
+    const render = b => {
+      b.el.style.transform = "translate3d(" + (b.x-b.w/2).toFixed(2) + "px," +
+        (b.y-b.h/2).toFixed(2) + "px,0) rotate(" + b.angle.toFixed(3) + "rad)";
+    };
+    function place(b, x) {
+      const unit = Math.min(band * .81, W / count * (count === 6 ? 1.65 : 1.46));
+      const ratio = b.art.ratio;
+      b.w = Math.round(unit * b.scale * Math.min(1.36, Math.sqrt(ratio)));
+      b.h = Math.round(b.w / ratio);
+      b.r = Math.min(b.w, b.h) * .39;
+      b.edge = b.w * .46;
+      b.x = clamp(x, b.edge, W-b.edge);
+      b.el.style.width = b.w + "px";
+      b.el.style.height = b.h + "px";
+    }
+    function make(art, x, index) {
+      const el = document.createElement("div");
+      el.className = "decal " + art.style;
+      const img = new Image();
+      img.alt = "";
+      img.draggable = false;
+      img.src = art.src;
+      el.append(img);
+      field.append(el);
+      const b = {
+        el, art, scale: [.98, 1.09, .92, 1, 1.06][index % 5],
+        angle: [-.28, .15, -.12, .31, -.21, .09, .24][index % 7],
+        y: -band, vx: 0, vy: 0, spin: 0, delay: 0, bounces: 0, asleep: false,
+        thrown: false, support: null
+      };
+      place(b, x);
+      bodies.push(b);
+      return b;
+    }
+
+    // Solve the upper contact surface, allowing extra stickers to overlap once the
+    // reserved band fills. A resting contact never creates a new rotational impulse.
+    function surface(b) {
+      let floor = H - b.h * .49;
+      const limit = H - band + b.h * .5;
+      b.support = null;
+      for (const other of bodies) {
+        if (other === b || !other.asleep) continue;
+        const dx = b.x-other.x, distance = b.r + other.r;
+        if (Math.abs(dx) >= distance) continue;
+        const top = Math.max(limit, other.y - Math.sqrt(distance*distance - dx*dx));
+        if (top < floor && top < other.y - 1) {
+          floor = top;
+          b.support = other;
+        }
+      }
+      return floor;
+    }
+    function rest(b, y = surface(b)) {
+      b.y = y;
+      b.vx = b.vy = b.spin = b.delay = 0;
+      b.thrown = false;
+      b.asleep = true;
+      render(b);
+    }
+    function wake(b, vx, vy) {
+      b.asleep = false;
+      b.support = null;
+      b.vx = vx;
+      b.vy = vy;
+      b.spin = clamp(vx / 500, -1.4, 1.4);
+      b.bounces = b.delay = 0;
+      if (reduce) return;
+      for (const upper of bodies) {
+        if (upper.asleep && upper.support === b) wake(upper, 0, 0);
+      }
+    }
+    function step(b) {
+      if (b.delay > 0) { b.delay -= dt; return; }
+      b.vy += Math.max(1700, 4.8*H) * dt;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      b.angle = clamp(b.angle + b.spin*dt, -.47, .47);
+      b.spin *= .977;
+      if (b.x < b.edge || b.x > W-b.edge) {
+        b.x = clamp(b.x, b.edge, W-b.edge);
+        b.vx *= -.28;
+        b.spin *= -.35;
+      }
+      if (b.y < b.h/2 && b.vy < 0) { b.y = b.h/2; b.vy *= -.22; }
+      if (b.vy <= 0 || b.y < H - band) return;
+      const floor = surface(b);
+      if (b.y < floor) return;
+      b.y = floor;
+      if (b.bounces >= 2 || b.vy < 105 || reduce) { rest(b, floor); return; }
+      if (b.thrown && b.support && b.vy > 270) {
+        const other = b.support;
+        wake(other, (other.x < b.x ? -1 : 1) * 110, -Math.min(240, b.vy*.22));
+      }
+      b.thrown = false;
+      b.bounces++;
+      b.spin = .16*b.spin + clamp(b.vx/520, -.48, .48);
+      b.vx *= .26;
+      b.vy *= -.18;
+    }
+    function frame(now) {
+      raf = 0;
+      elapsed += Math.min((now-last)/1000, .05);
+      last = now;
+      while (elapsed >= dt) {
+        for (const b of bodies) if (!b.asleep && b !== held) step(b);
+        elapsed -= dt;
+      }
+      let moving = false;
+      for (const b of bodies) {
+        if (b.asleep || b === held) continue;
+        render(b);
+        moving = true;
+      }
+      if (moving) raf = requestAnimationFrame(frame);
+    }
+    function start() {
+      if (reduce || raf || !visible || !bodies.some(b => !b.asleep && b !== held)) return;
+      last = performance.now();
+      elapsed = 0;
+      raf = requestAnimationFrame(frame);
+    }
+
+    function clearHold() {
+      if (!held) return;
+      held.el.removeAttribute("data-held");
+      held = null;
+    }
+    function drop(still) {
+      clearHold();
+      for (const b of bodies) b.el.remove();
+      bodies.length = 0;
+      extra = 0;
+      let wc = 0, dc = 0;
+      const coastCount = count === 6 ? 4 : count === 10 ? 6 : 8;
+      // Alternate collections and stagger neighboring positions rather than filling left to right.
+      for (let i = 0; i < count; i++) {
+        const slot = i * (count === 6 ? 5 : count === 10 ? 3 : 5) % count;
+        const useWest = Math.floor((i+1) * coastCount / count) === Math.floor(i * coastCount / count);
+        const art = useWest ? west[(wc++ + edition) % west.length] : dead[(dc++ + edition*coastCount) % dead.length];
+        const b = make(art, (slot+.5)*W/count, i);
+        if (still || reduce) { rest(b); continue; }
+        b.delay = .14 + i * (count === 6 ? .135 : .09);
+        const drift = (i % 2 ? 1 : -1) * Math.min(50, W*.045);
+        b.x -= drift;
+        b.vx = drift * 1.6;
+        b.y = -b.h;
+        b.spin = (i % 2 ? -1 : 1) * .74;
+        b.angle -= b.spin * .31;
+        render(b);
+      }
+      start();
+    }
+    function layout() {
+      const width = field.clientWidth, height = field.clientHeight, depth = landing.offsetHeight;
+      if (!width || !height || (W === width && H === height && depth === band)) return;
+      const oldWidth = W, oldCount = count;
+      W = width; H = height; band = depth;
+      count = W < 700 ? 6 : W < 1100 ? 10 : 14;
+      if (count !== oldCount) { drop(!!oldWidth); return; }
+      clearHold();
+      for (const b of bodies) b.asleep = false;
+      for (const b of bodies) {
+        place(b, b.x * W / oldWidth);
+        rest(b);
+      }
+    }
+    $(".replay").addEventListener("click", () => { edition++; drop(false); });
+    wall.addEventListener("click", e => {
+      if (held || e.target.closest("button, .decal")) return;
+      const box = field.getBoundingClientRect();
+      if (bodies.length >= count + Math.ceil(count/2)) {
+        const oldest = bodies.splice(count, 1)[0];
+        oldest.el.remove();
+        for (const b of bodies) if (b.support === oldest) {
+          if (reduce) rest(b);
+          else wake(b, 0, 0);
+        }
+      }
+      const art = extra % 3 === 2 ? west[(extra+edition) % west.length] : dead[(extra+count+edition) % dead.length];
+      const b = make(art, e.clientX-box.left, extra++);
+      if (reduce) { rest(b); return; }
+      b.y = clamp(e.clientY-box.top, b.h/2, H-band);
+      b.vy = -260;
+      b.spin = .64;
+      render(b);
+      start();
+    });
+
+    // Pointer capture keeps mouse throws continuous. Native vertical pans cancel a touch drag.
+    let grab;
+    field.addEventListener("pointerdown", e => {
+      if (!e.isPrimary || e.button !== 0 || held) return;
+      const b = bodies.find(item => item.el === e.target);
+      if (!b) return;
+      held = b;
+      grab = { id: e.pointerId, x: e.clientX, y: e.clientY, time: e.timeStamp };
+      wake(b, 0, 0);
+      b.el.setAttribute("data-held", "");
+      field.append(b.el);
+      b.el.setPointerCapture(e.pointerId);
+      start();
+    });
+    field.addEventListener("pointermove", e => {
+      if (!held || e.pointerId !== grab.id) return;
+      const dx = e.clientX-grab.x, dy = e.clientY-grab.y;
+      const seconds = Math.max(.008, (e.timeStamp-grab.time)/1000);
+      held.x = clamp(held.x + dx, held.edge, W-held.edge);
+      held.y = clamp(held.y + dy, held.h/2, H-held.h/2);
+      held.vx = .45*held.vx + .55*dx/seconds;
+      held.vy = .45*held.vy + .55*dy/seconds;
+      grab.x = e.clientX; grab.y = e.clientY; grab.time = e.timeStamp;
+      render(held);
+    });
+    function release(e) {
+      if (!held || e.pointerId !== grab.id) return;
+      const b = held;
+      clearHold();
+      if (reduce) { rest(b); return; }
+      const toss = e.type === "pointerup" && e.timeStamp-grab.time < 90;
+      const vx = toss ? clamp(b.vx, -1300, 1300) : 0;
+      let vy = toss ? clamp(b.vy, -1400, 1100) : 0;
+      // A horizontal flick near the bottom needs enough lift to clear the pile.
+      if (b.y > H-band && Math.abs(vx) > 130 && Math.abs(vy) < 100) {
+        vy = -Math.min(Math.abs(vx)*.8, H*1.35);
+      }
+      wake(b, vx, vy);
+      b.thrown = Math.hypot(vx, vy) > 120;
+      start();
+    }
+    for (const event of ["pointerup", "pointercancel", "lostpointercapture"]) field.addEventListener(event, release);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) start();
+      else { cancelAnimationFrame(raf); raf = 0; }
+    }).observe(field);
+    layout();
+    new ResizeObserver(layout).observe(field);
+  }
+  stickerWall();
+
+  for (const piece of $$(".artboard .piece")) {
+    const sheet = document.createElement("div");
+    sheet.className = "pinned";
+    piece.replaceWith(sheet);
+    sheet.append(piece);
+  }
+  const formats = $$(".options button");
+  for (const button of formats) {
+    button.addEventListener("click", () => {
+      const key = button.dataset.format;
+      if (button.getAttribute("aria-pressed") === "true") return;
+      formats.forEach(option => option.setAttribute("aria-pressed", String(option === button)));
+      for (const art of $$(".artboard [data-piece]")) {
+        const selected = art.dataset.piece === key;
+        art.setAttribute("aria-hidden", String(!selected));
+        if (selected && !reduce) art.animate([
+          { opacity: .2, transform: "translateY(8px) rotate(-2deg)" },
+          { opacity: 1, transform: "none" }
+        ], { duration: 320, easing: "ease-out" });
+      }
+      for (const text of $$("[data-info]")) text.hidden = text.dataset.info !== key;
+    });
+  }
+
+  const proof = $(".proof");
+  const showSide = () => {
+    const back = proof.classList.contains("back");
+    $(".side").textContent = back ? "Back" : "Front";
+    $(".turn .card-front").setAttribute("aria-hidden", String(back));
+    $(".turn .card-back").setAttribute("aria-hidden", String(!back));
+  };
+  showSide();
+  $("#flip").addEventListener("click", () => {
+    proof.classList.toggle("back");
+    showSide();
+  });
+  $("#guides").addEventListener("click", event => {
+    const on = proof.classList.toggle("guides");
+    event.currentTarget.setAttribute("aria-pressed", String(on));
+    event.currentTarget.textContent = on ? "Hide guides" : "Show guides";
+    $("#example").hidden = on;
+    $("#setup").hidden = !on;
+  });
+
+  // Native swipe and keyboard navigation, with full artwork in a modal.
+  const designs = [
+    ["flyers", "open-house-flyer", "Open house", "Event flyer"],
+    ["business-cards", "plastic-card-red", "WestCose", "Business card artwork"],
+    ["signs", "industrial-safety-display", "American Safety", "Display mockup"],
+    ["flyers", "london-photo-flyer", "London Photo Studio", "Studio flyer"],
+    ["flyers", "moving-sale-flyer", "Moving sale", "Event flyer"],
+    ["signs", "real-estate-banners", "Dream House Lending", "Banner layouts"],
+    ["flyers", "dyno-night-flyer", "Dyno Night", "Event flyer"],
+    ["business-cards", "plastic-card-blue", "WestCose", "Vertical card artwork"],
+    ["signs", "eagle-window-graphics", "Eagle", "Window graphics"],
+    ["flyers", "kitchen-remodel-flyer", "Kitchen remodel", "Services flyer"],
+    ["flyers", "painstop-flyer", "Pain Stop", "Clinic flyer"],
+    ["signs", "green-information-banners", "Aspire", "Banner layouts"],
+    ["flyers", "invisalign-flyer", "Superior Smiles", "Event flyer"],
+    ["flyers", "home-services-flyer", "Home services", "Services flyer"]
+  ];
+  const rack = $("#rack");
+  const modal = $("dialog");
+  const large = $("img", modal);
+  const trace = $(".trace-button", modal);
+  const art = $(".art", modal);
+  const caption = $("figcaption", modal);
+  const collection = $$(".work-filter button");
+  function populate(stickers) {
+    const items = stickers
+      ? Object.entries(names).map(([slug, title]) => ["stickers", slug, title, "Dead Coast sticker"])
+      : designs;
+    rack.innerHTML = items.map(([type, slug, title, kind]) => {
+      const src = stickers ? coast + slug : PM + "print-design/westcose-stationery/" + type + "/westcose-stationery-" + slug;
+      const style = stickers ? "sticker" : type === "business-cards" ? "plastic" : type === "signs" ? "display" : "";
+      return `<figure class="${style}">
+        <a href="${src}-full.webp" data-sticker="${stickers ? slug : ""}" aria-haspopup="dialog" aria-label="Enlarge ${title} ${kind}">
+          <img src="${src}-small.webp" loading="lazy" alt="${title}, ${kind}">
+        </a>
+        <figcaption><b>${title}</b>${stickers ? "View artwork and cut path" : kind}</figcaption>
+      </figure>`;
+    }).join("");
+    rack.scrollLeft = 0;
+    updateButtons();
+  }
+  for (const button of collection) {
+    button.addEventListener("click", () => {
+      collection.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      populate(button.dataset.collection === "stickers");
+    });
+  }
+  function showPath(on) {
+    trace.setAttribute("aria-pressed", String(on));
+    trace.textContent = on ? "Hide cut path" : "Show cut path";
+    art.classList.toggle("trace", on);
+  }
+  trace.addEventListener("click", () => showPath(!art.classList.contains("trace")));
+  const [prev, next] = $$(".work-nav button");
+  prev.innerHTML = next.innerHTML = ARW;
+  function updateButtons() {
+    prev.disabled = rack.scrollLeft < 2;
+    next.disabled = rack.scrollLeft >= rack.scrollWidth - rack.clientWidth - 2;
+  }
+  for (const button of [prev, next]) {
+    button.addEventListener("click", () => {
+      const step = rack.children[1].offsetLeft - rack.children[0].offsetLeft;
+      rack.scrollBy({ left: button === prev ? -step : step, behavior: reduce ? "instant" : "smooth" });
+    });
+  }
+  populate(false);
+  rack.addEventListener("scroll", updateButtons, { passive: true });
+  new ResizeObserver(updateButtons).observe(rack);
+  rack.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    const key = link.dataset.sticker;
+    const cut = cuts[key];
+    trace.hidden = caption.hidden = !cut;
+    art.classList.toggle("sticker", !!cut);
+    showPath(false);
+    if (cut) {
+      const [w, h] = cut.vb;
+      art.style.setProperty("--ratio", w/h);
+      $("svg", art).setAttribute("viewBox", "0 0 " + w + " " + h);
+      for (const path of $$("path", art)) path.setAttribute("d", cut.d);
+      $("b", caption).textContent = names[key];
+    }
+    large.src = link.href;
+    large.alt = $("img", link).alt;
+    modal.showModal();
+  });
+  modal.addEventListener("click", event => {
+    if (event.target === modal) modal.close();
+  });
+
+  // The tear-off tabs are a small callback to the original pin board.
+  const tabs = $(".tabs");
+  for (let i = 0; i < 10; i++) {
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.textContent = "westcosedesigns.com";
+    tab.setAttribute("aria-label", "Tear off a westcosedesigns.com tab");
+    tab.addEventListener("click", () => {
+      tab.disabled = true;
+      if (reduce) tab.style.visibility = "hidden";
+      else tab.animate([
+        { transform: "rotate(0)" },
+        { transform: "translateY(80px) rotate(16deg)", opacity: 0 }
+      ], { duration: 420, easing: "ease-in", fill: "forwards" });
+    });
+    tabs.append(tab);
+  }
+})();
+</script>
+</body>
+</html>

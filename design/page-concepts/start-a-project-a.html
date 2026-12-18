@@ -203,6 +203,13 @@ aurora($("#aur"), ["#0c0c0b", "#2a1206", "#0c0c0b", "#1a1a12"], { speed: .1, ang
 
 let inq = B.fromURL() || "general";
 const vals = { common: {} };
+// Work stories can carry an optional reference into the editable brief.
+const referenceNames = new Map([
+  ["mnt", "MNT · Golfing Bear"], ["lafferty-daniels", "Lafferty Daniels · Waterbury"],
+  ["greenfield", "Greenfield · District identity"], ["westcose-world", "WestCose World · Deck graphics"]
+]);
+const reference = referenceNames.get(new URLSearchParams(location.search).get("project"));
+if (reference) vals.common.notes = "Project reference · " + reference;
 const V = () => ({ ...(vals[inq] || {}), ...vals.common });
 
 /* ===== step 1: tiles ===== */
@@ -241,6 +248,29 @@ function renderFields(anim) {
 }
 $("#cmn").innerHTML = `<div class="two">${fld(B.COMMON[0])}${fld(B.COMMON[1])}</div><div class="two">${fld(B.COMMON[2])}${fld(B.COMMON[3])}</div>${fld(B.COMMON[4])}`;
 renderFields(false);
+if (reference) {
+  const notes = $("#f-notes");
+  notes.value = vals.common.notes;
+  const banner = document.createElement("div");
+  banner.className = "sidenote";
+  banner.innerHTML = '<span></span><button type="button" style="text-decoration:underline">Remove reference</button>';
+  $("span", banner).textContent = vals.common.notes;
+  $("#tiles").before(banner);
+  const remove = () => {
+    const url = new URL(location.href);
+    url.searchParams.delete("project");
+    history.replaceState(history.state, "", url);
+    banner.remove();
+  };
+  $("button", banner).onclick = () => {
+    notes.value = notes.value.replace("Project reference · " + reference, "").trim();
+    notes.dispatchEvent(new Event("input", { bubbles: true }));
+    $("#tiles input:checked").focus({ preventScroll: true });
+  };
+  notes.addEventListener("input", () => {
+    if (banner.isConnected && !notes.value.includes("Project reference · " + reference)) remove();
+  });
+}
 
 /* ===== the sheet ===== */
 const today = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
@@ -317,7 +347,7 @@ function sent(v) {
       ${sd ? `<a class="btn btn-line" href="${sd.url}" target="_blank" rel="noopener" data-btn>${sd.t}</a>` : ""}</div>
     <ol class="next4">${[["Brief", "We agree what’s being made, for whom and where it’ll be used."], ["Directions", "You see options and choose what carries forward."], ["In context", "The work is checked where it will actually live."], ["Handoff", "Final files, organised for whoever uses them next."]]
       .map(([t, x], i) => `<li><span>0${i + 1}</span><b>${t}</b>${x}</li>`).join("")}</ol>
-    <a class="mono" href="${href("process")}" style="color:var(--soft);border-bottom:1px solid currentColor;padding-bottom:3px">How a project runs →</a>`;
+    <a class="mono" href="${href("capabilities")}" style="color:var(--soft);border-bottom:1px solid currentColor;padding-bottom:3px">Explore capabilities →</a>`;
   $$("[data-btn]", d).forEach(a => a.insertAdjacentHTML("beforeend", a.target === "_blank" ? WC.EXT : WC.ARW));
   $("#shState").innerHTML = "<b>Received</b> · " + today;
   const stamp = $("#stamp");

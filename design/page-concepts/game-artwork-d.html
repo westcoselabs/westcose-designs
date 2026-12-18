@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Artwork — Concept D · Night Shift</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/loadout.css">
+<style>
+/* Concept D · Night Shift — one night on the Dead Coast strip, dusk to sunrise.
+   The page opens on the skater in the shop window with the Loadout docked under it like a game HUD,
+   then walks the night: the real counter on a monitor, the deck rack, the shirt taken apart, a flashlit wall,
+   a sticker pile, the water authority's lights flickering on, the outbreak, the perks dropping into the HUD,
+   and the sign built for the pier. It ends at sunrise with the brief. */
+:root{--night:#090e1c;--night-2:#10182e;--dusk:#2b1f45;--sodium:#ffb347;--paint:#f3dc31;--red:#ed4936;--ocean:#77cbd4;--ooze:#9bc53d;--cream:#efe9d8;--accent:var(--paint);
+  --gd:"Barlow Condensed","Oswald",sans-serif}
+body{background:var(--night)}
+.h2{font-family:var(--gd);font-style:italic;font-weight:700;letter-spacing:-.015em;line-height:.86}
+.h2 em{color:var(--paint)}
+.h3{font-family:var(--gd);font-style:italic;font-weight:700;letter-spacing:-.01em}
+.src.art::before{content:"Original artwork · "}
+.src.istudy::before{content:"Icon study · "}
+.src.place::before{content:"Placement · "}
+.src.pending::before{content:"Pending verification · "}
+.night-sec{padding:clamp(90px,10vw,160px) var(--gut)}
+
+/* the night clock: where we are in the walk */
+.clock{position:fixed;right:max(8px,calc(var(--gut) / 2 - 15px));top:50%;translate:0 -50%;writing-mode:vertical-rl;z-index:80;display:flex;align-items:center;gap:10px;padding:14px 7px;opacity:0;transition:opacity .4s;border-radius:999px;background:rgba(9,14,28,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(119,203,212,.25);color:var(--cream);pointer-events:none}
+.clock i{width:9px;height:9px;border-radius:50%;background:var(--sodium);box-shadow:0 0 10px var(--sodium)}
+.clock b{font:600 13px var(--mono);letter-spacing:.04em}
+.clock span{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#9fb0c4}
+.clock.on{opacity:1}
+@media (max-width:1100px){.clock{display:none}}
+
+/* string lights (hero and the wall) */
+.bulbs{position:absolute;left:0;right:0;top:0;width:100%;height:110px;overflow:visible;pointer-events:none}
+.bulbs path{fill:none;stroke:#05070d;stroke-width:2}
+.bulbs circle{fill:#ffd99a;filter:drop-shadow(0 0 5px #ffb347) drop-shadow(0 0 14px rgba(255,160,60,.7))}
+.bulbs circle.off{fill:#5b4a35;filter:none}
+
+/* ================= 1 · the window and the dock ================= */
+.hero{position:relative;min-height:100svh;padding-top:84px;overflow:hidden;background:linear-gradient(#0c1230 0%,#2b1f45 34%,#7a3150 58%,#d9583a 78%,#f7a14a 100%)}
+.sky{position:absolute;inset:0;z-index:0;pointer-events:none}
+.sky-night{position:absolute;inset:0;background:linear-gradient(#03050b,#0a1124 55%,#1a1838);opacity:0}
+.stars{position:absolute;inset:0 0 45% 0;opacity:.35;background-image:radial-gradient(1.4px 1.4px at 8% 22%,#fff,transparent),radial-gradient(1px 1px at 19% 9%,#fff,transparent),radial-gradient(1.2px 1.2px at 31% 31%,#fff,transparent),radial-gradient(1px 1px at 44% 14%,#fff,transparent),radial-gradient(1.5px 1.5px at 57% 26%,#fff,transparent),radial-gradient(1px 1px at 66% 7%,#fff,transparent),radial-gradient(1.2px 1.2px at 74% 34%,#fff,transparent),radial-gradient(1px 1px at 86% 18%,#fff,transparent),radial-gradient(1.4px 1.4px at 94% 29%,#fff,transparent),radial-gradient(1px 1px at 3% 40%,#fff,transparent),radial-gradient(1px 1px at 50% 40%,#fff,transparent)}
+.sky-sun{position:absolute;left:52%;bottom:14%;width:min(50vw,580px);aspect-ratio:1;margin-left:calc(min(50vw,580px) / -2);border-radius:50%;background:linear-gradient(#ffe36a 8%,#ff9a3d 52%,#e2402e 90%);
+  -webkit-mask-image:linear-gradient(#000 50%,transparent 50%,transparent 54%,#000 54%,#000 62%,transparent 62%,transparent 67%,#000 67%,#000 74%,transparent 74%,transparent 80%,#000 80%,#000 86%,transparent 86%);
+  mask-image:linear-gradient(#000 50%,transparent 50%,transparent 54%,#000 54%,#000 62%,transparent 62%,transparent 67%,#000 67%,#000 74%,transparent 74%,transparent 80%,#000 80%,#000 86%,transparent 86%);box-shadow:0 0 120px rgba(255,140,60,.4)}
+.sky-sea{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(#3a2550,#0d0c1d);box-shadow:0 -1px 0 rgba(255,190,120,.45)}
+.sky-sea::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,170,90,.22) 0 2px,transparent 2px 12px);-webkit-mask-image:radial-gradient(ellipse 30% 100% at 50% 0,#000,transparent);mask-image:radial-gradient(ellipse 30% 100% at 50% 0,#000,transparent)}
+.hero .bulbs{top:70px;z-index:1}
+
+.nx{position:relative;z-index:2;background:none;display:grid;grid-template-columns:minmax(300px,.92fr) minmax(0,1.3fr) minmax(250px,.74fr);grid-template-rows:minmax(0,1fr) auto;column-gap:clamp(16px,2vw,36px);min-height:calc(100svh - 84px);padding:0 var(--gut)}
+.nx::before{opacity:.12}
+.nx-intro{grid-column:1;grid-row:1;align-self:center;padding:10px 0 34px}
+.nx-h1{font:italic 700 clamp(58px,6.3vw,112px)/.84 var(--gd);text-transform:uppercase;letter-spacing:-.02em;margin:14px 0 24px}
+.nx-h1 .ln{display:block;overflow:hidden;padding:0 .06em .04em 0}
+.nx-h1 .ln>span{display:block}
+.nx-h1 .s{color:var(--cream);font-size:.56em}
+.nx-h1 em{font-style:inherit;color:var(--paint);text-shadow:0 0 22px rgba(243,220,49,.38),4px 5px 0 var(--red)}
+.nx-lede{font-size:15px;max-width:37ch;color:#ddd5c4}
+.nx-lede b{color:var(--cream);font-weight:600}
+.nx-intro .lo-play{margin-top:14px;font-size:13px;color:var(--paint)}
+.nx-stage{grid-column:2;grid-row:1;position:relative;min-height:460px}
+.neon{position:absolute;left:50%;top:3%;translate:-50% 0;z-index:1;text-align:center;font:italic 700 clamp(30px,3.2vw,54px)/.9 var(--gd);text-transform:uppercase;color:#fff3dc;letter-spacing:.01em;white-space:nowrap;
+  text-shadow:0 0 4px #fff,0 0 14px var(--red),0 0 36px var(--red),0 0 70px rgba(237,73,54,.6)}
+.neon small{display:block;margin-top:6px;font:600 11px var(--mono);letter-spacing:.32em;color:#c9f6fa;text-shadow:0 0 8px var(--ocean),0 0 18px var(--ocean)}
+.neon .fl{animation:flick 5.2s infinite}
+@keyframes flick{0%,18%,21%,60%,63%,100%{opacity:1}19%,61%{opacity:.25}20%{opacity:.8}}
+.spot{position:absolute;left:50%;bottom:9%;width:92%;height:16%;translate:-50% 0;z-index:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,179,71,.5),rgba(255,179,71,.12) 60%,transparent)}
+.win-w,.dk-w{position:absolute;translate:-50% -50%;transition:left .7s var(--ease),top .7s var(--ease),width .7s var(--ease),height .7s var(--ease),rotate .7s var(--ease),filter .4s}
+.win-w{left:43%;top:51%;width:clamp(210px,40%,320px);rotate:-2deg;z-index:3}
+.dk-w{left:81%;top:50%;height:66%;aspect-ratio:320/960;rotate:8deg;z-index:2}
+.dk-w .lo-deck,.dk-w .lo-deck img{height:100%;width:auto}
+.win{position:relative;margin:0;padding:8px 8px 0;border-radius:14px;background:#121a2e;box-shadow:0 0 0 2px rgba(119,203,212,.6),0 0 24px rgba(119,203,212,.38),0 0 70px rgba(119,203,212,.16),0 30px 60px rgba(0,0,0,.55)}
+.win img{display:block;width:100%;height:auto;aspect-ratio:480/560;object-fit:cover;border-radius:8px;background:#e2e4d8}
+.win figcaption{display:flex;justify-content:space-between;padding:7px 4px 8px;font:600 10px var(--lo-sans);letter-spacing:.12em;text-transform:uppercase;color:#9fb0c4}
+.lo[data-dept="boards"] .win-w{left:21%;top:60%;width:clamp(130px,24%,200px);rotate:-6deg;filter:brightness(.62)}
+.lo[data-dept="boards"] .dk-w{left:57%;top:49%;height:84%;rotate:2deg;z-index:4}
+.lo[data-view="setup"] .win-w{left:37%;top:51%;width:clamp(200px,38%,310px);rotate:-3deg;filter:none}
+.lo[data-view="setup"] .dk-w{left:71%;top:50%;height:78%;rotate:5deg}
+.eq-sign{position:absolute;left:50%;top:13%;z-index:5;translate:-50% 0;rotate:-3deg;padding:4px 16px 5px;border:2px solid var(--ocean);border-radius:10px;font:italic 700 28px/1 var(--gd);text-transform:uppercase;color:#effdff;white-space:nowrap;
+  text-shadow:0 0 10px var(--ocean);box-shadow:0 0 16px var(--ocean),inset 0 0 14px rgba(119,203,212,.5);opacity:0;pointer-events:none}
+.lo[data-view="setup"] .eq-sign{animation:tubeOn 1s steps(1) forwards}
+@keyframes tubeOn{0%{opacity:.9}10%{opacity:.08}22%{opacity:1}30%{opacity:.18}46%{opacity:.85}54%{opacity:.4}66%,100%{opacity:1}}
+.nx-cap{position:absolute;left:50%;bottom:58px;translate:-50% 0;z-index:5}
+.nx-sides{position:absolute;left:50%;bottom:6px;translate:-50% 0;z-index:5}
+#toast{left:50%;top:24%;translate:-50% 0}
+.nx-info{grid-column:3;grid-row:1;align-self:center;display:flex;flex-direction:column;gap:18px;padding-bottom:34px}
+.nx-info .lo-mix{padding:14px 14px 12px;background:rgba(9,14,28,.62);border:1px solid rgba(239,233,216,.1);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.nx-info .src{font-size:10px;line-height:1.5;color:#a9b3c4}
+.nx-info .lo-more{margin:0}
+/* the dock: the Loadout's choices, docked like a HUD */
+.dock{grid-column:1/-1;grid-row:2;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(14px,2vw,30px);margin:0 calc(var(--gut) * -1);padding:14px var(--gut) 16px;background:rgba(8,11,22,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(119,203,212,.28);box-shadow:0 -20px 50px rgba(0,0,0,.35)}
+.dock .lo-depts{flex-direction:row;gap:8px}
+.dock .lo-dept{min-height:58px;padding:8px 26px 8px 10px}
+.dock .lo-dept b{font-size:25px}
+.dock .lo-dept small,.dock .lo-dept .go{display:none}
+.dock .lo-dept::after{left:44px;width:40px}
+.dk-inv{display:flex;align-items:center;gap:16px;min-width:0}
+.dk-inv .lo-inv-h{flex-direction:column;align-items:flex-start;gap:3px;margin:0;flex:none;width:118px}
+.dk-inv .lo-inv-h b{font-size:21px;line-height:.9}
+.dock .lo-tiles{flex:1;gap:12px;max-width:600px}
+.dock .lo-tile{flex-direction:row;align-items:center;gap:10px;padding:5px 10px 5px 5px}
+.dock .lo-tile .tv{width:50px;flex:none;aspect-ratio:1/1.08}
+.dock .lo-tiles[data-tiles="boards"] .tv{width:28px;aspect-ratio:1/2.1}
+.dock .lo-tile .ix,.dock .lo-tile .stamp{display:none}
+.dock .lo-tile .tx{min-width:0}
+.dock .lo-tile .nm{margin:0;font-size:14.5px}
+.dock .lo-tile .lo-tile-st{font-size:10.5px}
+.dock .lo-tile.is-picked{box-shadow:4px 5px 0 #000}
+.dock .lo-equip{min-width:260px}
+@media (max-height:820px) and (min-width:981px){.nx-h1{font-size:clamp(50px,5.4vw,90px);margin:10px 0 18px}.nx-lede{font-size:14px}.nx-info{gap:12px}.lo-mix-r{padding:6px 0}}
+@media (max-width:1200px) and (min-width:981px){.nx{grid-template-columns:minmax(260px,.9fr) minmax(0,1.2fr) 230px}.dk-inv .lo-inv-h{display:none}.dock .lo-equip{min-width:220px}}
+@media (max-width:980px){
+  .hero{padding-top:76px}
+  .hero .bulbs{top:64px}
+  .nx{display:flex;flex-direction:column;gap:14px;min-height:0;padding:0 14px}
+  .nx-intro{padding:16px 0 0}
+  .nx-h1{font-size:clamp(50px,14.5vw,76px);margin:10px 0 18px}
+  .nx-stage{min-height:0;aspect-ratio:1/1.16;margin:0 -14px}
+  .neon{font-size:30px;top:2%}
+  .win-w{width:46%;left:39%;top:46%}.dk-w{height:56%;left:80%;top:46%}
+  .sky-sun{display:none}
+  .nx-stage::before{content:"";position:absolute;left:50%;top:44%;width:92%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:linear-gradient(#ffe36a 8%,#ff9a3d 52%,#e2402e 90%);opacity:.9;-webkit-mask-image:linear-gradient(#000 50%,transparent 50%,transparent 55%,#000 55%,#000 64%,transparent 64%,transparent 70%,#000 70%,#000 78%,transparent 78%,transparent 85%,#000 85%);mask-image:linear-gradient(#000 50%,transparent 50%,transparent 55%,#000 55%,#000 64%,transparent 64%,transparent 70%,#000 70%,#000 78%,transparent 78%,transparent 85%,#000 85%)}
+  .lo[data-dept="boards"] .win-w{width:30%;left:18%;top:62%}
+  .lo[data-dept="boards"] .dk-w{height:80%}
+  .lo[data-view="setup"] .win-w{width:44%;left:33%}
+  .eq-sign{font-size:21px;top:12%}
+  .nx-cap{bottom:54px}.nx-cap b{font-size:19px}
+  .nx-info{padding:0;gap:14px}
+  .dock{display:flex;flex-direction:column;align-items:stretch;margin:0 -14px;padding:16px 14px 20px;gap:14px}
+  .dock .lo-dept{flex:1}
+  .dk-inv{flex-direction:column;align-items:stretch;gap:10px}
+  .dk-inv .lo-inv-h{flex-direction:row;justify-content:space-between;align-items:baseline;width:auto;display:flex}
+  .dock .lo-tiles{max-width:none;gap:8px}
+  .dock .lo-tile{flex-direction:column;align-items:stretch;padding:6px 6px 9px;gap:0}
+  .dock .lo-tile .tv{width:auto}
+  .dock .lo-tiles[data-tiles="boards"] .tv{width:auto;aspect-ratio:1/1.5}
+  .dock .lo-tile .stamp{display:block}
+  .dock .lo-tile .nm{margin-top:7px;font-size:13.5px}
+  .dock .lo-equip{min-width:0}
+}
+
+/* ================= 1b · the real one on a monitor ================= */
+.clip{background:linear-gradient(#1a1838,#0b1020 40%)}
+.clip-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px 60px;align-items:end;margin-bottom:clamp(40px,5vw,70px)}
+.clip-head .h2{font-size:clamp(48px,6vw,104px)}
+.tv-w{perspective:1700px;max-width:1200px;margin:0 auto}
+.tv{position:relative;border-radius:24px;padding:14px 14px 0;background:linear-gradient(#232b46,#131a2c);box-shadow:0 0 0 1px rgba(119,203,212,.22),0 60px 120px rgba(0,0,0,.6),0 0 90px rgba(119,203,212,.12);transform-origin:50% 90%}
+.tv-screen{position:relative;aspect-ratio:1440/900;border-radius:12px;overflow:hidden;background:#000}
+.tv-screen>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.tv-screen>img.on{opacity:1}
+.tv-screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),linear-gradient(115deg,rgba(255,255,255,.08),transparent 30%)}
+.tv-rec{position:absolute;left:14px;top:12px;z-index:2;display:flex;align-items:center;gap:8px;padding:6px 11px;border-radius:999px;background:rgba(6,9,16,.82);font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#d0d7e2}
+.tv-rec i{width:8px;height:8px;border-radius:50%;background:#ff4b3a;box-shadow:0 0 10px #ff4b3a;animation:rec 1.2s steps(2) infinite}
+@keyframes rec{50%{opacity:.2}}
+.hud{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.hud .mk{opacity:0;transition:opacity .3s}
+.hud .mk.on{opacity:1}
+.hud .mk path{fill:none;stroke:var(--ocean);stroke-width:5;filter:drop-shadow(0 0 6px rgba(119,203,212,.8))}
+.hud .mk rect{fill:var(--ocean)}
+.hud .mk text{font:700 25px var(--mono);fill:#06141a;letter-spacing:.5px}
+.tv-ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:12px 6px 14px}
+.play{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--paint);color:#111}
+.play svg{width:18px;height:18px}
+.play .pa{display:none}
+.play[aria-pressed="true"] .pa{display:block}
+.play[aria-pressed="true"] .pl{display:none}
+.tl{display:grid;grid-template-columns:4fr 3fr 1fr;gap:10px}
+.tl-ch{display:grid;gap:4px;min-width:0}
+.tl-ch>span{font:600 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#7f8ba3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-ch.on>span{color:var(--paint)}
+.tl-ticks{display:flex;gap:4px}
+.tk{position:relative;flex:1;height:26px}
+.tk::before,.tk i{content:"";position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;border-radius:3px}
+.tk::before{background:rgba(236,232,220,.14)}
+.tk i{background:var(--paint);transform-origin:left;transform:scaleX(0)}
+.tk:hover::before{background:rgba(236,232,220,.3)}
+.tv-ct{font:600 12px var(--mono);color:#c8d0dd;min-width:62px;text-align:right}
+.clip-below{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;max-width:1200px;margin:26px auto 0}
+.clip-now{min-height:110px}
+.clip-now i{font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:var(--ocean)}
+.clip-now b{display:block;font:italic 700 32px/1 var(--gd);text-transform:uppercase;margin:6px 0 6px}
+.clip-now span{color:var(--soft);font-size:15px}
+.clip-now .mks{display:none;margin-top:8px;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ocean)}
+.chapters{display:grid;gap:8px}
+.chapters button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;padding:12px 16px;border-radius:14px;background:rgba(236,232,220,.05);text-align:left;transition:background .25s}
+.chapters button i{grid-row:span 2;font:italic 700 30px/1 var(--gd);font-style:normal;color:#5e6a82}
+.chapters button b{font:italic 700 19px/1.05 var(--gd);text-transform:uppercase}
+.chapters button span{font-size:13px;color:#a3adbf}
+.chapters button.on{background:rgba(243,220,49,.12)}
+.chapters button.on i{color:var(--paint)}
+.chapters button:hover{background:rgba(236,232,220,.1)}
+.clip .src{display:block;max-width:1200px;margin:18px auto 0}
+@media (max-width:980px){.clip-head{grid-template-columns:1fr}.clip-head .h2{font-size:46px}.tv{padding:8px 8px 0;border-radius:16px}.hud .mk g{display:none}.tv-ctrl{gap:10px;padding:10px 2px 12px}.play{width:40px;height:40px}.tl{gap:6px}.tl-ch>span{font-size:8px}.tv-ct{min-width:44px;font-size:11px}.clip-below{grid-template-columns:1fr}.clip-now .mks{display:block}.clip-now b{font-size:26px}.clip-now span{font-size:14px}}
+
+/* ================= 2 · the deck rack ================= */
+.rack{background:radial-gradient(ellipse 70% 60% at 50% 66%,#1e2850,#0a0f1f 72%)}
+.rack-pin{position:relative;height:100svh;min-height:640px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:96px var(--gut) 70px;overflow:hidden}
+.rack-head{display:flex;justify-content:space-between;align-items:end;gap:30px;position:relative;z-index:2}
+.rack-head .h2{font-size:clamp(46px,5.4vw,96px)}
+.rack-head .lede{max-width:44ch;font-size:15px}
+.rack-stage{position:relative;perspective:1500px;perspective-origin:50% 30%;touch-action:pan-y;cursor:grab;--dh:min(48svh,520px);user-select:none;-webkit-user-select:none}
+.rack-stage.drag{cursor:grabbing}
+.cyl{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.rk{position:absolute;left:0;top:0;width:calc(var(--dh) * .27);height:var(--dh);margin:calc(var(--dh) * -.5) 0 0 calc(var(--dh) * -.135);padding:0;display:flex;align-items:center;justify-content:center}
+.rk img{height:100%;width:auto;max-width:none;filter:drop-shadow(0 20px 22px rgba(0,0,0,.6));pointer-events:none}
+.rk .tag{position:absolute;left:50%;top:-30px;translate:-50% 0;display:none;padding:3px 9px;background:var(--paint);color:#111;font:italic 700 14px var(--gd);text-transform:uppercase;white-space:nowrap;box-shadow:3px 3px 0 #000}
+.rk.mine .tag{display:block}
+.rk-floor{position:absolute;left:50%;bottom:2%;width:min(70%,760px);height:16%;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(119,203,212,.3),rgba(119,203,212,.06) 60%,transparent);pointer-events:none}
+.rack-info{position:relative;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;padding-top:12px;border-top:1px solid rgba(236,232,220,.1)}
+.rk-n{font:italic 700 46px/1 var(--gd);color:var(--paint)}
+.rk-n small{font-size:.45em;color:#7f8ba3}
+.rk-t b{display:block;font:italic 700 30px/1 var(--gd);text-transform:uppercase}
+.rk-t span{font:500 11px var(--mono);letter-spacing:.06em;color:#a3adbf}
+.rk-t .pick{display:none;margin-left:10px;padding:2px 8px;background:var(--paint);color:#111;font:italic 700 13px var(--gd);letter-spacing:0;text-transform:uppercase;vertical-align:2px}
+.rk-t .pick.on{display:inline-block}
+.rk-ctl{display:flex;gap:8px}
+.rk-ctl button{height:46px;min-width:46px;padding:0 16px;border-radius:999px;background:rgba(236,232,220,.08);font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.rk-ctl button:hover{background:var(--paint);color:#111}
+@media (max-width:980px){.rack-pin{padding:84px 14px 18px}.rack-head{flex-direction:column;align-items:start;gap:8px}.rack-head .h2{font-size:44px}.rack-head .lede{font-size:13.5px}.rack-stage{--dh:38svh}.rack-info{grid-template-columns:auto minmax(0,1fr);gap:8px 14px}.rk-n{font-size:34px}.rk-t b{font-size:22px}.rk-ctl{grid-column:1/-1}.rk-ctl button{flex:1;padding:0 10px}}
+
+/* ================= 2b · close study: the deck, exploded ================= */
+.xray{background:#0b1020}
+.xr-pin{position:relative;height:100svh;min-height:660px;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(24px,3vw,56px);align-items:center;padding:96px var(--gut) 36px;overflow:hidden}
+.xr-copy{display:flex;flex-direction:column;gap:18px;position:relative;z-index:2}
+.xr-copy .h2{font-size:clamp(44px,4.8vw,84px)}
+.xr-copy .lede{font-size:15.5px}
+.steps3{list-style:none;display:grid;gap:6px}
+.steps3 li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 10px;padding:10px 14px;border-radius:14px;color:#6f7b93;transition:background .3s,color .3s}
+.steps3 li i{grid-row:span 2;font:600 11px var(--mono);font-style:normal;padding-top:4px}
+.steps3 li b{font:italic 700 20px/1 var(--gd);text-transform:uppercase}
+.steps3 li span{font-size:13px;line-height:1.45}
+.steps3 li.on{background:rgba(119,203,212,.1);color:var(--cream)}
+.steps3 li.on i{color:var(--ocean)}
+.steps3 li.on span{color:#b9c3d4}
+.xr-stage{position:relative;height:100%;min-height:0;perspective:2000px;perspective-origin:50% 40%;display:grid;place-items:center}
+.xr-stack{position:relative;height:min(58vh,580px);aspect-ratio:512/1024;transform-style:preserve-3d}
+.xl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d;pointer-events:none}
+.xl .im{position:relative;height:100%;flex:none}
+.xl.l1 .im{aspect-ratio:320/960}
+.xl.l2 .im,.xl.l3 .im{aspect-ratio:512/1024}
+.xl img{display:block;width:100%;height:100%;object-fit:fill}
+.xl.l1 img{filter:drop-shadow(0 0 1px rgba(0,0,0,.6))}
+.xl.l2 .im{box-shadow:0 0 0 2px rgba(119,203,212,.55),0 0 30px rgba(119,203,212,.2)}
+.xl.l3 .im{box-shadow:0 0 0 1px rgba(236,232,220,.3),0 40px 60px rgba(0,0,0,.6)}
+.xl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.crop{fill:none;stroke:var(--red);stroke-width:6;stroke-dasharray:16 10}
+.nose{font:italic 700 46px var(--gd);fill:var(--paint);text-transform:uppercase}
+.nose-a{fill:none;stroke:var(--paint);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.dim{font:600 26px var(--mono);fill:var(--ocean)}
+.dim-l{stroke:var(--ocean);stroke-width:3}
+.xr-tag{position:absolute;left:0;top:0;z-index:3;display:grid;gap:2px;padding:8px 12px 9px 14px;border-left:3px solid var(--ocean);background:rgba(9,14,28,.86);border-radius:0 10px 10px 0;pointer-events:none;white-space:nowrap;opacity:0}
+.xr-tag b{font:italic 700 18px/1 var(--gd);text-transform:uppercase}
+.xr-tag span{font:500 10px var(--mono);letter-spacing:.06em;color:#a3adbf}
+.xr-tag.t2{border-color:var(--red)}
+@media (max-width:980px){.xr-pin{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-content:stretch;gap:8px;padding:80px 14px 16px}.xr-copy{gap:10px}.xr-copy .h2{font-size:36px}.xr-copy .lede{display:none}.steps3{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.steps3 li{grid-template-columns:1fr;padding:8px 9px}.steps3 li i{grid-row:auto;padding:0}.steps3 li b{font-size:15px}.steps3 li span{display:none}.xr-stack{height:min(40svh,360px)}.xr-tag{display:none}}
+
+/* ================= 2c · close study: the shirt, unwrapped ================= */
+.unwrap{background:linear-gradient(#0b1020,#0e1428)}
+.uw-pin{position:relative;height:100svh;min-height:660px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,70px);align-items:center;padding:96px var(--gut) 36px;overflow:hidden}
+.uw{position:relative;aspect-ratio:1;width:min(100%,64vh);margin-left:auto;border-radius:22px;background:#151b30;box-shadow:0 0 0 1px rgba(119,203,212,.22),0 40px 80px rgba(0,0,0,.5)}
+.uw .atlas{position:absolute;inset:0;width:100%;height:100%;border-radius:22px;object-fit:cover;opacity:0}
+.uw-sk{position:absolute;inset:0;z-index:2;transform-origin:73.25% 60.95%}
+.uw-sk img{width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:22px;background:#e2e4d8}
+.uw .isle{position:absolute;left:59.2%;top:37.8%;width:28.1%;height:46.3%;z-index:3;border:2.5px dashed var(--paint);border-radius:4px;opacity:0;box-shadow:0 0 18px rgba(243,220,49,.35)}
+.uw .chest{position:absolute;left:29.7%;top:63.9%;width:11.7%;height:12.4%;z-index:3;border:2.5px dashed var(--ocean);border-radius:4px;opacity:0;box-shadow:0 0 14px rgba(119,203,212,.4)}
+.uw .isle span,.uw .chest span{position:absolute;bottom:calc(100% + 8px);left:-3px;white-space:nowrap;padding:3px 8px;font:700 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--paint);color:#111}
+.uw .chest span{background:var(--ocean)}
+.uw-flat{position:absolute;left:59.2%;top:37.8%;width:28.1%;height:46.3%;z-index:4;opacity:0}
+.uw-flat img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.uw-lbl{position:absolute;left:14px;top:14px;z-index:6;padding:6px 12px;border-radius:999px;background:rgba(6,9,16,.84);font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cream)}
+.uw-copy{display:flex;flex-direction:column;gap:18px}
+.uw-copy .h2{font-size:clamp(44px,4.8vw,84px)}
+.uw-copy .lede{font-size:15.5px}
+.uw-chips{display:flex;flex-wrap:wrap;gap:6px}
+.why{display:flex;gap:14px;padding:16px 18px;border-radius:16px;background:rgba(243,220,49,.1);border:1px solid rgba(243,220,49,.3)}
+.why svg{width:38px;height:38px;flex:none;color:var(--paint)}
+.why b{display:block;font:italic 700 22px/1 var(--gd);text-transform:uppercase;margin-bottom:5px}
+.why span{font-size:14px;color:#c9d0dc}
+@media (max-width:980px){.uw-pin{grid-template-columns:1fr;align-content:start;gap:12px;padding:80px 14px 16px}.uw{order:2;width:min(100%,40svh);margin:0 auto}.uw-copy{gap:10px}.uw-copy .h2{font-size:34px}.uw-copy .lede{display:none}.why{padding:10px 12px}.why b{font-size:17px}.why span{font-size:12.5px}.why svg{width:28px;height:28px}}
+
+/* ================= 3 · art for the walls, by flashlight ================= */
+.walls{background:#080b14}
+.walls .sec-head .h2{font-size:clamp(52px,7vw,124px)}
+.wall{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;touch-action:pan-y;--x:18%;--y:46%;--r:clamp(150px,22vw,330px);box-shadow:0 0 0 1px rgba(236,232,220,.08)}
+.wall-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dark{position:absolute;inset:0;background:#03050a;-webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),transparent 0,transparent 38%,rgba(0,0,0,.8) 78%,#000 100%);mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),transparent 0,transparent 38%,rgba(0,0,0,.8) 78%,#000 100%)}
+.beam{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle var(--r) at var(--x) var(--y),rgba(255,206,130,.16),transparent 70%);mix-blend-mode:screen}
+.wall .bulbs{top:0;height:80px;z-index:2}
+.lights{position:absolute;right:16px;bottom:16px;z-index:3;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 14px;border-radius:999px;background:rgba(6,9,16,.86);border:1px solid rgba(255,179,71,.45);font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--cream)}
+.lights i{width:10px;height:10px;border-radius:50%;background:#5b4a35}
+.lights[aria-pressed="true"] i{background:var(--sodium);box-shadow:0 0 10px var(--sodium)}
+.wall-hint{position:absolute;left:16px;bottom:16px;z-index:3;padding:7px 12px;border-radius:999px;background:rgba(6,9,16,.8);font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#c3cad6;pointer-events:none}
+.wall-cap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:12px}
+.lamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin-top:clamp(70px,8vw,120px)}
+.lamp{position:relative;display:flex;flex-direction:column;gap:12px;padding-top:66px;text-align:left;cursor:zoom-in}
+.lamp .head{position:absolute;left:50%;top:0;width:54px;height:16px;translate:-50% 0;border-radius:16px 16px 4px 4px;background:#2a3042}
+.lamp .head::after{content:"";position:absolute;left:50%;bottom:-5px;width:26px;height:6px;translate:-50% 0;border-radius:0 0 8px 8px;background:#5b4a35;transition:background .2s,box-shadow .2s}
+.lamp .cone{position:absolute;left:50%;top:14px;width:150%;height:calc(100% - 14px);translate:-50% 0;clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);background:linear-gradient(rgba(255,196,110,.34),rgba(255,196,110,.04) 80%);opacity:0;transition:opacity .4s;pointer-events:none}
+.lamp .im{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#11141d;box-shadow:0 0 0 1px rgba(236,232,220,.06)}
+.lamp img{width:100%;height:100%;object-fit:contain;filter:brightness(.16) saturate(.4);transition:filter .7s var(--ease)}
+.lamp b{font:italic 700 20px/1 var(--gd);text-transform:uppercase}
+.lamp .src{font-size:9.5px}
+.lamp.on .cone{opacity:1}
+.lamp.on .head::after{background:#ffd99a;box-shadow:0 0 14px var(--sodium),0 0 30px var(--sodium)}
+.lamp.on img{filter:none}
+.store{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(70px,8vw,120px)}
+.store figure{position:relative;border-radius:18px;overflow:hidden}
+.store figure img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.store .tv-rec{left:14px;top:14px}
+.store .tv-rec i{background:#9aa39e;box-shadow:none;animation:none}
+@media (max-width:980px){.wall{aspect-ratio:4/3}.wall-art{object-position:30% 50%}.lamps{grid-template-columns:1fr 1fr;gap:28px 12px}.lamps .lamp:last-child{grid-column:1/-1}.store{grid-template-columns:1fr}.wall-hint{display:none}}
+
+/* ================= 4 · stickers on the grip tape ================= */
+.stk{background:#101010}
+.stk-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,.6fr);gap:clamp(16px,2vw,28px);align-items:start}
+.mat{position:relative;height:min(80vh,740px);min-height:520px;border-radius:24px;overflow:hidden;background:#1b1b1b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 -80px 120px rgba(0,0,0,.5)}
+.mat::before{content:"";position:absolute;inset:0;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' opacity='.6' d='M0 0h200v200H0z'/%3E%3C/svg%3E")}
+.mat-hint{position:absolute;left:18px;top:16px;z-index:4;display:flex;flex-direction:column;gap:4px;pointer-events:none}
+.mat-hint b{font:italic 700 22px/1 var(--gd);text-transform:uppercase;color:var(--cream)}
+.mat-hint span{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#9aa1ad}
+.side{display:flex;flex-direction:column;gap:14px}
+.gcard{padding:18px;border-radius:22px;background:#1d2a22;border:1px solid rgba(155,197,61,.25)}
+.g-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin-bottom:16px}
+.g-st{width:100%;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))}
+.g-tee{margin:0;border-radius:12px;overflow:hidden;background:#e2e4d8}
+.g-tee img{width:100%;aspect-ratio:480/560;object-fit:cover}
+.g-tee figcaption{padding:6px 8px;font:600 9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#4b4e46}
+.gcard .h3{font-size:30px;margin:8px 0 8px}
+.gcard p{font-size:14px;color:#c9d2c6}
+.gcard .btn{margin-top:14px}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.minis button{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:18px;background:rgba(236,232,220,.05);text-align:left;cursor:zoom-in}
+.minis button:hover{background:rgba(236,232,220,.1)}
+.minis img{width:100%;aspect-ratio:1;object-fit:contain}
+.minis b{font:italic 700 17px/1 var(--gd);text-transform:uppercase}
+.minis span{font-size:12px;color:#a9b0ba;line-height:1.4}
+.sheet{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;align-items:center}
+.sheet>span{font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8b929c;margin-right:6px}
+.sheet button{height:34px;padding:0 12px;border-radius:999px;background:rgba(236,232,220,.06);font-size:12.5px;color:#d7dbe2}
+.sheet button:hover{background:var(--paint);color:#111}
+@media (max-width:980px){.stk-grid{grid-template-columns:1fr}.mat{height:64svh;min-height:440px}}
+
+/* ================= 5 · two identities ================= */
+.ids{background:linear-gradient(#101010,#0d1222)}
+.marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.mk{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;cursor:zoom-in;--i:0}
+.mk .im{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:22px;background:radial-gradient(circle at 50% 45%,#1d2440,#0c1020 70%);box-shadow:0 0 0 1px rgba(236,232,220,.08);opacity:.12}
+.mk img{position:absolute;left:12%;top:12%;width:76%;height:76%;object-fit:contain;filter:drop-shadow(0 0 16px rgba(255,255,255,.12))}
+.mk b{font:italic 700 21px/1 var(--gd);text-transform:uppercase}
+.mk span{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8d97ab}
+.marks.on .mk .im{animation:tubeOn .9s steps(1) forwards;animation-delay:calc(var(--i) * .22s)}
+.places-h{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:clamp(60px,7vw,100px) 0 22px}
+.places-h .h3{font-size:clamp(30px,3vw,48px)}
+.places{display:grid;grid-template-columns:1.6fr .55fr 1fr;gap:clamp(12px,1.6vw,24px);align-items:end}
+.places figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.places .pi{border-radius:18px;overflow:hidden}
+.places .pier img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.places .deck img{height:clamp(280px,30vw,440px);margin:0 auto;filter:drop-shadow(0 20px 24px rgba(0,0,0,.6))}
+.places .stick img{width:100%;filter:drop-shadow(0 16px 20px rgba(0,0,0,.5))}
+.places figcaption b{display:block;font:italic 700 22px/1 var(--gd);text-transform:uppercase}
+@media (max-width:980px){.marks{grid-template-columns:1fr 1fr}.places-h{flex-direction:column;align-items:start}.places{grid-template-columns:1fr 1fr}.places .pier{grid-column:1/-1}.places .deck img{height:260px}}
+
+/* the water authority: fluorescent tubes flicker on */
+.rc{background:#0e2531;overflow:hidden}
+.tubes{position:absolute;left:var(--gut);right:var(--gut);top:46px;display:grid;grid-template-columns:repeat(3,1fr);gap:8%;pointer-events:none}
+.tubes i{height:7px;border-radius:7px;background:#506571;opacity:.4}
+.rc.lit .tubes i{background:#effcff;box-shadow:0 0 12px #bff3ff,0 0 40px rgba(191,243,255,.6),0 30px 140px 30px rgba(191,243,255,.12);animation:tubeOn 1.1s steps(1) both}
+.rc.lit .tubes i:nth-child(2){animation-delay:.25s}
+.rc.lit .tubes i:nth-child(3){animation-delay:.12s}
+.rc-in{opacity:.14;filter:brightness(.5)}
+.rc.lit .rc-in{animation:roomOn 1.4s steps(1) forwards}
+@keyframes roomOn{0%{opacity:.14;filter:brightness(.5)}12%{opacity:.9;filter:none}20%{opacity:.25;filter:brightness(.5)}34%{opacity:1;filter:none}42%{opacity:.5;filter:brightness(.7)}56%,100%{opacity:1;filter:none}}
+.rc .h2 em{color:#e2622d}
+.rc-sig{display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,17vw,250px);gap:clamp(16px,3vw,44px);align-items:center;margin-bottom:clamp(30px,4vw,56px)}
+.rc-sig .sig{padding:clamp(20px,3vw,44px);border-radius:20px;background:#efe3c8}
+.rc-sig .badge img{filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+.signs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.signs button{display:flex;flex-direction:column;gap:10px;text-align:left;cursor:zoom-in}
+.signs img{width:100%;aspect-ratio:2/1;object-fit:contain;filter:drop-shadow(0 14px 20px rgba(0,0,0,.45))}
+.signs b{font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#a9c4cc}
+.signs b i{font-style:normal;color:#e2622d;margin-right:8px}
+@media (max-width:980px){.signs{grid-template-columns:1fr 1fr}.rc-sig{grid-template-columns:1fr 120px}.tubes{top:30px}}
+@media (prefers-reduced-motion:reduce){.rc-in,.mk .im{opacity:1;filter:none}}
+
+/* the siren: civic posters, then the outbreak pasted over them */
+.siren{background:#0e2531}
+.sr-pin{position:relative;height:100svh;min-height:660px;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(20px,3vw,50px);align-items:center;padding:96px var(--gut) 34px;overflow:hidden}
+.sr-bg{position:absolute;inset:0;background:#0f1a10;opacity:0}
+.sr-copy{position:relative;z-index:3;display:grid}
+.sr-c{grid-area:1/1;display:flex;flex-direction:column;gap:16px;align-self:center}
+.sr-c .h2{font-size:clamp(42px,4.6vw,80px)}
+.sr-c1 .h2{color:var(--cream)}
+.sr-c1 .h2 em{color:#e2622d}
+.sr-c2 .h2 em{color:var(--ooze)}
+.sr-c2{opacity:0}
+.sr-c .lede{font-size:15.5px}
+.sr-t{display:flex;gap:4px;margin-top:10px;padding:4px;border-radius:999px;background:rgba(236,232,220,.08);width:max-content;position:relative;z-index:3}
+.sr-t button{height:38px;padding:0 16px;border-radius:999px;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#c9d2da}
+.sr-t button[aria-pressed="true"]{background:var(--cream);color:#111}
+.sr-t button.z[aria-pressed="true"]{background:var(--ooze)}
+.sr-wall{position:relative;height:min(74vh,700px);z-index:2}
+.cv{position:absolute;top:50%;aspect-ratio:2/3;translate:0 -50%;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.cv img{width:100%;height:100%;object-fit:cover}
+.cv.l{left:0;height:70%;rotate:-3deg}
+.cv.m{left:28%;height:96%;z-index:2}
+.cv.r{right:0;height:70%;rotate:3deg}
+.zb{position:absolute;z-index:4;opacity:0;padding:3%;background:#ebe3cd;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.zb::before,.zq .tape{content:"";position:absolute;left:50%;top:-10px;z-index:2;width:70px;height:20px;translate:-50% 0;background:rgba(155,197,61,.75);rotate:-4deg}
+.zb img{width:100%;height:auto}
+.zb.l{left:-2%;top:40%;width:30%}
+.zb.r{right:-3%;top:44%;width:36%}
+.zq{position:absolute;left:12%;top:28%;width:76%;aspect-ratio:1589/683;z-index:5;rotate:-5deg}
+.zq .tape{opacity:0}
+.zq .full{position:absolute;inset:0;width:100%;height:100%;padding:3.5%;object-fit:contain;background:#ebe3cd;opacity:0;box-shadow:0 30px 60px rgba(0,0,0,.65)}
+.zq .sl{position:absolute;inset:0;padding:3.5%;background-color:#ebe3cd;background-origin:content-box;background-position:center;background-size:contain;background-repeat:no-repeat;opacity:0}
+.beacon{position:absolute;left:-40%;top:-90%;width:180%;aspect-ratio:1;z-index:6;pointer-events:none;mix-blend-mode:screen;opacity:0;
+  background:conic-gradient(from 0deg,transparent 0 30deg,rgba(237,73,54,.55) 50deg,transparent 72deg 200deg,rgba(70,120,255,.55) 222deg,transparent 244deg)}
+.sr-note{position:absolute;right:var(--gut);bottom:16px;z-index:3}
+@media (max-width:980px){.sr-pin{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-content:stretch;gap:12px;padding:80px 14px 18px}.sr-c{gap:8px}.sr-c .h2{font-size:34px}.sr-c .lede{display:none}.sr-t{margin-top:4px}.sr-wall{height:auto;min-height:0;align-self:stretch}.cv{height:auto!important}.cv.l{width:42%}.cv.m{width:56%;left:22%}.cv.r{width:42%}.sr-note{display:none}}
+
+/* ================= 6 · perks ================= */
+.perks{background:linear-gradient(#0f1a10,#0b0f0b)}
+.perks .h2 em{color:var(--ooze)}
+.kp{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(12px,2vw,30px);align-items:center}
+.kp-t{margin:0;border-radius:16px;overflow:hidden;background:#e2e4d8;position:relative}
+.kp-t img{width:100%;aspect-ratio:480/560;object-fit:cover}
+.kp-t figcaption{display:flex;justify-content:space-between;padding:8px 10px;font:600 9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#4b4e46}
+.kp-t .ring{position:absolute;left:52%;top:26%;width:20%;height:17%;border:3px solid var(--ooze);border-radius:50%;box-shadow:0 0 14px rgba(155,197,61,.7)}
+.kp-art img{width:100%;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(239,191,25,.18))}
+.kp-real{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px;padding:16px 20px;border-radius:18px;background:rgba(155,197,61,.08);border:1px dashed rgba(155,197,61,.35)}
+.kp-real .sz{display:flex;align-items:end;gap:10px}
+.kp-real .sz img{filter:drop-shadow(0 2px 3px #000)}
+.kp-real span{font:500 11px var(--mono);letter-spacing:.06em;color:#b8c2b0}
+.kp-real span b{color:var(--cream)}
+.perks-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px 60px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.perks-head .h2{font-size:clamp(48px,6vw,104px)}
+/* the tray fill */
+.hf{position:relative;height:100svh;min-height:660px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;padding:92px var(--gut) 70px}
+.hf-head{display:flex;justify-content:space-between;align-items:end;gap:30px}
+.hf-head .h2{font-size:clamp(40px,4.4vw,74px)}
+.hf-head .lede{max-width:46ch;font-size:15px}
+.hf-screen{position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#1c2a18,#0a0d09 75%);box-shadow:0 0 0 1px rgba(155,197,61,.25),inset 0 0 120px rgba(0,0,0,.7);--W:min(30vh,300px)}
+.hf-screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px)}
+.fly-layer{position:absolute;inset:0}
+.fly{position:absolute;left:50%;top:44%;width:var(--W);aspect-ratio:44/53;margin:calc(var(--W) * -.6) 0 0 calc(var(--W) * -.5);opacity:0;will-change:transform}
+.fly img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.fly .a{filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}
+.fly .h{opacity:0}
+.hf-now{position:absolute;left:22px;top:18px;z-index:3;display:grid;gap:4px}
+.hf-now i{font:600 10px var(--mono);font-style:normal;letter-spacing:.12em;color:var(--ooze)}
+.hf-now b{font:italic 700 clamp(28px,3vw,44px)/1 var(--gd);text-transform:uppercase}
+.hf-now span{font:500 11px var(--mono);letter-spacing:.06em;color:#a9b3a0}
+.hf-hud{position:absolute;left:0;right:0;bottom:22px;margin:0 auto;width:max-content;display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:10px;background:rgba(0,0,0,.55);border:1px solid rgba(155,197,61,.25)}
+.hf-hud>span{font:700 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ooze)}
+.tray{list-style:none;display:flex;gap:6px}
+.tray li{position:relative;width:44px;height:53px;border:1px dashed rgba(155,197,61,.5);border-radius:4px}
+.tray.t{gap:4px}
+.tray.t li{width:24px;height:30px}
+.tray img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;filter:drop-shadow(0 2px 3px #000)}
+.hf-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.szs{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(236,232,220,.07)}
+.szs button{height:38px;padding:0 14px;border-radius:999px;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#c3cbbb}
+.szs button[aria-pressed="true"]{background:var(--ooze);color:#111}
+@media (max-width:980px){.kp{grid-template-columns:1fr 1fr}.kp-art{grid-column:1/-1;grid-row:1;max-width:86%;margin:0 auto}.perks-head{grid-template-columns:1fr}.perks-head .h2{font-size:46px}
+  .hf{padding:80px 14px 16px;gap:10px}.hf-head{flex-direction:column;align-items:start;gap:6px}.hf-head .h2{font-size:34px}.hf-head .lede{display:none}.hf-screen{--W:min(52vw,30svh)}.hf-now{left:14px;top:12px}.hf-now b{font-size:24px}.hf-hud{bottom:12px;gap:8px;padding:6px 8px}.hf-hud>span{display:none}.tray{gap:3px}.hf-foot .src{font-size:9px}}
+
+/* ================= 7 · production ================= */
+.prod{background:#0b0f0b}
+.pr-pin{position:relative;height:100svh;min-height:640px;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(24px,4vw,64px);align-items:center;padding:96px var(--gut) 36px;overflow:hidden}
+.pr-copy{display:flex;flex-direction:column;gap:20px}
+.pr-copy .h2{font-size:clamp(44px,4.8vw,84px)}
+.rail-w{position:relative;padding-left:22px}
+.rail{list-style:none;display:grid;gap:4px}
+.rail-w::before{content:"";position:absolute;left:5px;top:12px;bottom:12px;width:2px;background:rgba(236,232,220,.12)}
+.rail-w .fill{position:absolute;z-index:1;left:5px;top:12px;width:2px;height:calc(100% - 24px);background:var(--paint);transform-origin:top;transform:scaleY(0)}
+.rail button{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 8px;width:100%;padding:8px 12px;border-radius:12px;text-align:left;color:#6f7a8c;transition:background .3s,color .3s}
+.rail button::before{content:"";position:absolute;z-index:2;left:-21px;top:15px;width:10px;height:10px;border-radius:50%;background:#2a3042;border:2px solid #0b0f0b}
+.rail button i{grid-row:span 2;font:600 10.5px var(--mono);font-style:normal;padding-top:4px}
+.rail button b{font:italic 700 21px/1 var(--gd);text-transform:uppercase}
+.rail button span{font-size:13px}
+.rail button.on{background:rgba(243,220,49,.1);color:var(--cream)}
+.rail button.on::before{background:var(--paint);box-shadow:0 0 10px var(--paint)}
+.rail button.on span{color:#c7cfda}
+.rail button.done::before{background:var(--paint)}
+.pr-frame{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#5d636b;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.pr-frame .st{position:absolute;inset:0;display:grid;place-items:center;opacity:0}
+.pr-frame .st:first-of-type{opacity:1;background:#fff}
+.pr-frame .st img{width:100%;height:100%;object-fit:contain}
+.pr-frame .st.cover img{object-fit:cover}
+.pr-frame .st.pad img{width:88%;height:88%}
+.pr-frame .lbl{position:absolute;left:14px;top:14px;z-index:3;padding:6px 12px;border-radius:999px;background:rgba(6,9,16,.84);font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cream)}
+.ftr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,60px);align-items:center;padding:clamp(70px,8vw,120px) var(--gut) clamp(90px,10vw,150px)}
+.pend{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(237,73,54,.14);color:#ff9a8a;font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.ftr p{color:#aeb6c3}
+.runner{position:relative;height:200px;max-width:360px;margin-top:18px;border-radius:18px;background:linear-gradient(#1a2033,#121726);overflow:hidden}
+.runner .gr{position:absolute;left:0;right:0;bottom:0;height:34px;background:repeating-linear-gradient(90deg,#262c40 0 30px,#1d2234 30px 60px);animation:scroll .6s linear infinite}
+@keyframes scroll{to{background-position:-60px 0}}
+.runner .sp{position:absolute;left:50%;bottom:14px;width:180px;height:180px;margin-left:-90px;background:url("../../content/proof-media/illustration/citryn-fight-club/fighter-export.webp") 0 0/800% 100% no-repeat;animation:run .8s steps(8) infinite;image-rendering:pixelated}
+@keyframes run{to{background-position:114.2857% 0}}
+.ftr-strip{display:grid;gap:10px}
+.ftr-strip img{width:100%;border-radius:10px;background:#1a2033}
+.ftr-strip img.sc{aspect-ratio:16/9;object-fit:cover}
+@media (max-width:980px){.pr-pin{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;gap:16px;padding:80px 14px 16px}.pr-frame{order:-1}.pr-copy{gap:10px}.pr-copy .h2{font-size:34px}.pr-copy .lede{display:none}.rail button{padding:5px 10px}.rail button b{font-size:16px}.rail button span{display:none}.rail button::before{top:10px}.ftr{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.runner .sp,.runner .gr{animation:none}}
+
+/* ================= 8 · sunrise: work with WestCose ================= */
+.hire{position:relative;overflow:hidden;background:linear-gradient(#f29a4a 0%,#f6c35f 34%,#f3e2b8 70%,#efe9d8 100%);color:#17150f}
+.hire .sun{position:absolute;left:50%;top:clamp(80px,10vw,140px);width:min(70vw,760px);aspect-ratio:1;translate:-50% -30%;border-radius:50%;background:radial-gradient(circle,#fff6c8,#ffd25e 45%,rgba(255,180,80,0) 70%);opacity:.75;pointer-events:none}
+.hire .sec-head,.hire .hire-grid,.hire .hire-cta{position:relative}
+.hire .eyebrow{color:#5b4a2a}
+.hire .eyebrow::before{background:#17150f}
+.hire .h2 em{color:var(--red)}
+.hire .lede{color:#3d3420}
+.hire-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.hire-card{padding:clamp(22px,2.4vw,34px);border-radius:22px;background:rgba(255,253,246,.65);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(23,21,15,.08)}
+.hire-card h3{font:italic 700 34px/1 var(--gd);text-transform:uppercase;margin-bottom:14px}
+.hire-card ul{list-style:none;display:grid;gap:8px}
+.hire-card li{position:relative;padding-left:18px;font-size:15px}
+.hire-card li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--red);rotate:45deg}
+.hire-cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-top:clamp(60px,8vw,110px);padding-top:clamp(30px,4vw,50px);border-top:1px solid rgba(23,21,15,.15)}
+.hire-cta .h2{font-size:clamp(56px,8vw,150px)}
+@media (max-width:980px){.hire-grid{grid-template-columns:1fr}.hire-cta{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="game-artwork" data-concept="d" data-names="Pipeline|Inventory" data-tone="dark">
+<header class="sh"></header>
+<div class="clock" aria-hidden="true"><i></i><b id="clkT">7:48 PM</b><span id="clkC">Dusk · the counter</span></div>
+
+<!-- ================= 1 · BUILD YOUR DEAD COAST LOADOUT ================= -->
+<section class="hero" id="top" aria-label="Build your Dead Coast loadout" data-tone="dark">
+  <div class="sky" aria-hidden="true">
+    <div class="sky-night"></div><div class="stars"></div><div class="sky-sun"></div><div class="sky-sea"></div>
+    <svg class="bulbs" id="heroBulbs" viewBox="0 0 1440 110" preserveAspectRatio="xMidYMin slice"></svg>
+  </div>
+  <div class="lo nx" id="lo" data-dept="apparel" data-side="back">
+    <div class="nx-intro">
+      <span class="lo-k">Game artwork · WestCose World</span>
+      <h1 class="nx-h1"><span class="ln"><span class="s">Build your</span></span><span class="ln"><em>Dead Coast</em></span><span class="ln"><em>loadout.</em></span></h1>
+      <p class="nx-lede"><b>Pick a deck, choose a shirt, and flip the skater to see the back print.</b> This is how players try the original boards and tees in WestCose World.</p>
+      <a class="lo-play" href="https://world.westcose.com" target="_blank" rel="noopener">Play WestCose World <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+
+    <div class="nx-stage" aria-label="Your setup preview">
+      <div class="neon" aria-hidden="true">WestCose <span class="fl">Shop</span><small>Open late · Dead Coast</small></div>
+      <div class="spot" aria-hidden="true"></div>
+      <div class="win-w"><figure class="win"><img data-skater src="assets/game/lo/westcose-social-club-back.webp" alt="Skater wearing Dead Coast Social Club, back view" width="480" height="560"><figcaption><span>Fitted preview</span><span data-side-l>Back</span></figcaption></figure></div>
+      <div class="dk-w"><div class="lo-deck"><img data-deck src="assets/game/lo/westcose-collage-never-nothing.webp" alt="Collage / Never Nothing deck" width="320" height="960"></div></div>
+      <div class="eq-sign" aria-hidden="true">Setup equipped</div>
+      <div class="nx-cap lo-cap"><span data-cap-k>Fit check</span><b data-cap-n>Dead Coast Social Club</b></div>
+      <div class="nx-sides lo-sides" role="group" aria-label="Show the shirt from"><button data-side="front" aria-pressed="false">Front</button><button data-side="back" aria-pressed="true">Back</button></div>
+      <div class="lo-toast" id="toast" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span><b>Setup equipped</b> in this preview</span></div>
+    </div>
+
+    <div class="nx-info">
+      <div class="lo-sel"><span data-sel-b>WestCose / Original tee</span><b data-sel-n>Dead Coast Social Club</b><p data-sel-d>Motel chest print · Social Club back</p></div>
+      <div class="lo-mix" aria-live="polite">
+        <div class="lo-mix-h"><b>The Current Mix</b><span>02 items</span></div>
+        <div class="lo-mix-r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg><span data-mix="shirt">Dead Coast Social Club</span><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div class="lo-mix-r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="1.5" width="8" height="21" rx="4" transform="rotate(26 12 12)"/><path d="m10 6 3 1.5M8 16l3 1.5"/></svg><span data-mix="board">Collage / Never Nothing</span><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div class="lo-status" data-status>Previewing changes</div>
+      </div>
+      <div class="lo-more"><span>Three of each, from the game’s full counter.</span><a href="#decks">All twelve decks ↓</a></div>
+      <span class="src demo">The in-game Loadout, rebuilt for this page with the game’s fitted previews and deck art</span>
+    </div>
+
+    <div class="dock">
+      <nav class="lo-depts" aria-label="Shop departments">
+        <button class="lo-dept" data-dept="apparel" aria-pressed="true"><i>01</i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg><span><b>Apparel</b><small>Wear your weird.</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        <button class="lo-dept" data-dept="boards" aria-pressed="false"><i>02</i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="1.5" width="8" height="21" rx="4" transform="rotate(26 12 12)"/><path d="m10 6 3 1.5M8 16l3 1.5"/></svg><span><b>Boards</b><small>Art under your feet.</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      </nav>
+      <div class="dk-inv">
+        <div class="lo-inv-h"><b data-inv-t>The Threads</b><span data-inv-c>03 of 25 designs</span></div>
+        <div class="lo-tiles" data-tiles="apparel" role="radiogroup" aria-label="Choose a shirt">
+          <label class="lo-tile is-picked"><input type="radio" name="lo-shirt" value="westcose-social-club" checked aria-label="Dead Coast Social Club"><span class="tv"><span class="ix">WC / 02</span><img src="assets/game/lo/westcose-social-club-art.webp" alt=""><span class="stamp">✓ Picked</span></span><span class="tx"><span class="nm">Dead Coast Social Club</span><span class="lo-tile-st">Ready to equip</span></span></label>
+          <label class="lo-tile"><input type="radio" name="lo-shirt" value="dead-coast-gullty-as-charged" aria-label="Gullty as Charged"><span class="tv"><span class="ix">WC / 07</span><img src="assets/game/lo/dead-coast-gullty-as-charged-art.webp" alt=""><span class="stamp">✓ Picked</span></span><span class="tx"><span class="nm">Gullty as Charged</span><span class="lo-tile-st">Dead Coast</span></span></label>
+          <label class="lo-tile"><input type="radio" name="lo-shirt" value="perks-kick-push" aria-label="Kick Push"><span class="tv"><span class="ix">WC / 22</span><img src="assets/game/lo/perks-kick-push-art.webp" alt=""><span class="stamp">✓ Picked</span></span><span class="tx"><span class="nm">Kick Push</span><span class="lo-tile-st">Perks</span></span></label>
+        </div>
+        <div class="lo-tiles" data-tiles="boards" role="radiogroup" aria-label="Choose a board" hidden>
+          <label class="lo-tile is-picked"><input type="radio" name="lo-board" value="westcose-collage-never-nothing" checked aria-label="Collage / Never Nothing"><span class="tv"><span class="ix">WC / 06</span><img src="assets/game/lo/westcose-collage-never-nothing.webp" alt=""><span class="stamp">✓ Picked</span></span><span class="tx"><span class="nm">Collage / Never Nothing</span><span class="lo-tile-st">Ready to equip</span></span></label>
+          <label class="lo-tile"><input type="radio" name="lo-board" value="dead-coast-mascot-classic" aria-label="Mascot Classic"><span class="tv"><span class="ix">WC / 11</span><img src="assets/game/lo/dead-coast-mascot-classic.webp" alt=""><span class="stamp">✓ Picked</span></span><span class="tx"><span class="nm">Mascot Classic</span><span class="lo-tile-st">Dead Coast</span></span></label>
+          <label class="lo-tile"><input type="radio" name="lo-board" value="dead-coast-keep-out" aria-label="Keep Out"><span class="tv"><span class="ix">WC / 02</span><img src="assets/game/lo/dead-coast-keep-out.webp" alt=""><span class="stamp">✓ Picked</span></span><span class="tx"><span class="nm">Keep Out</span><span class="lo-tile-st">Dead Coast</span></span></label>
+        </div>
+      </div>
+      <button class="lo-equip" data-equip aria-label="Equip preview"><span><small>Your gear. Your rules.</small><strong>Equip preview</strong></span><span class="ei"><svg class="n" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 1b · THE REAL LOADOUT, ON A MONITOR ================= -->
+<section class="clip night-sec" id="real" aria-label="The Loadout in the game" data-tone="dark">
+  <div class="clip-head">
+    <div><p class="eyebrow mono" style="margin-bottom:18px">The same counter, in the game</p><h2 class="h2" data-split>Now the<br><em>real one.</em></h2></div>
+    <p class="lede">The counter above is a stand-in built for this page. This is the Loadout itself, captured from a local build: open the counter, pick a board and a shirt, flip the skater, equip. Three decisions are marked as they happen.</p>
+  </div>
+  <div class="tv-w" id="tvW">
+    <div class="tv" id="tv">
+      <div class="tv-screen" id="tvScreen">
+        <span class="tv-rec"><i></i> In-game capture · local build</span>
+        <svg class="hud" id="hud" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+      <div class="tv-ctrl">
+        <button class="play" id="play" aria-pressed="true" aria-label="Pause the capture"><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="pa" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button>
+        <div class="tl" id="tl"></div>
+        <span class="tv-ct" id="tvCt">01 / 08</span>
+      </div>
+    </div>
+  </div>
+  <div class="clip-below">
+    <div class="clip-now" id="clipNow" aria-live="polite"></div>
+    <div class="chapters" id="chapters"></div>
+  </div>
+</section>
+
+<!-- ================= 2 · THE DECK WALL, ON A RACK ================= -->
+<section class="rack" id="decks" aria-label="The deck wall" data-tone="dark">
+  <div class="rack-pin" id="rackPin">
+    <div class="rack-head">
+      <div><p class="eyebrow mono" style="margin-bottom:14px">02 — The decks behind the picker</p><h2 class="h2">The Deck Wall.</h2></div>
+      <p class="lede">Twelve archive decks at the same height, each tagged with the name it carries in the Loadout. Scroll to turn the rack, drag it, or use the arrows. The front deck opens full size.</p>
+    </div>
+    <div class="rack-stage" id="rackStage"><div class="rk-floor" aria-hidden="true"></div><div class="cyl" id="cyl"></div></div>
+    <div class="rack-info">
+      <div class="rk-n" id="rkN">01<small> / 12</small></div>
+      <div class="rk-t" aria-live="polite"><b id="rkTitle">Skateboard Collage</b><span id="rkGame">In game · Collage / Never Nothing · WestCose</span><span class="pick" id="rkPick">Your pick</span></div>
+      <div class="rk-ctl"><button id="rkPrev" aria-label="Previous deck">←</button><button id="rkOpen">Open full art</button><button id="rkNext" aria-label="Next deck">→</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2b · CLOSE STUDY: SEAGULL MASCOT, EXPLODED ================= -->
+<section class="xray" id="study" aria-label="Close study: the Seagull Mascot deck" data-tone="dark">
+  <div class="xr-pin" id="xrPin">
+    <div class="xr-copy">
+      <p class="eyebrow mono">Close study · Seagull Mascot</p>
+      <h2 class="h2">Three layers,<br><em>one deck.</em></h2>
+      <p class="lede">The archive deck is <b>Mascot Classic</b> in the Loadout: same title, same art. Pulled apart, it is the full design, the padded texture the board wears, and the silhouette preview the picker shows.</p>
+      <ol class="steps3" id="xrSteps">
+        <li class="on"><i>01</i><b>Full design</b><span>Original artwork, 320 × 960, nose at the top.</span></li>
+        <li><i>02</i><b>Padded texture</b><span>512 × 1024, the art stretched to fill. Red marks the rounded crop; everything past it is padding.</span></li>
+        <li><i>03</i><b>Silhouette preview</b><span>What a player sees in the picker: only what the rounded ends keep.</span></li>
+      </ol>
+    </div>
+    <div class="xr-stage" id="xrStage">
+      <div class="xr-stack" id="xrStack">
+        <div class="xl l3"><div class="im"><img src="../../content/proof-media/illustration/westcose-world/boards/runtime/deck-preview.webp" alt="Seagull Mascot silhouette preview"></div></div>
+        <div class="xl l2"><div class="im"><img src="../../content/proof-media/illustration/westcose-world/boards/runtime/deck-map.webp" alt="Seagull Mascot padded texture">
+          <svg viewBox="0 0 512 1024" preserveAspectRatio="none" aria-hidden="true"><rect class="crop" id="xrCrop" x="10" y="8" width="492" height="1008" rx="246" ry="170"/><line class="dim-l" x1="0" y1="1058" x2="512" y2="1058"/><text class="dim" x="256" y="1100" text-anchor="middle">512 × 1024</text></svg></div></div>
+        <div class="xl l1"><div class="im"><img src="../../content/proof-media/illustration/westcose-world/boards/runtime/deck-flat.webp" alt="Seagull Mascot deck, full design">
+          <svg viewBox="0 0 320 960" preserveAspectRatio="none" aria-hidden="true"><path class="nose-a" d="M160 -50V-150M124 -114l36-36 36 36"/><text class="nose" x="160" y="-172" text-anchor="middle">Nose</text></svg></div></div>
+      </div>
+      <span class="xr-tag t1"><b>Full design</b><span>Original artwork · 320 × 960</span></span>
+      <span class="xr-tag t2"><b>Padded texture</b><span>512 × 1024 · rounded crop in red</span></span>
+      <span class="xr-tag t3"><b>Silhouette preview</b><span>What the picker shows</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2c · CLOSE STUDY: THE SHIRT, UNWRAPPED ================= -->
+<section class="unwrap" id="unwrap" aria-label="Close study: the Dead Coast Social Club shirt" data-tone="dark">
+  <div class="uw-pin" id="uwPin">
+    <div class="uw" id="uw">
+      <span class="uw-lbl" id="uwLbl">In-game capture · fitted skater</span>
+      <img class="atlas" src="../../content/proof-media/illustration/westcose-world/apparel/shirt-atlas.webp" alt="Shirt UV atlas with the Social Club back print rotated 180 degrees">
+      <span class="isle"><span>Back panel · upside down</span></span><span class="chest"><span>Chest</span></span>
+      <div class="uw-sk"><img src="../../content/proof-media/illustration/westcose-world/apparel/shirt-game.webp" alt="Skater wearing the Social Club shirt in game"></div>
+      <div class="uw-flat"><img src="../../content/proof-media/illustration/westcose-world/apparel/shirt-art.webp" alt="Dead Coast Social Club back artwork, flat"></div>
+    </div>
+    <div class="uw-copy">
+      <p class="eyebrow mono">Close study · Dead Coast Social Club</p>
+      <h2 class="h2">Take the<br>shirt <em>apart.</em></h2>
+      <p class="lede">The shirt from the window at the top of the page, in reverse: the fitted skater, the texture it wears, and the flat artwork the texture was built from.</p>
+      <div class="uw-chips" id="uwChips" role="group" aria-label="Show the shirt as"><button class="chip on" data-p="0">On the skater</button><button class="chip" data-p=".42">UV atlas</button><button class="chip" data-p="1">Flat art</button></div>
+      <div class="why"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M30 12a12 12 0 1 0 2 10"/><path d="M33 5v8h-8"/></svg><div><b>Why the back art is rotated</b><span>The shirt’s back panel is unwrapped upside down in its UV layout. The print goes in rotated 180°, so it reads upright once it wraps the skater.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 · ART FOR THE WALLS ================= -->
+<section class="walls night-sec" id="walls" aria-label="Art for the walls" data-tone="dark">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">03 — Art for the walls</p><h2 class="h2" data-split>WestCose<br><em>or nothing.</em></h2></div>
+    <p class="lede">From player gear to the graphics that make the town recognizable. It’s late on the strip: move the light across the feature wall, or switch the lights on.</p>
+  </div>
+  <div class="wall" id="wall">
+    <img class="wall-art" src="../../content/proof-media/illustration/westcose-world/building-art/dead-coast-building-art-westcose-or-nothing.webp" alt="WestCose or Nothing feature artwork">
+    <div class="dark" id="dark"></div><div class="beam" id="beam"></div>
+    <svg class="bulbs" id="wallBulbs" viewBox="0 0 1600 80" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+    <span class="wall-hint" id="wallHint">Move to light the wall</span>
+    <button class="lights" id="lights" aria-pressed="false"><i></i><span>Turn the lights on</span></button>
+  </div>
+  <div class="wall-cap"><span class="src art">WestCose or Nothing · feature wall. Shown flat; the light is part of this page</span><button class="chip" id="wallFull">Open full art</button></div>
+  <div class="lamps" id="lamps"></div>
+  <div class="store">
+    <figure><img src="../../content/proof-media/illustration/westcose-world/game-captures/shop-front.webp" alt="The WestCose shop front in WestCose Courtyard, in game" loading="lazy"><span class="tv-rec"><i></i> In-game capture · WestCose Courtyard</span></figure>
+    <div><p class="eyebrow mono" style="margin-bottom:14px">Where the banner lives</p><h3 class="h3" style="font-size:clamp(30px,2.8vw,44px);margin-bottom:14px">The shop is the backdrop for all of it.</h3><p style="color:#b9c1cf;max-width:46ch">The banner, stencils and gallery pieces dress the courtyard around the counter at the top of the page. Close in-game details of each piece are the next captures to add; until then each graphic is shown flat with the surface it was drawn for.</p></div>
+  </div>
+</section>
+
+<!-- ================= 4 · STICKERS ================= -->
+<section class="stk night-sec" id="stickers" aria-label="Dead Coast sticker collection" data-tone="dark">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">04 — Dead Coast sticker collection</p><h2 class="h2" data-split>Sixteen stickers.<br><em>One</em> you can wear.</h2></div>
+    <p class="lede">The whole sheet, dropped on grip tape. Throw them around; tap one to read it properly. Gullty as Charged is the sticker and the shirt from the shop window.</p>
+  </div>
+  <div class="stk-grid">
+    <div>
+      <div class="mat" id="mat"><div class="mat-hint"><b>Grip tape</b><span>Drag · throw · tap to open · tap the tape for more</span></div><div class="pile" id="pile"></div></div>
+      <div class="sheet" id="sheet"><span>Open any sticker</span></div>
+    </div>
+    <div class="side">
+      <div class="gcard">
+        <div class="g-pair"><img class="g-st" src="../../content/proof-media/illustration/westcose-world/stickers/dead-coast-stickers-gullty-as-charged.webp" alt="Gullty as Charged sticker" loading="lazy"><figure class="g-tee"><img src="assets/game/lo/dead-coast-gullty-as-charged-back.webp" alt="Skater wearing the Gullty as Charged shirt, back view" loading="lazy"><figcaption>In the Loadout · WC / 07</figcaption></figure></div>
+        <p class="eyebrow mono" style="color:#b9cfa0">Sticker → shirt</p>
+        <h3 class="h3">Gullty as Charged</h3>
+        <p>The mugshot gull holds its own as a die-cut sticker and as a full back print. Same drawing, two jobs: a silhouette that cuts cleanly, and lettering that still reads across a skater’s shoulders.</p>
+        <button class="btn btn-accent" id="tryOn" data-btn>Try on the shirt</button>
+      </div>
+      <div class="minis" id="minis"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5 · TWO IDENTITIES ================= -->
+<section class="ids night-sec" id="identity" aria-label="Two identities within Dead Coast" data-tone="dark">
+  <div class="sec-head">
+    <div><p class="eyebrow mono">05 — Two identities within Dead Coast</p><h2 class="h2" data-split>The town<br>has <em>a mascot.</em></h2></div>
+    <p class="lede">Dead Coast is a small family of marks: the seagull, the lettering, the lockup that puts them together, and the signpost that hangs it in the world. They light up across town wherever a player can stand.</p>
+  </div>
+  <div class="marks" id="marks"></div>
+  <div class="places-h"><h3 class="h3">Where Dead Coast shows up</h3><span class="src">The pier, a deck, a sticker</span></div>
+  <div class="places">
+    <figure class="pier"><div class="pi"><img src="../../content/proof-media/illustration/westcose-world/pier-sign/pier-game.webp" alt="The Dead Coast Pier sign on the boardwalk, in game" loading="lazy"></div><figcaption><b>On the pier</b><span class="src render">The boardwalk arch</span></figcaption></figure>
+    <figure class="deck"><img src="assets/game/decks/seagull-mascot.webp" alt="Seagull Mascot deck" loading="lazy"><figcaption><b>On a deck</b><span class="src art">Seagull Mascot</span></figcaption></figure>
+    <figure class="stick"><img src="../../content/proof-media/illustration/westcose-world/stickers/dead-coast-stickers-dead-coast-pier.webp" alt="Dead Coast Pier sticker" loading="lazy"><figcaption><b>On a sticker</b><span class="src art">Dead Coast Pier</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="rc night-sec" id="reclamation" aria-label="The Reclamation Center" data-tone="dark">
+  <div class="tubes" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="rc-in">
+    <div class="sec-head">
+      <div><p class="eyebrow mono" style="color:#9fc0c9">The other identity</p><h2 class="h2">Then the<br><em>water authority.</em></h2></div>
+      <p class="lede">Across town the lights are fluorescent and the tone changes. The WestCose Reclamation Authority speaks in a formal signature, numbered signage and public-service posters, the kind of civic branding that makes the outbreak hit harder when it arrives.</p>
+    </div>
+    <div class="rc-sig">
+      <div class="sig"><img src="../../content/proof-media/illustration/westcose-world/reclamation-branding/dead-coast-reclamation-branding-horizontal-signature.webp" alt="WestCose Reclamation Authority horizontal signature" loading="lazy"></div>
+      <div class="badge"><img src="../../content/proof-media/illustration/westcose-world/reclamation-branding/dead-coast-reclamation-branding-authority-badge.webp" alt="Reclamation Authority badge" loading="lazy"></div>
+    </div>
+    <div class="signs" id="signs"></div>
+  </div>
+</section>
+
+<section class="siren" id="outbreak" aria-label="From civic poster to outbreak poster" data-tone="dark">
+  <div class="sr-pin" id="srPin">
+    <div class="sr-bg" aria-hidden="true"></div>
+    <div class="sr-copy">
+      <div class="sr-c sr-c1"><p class="eyebrow mono" style="color:#9fc0c9">Public service</p><h2 class="h2">Every drop<br>deserves a<br><em>second chance.</em></h2><p class="lede">Cheerful water drops, clean pipes, a sunrise over the plant. The Authority’s posters sell the town on its own treatment works.</p><span class="src art">Company posters · Every Drop, Keep the Coast Clean, Making Waves</span></div>
+      <div class="sr-c sr-c2"><p class="eyebrow mono" style="color:var(--ooze)">Outbreak</p><h2 class="h2">Quarantine<br><em>division.</em></h2><p class="lede">Same plant, same palette, gone sour. The outbreak posters go up over the civic ones, so the setting tells the story before anything moves.</p><span class="src art">Zombie posters · Quarantine Division, The Night Shift, Surf Skate Zombie</span></div>
+      <div class="sr-t" role="group" aria-label="Show the posters"><button aria-pressed="true" data-p="0">Public service</button><button class="z" aria-pressed="false" data-p="1">Outbreak</button></div>
+    </div>
+    <div class="sr-wall" id="srWall">
+      <figure class="cv l" style="margin:0"><img src="../../content/proof-media/illustration/westcose-world/company-posters/dead-coast-company-posters-keep-the-coast-clean.webp" alt="Keep the Coast Clean poster" loading="lazy"></figure>
+      <figure class="cv m" style="margin:0"><img src="../../content/proof-media/illustration/westcose-world/company-posters/dead-coast-company-posters-every-drop-deserves-a-second-chance.webp" alt="Every Drop Deserves a Second Chance poster" loading="lazy"></figure>
+      <figure class="cv r" style="margin:0"><img src="../../content/proof-media/illustration/westcose-world/company-posters/dead-coast-company-posters-making-waves.webp" alt="Making Waves poster" loading="lazy"></figure>
+      <div class="zb l"><img src="../../content/proof-media/illustration/westcose-world/zombie-posters/dead-coast-zombie-posters-the-night-shift.webp" alt="The Night Shift poster" loading="lazy"></div>
+      <div class="zb r"><img src="../../content/proof-media/illustration/westcose-world/zombie-posters/dead-coast-zombie-posters-surf-skate-zombie.webp" alt="Surf Skate Zombie poster" loading="lazy"></div>
+      <div class="zq" id="zq"><i class="tape" aria-hidden="true"></i><img class="full" src="../../content/proof-media/illustration/westcose-world/zombie-posters/dead-coast-zombie-posters-quarantine-division.webp" alt="Quarantine Division poster" loading="lazy"></div>
+      <div class="beacon" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6 · PERKS ================= -->
+<section class="perks night-sec" id="perks" aria-label="Seven perks, from full artwork to the HUD" data-tone="dark" style="padding-bottom:0">
+  <div class="perks-head">
+    <div><p class="eyebrow mono" style="margin-bottom:18px">06 — Seven perks, from full artwork to the HUD</p><h2 class="h2" data-split>Kick Push,<br>at every <em>size.</em></h2></div>
+    <p class="lede">The perk links back to the skater. Its skate-shoes icon sits on the shirt’s chest, the full design covers the back, and the same icon has to read at 44 × 53 in the Reclamation HUD.</p>
+  </div>
+  <div class="kp" id="kp">
+    <figure class="kp-t f"><img src="assets/game/lo/perks-kick-push-front.webp" alt="Kick Push shirt, front, with the chest icon" loading="lazy"><span class="ring" aria-hidden="true"></span><figcaption><span>Front · chest icon</span><span>WC / 22</span></figcaption></figure>
+    <div class="kp-art"><img src="../../content/proof-media/illustration/westcose-world/perk-art/dead-coast-perk-art-kick-push.webp" alt="Kick Push perk, full artwork" loading="lazy"></div>
+    <figure class="kp-t b"><img src="assets/game/lo/perks-kick-push-back.webp" alt="Kick Push shirt, back, with the full design" loading="lazy"><figcaption><span>Back · full design</span><span>Loadout</span></figcaption></figure>
+  </div>
+  <div class="kp-real">
+    <span class="mono" style="color:var(--ooze)">At real size</span>
+    <span class="sz"><img src="assets/game/hud/kick-push.webp" alt="Kick Push HUD icon at 44 by 53" width="44" height="53"><img src="assets/game/hud/kick-push.webp" alt="Kick Push HUD icon at 24 by 30" width="24" height="30"></span>
+    <span><b>44 × 53</b> HUD box before scaling · <b>24 × 30</b> touch layout · real CSS pixels</span>
+    <span class="src istudy">Runtime HUD files at their runtime sizes</span>
+  </div>
+  <div class="hf" id="hfPin">
+    <div class="hf-head">
+      <div><p class="eyebrow mono" style="margin-bottom:12px">Draw big, read small</p><h2 class="h2">Seven perks,<br><em>one tray.</em></h2></div>
+      <p class="lede">Each perk is drawn as a full piece for the perk machine and the shirt back, then cut down to an icon that still reads in a 44 × 53 slot. Scroll to drop each one into the tray.</p>
+    </div>
+    <div class="hf-screen" id="hfScreen">
+      <div class="hf-now" aria-live="polite"><i id="hfN">01 / 07</i><b id="hfName">Trigger Happy</b><span id="hfIcon">Automatic-fire icon</span></div>
+      <div class="fly-layer" id="flyLayer"></div>
+      <div class="hf-hud"><span>Perks</span><ol class="tray" id="tray"></ol></div>
+    </div>
+    <div class="hf-foot">
+      <div class="szs" role="group" aria-label="HUD layout"><button data-t="0" aria-pressed="true">Desktop HUD 44×53</button><button data-t="1" aria-pressed="false">Touch 24×30</button></div>
+      <span class="src istudy">The tray is drawn for this page from the runtime HUD files. A Reclamation gameplay capture replaces it when one exists.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7 · MORE PRODUCTION ================= -->
+<section class="prod" id="production" aria-label="More production work" data-tone="dark">
+  <div class="pr-pin" id="prPin">
+    <div class="pr-copy">
+      <p class="eyebrow mono">07 — More production</p>
+      <h2 class="h2">Lettering<br>to <em>boardwalk.</em></h2>
+      <p class="lede">The Dead Coast Pier sign, credited stage by stage from the drawn lettering to the arch a player walks under.</p>
+      <div class="rail-w"><i class="fill" id="railFill"></i><ol class="rail" id="rail"></ol></div>
+    </div>
+    <div class="pr-frame" id="prFrame">
+      <div class="st pad"><img src="../../content/proof-media/illustration/westcose-world/pier-sign/pier-artwork.webp" alt="Dead Coast Pier lettering artwork" loading="lazy"></div>
+      <div class="st"><img src="../../content/proof-media/illustration/westcose-world/pier-sign/pier-raw.webp" alt="Generated pier sign top, untextured" loading="lazy"></div>
+      <div class="st"><img src="../../content/proof-media/illustration/westcose-world/pier-sign/pier-model.webp" alt="Pier sign model with posts" loading="lazy"></div>
+      <div class="st"><img src="../../content/proof-media/illustration/westcose-world/pier-sign/pier-assembled.webp" alt="Assembled pier sign" loading="lazy"></div>
+      <div class="st cover"><img src="../../content/proof-media/illustration/westcose-world/pier-sign/pier-game.webp" alt="Pier sign in game" loading="lazy"></div>
+      <span class="lbl" id="prLbl">01 · Drawn by WestCose</span>
+    </div>
+  </div>
+  <div class="ftr">
+    <div><span class="pend">Authorship and use pending</span><h3 class="h3" style="font-size:clamp(30px,2.8vw,44px);margin:14px 0 12px">CITRYN Fight Club · Tom’s run</h3><p style="margin-bottom:6px">A working run strip, the runtime sheet it became, and a match capture. Shown here once authorship and use are confirmed.</p><div class="runner" aria-label="Run cycle playing from the runtime sheet"><div class="gr"></div><div class="sp"></div></div></div>
+    <div class="ftr-strip"><img src="../../content/proof-media/illustration/citryn-fight-club/fighter-source.webp" alt="Working run strip" loading="lazy"><span class="src pending">Working run strip</span><img src="../../content/proof-media/illustration/citryn-fight-club/fighter-export.webp" alt="Runtime sprite sheet" loading="lazy"><span class="src pending">Runtime sheet · 8 frames</span><img class="sc" src="../../content/proof-media/illustration/citryn-fight-club/fighter-scene.webp" alt="CITRYN Fight Club match capture" loading="lazy"><span class="src pending">Match capture</span></div>
+  </div>
+</section>
+
+<!-- ================= 8 · SUNRISE: WORK WITH WESTCOSE ================= -->
+<section class="hire sec" id="start" aria-label="Work with WestCose" data-tone="light">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="sec-head">
+    <div><p class="eyebrow mono">Work with WestCose · sunrise</p><h2 class="h2" data-split style="margin-top:18px">Art that ships<br>in the <em>build.</em></h2></div>
+    <p class="lede">Bring the engine and the scene. The work comes back as files the game can load, with notes on where each one goes and a proof from inside the build whenever the project allows it.</p>
+  </div>
+  <div class="hire-grid" data-rise="kids">
+    <div class="hire-card"><h3>Commission</h3><ul><li>Game UI and HUD art</li><li>Original gear graphics: decks, shirts, stickers</li><li>In-world identity and signage</li><li>Textures for a supplied mesh</li><li>Sprite frames</li></ul></div>
+    <div class="hire-card"><h3>Bring</h3><ul><li>The engine and target dimensions</li><li>The scene it lives in</li><li>Any mesh or UV template</li><li>The animation list or UI states</li></ul></div>
+    <div class="hire-card"><h3>Receive</h3><ul><li>The agreed exports</li><li>Placement or state notes</li><li>Source files, where scoped</li><li>An in-game proof when the project allows it</li></ul></div>
+  </div>
+  <div class="hire-cta">
+    <h2 class="h2">Build the<br>next loadout.</h2>
+    <div class="cta-row"><a class="btn btn-ink" data-inquiry="game-artwork" href="#" data-btn>Discuss game artwork</a><a class="btn btn-line" href="https://world.westcose.com" target="_blank" rel="noopener" data-btn="ext"><span>Play WestCose World</span></a></div>
+  </div>
+</section>
+
+<footer class="sf" data-tape="Discuss game artwork|Decks|Tees|Stickers|Signage|Perk art|HUD icons|Textures|Sprites"></footer>
+
+<script src="assets/libs.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/game.js"></script>
+<script>
+(() => {
+const { $, $$, reduce, fine, clamp, splitReveal, rise, magnets, loupe } = WC;
+const GM = GAME, mm = gsap.matchMedia(), lb = GM.lightbox();
+const DESK = "(min-width: 981px) and (prefers-reduced-motion: no-preference)";
+const MOTION = "(prefers-reduced-motion: no-preference)";
+const REDUCE = "(prefers-reduced-motion: reduce)";
+const loadFonts = document.fonts ? document.fonts.ready : Promise.resolve();
+const pad = n => String(n).padStart(2, "0");
+const scrollToY = (y, d = 1.2) => WC.lenis ? WC.lenis.scrollTo(y, { duration: d }) : scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+
+/* a pinned, scrubbed scene; with reduced motion the same timeline sits paused at `rp` */
+function scene(pin, end, build, { onUpdate, rp = 1 } = {}) {
+  const ref = { tl: null };
+  mm.add(MOTION, () => {
+    const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: pin, start: "top top", end, pin: true, scrub: .6, invalidateOnRefresh: true, onUpdate: onUpdate && (st => onUpdate(st.progress)) } });
+    build(tl); ref.tl = tl; return () => { ref.tl = null; };
+  });
+  mm.add(REDUCE, () => { const tl = gsap.timeline({ paused: true, defaults: { ease: "none" } }); build(tl); if (onUpdate) tl.eventCallback("onUpdate", () => onUpdate(tl.progress())); tl.progress(rp); ref.tl = tl; });
+  ref.go = p => { const tl = ref.tl; if (!tl) return; const st = tl.scrollTrigger; if (st) scrollToY(st.start + (st.end - st.start) * p); else tl.progress(p); };
+  return ref;
+}
+
+/* string lights along a sagging wire */
+function bulbs(svg, W, n, y0, sag) {
+  const pts = Array.from({ length: n }, (_, i) => { const t = i / (n - 1), x = t * W, y = y0 + Math.sin(t * Math.PI * 3) ** 2 * sag; return [x, y]; });
+  svg.innerHTML = `<path d="M${pts.map(p => p.map(v => v.toFixed(1)).join(" ")).join("L")}"/>` + pts.map(([x, y], i) => `<circle class="bulb${i % 7 === 3 ? " off" : ""}" cx="${x.toFixed(1)}" cy="${(y + 9).toFixed(1)}" r="6"/>`).join("");
+  return $$("circle", svg);
+}
+
+/* ================= 1 · the window and the dock ================= */
+const root = $("#lo"), toast = $("#toast");
+let mine = "skateboard-collage", rack = null;
+bulbs($("#heroBulbs"), 1440, 26, 6, 46);
+const lo = GM.Loadout(root, {
+  onChange(s) {
+    if (s.why !== "equip") root.dataset.view = "";
+    $("[data-side-l]").textContent = s.side === "front" ? "Front" : "Back";
+    $("[data-inv-t]").textContent = s.dept === "apparel" ? "The Threads" : "The Deck Wall";
+    $("[data-inv-c]").textContent = s.dept === "apparel" ? "03 of 25 designs" : "03 of 12 designs";
+    mine = s.boardItem.archive; rack && rack.mark();
+  },
+  onEquip({ shirtItem, boardItem }) {
+    root.dataset.view = "setup";
+    $("span", toast).innerHTML = `<b>Setup equipped</b> ${shirtItem.name} + ${boardItem.name}`;
+    if (reduce) { gsap.set(toast, { autoAlpha: 1 }); setTimeout(() => gsap.set(toast, { autoAlpha: 0 }), 2600); }
+    else gsap.fromTo(toast, { autoAlpha: 0, y: -14 }, { autoAlpha: 1, y: 0, duration: .4, ease: "back.out(2)", overwrite: true, onComplete: () => gsap.to(toast, { autoAlpha: 0, delay: 2.4, duration: .3 }) });
+  }
+});
+loadFonts.then(() => {
+  if (reduce) return;
+  gsap.set(".lo-dept, .lo-tile, .lo-equip", { transition: "none" });
+  const tl = gsap.timeline({ defaults: { ease: "expo.out" }, delay: .1 });
+  tl.from(".sky-sun", { yPercent: 30, duration: 1.8, ease: "power3.out" }, 0)
+    .from("#heroBulbs .bulb:not(.off)", { opacity: .15, duration: .06, stagger: .045, ease: "steps(1)" }, .3)
+    .from(".nx-h1 .ln>*", { yPercent: 110, duration: 1, stagger: .09 }, .15)
+    .from(".nx-intro .lo-k, .nx-lede, .nx-intro .lo-play", { y: 14, autoAlpha: 0, duration: .7, stagger: .06 }, .5)
+    .from(".neon", { autoAlpha: 0, duration: .9, ease: "steps(7)" }, .5)
+    .from(".win", { y: 90, rotation: -10, autoAlpha: 0, duration: 1.1, ease: "back.out(1.3)" }, .65)
+    .from(".dk-w .lo-deck", { x: 140, rotation: 30, autoAlpha: 0, duration: 1, ease: "back.out(1.2)" }, .8)
+    .from(".spot", { autoAlpha: 0, scaleX: .3, duration: 1 }, .7)
+    .from(".dock", { yPercent: 110, duration: 1 }, .55)
+    .from(".lo-dept", { y: 20, autoAlpha: 0, duration: .6, stagger: .07, ease: "back.out(1.6)", clearProps: "transform,transition" }, .95)
+    .from(".lo-tile", { y: 24, autoAlpha: 0, duration: .6, stagger: .06, ease: "back.out(1.6)", clearProps: "transform,transition" }, 1.05)
+    .from(".lo-equip", { y: 20, autoAlpha: 0, duration: .6, ease: "back.out(1.6)", clearProps: "transform,transition" }, 1.2)
+    .from(".nx-info>*", { autoAlpha: 0, x: 20, stagger: .06, duration: .6 }, 1)
+    .from(".nx-cap, .nx-sides", { autoAlpha: 0, y: 14, stagger: .08, duration: .5 }, 1.25);
+});
+mm.add(MOTION, () => {
+  /* scrolling away: the sun goes down, the strip goes dark, the lights come up */
+  gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: "#top", start: "top top", end: "bottom top", scrub: .5 } })
+    .to(".sky-sun", { yPercent: 60 }, 0).to(".sky-night", { opacity: 1 }, 0).to(".stars", { opacity: 1 }, 0)
+    .to(".nx-stage", { y: -70 }, 0).to(".nx-intro, .nx-info", { y: -30 }, 0);
+});
+if (fine.matches && !reduce) {
+  const st = $(".nx-stage"), qs = [[".win", 14], [".dk-w .lo-deck", 26]].map(([s, d]) => ({ d, x: gsap.quickTo(s, "x", { duration: .9, ease: "power3" }), y: gsap.quickTo(s, "y", { duration: .9, ease: "power3" }) }));
+  st.addEventListener("pointermove", e => { const r = st.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5; qs.forEach(q => { q.x(nx * q.d); q.y(ny * q.d * .6); }); });
+  st.addEventListener("pointerleave", () => qs.forEach(q => { q.x(0); q.y(0); }));
+}
+
+/* ================= 1b · the real one, on a monitor ================= */
+function clip() {
+  const C = GM.CAPTURES, N = C.length, scr = $("#tvScreen"), hud = $("#hud");
+  scr.insertAdjacentHTML("afterbegin", C.map((c, i) => `<img src="${c.src}" alt="${c.t}: ${c.d}" class="${i ? "" : "on"}" loading="lazy">`).join(""));
+  const CH = [
+    [[0, 1, 2, 3], "Apparel and Boards share one setup", "Switch departments and both picks stay in The Current Mix."],
+    [[4, 5, 6], "Front and Back make two placements discoverable", "One tap shows the chest print, another the full back."],
+    [[7], "The equipped state confirms the choice", "Setup Equipped replaces the button and every tile says what’s on."]
+  ];
+  /* HUD corner brackets over the capture, in capture pixels (1440 × 900) */
+  const A = [
+    { s: [0], r: [24, 250, 276, 452], l: "Two departments" },
+    { s: [1, 3], r: [24, 488, 276, 624], l: "Both picks stay in the mix" },
+    { s: [2], r: [1170, 520, 1282, 752], l: "Picked", end: 1 },
+    { s: [2], r: [578, 140, 746, 704], l: "Deck steps forward" },
+    { s: [4], r: [600, 240, 800, 470], l: "On the skater, instantly" },
+    { s: [5], r: [556, 752, 706, 810], l: "Front" },
+    { s: [5], r: [640, 250, 700, 300], l: "Chest print", end: 1 },
+    { s: [6], r: [556, 752, 706, 810], l: "Back" },
+    { s: [7], r: [1146, 822, 1410, 896], l: "Setup equipped", end: 1 }
+  ];
+  const brk = ([x0, y0, x1, y1]) => { const p = 12, L = 26; x0 -= p; y0 -= p; x1 += p; y1 += p; return `M${x0} ${y0 + L}V${y0}H${x0 + L}M${x1 - L} ${y0}H${x1}V${y0 + L}M${x1} ${y1 - L}V${y1}H${x1 - L}M${x0 + L} ${y1}H${x0}V${y1 - L}`; };
+  hud.innerHTML = A.map(a => { const w = Math.round(a.l.length * 15.6 + 26), x = a.end ? a.r[2] + 12 - w : a.r[0] - 12, y = a.r[1] - 22;
+    return `<g class="mk" data-s="${a.s.join(" ")}"><path d="${brk(a.r)}"/><g transform="translate(${x} ${y})"><rect y="-34" width="${w}" height="40" rx="3"/><text x="13" y="-6">${a.l.toUpperCase()}</text></g></g>`; }).join("");
+  $("#tl").innerHTML = CH.map((c, k) => `<div class="tl-ch" data-c="${k}"><span>${k + 1} · ${["Shared setup", "Front / Back", "Equipped"][k]}</span><div class="tl-ticks">${c[0].map(i => `<button class="tk" data-i="${i}" aria-label="Step ${i + 1}: ${C[i].t}"><i></i></button>`).join("")}</div></div>`).join("");
+  $("#chapters").innerHTML = CH.map((c, k) => `<button data-c="${k}"><i>${k + 1}</i><b>${c[1]}</b><span>${c[2]}</span></button>`).join("");
+  const imgs = $$("img", scr), ticks = $$(".tk"), marks = $$(".mk", hud), chs = $$("#chapters button"), tchs = $$(".tl-ch"), play = $("#play");
+  let i = 0, playing = !reduce, inView = false, tw = null;
+  const DUR = 2.6;
+  const show = k => {
+    i = k; tw && tw.kill();
+    imgs.forEach((im, j) => im.classList.toggle("on", j === k));
+    ticks.forEach((t, j) => { t.setAttribute("aria-current", j === k ? "step" : "false"); gsap.set($("i", t), { scaleX: j < k ? 1 : 0 }); });
+    const on = marks.filter(m => m.dataset.s.split(" ").map(Number).includes(k));
+    marks.forEach(m => m.classList.toggle("on", on.includes(m)));
+    const c = CH.findIndex(x => x[0].includes(k));
+    chs.forEach((b, j) => b.classList.toggle("on", j === c)); tchs.forEach((b, j) => b.classList.toggle("on", j === c));
+    $("#tvCt").textContent = `${pad(k + 1)} / ${pad(N)}`;
+    $("#clipNow").innerHTML = `<i>Step ${pad(k + 1)} of ${pad(N)} · decision ${c + 1}</i><b>${C[k].t}</b><span>${C[k].d}</span><span class="mks">${A.filter(a => a.s.includes(k)).map(a => "◻ " + a.l).join("  ")}</span>`;
+    run();
+  };
+  const run = () => { tw && tw.kill(); const bar = $("i", ticks[i]); if (playing && inView) tw = gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: "none", onComplete: () => show((i + 1) % N) }); else gsap.set(bar, { scaleX: 1 }); };
+  const setPlay = p => { playing = p; play.setAttribute("aria-pressed", String(p)); play.setAttribute("aria-label", p ? "Pause the capture" : "Play the capture"); run(); };
+  play.addEventListener("click", () => setPlay(!playing));
+  ticks.forEach(t => t.addEventListener("click", () => show(+t.dataset.i)));
+  chs.forEach(b => b.addEventListener("click", () => show(CH[+b.dataset.c][0][0])));
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; run(); }, { threshold: .45 }).observe($("#tv"));
+  if (reduce) setPlay(false);
+  show(0);
+  mm.add(MOTION, () => {
+    gsap.fromTo("#tv", { rotationX: 34, scale: .84, yPercent: 8 }, { rotationX: 0, scale: 1, yPercent: 0, ease: "none", scrollTrigger: { trigger: "#tvW", start: "top 95%", end: "top 28%", scrub: .6 } });
+  });
+}
+
+/* ================= 2 · the deck rack ================= */
+function deckRack() {
+  const D = GM.DECKS, N = D.length, STEP = 360 / N, cyl = $("#cyl"), stage = $("#rackStage");
+  cyl.innerHTML = D.map((d, i) => `<button class="rk" data-i="${i}" aria-label="${d.title} deck, ${d.game} in game"><span class="tag">Your pick</span><img src="${d.src}" alt="" loading="lazy"></button>`).join("");
+  const els = $$(".rk", cyl), imgs = els.map(e => $("img", e));
+  let R = 300, angle = 0, cur = -1;
+  const items = D.map(d => ({ src: d.full, t: d.title, d: `In game · ${d.game} · ${d.brand}`, k: "Archive deck · original artwork", bg: "#0e1324" }));
+  const info = f => {
+    const d = D[f]; $("#rkN").innerHTML = `${pad(f + 1)}<small> / ${N}</small>`; $("#rkTitle").textContent = d.title;
+    $("#rkGame").textContent = `In game · ${d.game} · ${d.brand}`; $("#rkPick").classList.toggle("on", d.key === mine);
+  };
+  const paint = () => {
+    cyl.style.transform = `translateZ(${-R}px) rotateY(${-angle}deg)`;
+    els.forEach((e, i) => { const rel = ((i * STEP - angle) % 360 + 540) % 360 - 180, c = Math.cos(rel * Math.PI / 180); imgs[i].style.filter = c > 0 ? `brightness(${(.3 + .7 * c ** 1.6).toFixed(3)}) drop-shadow(0 20px 22px rgba(0,0,0,.6))` : `brightness(${(.3 + .12 * c).toFixed(3)}) saturate(.5)`; e.style.pointerEvents = c > .3 ? "" : "none"; });
+    const f = ((Math.round(angle / STEP) % N) + N) % N; if (f !== cur) { cur = f; info(f); }
+  };
+  const layout = () => { const h = els[0].offsetHeight || 400; R = Math.round(h * .42 * N / (2 * Math.PI)); els.forEach((e, i) => e.style.transform = `rotateY(${i * STEP}deg) translateZ(${R}px)`); paint(); };
+  layout(); addEventListener("resize", layout);
+  const proxy = { a: 0 }, q = gsap.quickTo(proxy, "a", { duration: reduce ? .01 : .7, ease: "power3", onUpdate: () => { angle = proxy.a; paint(); } });
+  let st = null;
+  mm.add(MOTION, () => { st = ScrollTrigger.create({ trigger: "#rackPin", start: "top top", end: "+=" + (N - 1) * 28 + "%", pin: true, onUpdate: s => q(s.progress * (N - 1) * STEP) }); return () => { st = null; }; });
+  const goTo = k => { k = clamp(k, 0, N - 1); if (st) scrollToY(st.start + (st.end - st.start) * k / (N - 1), 1); else q(k * STEP); };
+  $("#rkPrev").addEventListener("click", () => goTo(cur - 1)); $("#rkNext").addEventListener("click", () => goTo(cur + 1));
+  $("#rkOpen").addEventListener("click", () => lb.open(items, cur));
+  /* drag turns the rack; it moves the scroll position while pinned so scroll and drag never disagree */
+  let down = null;
+  stage.addEventListener("pointerdown", e => { down = { x: e.clientX, y0: scrollY, a0: proxy.a, moved: false, id: e.pointerId }; });
+  stage.addEventListener("pointermove", e => {
+    if (!down) return; const dx = e.clientX - down.x; if (Math.abs(dx) > 6 && !down.moved) { down.moved = true; stage.classList.add("drag"); try { stage.setPointerCapture(down.id); } catch (_) {} }
+    if (!down.moved) return; const per = els[0].offsetWidth * 1.4;
+    if (st) { const y = down.y0 - dx / per * (st.end - st.start) / (N - 1); WC.lenis ? WC.lenis.scrollTo(clamp(y, st.start, st.end), { immediate: true }) : scrollTo(0, clamp(y, st.start, st.end)); }
+    else q(clamp(down.a0 - dx / per * STEP, 0, (N - 1) * STEP));
+  });
+  const up = e => {
+    if (!down) return; const moved = down.moved; down = null; stage.classList.remove("drag");
+    if (moved) { goTo(cur); return; }
+    const b = e.target.closest(".rk"); if (!b) return; const k = +b.dataset.i; if (k === cur) lb.open(items, k); else goTo(k);
+  };
+  stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", () => { down = null; stage.classList.remove("drag"); });
+  stage.addEventListener("click", e => e.preventDefault());
+  els.forEach(b => b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const k = +b.dataset.i; k === cur ? lb.open(items, k) : goTo(k); } }));
+  const mark = () => { els.forEach((e, i) => e.classList.toggle("mine", D[i].key === mine)); if (cur >= 0) info(cur); };
+  mark();
+  return { mark };
+}
+
+/* ================= 2b · seagull deck, exploded ================= */
+function xray() {
+  const stage = $("#xrStage"), ims = [".l1 .im", ".l2 .im", ".l3 .im"].map(s => $(s, stage)), tags = $$(".xr-tag", stage), steps = $$("#xrSteps li");
+  const crop = $("#xrCrop"), L = crop.getTotalLength(); crop.style.strokeDasharray = "16 10";
+  const place = () => {
+    if (innerWidth < 981) return; const sr = stage.getBoundingClientRect();
+    ims.forEach((im, i) => { const r = im.getBoundingClientRect(), t = tags[i]; const x = Math.min(r.right - sr.left + 26, sr.width - t.offsetWidth - 4), y = r.top - sr.top + r.height * (i === 0 ? .2 : i === 1 ? .45 : .7); t.style.left = x + "px"; t.style.top = y + "px"; });
+  };
+  const upd = p => { place(); const k = p < .3 ? 0 : p < .62 ? 1 : 2; steps.forEach((s, j) => s.classList.toggle("on", j === k)); };
+  gsap.set(".xl.l1", { z: 2 }); gsap.set(".xl.l3", { z: -2 });
+  scene("#xrPin", "+=220%", tl => {
+    const zs = () => $("#xrStack").offsetHeight * .4;
+    tl.to("#xrStack", { rotationX: 56, rotationZ: -34, scale: () => innerWidth < 981 ? .74 : .9, duration: .26, ease: "power2.inOut" }, .04)
+      .to(".xl.l1", { z: zs, duration: .3, ease: "power2.inOut" }, .24).to(".xl.l3", { z: () => -zs(), duration: .3, ease: "power2.inOut" }, .24)
+      .fromTo(".xr-tag", { autoAlpha: 0, x: -14 }, { autoAlpha: 1, x: 0, duration: .08, stagger: .07 }, .46)
+      .fromTo(crop, { opacity: 0 }, { opacity: 1, duration: .04 }, .55)
+      .fromTo(crop, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: .2 }, .55)
+      .to({}, { duration: .2 });
+  }, { onUpdate: upd });
+  addEventListener("resize", () => upd(0));
+}
+
+/* ================= 2c · the shirt, unwrapped ================= */
+function unwrap() {
+  const lbl = $("#uwLbl"), chips = $$("#uwChips button");
+  const LB = ["In-game capture · fitted skater", "Shirt texture · UV atlas", "Original artwork · flat"];
+  let last = -1;
+  const upd = p => { const k = p < .3 ? 0 : p < .62 ? 1 : 2; if (k === last) return; last = k; lbl.textContent = LB[k]; chips.forEach((c, j) => { c.classList.toggle("on", j === k); c.setAttribute("aria-pressed", String(j === k)); }); };
+  const sc = scene("#uwPin", "+=230%", tl => {
+    tl.to(".uw .atlas", { opacity: 1, duration: .14 }, .1)
+      .to(".uw-sk", { scale: .3, autoAlpha: 0, duration: .22, ease: "power2.in" }, .12)
+      .to(".uw .isle, .uw .chest", { opacity: 1, duration: .06, stagger: .04 }, .34)
+      .to(".uw-flat", { opacity: 1, duration: .04 }, .48)
+      .fromTo(".uw-flat", { rotation: 180 }, { left: "13%", top: "5%", width: "74%", height: "90%", rotation: 0, duration: .3, ease: "power2.inOut" }, .54)
+      .to(".uw .atlas", { opacity: .18, duration: .2 }, .56).to(".uw .isle, .uw .chest", { opacity: 0, duration: .1 }, .56)
+      .to({}, { duration: .16 });
+  }, { onUpdate: upd });
+  chips.forEach(c => c.addEventListener("click", () => sc.go(+c.dataset.p)));
+}
+
+/* ================= 3 · walls by flashlight ================= */
+function walls() {
+  const wall = $("#wall"), dark = $("#dark"), beam = $("#beam"), btn = $("#lights"), wb = bulbs($("#wallBulbs"), 1600, 24, 4, 30);
+  let lit = false, hand = false, ht = 0;
+  const at = (x, y) => { wall.style.setProperty("--x", x.toFixed(2) + "%"); wall.style.setProperty("--y", y.toFixed(2) + "%"); };
+  const setLit = v => {
+    lit = v; btn.setAttribute("aria-pressed", String(v)); $("span", btn).textContent = v ? "Turn the lights off" : "Turn the lights on";
+    wb.forEach(b => b.classList.toggle("off", !v)); $("#wallHint").style.opacity = v ? 0 : 1;
+    gsap.to([dark, beam], { opacity: v ? 0 : 1, duration: reduce ? 0 : .7, ease: v ? "steps(4)" : "power2.out" });
+  };
+  btn.addEventListener("click", () => setLit(!lit));
+  $("#wallFull").addEventListener("click", () => lb.open([{ src: GM.BUILDING.heroFull, t: "WestCose or Nothing", d: "Feature wall · building art", k: "Building art · flat original", bg: "#0e1324" }]));
+  setLit(!!reduce);
+  if (!reduce) ScrollTrigger.create({ trigger: wall, start: "top 85%", end: "bottom 15%", onUpdate: s => { if (hand || lit) return; const p = s.progress; at(8 + p * 84, 46 + Math.sin(p * Math.PI * 3) * 20); } });
+  const move = e => { const r = wall.getBoundingClientRect(); hand = true; clearTimeout(ht); at((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100); if (e.pointerType !== "mouse") ht = setTimeout(() => hand = false, 1600); };
+  wall.addEventListener("pointermove", move); wall.addEventListener("pointerdown", move);
+  wall.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hand = false; });
+  const P = [
+    [GM.BUILDING.banner, "Shop banner", "Storefront"],
+    [GM.BUILDING.stencil, "Graffiti stencil", "Exterior wall"],
+    [GM.BUILDING.gallery, "Gallery wall", "Gallery"],
+    [GM.BUILDING.graffiti, "WestCose graffiti", "Exterior wall"],
+    [GM.BUILDING.studio, "Studio collage", "Studio wall"]
+  ];
+  $("#lamps").innerHTML = P.map(([src, t, s], i) => `<button class="lamp" data-i="${i}" aria-label="${t}. Open larger"><span class="head" aria-hidden="true"></span><span class="cone" aria-hidden="true" style="transition-delay:${i * .12}s"></span><span class="im"><img src="${src}" alt="${t}" loading="lazy" style="transition-delay:${i * .12}s"></span><b>${t}</b><span class="src place">${s}</span></button>`).join("");
+  const items = P.map(([src, t, s]) => ({ src: src.replace(".webp", "-full.webp"), t, d: `Placement · ${s}`, k: "Building art · flat original", bg: "#0e1324" }));
+  $$(".lamp").forEach(b => b.addEventListener("click", () => lb.open(items, +b.dataset.i)));
+  if (reduce) $$(".lamp").forEach(l => l.classList.add("on"));
+  else ScrollTrigger.create({ trigger: "#lamps", start: "top 78%", once: true, onEnter: () => $$(".lamp").forEach(l => l.classList.add("on")) });
+}
+
+/* ================= 4 · stickers on grip tape ================= */
+function stickers() {
+  const S = GM.STICKERS, items = S.map(s => ({ src: s.src.replace(".webp", "-full.webp"), t: s.title, d: s.note, k: "Dead Coast sticker", bg: "#151a14",
+    action: s.key === "gullty-as-charged" ? { label: "Try on the shirt", run: tryOn } : null }));
+  const open = k => lb.open(items, k);
+  $("#sheet").insertAdjacentHTML("beforeend", S.map((s, i) => `<button data-i="${i}">${s.title}</button>`).join(""));
+  $$("#sheet button").forEach(b => b.addEventListener("click", () => open(+b.dataset.i)));
+  const feat = [["diving-gull", "Character art. The zombie gull mid-dive, all claws and torn feathers, still readable as a silhouette."], ["dead-coast-lettering", "Wordmark. Drip lettering that carries the name on its own, no mascot needed."]];
+  $("#minis").innerHTML = feat.map(([k, d]) => { const i = S.findIndex(s => s.key === k); return `<button data-i="${i}" aria-label="${S[i].title}. Open larger"><img src="${S[i].src}" alt="${S[i].title} sticker" loading="lazy"><b>${S[i].title}</b><span>${d}</span></button>`; }).join("");
+  $$("#minis button").forEach(b => b.addEventListener("click", () => open(+b.dataset.i)));
+  $("#tryOn").addEventListener("click", tryOn);
+  const defs = S.map((s, i) => ({ src: s.sm, label: s.title, onTap: () => open(i) }));
+  const start = () => WC.pile($("#pile"), defs, { count: 16, section: "#stickers", base: () => clamp(innerWidth * .085, 84, 150) });
+  if (reduce) start(); else ScrollTrigger.create({ trigger: "#mat", start: "top 70%", once: true, onEnter: start });
+}
+function tryOn() {
+  lo.select("apparel", "dead-coast-gullty-as-charged", "back");
+  const to = () => gsap.fromTo(".win", { scale: .82 }, { scale: 1, duration: .8, ease: "elastic.out(1,.5)", delay: .1 });
+  if (WC.lenis) WC.lenis.scrollTo(0, { duration: 1.6, onComplete: to }); else { scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); setTimeout(to, 700); }
+}
+
+/* ================= 5 · identities ================= */
+function identity() {
+  const M = [[GM.MARKS.mascot, "Seagull mascot", "Character mark"], [GM.MARKS.lettering, "Dead Coast lettering", "Wordmark"], [GM.MARKS.lockup, "Mascot lockup", "Mark + signboard"], [GM.MARKS.signpost, "Wooden signpost", "Sign lockup"]];
+  $("#marks").innerHTML = M.map(([src, t, d], i) => `<button class="mk" data-i="${i}" style="--i:${i}" aria-label="${t}. Open larger"><span class="im"><img src="${src}" alt="${t}" loading="lazy"></span><b>${t}</b><span>${d}</span></button>`).join("");
+  const items = M.map(([src, t, d]) => ({ src: src.replace(".webp", "-full.webp"), t, d, k: "Dead Coast mark", bg: "#0e1324" }));
+  $$(".mk").forEach(b => b.addEventListener("click", () => lb.open(items, +b.dataset.i)));
+  ScrollTrigger.create({ trigger: "#marks", start: "top 75%", once: true, onEnter: () => $("#marks").classList.add("on") });
+  const R = [[GM.RC.access, "Plant access", "Wayfinding"], [GM.RC.area, "Process area 01", "Area marker"], [GM.RC.control, "Process control", "Equipment plate"], [GM.RC.center, "Reclamation center", "Building sign"]];
+  $("#signs").innerHTML = R.map(([src, t, d], i) => `<button data-i="${i}" aria-label="${t}. Open larger"><img src="${src}" alt="${t} sign" loading="lazy"><b><i>RC-0${i + 1}</i>${t} · ${d}</b></button>`).join("");
+  const ri = R.map(([src, t, d]) => ({ src: src.replace(".webp", "-full.webp"), t, d, k: "Reclamation Authority signage", bg: "#0e2531" }));
+  $$("#signs button").forEach(b => b.addEventListener("click", () => lb.open(ri, +b.dataset.i)));
+  ScrollTrigger.create({ trigger: "#reclamation", start: "top 55%", once: true, onEnter: () => $("#reclamation").classList.add("lit") });
+}
+
+/* ================= 5b · the siren ================= */
+function siren() {
+  const zq = $("#zq"), src = $("img.full", zq).getAttribute("src"), n = 6;
+  zq.insertAdjacentHTML("beforeend", Array.from({ length: n }, (_, k) => `<span class="sl" style="background-image:url('${src}');clip-path:inset(${(k * 100 / n).toFixed(2)}% 0 ${(100 - (k + 1) * 100 / n).toFixed(2)}% 0)"></span>`).join(""));
+  const tg = $$(".sr-t button");
+  let last = -1;
+  const upd = p => { const k = p > .5 ? 1 : 0; if (k === last) return; last = k; tg.forEach((b, j) => b.setAttribute("aria-pressed", String(j === k))); };
+  const sc = scene("#srPin", "+=240%", tl => {
+    tl.to(".beacon", { opacity: 1, duration: .06 }, .22).fromTo(".beacon", { rotation: 0 }, { rotation: 540, duration: .5 }, .22)
+      .to(".sr-bg", { opacity: 1, duration: .3 }, .3)
+      .to(".cv", { filter: "saturate(.3) brightness(.4)", duration: .2 }, .34)
+      .fromTo(".zq .sl", { xPercent: k => [-34, 26, -18, 38, -24, 16][k], opacity: 0 }, { xPercent: 0, opacity: 1, duration: .1, stagger: .02, ease: "power3.out" }, .38)
+      .set(".zq .full", { opacity: 1 }, .56).set(".zq .sl", { opacity: 0 }, .56).set(".zq .tape", { opacity: 1 }, .56)
+      .fromTo(".zb", { scale: 1.5, opacity: 0, rotation: k => [-16, 14][k] }, { scale: 1, opacity: 1, rotation: k => [-5, 4][k], duration: .08, stagger: .06, ease: "back.out(1.7)" }, .6)
+      .to(".sr-c1", { autoAlpha: 0, y: -24, duration: .08 }, .44).fromTo(".sr-c2", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .08 }, .52)
+      .to(".beacon", { opacity: .22, duration: .12 }, .76)
+      .to({}, { duration: .1 });
+  }, { onUpdate: upd });
+  tg.forEach(b => b.addEventListener("click", () => sc.go(+b.dataset.p ? .92 : .1)));
+}
+
+/* ================= 6 · perks ================= */
+function perks() {
+  mm.add(MOTION, () => {
+    gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: "#kp", start: "top 90%", end: "top 30%", scrub: .6 } })
+      .from(".kp-art", { scale: .7, rotation: -8, opacity: 0 }, 0).from(".kp-t.f", { xPercent: 60, rotation: -8, opacity: 0 }, .1).from(".kp-t.b", { xPercent: -60, rotation: 8, opacity: 0 }, .1);
+  });
+  const P = GM.PERKS, lay = $("#flyLayer"), tray = $("#tray"), scr = $("#hfScreen");
+  lay.innerHTML = P.map(p => `<div class="fly"><img class="a" src="${p.artSm}" alt="" loading="lazy"><img class="h" src="${p.hud}" alt="" loading="lazy"></div>`).join("");
+  tray.innerHTML = P.map(p => `<li title="${p.name}"><img src="${p.hud}" alt="${p.name}: ${p.iconName}" loading="lazy"></li>`).join("");
+  const flies = $$(".fly", lay), slots = $$("li", tray);
+  const pos = el => { let x = 0, y = 0; while (el && el !== scr) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; };
+  const geo = i => { const f = flies[i], s = slots[i], [fx, fy] = pos(f), [sx, sy] = pos(s);
+    return { dx: sx + s.offsetWidth / 2 - (fx + f.offsetWidth / 2), dy: sy + s.offsetHeight / 2 - (fy + f.offsetHeight / 2), s: s.offsetWidth / f.offsetWidth }; };
+  let last = -1;
+  const upd = p => { const k = clamp(Math.floor(p * (P.length + .4)), 0, P.length - 1); if (k === last) return; last = k; const q = P[k];
+    $("#hfN").textContent = `${pad(k + 1)} / ${pad(P.length)}`; $("#hfName").textContent = q.name; $("#hfName").style.color = q.color; $("#hfIcon").textContent = q.iconName; };
+  gsap.set(flies, { autoAlpha: 0 });
+  const sc = scene("#hfPin", "+=" + P.length * 55 + "%", tl => {
+    P.forEach((p, i) => {
+      const f = flies[i], a = $(".a", f), h = $(".h", f), s = slots[i], si = $("img", s);
+      tl.fromTo(f, { autoAlpha: 0, scale: .5, x: 0, y: 40 }, { autoAlpha: 1, scale: 1, y: 0, duration: .3, ease: "back.out(1.5)", immediateRender: false }, i)
+        .to(f, { x: () => geo(i).dx, y: () => geo(i).dy, scale: () => geo(i).s, duration: .38, ease: "power2.in" }, i + .42)
+        .fromTo(a, { autoAlpha: 1 }, { autoAlpha: 0, duration: .12, immediateRender: false }, i + .62).fromTo(h, { autoAlpha: 0 }, { autoAlpha: 1, duration: .12, immediateRender: false }, i + .62)
+        .set(f, { autoAlpha: 0 }, i + .8).set(si, { autoAlpha: 1 }, i + .8)
+        .fromTo(s, { scale: 1.6 }, { scale: 1, duration: .16, ease: "back.out(3)", immediateRender: false }, i + .8);
+    });
+    tl.to({}, { duration: .4 });
+  }, { onUpdate: upd });
+  upd(sc.tl && !sc.tl.scrollTrigger ? sc.tl.progress() : 0);
+  $$(".szs button").forEach(b => b.addEventListener("click", () => {
+    const t = b.dataset.t === "1"; tray.classList.toggle("t", t); $$(".szs button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    if (sc.tl && !sc.tl.scrollTrigger) { const p = sc.tl.progress(); sc.tl.invalidate().progress(0).progress(p); } else ScrollTrigger.refresh();
+  }));
+}
+
+/* ================= 7 · production ================= */
+function production() {
+  const S = [["Pier lettering", "Drawn by WestCose", "#fff"], ["Generated sign top", "Generated from the lettering", "#5d636b"], ["Blender assembly", "Posts, arch and sign joined", "#5d636b"], ["Assembled", "Ready for the scene", "#5d636b"], ["In the game", "In-game capture · Boardwalk", "#000"]];
+  $("#rail").insertAdjacentHTML("beforeend", S.map(([t, d], i) => `<li><button data-i="${i}"><i>0${i + 1}</i><b>${t}</b><span>${d}</span></button></li>`).join(""));
+  const st = $$("#prFrame .st"), bs = $$("#rail button"), lbl = $("#prLbl");
+  st.forEach((s, i) => s.style.background = S[i][2]);
+  let last = -1;
+  const upd = p => { const k = clamp(Math.floor(p * 5.2), 0, 4); gsap.set("#railFill", { scaleY: p }); if (k === last) return; last = k;
+    bs.forEach((b, j) => { b.classList.toggle("on", j === k); b.classList.toggle("done", j < k); }); lbl.textContent = `0${k + 1} · ${S[k][1]}`; };
+  const sc = scene("#prPin", "+=200%", tl => {
+    for (let k = 1; k < 5; k++) tl.fromTo(st[k], { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: .1, ease: "power2.out" }, k / 5.2);
+    tl.to({}, { duration: .12 });
+  }, { onUpdate: upd });
+  bs.forEach(b => b.addEventListener("click", () => sc.go((+b.dataset.i + .5) / 5.2)));
+  upd(sc.tl && !sc.tl.scrollTrigger ? sc.tl.progress() : 0);
+}
+
+/* ================= the night clock ================= */
+function clock() {
+  const T = [["top", "7:48 PM", "Dusk · the counter"], ["real", "8:20 PM", "The real Loadout"], ["decks", "9:05 PM", "The Deck Wall"], ["study", "9:40 PM", "Close study · deck"], ["unwrap", "10:10 PM", "Close study · shirt"],
+    ["walls", "10:45 PM", "Art for the walls"], ["stickers", "11:20 PM", "Sticker collection"], ["identity", "11:55 PM", "Dead Coast"], ["reclamation", "12:40 AM", "Reclamation Center"], ["outbreak", "1:30 AM", "Outbreak"],
+    ["perks", "2:45 AM", "Perks"], ["production", "4:30 AM", "Production"], ["start", "6:05 AM", "Sunrise"]];
+  T.forEach(([id, t, c]) => ScrollTrigger.create({ trigger: "#" + id, start: "top 50%", end: "bottom 50%", onToggle: s => { if (s.isActive) { $("#clkT").textContent = t; $("#clkC").textContent = c; $(".clock").classList.toggle("on", id !== "top"); } } }));
+}
+
+clip(); rack = deckRack(); xray(); unwrap(); walls(); stickers(); identity(); siren(); perks(); production(); clock();
+splitReveal(); rise(); magnets(); loupe();
+const settle = () => { ScrollTrigger.sort(); ScrollTrigger.refresh(); };
+settle(); addEventListener("load", settle);
+let rt = 0; document.addEventListener("load", e => { if (e.target.tagName === "IMG") { clearTimeout(rt); rt = setTimeout(() => ScrollTrigger.refresh(), 250); } }, true);
+})();
+</script>
+</body>
+</html>

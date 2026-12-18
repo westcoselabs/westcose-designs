@@ -231,7 +231,7 @@ Working SEO-oriented routes:
  /services/corporate-collateral
 
  /studio
- /process
+ /capabilities
 
  /insights
  /insights/[slug]

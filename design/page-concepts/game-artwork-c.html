@@ -302,9 +302,11 @@ body{background:var(--paper)}
 .oz-a .oz-art img.p1{height:100%;width:auto;rotate:-2deg}
 .oz-a .oz-art img.p2{height:72%;width:auto;rotate:2.5deg}
 .oz-b .oz-art{flex-direction:column}
+/* the outbreak graphics are transparent cutouts in dark ink: print them on cream stock */
+.oz-b .oz-art img{background:#ebe3cd;padding:clamp(8px,1.2vw,16px);border-radius:3px}
 .oz-b .oz-art img.q{width:100%;height:auto;rotate:-1deg}
 .oz-b .oz-art .row{display:flex;gap:14px;height:44%;width:100%}
-.oz-b .oz-art .row img{flex:1 1 0;min-width:0;width:0;height:100%;object-fit:cover}
+.oz-b .oz-art .row img{flex:1 1 0;min-width:0;width:0;height:100%;object-fit:contain}
 .oz-edge{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .oz-edge path{fill:none;stroke:var(--ooze);stroke-width:4;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 8px rgba(155,197,61,.7))}
 .drip-edge{position:absolute;left:0;right:0;height:60px;pointer-events:none}
@@ -612,7 +614,7 @@ body{background:var(--paper)}
   </div>
   <svg class="oz-edge" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path id="oozeEdge" d=""/></svg>
   <div class="oz-l oz-b" id="ozB">
-    <div class="oz-copy"><p class="eyebrow mono">Outbreak</p><h2 class="h2">Quarantine<br><em>division.</em></h2><p class="lede">Same plant, same palette gone sour. The zombie posters reuse the civic layouts, so the setting tells the story before anything moves.</p><span class="src art">Zombie posters · Quarantine Division, The Night Shift, Surf Skate Zombie</span></div>
+    <div class="oz-copy"><p class="eyebrow mono">Outbreak</p><h2 class="h2">Quarantine<br><em>division.</em></h2><p class="lede">Same plant, same palette, gone sour. The outbreak posters answer the civic ones, so the setting tells the story before anything moves.</p><span class="src art">Zombie posters · Quarantine Division, The Night Shift, Surf Skate Zombie</span></div>
     <div class="oz-art"><img class="q" src="../../content/proof-media/illustration/westcose-world/zombie-posters/dead-coast-zombie-posters-quarantine-division.webp" alt="Quarantine Division poster"><div class="row"><img src="../../content/proof-media/illustration/westcose-world/zombie-posters/dead-coast-zombie-posters-the-night-shift.webp" alt="The Night Shift poster"><img src="../../content/proof-media/illustration/westcose-world/zombie-posters/dead-coast-zombie-posters-surf-skate-zombie.webp" alt="Surf Skate Zombie poster"></div></div>
   </div>
 </section>

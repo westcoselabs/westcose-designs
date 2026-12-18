@@ -1,0 +1,90 @@
+/* Studio I • Never Nothing */
+.nn{position:relative;border-top:1px solid var(--line)}
+.nn-scene{
+  display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);align-items:center;
+  column-gap:5%;padding:clamp(64px,9svh,120px) var(--pad);overflow:clip;
+}
+.nn-story{grid-column:2;grid-row:1;max-width:500px}
+.nn-story img{width:min(84%,42svh,398px);height:auto}
+.nn-story p{margin:clamp(20px,3.6svh,40px) 0 1.2em;max-width:42ch}
+.nn-story blockquote{font-size:clamp(1.2rem,1.65vw,1.8rem);font-weight:700;line-height:1.35;letter-spacing:-.03em;max-width:34ch}
+.nn-story em{font-style:normal;color:var(--wc-signal-bright);white-space:nowrap}
+.nn-rack{--board:min(56svh,39vw,590px);grid-column:1;grid-row:1;min-width:0}
+.nn-stage{position:relative;padding-block:calc(var(--board) * .08)}
+.nn-wheel{display:flex;gap:3vw;overflow-x:auto;scroll-snap-type:x mandatory}
+.nn-wheel a{flex:none;height:var(--board);scroll-snap-align:center}
+.nn-wheel img{width:auto;max-width:none;height:100%;pointer-events:none}
+
+/* Leave a horizontal strip of linked artwork when scripting is off. */
+.nn.ready .nn-stage{
+  height:calc(var(--board) * 1.17);perspective:1500px;perspective-origin:50% 30%;
+  touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none;
+}
+.nn.ready .nn-stage::before,.nn.ready .nn-stage::after{
+  content:"";position:absolute;pointer-events:none;inset:-24% -18%;
+  background:radial-gradient(closest-side,#503320 0%,#231a14 52%,transparent);
+}
+.nn.ready .nn-stage::after{
+  inset:auto 0 -1%;height:21%;transform:translateZ(-1px);
+  background:radial-gradient(closest-side,#d963246b,#aa481b26 52%,transparent);
+}
+.nn.ready .nn-wheel{
+  position:absolute;z-index:1;left:50%;top:50%;width:0;height:0;overflow:visible;
+  transform-style:preserve-3d;scroll-snap-type:none;
+}
+.nn.ready .nn-wheel a{
+  display:flex;justify-content:center;position:absolute;width:calc(var(--board) * .272);
+  left:calc(var(--board) * -.136);top:calc(var(--board) * -.5);cursor:pointer;
+}
+.nn.ready .nn-wheel img{flex:none;filter:brightness(var(--light,1)) drop-shadow(0 14px 14px #0008)}
+.nn.ready .nn-wheel a[aria-current]{cursor:zoom-in}
+.nn.ready .is-dragging,.nn.ready .is-dragging a{cursor:grabbing}
+.nn-controls{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;width:min(100%,380px);margin:8px auto 0}
+.nn-controls strong{font:700 clamp(1.4rem,2vw,2rem)/1.15 var(--wc-font-display);text-transform:uppercase;letter-spacing:-.025em}
+.nn-controls [data-step],.nn-close{
+  width:48px;height:48px;display:grid;place-items:center;border:1px solid #ece8dc70;border-radius:50%;
+  transition:color .18s,background-color .18s,border-color .18s;
+}
+.nn-inspect{display:grid;justify-items:center;gap:6px}
+.nn-count,.nn-view{font:700 11px/1.2 var(--wc-font-mono);letter-spacing:.07em;text-transform:uppercase}
+.nn-count{color:var(--wc-signal-bright)}
+.nn-view{display:flex;align-items:center;gap:6px;margin-top:4px;color:var(--muted)}
+.nn-inspect:is(:hover,:focus-visible) .nn-view{color:var(--aqua)}
+.nn-controls [data-step]:is(:hover,:focus-visible),.nn-close:is(:hover,:focus-visible){background:var(--accent);border-color:var(--accent);color:var(--paper)}
+
+/* Only pin a scene that fits, so the story and controls remain reachable. */
+.nn.pinned{scroll-margin-top:-100px}
+.nn.pinned::after{content:"";display:block;height:var(--travel)}
+.nn.pinned .nn-scene{position:sticky;top:0;min-height:100svh;padding-block:100px 36px}
+html:has(.nn-dialog[open]){overflow:hidden}
+.nn-dialog{position:fixed;inset:0;margin:auto;width:min(96vw,900px);max-width:none;max-height:none;background:none;border:0;color:var(--ink);overflow:visible}
+.nn-dialog::backdrop{background:#000}
+.nn-dialog img{width:100%;height:calc(100dvh - 130px);object-fit:contain}
+.nn-dialog .nn-controls{margin-top:24px;width:min(94%,460px)}
+.nn-close{position:absolute;right:2%;top:0;background:var(--paper)}
+@media(min-width:821px) and (max-height:680px){
+  .nn-rack{--board:min(53svh,39vw)}
+  .nn.pinned .nn-scene{padding-bottom:24px}
+}
+@media(max-width:820px){
+  .nn-scene{grid-template-columns:100%;row-gap:28px;padding-block:44px}
+  .nn-story,.nn-rack{grid-area:auto;width:100%;margin:auto}
+  .nn-story img{width:clamp(166px,26svh,254px);margin:auto}
+  .nn-story p{margin:18px 0 12px;font-size:1rem;line-height:1.45;max-width:none}
+  .nn-story blockquote{font-size:1.125rem;max-width:none}
+  .nn-rack{--board:min(39svh,62vw,400px);max-width:640px}
+  .nn.ready .nn-stage{perspective:950px}
+  .nn-controls{width:min(100%,320px);margin-top:4px}
+  .nn.pinned{scroll-margin-top:-88px}
+  .nn.pinned .nn-scene{padding-block:90px 22px;row-gap:16px}
+}
+@media(max-width:820px) and (max-height:820px){
+  .nn.pinned .nn-scene{padding-block:78px 14px;row-gap:10px}
+  .nn-story img{width:clamp(150px,22svh,180px)}
+  .nn-story p{margin:14px 0 10px}
+  .nn-rack{--board:min(29svh,60vw)}
+}
+@media(max-width:380px){
+  .nn-controls strong{font-size:1.15rem}
+  .nn-controls [data-step],.nn-close{width:44px;height:44px}
+}
