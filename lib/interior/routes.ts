@@ -3,7 +3,6 @@ export const routes = {
   work: "/portfolio/",
   services: "/services/",
   studio: "/studio/",
-  process: "/process/",
   brief: "/start-a-project/",
   contact: "/contact-us/",
   capabilities: "/capabilities/",
@@ -34,14 +33,17 @@ export function interiorNavCurrent(pathname: string, href: string) {
       Object.values(serviceRoutes).some((route) => route === path)
     );
   if (href === routes.studio)
-    return [routes.studio, routes.process, routes.capabilities, routes.insights, routes.contact].some(route => path.startsWith(route));
+    return [routes.studio, routes.capabilities, routes.insights, routes.contact].some(route => path.startsWith(route));
   return path === href || path.startsWith(href);
 }
 export function projectUrl(slug: string) {
   return `/portfolio/${encodeURIComponent(slug)}/`;
 }
-export function briefUrl(service?: ServiceSlug) {
-  return service ? `${routes.brief}?service=${service}` : routes.brief;
+export function briefUrl(service?: ServiceSlug, project?: string) {
+  const params = new URLSearchParams();
+  if (service) params.set("service", service);
+  if (project) params.set("project", project);
+  return params.size ? routes.brief + "?" + params : routes.brief;
 }
 
 export const serviceLabels = {
@@ -50,7 +52,7 @@ export const serviceLabels = {
   illustration: "Illustration",
   "apparel-merchandise": "Apparel & Merch",
   "packaging-labels": "Packaging & Labels",
-  "print-design": "Business Cards, Flyers & Signs",
+  "print-design": "Cards, Flyers, Signs & Stickers",
   "web-interface": "Web Design",
   "game-artwork": "Game Artwork",
 } as const;

@@ -1,12 +1,9 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import fs from "node:fs/promises";
-import crypto from "node:crypto";
 import original from "../content/editorial-fixtures.json";
 import extraProjects from "../content/phase5-projects.json";
 import extraServices from "../content/phase5-services.json";
 import editorialData from "../content/editorial-pages.json";
-import pdfManifest from "../content/capabilities-pdf-manifest.json";
 import {
   projectSchema,
   serviceSchema,
@@ -133,7 +130,6 @@ test("new compositions stay readable on desktop and phone and pass automated mai
     "/industries/education/",
     "/insights/building-a-school-identity-family/",
     "/studio/",
-    "/process/",
     "/contact-us/",
     "/capabilities/",
   ];
@@ -157,25 +153,17 @@ test("new compositions stay readable on desktop and phone and pass automated mai
   }
 });
 
-test("capabilities download is a real private PDF and matches the current source revision", async ({
+test("capabilities print links keep their own page and the old deck stays retired", async ({
   request,
 }) => {
-  for (const [file, hash] of Object.entries(pdfManifest.sourceHashes))
-    expect(
-      crypto
-        .createHash("sha256")
-        .update(await fs.readFile(file))
-        .digest("hex"),
-      `${file}: regenerate the capabilities PDF`,
-    ).toBe(hash);
-  const response = await request.get("/api/capabilities/");
-  expect(response.status()).toBe(200);
-  expect(response.headers()["content-type"]).toBe("application/pdf");
-  expect(response.headers()["cache-control"]).toContain("private");
-  expect(response.headers()["x-robots-tag"]).toContain("noindex");
-  const pdf = await response.body();
-  expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
-  expect(crypto.createHash("sha256").update(pdf).digest("hex")).toBe(
-    pdfManifest.sha256,
+  const print = await request.get("/capabilities/?format=print", { maxRedirects: 0 });
+  expect(print.status()).toBe(200);
+  expect(await print.text()).toContain(
+    'rel="canonical" href="https://westcosedesigns.com/capabilities/"',
   );
+  const response = await request.get("/api/capabilities/");
+  expect(response.status()).toBe(410);
+  expect(response.headers()["cache-control"]).toContain("no-store");
+  expect(response.headers()["x-robots-tag"]).toContain("noindex");
+  expect(await response.text()).toContain("/capabilities/");
 });

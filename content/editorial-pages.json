@@ -483,15 +483,15 @@
     "id": "page-studio",
     "type": "page",
     "slug": "studio",
-    "title": "A studio with a point of view",
+    "title": "Brandon Francis and the WestCose studios",
     "eyebrow": "WestCose Designs / Bakersfield, California",
-    "summary": "Independent graphic design, illustration and visual systems. Work with character, developed with attention to the places it will be used.",
+    "summary": "Meet Brandon Francis, a designer, illustrator and developer in Bakersfield, California. Explore WestCose Designs, Labs and Shop, his résumé and selected work.",
     "publication": "review",
     "draft": true,
     "revision": "2026-11-13",
     "seo": {
-      "title": "A studio with a point of view",
-      "description": "Independent graphic design, illustration and visual systems. Work with character, developed with attention to the places it will be used.",
+      "title": "Brandon Francis and the WestCose studios",
+      "description": "Meet Brandon Francis, a designer, illustrator and developer in Bakersfield, California. Explore WestCose Designs, Labs and Shop, his résumé and selected work.",
       "noIndex": true
     },
     "sections": [
@@ -532,80 +532,6 @@
     ],
     "relatedArticles": [],
     "heroProject": "westcose-illustration"
-  },
-  {
-    "id": "page-process",
-    "type": "page",
-    "slug": "process",
-    "title": "Good work starts with a clear brief",
-    "eyebrow": "The process / Six useful checkpoints",
-    "summary": "A shared direction, considered review and a handoff your team can use.",
-    "publication": "review",
-    "draft": true,
-    "revision": "2026-11-13",
-    "seo": {
-      "title": "Good work starts with a clear brief",
-      "description": "A shared direction, considered review and a handoff your team can use.",
-      "noIndex": true
-    },
-    "sections": [
-      {
-        "type": "process",
-        "id": "six-stages",
-        "title": "From the first conversation to the final files.",
-        "items": [
-          {
-            "title": "01 / Briefing",
-            "description": "We define the audience, purpose and applications. You share the current assets, constraints and decision-makers. The result is a proposed scope with clear responsibilities."
-          },
-          {
-            "title": "02 / Direction",
-            "description": "We establish the visual approach. You review the direction against the brief and provide consolidated feedback. The result is an agreed basis for development."
-          },
-          {
-            "title": "03 / Development",
-            "description": "We develop the selected direction across the agreed deliverables. You provide the reviewed copy and technical requirements needed for those applications."
-          },
-          {
-            "title": "04 / Review",
-            "description": "We check the work together at the agreed checkpoints. You confirm decisions and identify factual corrections. The approved version becomes the basis for production preparation."
-          },
-          {
-            "title": "05 / Production",
-            "description": "We prepare the agreed files against confirmed specifications. You or the named supplier checks proofs and production details where required."
-          },
-          {
-            "title": "06 / Handoff",
-            "description": "We deliver the approved files and agreed guidance. You receive a clear file structure and a record of what was supplied. Any continuing work is scoped separately."
-          }
-        ]
-      },
-      {
-        "type": "story",
-        "id": "working-together",
-        "title": "A rhythm suited to the project.",
-        "paragraphs": [
-          "Timelines depend on the scope, the number of applications, available source material and the review process. A focused logo project and a district identity family do not need the same schedule. Milestones, feedback rounds and delivery dates are agreed in the proposal.",
-          "Bring a target date early, especially when production or an event creates a hard deadline. We can work backward from the required handoff and identify the decisions that need to happen first."
-        ]
-      },
-      {
-        "type": "story",
-        "id": "ownership",
-        "title": "Know what the handoff includes.",
-        "paragraphs": [
-          "The proposal defines the deliverables, editable files, usage and ownership terms. Supplier coordination, additional versions and ongoing support should be explicit. This keeps the final delivery tied to the project that was actually agreed."
-        ]
-      }
-    ],
-    "relatedProjects": [
-      "greenfield",
-      "lafferty-daniels"
-    ],
-    "relatedServices": [
-      "brand-identity"
-    ],
-    "relatedArticles": []
   },
   {
     "id": "page-contact-us",

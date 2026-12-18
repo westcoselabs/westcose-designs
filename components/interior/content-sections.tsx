@@ -10,7 +10,6 @@ import { WorldReel } from "./world-reel";
 import { RequestedViewer } from "./requested-viewer";
 import { PrintStudy } from "./print-study";
 import { projectUrl } from "@/lib/interior/routes";
-import { ProcessSequence } from "./process-sequence";
 
 export { EditorialLines } from "./lines";
 function SectionHeading({
@@ -131,14 +130,14 @@ export function ContentSections({
         content = (
           <section id={section.id} className="wi-section">
             <SectionHeading section={section} />
-            {path === "/process/" ? <ProcessSequence id={section.id} items={section.items} /> : <ol className="wi-process-list">
+            <ol className="wi-process-list">
               {section.items.map((item) => (
                 <li key={item.title}>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
                 </li>
               ))}
-            </ol>}
+            </ol>
           </section>
         );
         break;

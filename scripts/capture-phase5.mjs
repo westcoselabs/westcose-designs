@@ -13,7 +13,6 @@ const routes = [
   "/industries/education/",
   "/insights/building-a-school-identity-family/",
   "/studio/",
-  "/process/",
   "/contact-us/",
   "/capabilities/",
 ];

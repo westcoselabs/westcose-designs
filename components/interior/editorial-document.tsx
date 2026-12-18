@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TransitionLink as Link } from "@/components/navigation/page-transition";
 import { StructuredData } from "./structured-data";
 import { articleStructuredData } from "@/lib/seo/structured-data";
 import { AnalyticsPreferences } from "@/components/analytics/analytics-preferences";
@@ -190,8 +190,7 @@ export function EditorialDocument({
         />
         {doc.slug === "studio" && (
           <nav className="wi-editorial-utility" aria-label="More about the studio">
-            <Link href={routes.process}>How a project runs ↗</Link>
-            <Link href={routes.capabilities}>View the capabilities deck ↗</Link>
+            <Link href={routes.capabilities}>Explore capabilities ↗</Link>
             <Link href={routes.insights}>Read the field notes ↗</Link>
           </nav>
         )}

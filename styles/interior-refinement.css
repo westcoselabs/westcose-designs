@@ -90,18 +90,6 @@
 .wi-school-gallery h3 { margin-top: 1.25rem; font-size: clamp(1.4rem, 2vw, 2rem); }
 .wi-school-gallery:has(> :only-child) { grid-template-columns: minmax(0, 1fr); max-width: 46rem; }
 
-/* Process is a sequence, with the current checkpoint in the margin. */
-.wi-editorial--process .wi-heading h1 { max-width: 18ch; font-size: clamp(3.5rem, 7.2vw, 7.5rem); }
-.wi-process-sequence { display: grid; grid-template-columns: .65fr 1.35fr; gap: 8%; align-items: start; }
-.wi-process-sequence__rail { position: sticky; top: 9rem; padding-top: 1.5rem; border-top: 1px solid var(--wi-line); }
-.wi-process-sequence__rail a { display: flex; align-items: center; gap: 1rem; min-height: 46px; padding: .5rem; text-decoration: none; color: var(--wi-muted); border-left: 2px solid transparent; }
-.wi-process-sequence__rail a[aria-current] { border-color: #9a3f1b; color: #0c0c0b; background: #0c0c0b07; }
-.wi-process-sequence__rail a > span { font: .75rem var(--wc-font-mono); }
-.wi-process-sequence__steps { list-style: none; padding: 0; }
-.wi-process-sequence__steps li { display: grid; grid-template-columns: .3fr 1fr; gap: 1.5rem; padding: 3rem 0 4rem; border-top: 1px solid var(--wi-line); scroll-margin-top: 9rem; }
-.wi-process-sequence__number { color: #9a3f1b; font: 600 clamp(3rem, 5vw, 5rem)/1 var(--wc-font-display); }
-.wi-process-sequence__steps h3 { font-size: clamp(2.1rem, 3.3vw, 3.6rem); margin-bottom: 1.25rem; }
-
 /* A brief sheet and a publication you can actually use. */
 .wi-brief-page .wi-heading { padding-bottom: 2rem; }
 .wi-brief-page .wi-heading h1 { font-size: clamp(3.6rem, 7vw, 7rem); }
@@ -162,7 +150,6 @@
 @media (max-width: 1000px) {
   .wi-service-index__intro { position: static; }
   .wi-service-index__group { gap: 3rem 4%; }
-  .wi-process-sequence { grid-template-columns: .7fr 1.3fr; gap: 5%; }
   .wi-article-layout { grid-template-columns: 1fr; gap: 0; }
   .wi-article-layout .wi-article-contents { position: static; margin-top: 1.5rem; max-width: 44rem; width: 100%; margin-inline: auto; }
   .wi-article-layout .wi-reading { margin-inline: auto; }
@@ -196,9 +183,6 @@
   [data-project-kind="plate"] .wi-project-cover > .wi-wrap { grid-template-columns: 1fr; padding-top: 7.5rem; gap: 2rem; }
   .wi-portfolio-page .wi-heading > .wi-eyebrow { display: none; }
   [data-project-composition="editorial"] .wi-project-cover > .wi-wrap { padding-top: 7.5rem; gap: 2rem; }
-  .wi-process-sequence { display: block; }
-  .wi-process-sequence__rail { position: static; display: none; }
-  .wi-process-sequence__steps li { grid-template-columns: 3rem 1fr; gap: 1rem; padding: 2rem 0 3rem; }
   .wi-brief-page .wi-heading .wi-lede { margin-top: 1.1rem; }
   .wi-brief-page .wi-heading { padding-bottom: 1.25rem; }
   .wi-brief-page .wi-heading h1 { font-size: clamp(3rem, 12vw, 4rem); }
@@ -228,4 +212,4 @@
   .wc-interior .wi-action { gap: .65rem; font-size: .85rem; white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { .wc-interior .wi-project__art img { transition: none; } }
-@media print { .wi-capabilities-contents, .wi-process-sequence__rail { display: none; } .wi-article-layout, .wi-process-sequence { display: block; } }
+@media print { .wi-capabilities-contents { display: none; } .wi-article-layout { display: block; } }
