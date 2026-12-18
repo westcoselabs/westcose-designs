@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0b0a09">
+  <title>Molten v1 · WestCose home hero</title>
+  <link rel="icon" href="../../public/brand/westcose-monogram-reversed.svg">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/liquid-navigation.css">
+  <link rel="stylesheet" href="assets/home-molten/v1/molten.css">
+  <script defer src="assets/home-glass/sources.js"></script>
+  <script defer src="assets/home-molten/pack.js"></script>
+  <script defer src="assets/home-molten/v1/engine.js"></script>
+  <script defer src="assets/home-molten/v1/page.js"></script>
+</head>
+<body>
+  <header class="wc-site-header wc-glass-menu">
+    <div class="dock"><div class="bar">
+      <wc-menu-lens aria-hidden="true"></wc-menu-lens>
+      <a class="brand" href="#hero" aria-label="WestCose Designs, home"><img src="../../public/brand/westcose-monogram-reversed.svg" width="32" height="33" alt=""><span>WestCose</span></a>
+      <nav class="tabs" aria-label="Primary">
+        <a class="tab" href="http://localhost:3000/portfolio/">Work</a>
+        <a class="tab" href="http://localhost:3000/services/">Services</a>
+        <a class="tab" href="http://localhost:3000/studio/">Studio</a>
+      </nav>
+      <div class="actions"><a class="btn small nav-cta" data-kind="chrome" href="http://localhost:3000/start-a-project/"><canvas aria-hidden="true"></canvas><span>Start a Project</span></a></div>
+    </div></div>
+  </header>
+
+  <main>
+    <section id="hero" aria-labelledby="headline">
+      <div class="stage">
+        <picture class="still">
+          <source media="(max-width: 759px), (max-aspect-ratio: 19/20) and (max-width: 1100px)" srcset="../../public/experience/hero/coastal-hero-mobile.webp">
+          <img src="assets/home-molten/art/coast.webp" alt="WestCose coastal illustration: a tattooed woman in sunglasses, a breaking wave and the West Cose Motel at sunset.">
+        </picture>
+        <canvas class="gl" aria-hidden="true"></canvas>
+        <div class="copy">
+          <p class="kicker">Coastal misfits. Creative engines.</p>
+          <h1 id="headline"><span><b>We build</b></span><span><b>Things people</b></span><span><b>Remember.</b></span></h1>
+          <p class="lead">Branding, illustration, apparel and web design, crafted in the WestCose style.</p>
+          <a class="btn" data-kind="ember" href="http://localhost:3000/portfolio/"><span>View our work</span></a>
+        </div>
+        <nav class="deck" aria-label="Explore our services">
+          <a class="card" href="http://localhost:3000/services/brand-identity/"><span class="words"><strong>Brand Identity</strong><span class="line"><i>Logos &amp; visual systems</i><i>Marks, type, color, guidelines</i></span></span></a>
+          <a class="card" href="http://localhost:3000/illustration-design/"><span class="words"><strong>Illustration</strong><span class="line"><i>Custom artwork</i><i>Posters, characters, key art</i></span></span></a>
+          <a class="card" href="http://localhost:3000/services/apparel-merchandise/"><span class="words"><strong>Apparel &amp; Merch</strong><span class="line"><i>Graphics for print</i><i>Tees, caps, print-ready files</i></span></span></a>
+          <a class="card" href="http://localhost:3000/website-design/"><span class="words"><strong>Web Design</strong><span class="line"><i>Sites &amp; interfaces</i><i>Designed and built to fit the brand</i></span></span></a>
+        </nav>
+      </div>
+    </section>
+
+    <section id="buttons" aria-labelledby="buttons-title">
+      <canvas class="gl" aria-hidden="true"></canvas>
+      <div class="inner">
+        <h2 id="buttons-title">Buttons</h2>
+        <div class="panels">
+          <div class="panel" data-ground="night"></div>
+          <div class="panel" data-ground="art"></div>
+          <div class="panel" data-ground="day"></div>
+        </div>
+        <div class="states"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
