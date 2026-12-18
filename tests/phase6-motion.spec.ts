@@ -8,14 +8,14 @@ test("forward links focus the new title; history, hash and modified links keep n
   await page.goto("/services/");
   await page
     .locator(".wi-service-index")
-    .getByRole("link", { name: "Game Artwork & Assets", exact: true })
+    .getByRole("link", { name: "Game Artwork", exact: true })
     .click();
   await expect(page).toHaveURL(/\/services\/game-artwork\/$/);
   await expect(page.locator("main h1")).toBeFocused();
   await expect(
     page
       .getByRole("navigation", { name: "Primary", exact: true })
-      .getByRole("link", { name: "Services", exact: true }),
+      .getByRole("button", { name: "Services", exact: true }),
   ).toHaveAttribute("aria-current", "location");
   await page.goBack();
   await expect(page).toHaveURL(/\/services\/$/);

@@ -112,7 +112,7 @@ export const getNavigationModel = cache(async (): Promise<NavigationModel> => {
   }
   if (paths.has(routes.studio)) groups.push({id:"studio",label:"Studio",href:routes.studio,columns:[
     [{label:"The studio",items:available(studioNavigation).map(item=>({...item,detail:item.detail || "",icon:"HouseLine",tone:"moss"}))}],
-    [{label:"From the studio",items:ecosystemNavigation.map(item=>({...item,icon:"ArrowUpRight",tone:"sand"}))}],
+    [{label:"From the studio",items:available(ecosystemNavigation).map(item=>({...item,detail:item.detail || "",icon:"ArrowUpRight",tone:"sand"}))}],
   ],shortcuts:[]});
   return {
     primary: available(capsuleNavigation),
@@ -127,7 +127,12 @@ export const getNavigationModel = cache(async (): Promise<NavigationModel> => {
     projectHref: routes.brief,
     darkPaths: [
       routes.work,
+      routes.brief,
       routes.services,
+      serviceRoutes["brand-identity"],
+      serviceRoutes["game-artwork"],
+      serviceRoutes["packaging-labels"],
+      serviceRoutes["web-interface"],
       routes.contact,
       routes.labs,
 

@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
+import { TransitionLink as Link } from "@/components/navigation/page-transition";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { useState } from "react";
 import { EditorialLines } from "./lines";

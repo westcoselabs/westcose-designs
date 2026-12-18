@@ -48,6 +48,49 @@
   }
 }
 
+.wc-ink-wipe {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  color: var(--wc-bone);
+}
+.wc-ink-wipe__sheet {
+  position: absolute;
+  inset: calc(-2vw - 7px) -2px;
+  will-change: transform;
+}
+.wc-ink-wipe__sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--wc-ink);
+  border-top: clamp(4px, 0.55vw, 10px) solid var(--wc-signal-bright);
+  transform: skewY(-2deg);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 16%);
+}
+.wc-ink-wipe svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: clamp(58px, 8vw, 112px);
+  will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .wc-ink-wipe { display: none; }
+}
+
+@keyframes wc-sheet-in {
+  from { opacity: 0; transform: translateY(-9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wc-menu-orb {
+  0%, 100% { border-radius: 48% 52% 51% 49% / 54% 48% 52% 46%; }
+  50% { border-radius: 55% 45% 48% 52% / 46% 55% 45% 54%; }
+}
+
 .wc-site-header.wc-glass-menu {
   padding: 0;
   color: #eceeeb;
@@ -183,10 +226,6 @@
     height: 20px;
     flex: none;
   }
-  .arrow {
-    width: 15px;
-    height: 15px;
-  }
   .caret {
     width: 13px;
     height: 13px;
@@ -205,26 +244,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 13px;
-    min-height: 46px;
-    padding: 0 18px;
-    background: linear-gradient(165deg, #ffffffeb, #e6e6e6);
-    color: #171717;
+    min-height: 44px;
+    padding: 0 16px 0 35px;
     border-radius: 25px;
-    box-shadow:
-      inset 0 1px 1px #edf8ff9c,
-      0 1px 3px #13203350;
-    font-size: 14px;
-    font-weight: 650;
-  }
-  .brief .arrow {
-    color: currentColor;
-  }
-  .brief:hover {
-    background: #fff;
-  }
-  .brief:focus-visible {
-    outline-color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.012em;
+    white-space: nowrap;
   }
   .sheet-toggle {
     display: none;
@@ -508,101 +534,255 @@
     .sheet:not([hidden]) {
       display: flex;
     }
-    .brief {
-      min-height: 44px;
-      padding: 0 13px;
-      gap: 7px;
-      font-size: 12px;
+    .bar > .brand {
+      margin-right: auto;
+    }
+    .scrim[data-open="true"] {
+      background: rgb(0 0 0 / 48%);
     }
     .sheet {
       flex-direction: column;
-      padding: 8px;
-      max-height: calc(100dvh - 98px);
+      gap: 6px;
+      padding: 10px;
+      max-height: calc(100dvh - 98px - env(safe-area-inset-bottom));
       overflow-y: auto;
+      overflow-anchor: none;
       overscroll-behavior: contain;
-      border-radius: 24px;
       scrollbar-width: thin;
+      border-radius: 24px;
+      background: rgb(12 12 12 / 96%);
+      border-color: #ffffff30;
+      box-shadow: inset 0 1px 1px #ffffff24, 0 18px 44px #0006;
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      animation: wc-sheet-in 220ms var(--ease);
+    }
+    .sheet > * {
+      flex: none;
+    }
+    .sheet-work,
+    .sheet-row,
+    .sheet-shortcut {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-height: 48px;
+      padding: 0 14px;
+      color: var(--wc-off-white);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .sheet :is(a, button) {
+      transition: transform 120ms var(--ease), background-color 150ms, color 150ms;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .sheet :is(a, button):active {
+      transform: scale(0.98);
+    }
+    .sheet svg {
+      flex: none;
+    }
+  }
+
+  /* One finish for the project button at every width and its chrome counterpart in the sheet. */
+  :is(.brief, .sheet-work) {
+    --blue: radial-gradient(ellipse at 76% 4%, #99e4ff, transparent 68%),
+      linear-gradient(165deg, #68cfff, #369eff 62%, #68caff);
+    --chrome: linear-gradient(112deg, transparent 6%, #fff9 20%, transparent 35% 55%, #fffd 77%, transparent 91%),
+      linear-gradient(176deg, #808e9e, #fafdff 20%, #d4dde5 44%, #a6b3c0 53%, #e9eef1 78%, #8a99a8);
+    --silver-orb: linear-gradient(175deg, #afb9cb, #fff 27%, #e6ebf3 46%, #273345 72%, #83d8ff);
+    --blue-orb: radial-gradient(circle at 52% 95%, #a8f7ff, transparent 40%),
+      linear-gradient(150deg, #acfbff, #1eaeff 34%, #0040ce 68%, #00c6ff);
+    --orb-x: 20px;
+    --orb-size: 12px;
+    --orb: var(--silver-orb);
+    --pour: var(--chrome);
+    position: relative;
+    isolation: isolate;
+    color: #031425;
+    background: var(--blue);
+    box-shadow:
+      inset 0 1px 1px #edfbff, inset 0 -2px 3px #c3efffad,
+      inset 0 0 6px 2px #1074ce61, 0 0 15px #179cff66;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 150ms var(--ease);
+  }
+  .sheet-work {
+    --orb-x: calc(100% - 37px);
+    --orb-size: 34px;
+    --orb: var(--blue-orb);
+    --active-orb: var(--silver-orb);
+    --pour: var(--blue);
+    min-height: 70px;
+    padding: 0 78px 0 22px;
+    border-radius: 999px;
+    font: 700 32px/1 var(--wc-font-display, var(--font-westcose-display)), sans-serif;
+    text-transform: uppercase;
+    background: var(--chrome);
+    box-shadow:
+      inset 0 1px 1px #fff, inset 0 -1px 2px #fff,
+      inset 0 0 0 2px #ffffff85, inset 0 0 6px 2px #2432448c,
+      0 3px 10px #0006;
+  }
+  :is(.brief, .sheet-work)::before,
+  :is(.brief, .sheet-work)::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+  :is(.brief, .sheet-work)::before {
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--pour);
+    box-shadow: inherit;
+    clip-path: circle(var(--reach, 0%) at var(--orb-x) 50%);
+    transition: clip-path 460ms var(--ease);
+  }
+  :is(.brief, .sheet-work)::after {
+    top: 50%;
+    left: var(--orb-x);
+    translate: -50% -50%;
+    width: var(--orb-size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 33% 24%, white 4%, transparent 25%), var(--lit-orb, var(--orb));
+    box-shadow: inset 0 1px 1px #fff9, 0 2px 5px #001431a8, 0 0 9px #dbffffbd;
+    animation: wc-menu-orb 3.6s ease-in-out infinite;
+  }
+  .sheet-work::after {
+    box-shadow: inset 0 1px 2px #fff, 0 1px 5px #02154591, 0 0 12px #008cff, 0 0 23px #009dff85;
+  }
+  :is(.brief, .sheet-work):is(:focus-visible, :active) {
+    --reach: 145%;
+    --lit-orb: var(--active-orb, var(--blue-orb));
+  }
+  @media (hover: hover) {
+    :is(.brief, .sheet-work):hover {
+      --reach: 145%;
+      --lit-orb: var(--active-orb, var(--blue-orb));
+    }
+  }
+  :is(.brief, .sheet-work):focus-visible {
+    outline: 2px solid #071522;
+    outline-offset: -4px;
+  }
+  :is(.brief, .sheet-work):active {
+    transform: scale(0.97);
+  }
+  /* The live finish (menu-metal.mjs): the hero button's chrome and blue, drawn on a
+     canvas behind the label. The CSS finish above shows until it draws, and wherever it can't. */
+  :is(.brief, .sheet-work) > .metal {
+    position: absolute;
+    z-index: -1;
+    max-width: none;
+    pointer-events: none;
+  }
+  :is(.brief, .sheet-work):not([data-metal="on"]) > .metal {
+    visibility: hidden;
+  }
+  :is(.brief, .sheet-work)[data-metal="on"] {
+    background: none;
+    box-shadow: none;
+  }
+  /* The labels are pressed into the metal: shade along the top of each letter, light along the foot. */
+  .actions .brief[data-metal="on"] {
+    text-shadow: 0 1px 0 rgb(214 242 255 / 42%);
+  }
+  .sheet .sheet-work[data-metal="on"] {
+    text-shadow:
+      0 1px 0 rgb(255 255 255 / 72%),
+      0 -1px 0 rgb(0 18 44 / 22%);
+  }
+  :is(.brief, .sheet-work)[data-metal="on"]::before,
+  :is(.brief, .sheet-work)[data-metal="on"]::after {
+    display: none;
+  }
+  /* The canvas squeezes the button itself when pressed. */
+  .sheet .sheet-work[data-metal="on"]:active,
+  .actions .brief[data-metal="on"]:active {
+    transform: none;
+  }
+
+  @media (max-width: 1080px) {
+    .sheet-group + .sheet-group {
+      border-top: 1px solid #ffffff26;
     }
     .section-toggle {
       width: 100%;
-      min-height: 55px;
-      padding: 0 15px;
+      min-height: 52px;
+      padding: 0 14px;
       justify-content: space-between;
-      font-size: 18px;
-      letter-spacing: -0.55px;
-      border-radius: 14px;
-    }
-    .section-toggle[aria-expanded="true"] {
-      background: #ffffff20;
-      box-shadow: inset 0 1px 0 #ffffff38;
+      font-size: 19px;
+      font-weight: 750;
+      letter-spacing: -0.04em;
+      border-radius: 12px;
     }
     .section-toggle .caret {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
     }
     .sheet-body {
-      padding: 10px 7px 11px;
+      display: grid;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows 200ms var(--ease);
     }
-    .groups,
-    .column {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .sheet-body[aria-hidden="true"] {
+      grid-template-rows: 0fr;
     }
-    .group,
-    .column {
-      width: 100%;
+    .sheet-list {
+      min-height: 0;
+      overflow: hidden;
     }
-    .group h2 {
-      font-size: 10px;
+    .sheet-row {
+      position: relative;
     }
-    .item {
-      min-height: 54px;
-      gap: 10px;
+    .sheet-row + .sheet-row::before {
+      content: "";
+      position: absolute;
+      inset: 0 14px auto 48px;
+      height: 1px;
+      background: #ffffff12;
     }
-    .tile {
-      width: 33px;
-      height: 33px;
+    .sheet-row svg:first-child {
+      color: #d9d6ce;
+    }
+    .sheet-row svg:last-child {
+      margin-left: auto;
+      color: #a3a3a3;
+    }
+    .sheet-shortcut {
+      padding-left: 48px;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--wc-signal-bright);
+    }
+    .sheet :is(.sheet-row, .sheet-shortcut, .section-toggle):is(:active, :focus-visible),
+    .sheet-row[aria-current] {
+      background: #ffffff10;
       border-radius: 10px;
     }
-    .feature {
-      display: grid;
-      grid-template-columns: 78px 1fr;
-      border-radius: 13px;
-      margin-bottom: 17px;
+    .sheet-row[aria-current] svg:first-child {
+      color: var(--wc-signal-bright);
     }
-    .art,
-    .feature[data-art="services"] .art {
-      width: 100%;
-      height: 100%;
-      min-height: 86px;
+    .sheet :is(.sheet-work, .sheet-shortcut)[aria-current] {
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
-    .art .prints {
-      gap: 2px;
+  }
+  @media (max-width: 389px) {
+    .brand {
+      gap: 5px;
     }
-    .prints img:first-child {
-      display: none;
+    .brand span {
+      font-size: 17px;
+      letter-spacing: -1.2px;
     }
-    .prints img:last-child {
-      height: 82%;
-      width: auto;
-      translate: none;
-    }
-    .feature-info {
-      align-content: center;
-      padding: 10px 12px;
-      gap: 3px;
-    }
-    .stamp {
-      font-size: 9px;
-      letter-spacing: 1px;
-    }
-    .feature h3 {
-      font-size: 18px;
-      letter-spacing: -0.6px;
-    }
-    .feature-info p,
-    .feature-action {
+  }
+  @media (max-width: 349px) {
+    .brand span {
       display: none;
     }
   }
@@ -610,15 +790,8 @@
     .dock {
       width: calc(100% - 16px);
     }
-    .brand span {
-      font-size: 18px;
-    }
     .bar {
       padding-left: 11px;
-    }
-    .brief {
-      gap: 4px;
-      padding: 0 10px;
     }
     .actions {
       gap: 4px;
@@ -676,16 +849,6 @@
   .foot:empty {
     display: none;
   }
-  .sheet-body:not([hidden]) {
-    display: flex;
-    flex-direction: column;
-  }
-  .sheet-body .feature {
-    order: -1;
-  }
-  .sheet-body .directory {
-    padding: 0;
-  }
   .prints img:only-child {
     display: block;
   }
@@ -702,6 +865,25 @@
     }
   }
   @media (forced-colors: active) {
+    @media (prefers-color-scheme: light) {
+      .brand img {
+        filter: brightness(0);
+      }
+    }
+    .sheet .sheet-row svg {
+      color: LinkText;
+    }
+    :is(.brief, .sheet-work)::before,
+    :is(.brief, .sheet-work)::after {
+      display: none;
+    }
+    .brief {
+      padding-inline: 14px;
+    }
+    .sheet-work {
+      padding-inline: 18px;
+      border: 2px solid LinkText;
+    }
     .bar,
     .panel,
     .sheet,

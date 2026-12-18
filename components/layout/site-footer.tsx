@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import Link from "next/link";
+import { TransitionLink as Link } from "@/components/navigation/page-transition";
 
 import { SiteFooterMotion } from "@/components/layout/site-footer-motion";
 import {
@@ -84,7 +84,7 @@ export function SiteFooter({ navigation }: { navigation: NavigationModel }) {
                   {navigation.utilities.filter(item => item.href !== routes.privacy).map((item) => (
                     <li key={item.href}>
                       <FooterRouteLink href={item.href}>
-                        <span>WestCose {item.label}</span>
+                        <span>{item.label.replace(/^WestCose /, "")}</span>
                         <span className="wc-navigation-indicator" aria-hidden="true">
                           {item.indicator}
                         </span>

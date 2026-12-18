@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TransitionLink as Link } from "@/components/navigation/page-transition";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { InkAtmosphere } from "./motion/ink-atmosphere";
 import { EditorialLines } from "./lines";

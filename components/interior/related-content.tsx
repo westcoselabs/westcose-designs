@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TransitionLink as Link } from "@/components/navigation/page-transition";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 export function RelatedContent({
   title,

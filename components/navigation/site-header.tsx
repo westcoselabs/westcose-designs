@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { TransitionLink as Link } from "@/components/navigation/page-transition";
 import { usePathname } from "next/navigation";
 import {
   createElement,
@@ -12,9 +12,11 @@ import {
   useRef,
   useState,
 } from "react";
-import { ArrowUpRight, CaretDown, List, X } from "@phosphor-icons/react";
-import { MenuContents } from "./site-index";
-import { interiorNavCurrent } from "@/lib/interior/routes";
+import { CaretDown, List, X } from "@phosphor-icons/react";
+import { MenuContents, MobileMenuContents } from "./site-index";
+import { useMenuMetal } from "./use-menu-metal";
+import { homeAnchors } from "@/lib/home/anchors";
+import { interiorNavCurrent, routes } from "@/lib/interior/routes";
 import { lockInteractionScroll } from "@/lib/interior/interaction-lock";
 import type { NavigationModel } from "@/lib/navigation";
 
@@ -40,9 +42,12 @@ function Navigation({
   const dock = useRef<HTMLDivElement>(null);
   const tabs = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+  const sheet = useRef<HTMLElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const reveal = useRef<HTMLDivElement>(null);
   const pill = useRef<HTMLSpanElement>(null);
+  const brief = useRef<HTMLAnchorElement>(null);
+  const portfolio = useRef<HTMLAnchorElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const hovered = useRef<string | null>(null);
   const selected = navigation.groups.find((g) => g.id === active);
@@ -67,23 +72,13 @@ function Navigation({
       media.removeEventListener("change", close);
     };
   }, [close]);
-  useEffect(
-    () => (mobileOpen ? lockInteractionScroll() : undefined),
-    [mobileOpen],
-  );
+  useLayoutEffect(() => {
+    if (!mobileOpen) return;
+    if (sheet.current) sheet.current.scrollTop = 0;
+    return lockInteractionScroll();
+  }, [mobileOpen]);
 
   useLayoutEffect(() => {
-    if (mobileOpen && active) {
-      const sheet = dock.current?.querySelector<HTMLElement>(".sheet");
-      const heading = sheet?.querySelector<HTMLElement>(
-        '[aria-expanded="true"]',
-      );
-      if (sheet && heading)
-        sheet.scrollTop +=
-          heading.getBoundingClientRect().top -
-          sheet.getBoundingClientRect().top -
-          9;
-    }
     const button = tabs.current?.querySelector<HTMLElement>(
       '[aria-expanded="true"]',
     );
@@ -111,8 +106,10 @@ function Navigation({
       setActive(active === id ? null : id);
     hovered.current = null;
   }
-  const work = navigation.primary.find(item => item.href === "/portfolio/");
+  const work = navigation.primary.find(item => item.href === routes.work);
   const open = !!selected || mobileOpen;
+  useMenuMetal(brief, "brief", true);
+  useMenuMetal(portfolio, "portfolio", mobileOpen);
   return (
     <header
       className="wc-site-header wc-glass-menu"
@@ -159,22 +156,11 @@ function Navigation({
         onKeyDown={(e) => {
           if (e.key === "Escape" && open) {
             e.preventDefault();
-            if (active && mobileOpen) {
-              dock.current
-                ?.querySelector<HTMLButtonElement>(
-                  '.section-toggle[aria-expanded="true"]',
-                )
-                ?.focus();
-              setActive(null);
-            } else {
-              (mobileOpen
-                ? toggle.current
-                : tabs.current?.querySelector<HTMLButtonElement>(
-                    '[aria-expanded="true"]',
-                  )
-              )?.focus();
-              close();
-            }
+            const trigger = mobileOpen
+              ? toggle.current
+              : tabs.current?.querySelector<HTMLButtonElement>('[aria-expanded="true"]');
+            trigger?.focus({ preventScroll: true });
+            close();
           }
           if (e.key !== "Tab" || !active || mobileOpen) return;
           const button = tabs.current?.querySelector<HTMLButtonElement>(
@@ -210,7 +196,6 @@ function Navigation({
             />
             <span>WestCose</span>
           </Link>
-          {work && <Link className="work-direct tab" href={work.href}>Work</Link>}
           <nav ref={tabs} className="tabs" aria-label="Primary">
             <span
               ref={pill}
@@ -255,9 +240,8 @@ function Navigation({
             ))}
           </nav>
           <div className="actions">
-            <Link className="brief" href={navigation.projectHref}>
-              Start a Project{" "}
-              <ArrowUpRight className="arrow" aria-hidden="true" />
+            <Link ref={brief} className="brief" href={navigation.projectHref}>
+              Start a Project
             </Link>
             {!!navigation.groups.length && (
               <button
@@ -268,8 +252,12 @@ function Navigation({
                 aria-controls={uid + "-sheet"}
                 aria-expanded={mobileOpen}
                 onClick={() => {
-                  close();
-                  setMobileOpen(!mobileOpen);
+                  if (mobileOpen) return close();
+                  clearTimeout(timer.current);
+                  hovered.current = null;
+                  setActive(navigation.groups.find(group => group.id === "services")?.id
+                    ?? navigation.groups[0]?.id ?? null);
+                  setMobileOpen(true);
                 }}
               >
                 {mobileOpen ? <X size={20} /> : <List size={20} />}
@@ -298,15 +286,23 @@ function Navigation({
           </div>
         </div>
         <nav
+          ref={sheet}
           className="sheet"
           id={uid + "-sheet"}
           hidden={!mobileOpen}
           aria-label="Mobile navigation"
           data-lenis-prevent
         >
-          {createElement("wc-menu-lens", { "aria-hidden": true })}
+          <Link
+            ref={portfolio}
+            className="sheet-work"
+            href={work?.href ?? homeAnchors.work}
+            aria-current={normalized === work?.href ? "page" : undefined}
+          >
+            Portfolio
+          </Link>
           {navigation.groups.map((group) => (
-            <div key={group.id}>
+            <div className="sheet-group" key={group.id}>
               <button
                 type="button"
                 className="section-toggle"
@@ -325,11 +321,12 @@ function Navigation({
               <div
                 className="sheet-body"
                 id={uid + group.id}
-                hidden={active !== group.id || !mobileOpen}
+                inert={active !== group.id || !mobileOpen}
+                aria-hidden={active !== group.id || !mobileOpen}
               >
-                {active === group.id && mobileOpen && (
-                  <MenuContents group={group} pathname={normalized} />
-                )}
+                <div className="sheet-list">
+                  {mobileOpen && <MobileMenuContents group={group} pathname={normalized} />}
+                </div>
               </div>
             </div>
           ))}

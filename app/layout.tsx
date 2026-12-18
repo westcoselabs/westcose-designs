@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/navigation/site-header";
+import { PageTransition } from "@/components/navigation/page-transition";
 import { SmoothScrollRuntime } from "@/components/providers/smooth-scroll-runtime";
 import { siteConfig } from "@/lib/seo/site";
 import { SiteAnalytics } from "@/components/analytics/site-analytics";
@@ -103,9 +104,11 @@ export default async function RootLayout({ children }: RootLayoutProps) {
         </a>
         <script id="wc-menu-shader" type="text/plain" dangerouslySetInnerHTML={{ __html: glassShader }} />
         <Script src="/optics/menu-glass.js" strategy="afterInteractive" />
-        <SiteHeader navigation={navigation} />
-        {children}
-        <SiteFooter navigation={navigation} />
+        <PageTransition>
+          <SiteHeader navigation={navigation} />
+          {children}
+          <SiteFooter navigation={navigation} />
+        </PageTransition>
         {analytics && (
           <SiteAnalytics
             enabled

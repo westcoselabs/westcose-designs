@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TransitionLink as Link } from "@/components/navigation/page-transition";
 import { contentIsPreview } from "@/lib/content/repository";
 import Image from "next/image";
 import type { ContentService } from "@/lib/content/model";

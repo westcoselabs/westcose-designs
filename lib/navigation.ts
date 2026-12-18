@@ -39,7 +39,7 @@ export const capsuleNavigation = [
 
 export const ecosystemNavigation = [
   { label: "WestCose Labs", href: "https://westcoselabs.com", detail: "Websites and software" },
-  { label: "WestCose Shop", href: "https://shop.westcose.com", detail: "Apparel and prints" },
+  { label: "WestCose Shop", href: routes.shop, detail: "Shop updates and past orders" },
   { label: "WestCose World", href: "https://world.westcose.com", detail: "The playable coastal world" },
 ] as const;
 
@@ -57,9 +57,8 @@ export const serviceNavigation = serviceGroups.flatMap((group) =>
 ) as readonly NavigationItem[];
 
 export const studioNavigation = [
-  { label: "About Brandon", href: routes.studio, detail: "Experience, clients and studio work" },
-  { label: "Process", href: routes.process, detail: "From brief to handoff" },
-  { label: "Capabilities", href: routes.capabilities, detail: "Tools and production skills" },
+  { label: "About Brandon", href: routes.studio, detail: "Experience and the WestCose studios" },
+  { label: "Capabilities", href: routes.capabilities, detail: "Tools, production skills and deliverables" },
   { label: "Contact", href: routes.contact, detail: "Get in touch" },
 ] as const satisfies readonly NavigationItem[];
 export const legalNavigation = [

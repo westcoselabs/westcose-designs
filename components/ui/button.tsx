@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TransitionLink as Link } from "@/components/navigation/page-transition";
 import type {
   ButtonHTMLAttributes,
   ComponentProps,

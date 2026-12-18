@@ -1,6 +1,6 @@
 "use client";
 import { usePathname } from "next/navigation";
-import Link from "next/link";
+import { TransitionLink as Link } from "@/components/navigation/page-transition";
 import type { ComponentProps } from "react";
 
 export function FooterRouteLink({
