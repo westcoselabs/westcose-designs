@@ -334,5 +334,4 @@ export const apparelMarkup = `
   </div>
   <p class="src styled close-src">Summer 2026 campaign · motel</p>
 </section>
-<div class="sf-tape" aria-hidden="true"><div><span>Design a merch collection</span><span>Tees</span><span>Sweatshirts</span><span>Hats</span><span>Patches</span><span>Stickers</span><span>Print-ready files</span><span>Open late</span><span>Design a merch collection</span><span>Tees</span><span>Sweatshirts</span><span>Hats</span><span>Patches</span><span>Stickers</span><span>Print-ready files</span><span>Open late</span></div></div>
 `;

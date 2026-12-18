@@ -20,9 +20,13 @@ export async function GET(
       // next.config.ts traces the exact files registered in the manifest.
       /* turbopackIgnore: true */ path.join(/* turbopackIgnore: true */ process.cwd(), "content/proof-media", artwork),
     );
+    const svg = artwork.endsWith(".svg");
     return new Response(bytes, {
       headers: {
-        "Content-Type": "image/webp",
+        "Content-Type": svg ? "image/svg+xml" : "image/webp",
+        ...(svg && {
+          "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox",
+        }),
         "Cache-Control": "private, max-age=3600",
         "X-Robots-Tag": "noindex",
         "X-Content-Type-Options": "nosniff",

@@ -9,7 +9,6 @@ import { editorialMetadata } from "@/lib/content/editorial-metadata";
 import { EditorialDocument } from "@/components/interior/editorial-document";
 const legacyServices = {
   "illustration-design": "illustration",
-  "website-design": "web-interface",
 } as const;
 type Props = { params: Promise<{ page: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

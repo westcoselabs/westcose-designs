@@ -338,15 +338,15 @@
             }
           },
           {
-            "title": "Red Impala",
+            "title": "Fire & Water",
             "artwork": {
-              "src": "/api/proof-media/westcose-art-red-impala.webp",
-              "smallSrc": "/api/proof-media/westcose-art-red-impala-small.webp",
-              "fullSrc": "/api/proof-media/westcose-art-red-impala-full.webp",
-              "width": 1350,
-              "height": 1080,
-              "alt": "A red lowrider rises above a partially visible front wheel.",
-              "caption": "Red Impala",
+              "src": "/api/proof-media/westcose-art-fire-water.webp",
+              "smallSrc": "/api/proof-media/westcose-art-fire-water-small.webp",
+              "fullSrc": "/api/proof-media/westcose-art-fire-water-full.webp",
+              "width": 1080,
+              "height": 1350,
+              "alt": "A skeletal motorcyclist rides through orange flames and deep blue waves.",
+              "caption": "Fire & Water",
               "fit": "contain",
               "inspectDetail": true,
               "provenance": "Unverified",
@@ -528,8 +528,8 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "Web Design",
-      "description": "WestCose Labs is my web design and development practice for business websites and custom interfaces.",
+      "title": "Web Design in Bakersfield, CA",
+      "description": "Bakersfield web design by Brandon Francis. Explore five websites at desktop and phone widths, then visit WestCose Labs for websites, software and games.",
       "noIndex": true
     },
     "composition": "sheet",
@@ -1127,8 +1127,8 @@
     "id": "service-print-design",
     "type": "service",
     "slug": "print-design",
-    "title": "Business Cards, Flyers & Signs",
-    "summary": "Design a coordinated set of printed pieces, with each layout sized for the way people actually read it.",
+    "title": "Cards, Flyers, Signs & Stickers",
+    "summary": "Get business cards, flyers, signs and stickers designed to your printer’s specifications. You receive a digital proof and print-ready files.",
     "hero": {
       "src": "/api/proof-media/print-collateral.webp",
       "smallSrc": "/api/proof-media/print-collateral-small.webp",
@@ -1145,15 +1145,15 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "Business Cards, Flyers & Signs",
-      "description": "Design a coordinated set of printed pieces, with each layout sized for the way people actually read it.",
+      "title": "Business Cards, Flyers, Signs & Stickers",
+      "description": "Get a digital proof and print-ready files for business cards, flyers, signs and custom stickers. Order directly from the printer you choose.",
       "noIndex": true
     },
     "composition": "sheet",
     "opening": {
       "eyebrow": "Services",
-      "title": "Business Cards, Flyers & Signs",
-      "intro": "Design a coordinated set of printed pieces, with each layout sized for the way people actually read it."
+      "title": "Cards, Flyers, Signs & Stickers",
+      "intro": "I design business cards, flyers, signs and stickers. You get print-ready files for the printer you choose."
     },
     "sections": [
       {
@@ -1161,7 +1161,7 @@
         "id": "brief",
         "title": "What to bring",
         "paragraphs": [
-          "Bring your logo, final copy, printer specifications, finished sizes, quantities and the sign’s approximate viewing distance."
+          "Bring your logo, wording, finished sizes and any templates or file requirements from your printer."
         ]
       },
       {
@@ -1179,7 +1179,7 @@
           },
           {
             "title": "Proof for the vendor",
-            "description": "Check front and back, trim, bleed, margins, stock and final size before supplying files."
+            "description": "Check the size, bleed and margins against your printer’s template and include a cut path for custom stickers."
           }
         ]
       },
@@ -1194,7 +1194,7 @@
           },
           {
             "title": "Print-ready handoff",
-            "description": "Vendor-ready PDFs with bleed, color, and any finishing instructions."
+            "description": "You get approved PDFs to send to your printer. The print shop handles production and delivery."
           }
         ]
       }

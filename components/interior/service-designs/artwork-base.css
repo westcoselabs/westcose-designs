@@ -1,0 +1,491 @@
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) {
+  --ink: #0c0c0b;
+  --ink-2: #151614;
+  --ink-3: #1d1e1c;
+  --bone: #ece8dc;
+  --paper: #f6f3eb;
+  --white: #fffdfa;
+  --muted: #8f8b80;
+  --soft: #c9c5b8;
+  --orange: #ec5b2a;
+  --orange-2: #d94c1e;
+  --warm: #e18453;
+  --gold: #e0a63a;
+  --green: #315947;
+  --sage: #a7c2aa;
+  --line: rgba(236, 232, 220, 0.12);
+  --line2: rgba(236, 232, 220, 0.22);
+  --line-d: rgba(12, 12, 11, 0.12);
+  --line-d2: rgba(12, 12, 11, 0.22);
+  --accent: var(--orange);
+  --display: var(--font-westcose-display), "Arial Narrow", sans-serif;
+  --sans: var(--font-westcose-body), system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --gut: clamp(16px, 4vw, 56px);
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-io: cubic-bezier(0.7, 0, 0.2, 1);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) {
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) img,
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) svg,
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) video,
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) canvas {
+  display: block;
+  max-width: 100%;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) a {
+  color: inherit;
+  text-decoration: none;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) button,
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) input,
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) select,
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) textarea {
+  font: inherit;
+  color: inherit;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) section {
+  position: relative;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) :is(h1, h2, h3) {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: normal;
+  text-wrap: wrap;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) p {
+  font-size: inherit;
+  line-height: inherit;
+  max-width: none;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) p + p {
+  margin: 0;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) a {
+  text-underline-offset: auto;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) section[id] {
+  scroll-margin-top: 90px;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) [hidden] {
+  display: none !important;
+}
+/* type */
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .mono {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: var(--accent);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(54px, 7.6vw, 138px);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .h1 .ln {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.03em;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .h1 .ln > span {
+  display: inline-block;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .o {
+  font-style: normal;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--stroke, currentColor);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(44px, 6vw, 100px);
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .h2 em {
+  font-style: normal;
+  color: var(--accent);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .lede {
+  font-size: clamp(16px, 1.3vw, 19px);
+  color: var(--soft);
+  max-width: 50ch;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .light .lede,
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .lede.d {
+  color: #47453f;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .src {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-transform: none;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .src::before {
+  content: "Source · ";
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .src.mock::before {
+  content: "Mockup · ";
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .src.photo::before {
+  content: "Photograph · ";
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .src.flat::before {
+  content: "Flat lay · ";
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .src.render::before {
+  content: "In-game capture · ";
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .src.demo::before {
+  content: "Demonstration · ";
+}
+
+/* buttons + chips */
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 54px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    box-shadow 0.3s;
+  white-space: nowrap;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  transition: transform 0.35s var(--ease);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn:hover svg {
+  transform: translateX(4px);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn .ext {
+  transform: rotate(-45deg);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn:hover .ext {
+  transform: rotate(-45deg) translateX(4px);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-solid {
+  background: var(--bone);
+  color: var(--ink);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-solid:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-accent {
+  background: var(--accent);
+  color: var(--ink);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-accent:hover {
+  background: var(--white);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-ink {
+  background: var(--ink);
+  color: var(--bone);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-ink:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-line {
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-line:hover {
+  background: currentColor;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-line:hover > * {
+  color: var(--ink);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-line:hover span,
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-line:hover svg {
+  filter: invert(1);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line2);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--soft);
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .chip:hover {
+  border-color: var(--accent);
+  color: var(--bone);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .chip.on,
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .chip[aria-pressed="true"],
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .chip[aria-selected="true"] {
+  background: var(--bone);
+  color: var(--ink);
+  border-color: var(--bone);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .light .chip {
+  border-color: var(--line-d2);
+  color: #3b3a35;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .light .chip:hover {
+  color: var(--ink);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .light .chip.on,
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .light .chip[aria-pressed="true"],
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .light .chip[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--bone);
+  border-color: var(--ink);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .ico {
+  width: 16px;
+  height: 16px;
+}
+
+/* glass */
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .glass {
+  position: relative;
+  background: linear-gradient(180deg, rgba(236, 232, 220, 0.1), rgba(236, 232, 220, 0.035));
+  border: 1px solid rgba(236, 232, 220, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 10px 30px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, 0.14), transparent 45%);
+}
+
+/* shared sections ================= */
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .sec {
+  padding: clamp(90px, 11vw, 170px) var(--gut);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .light {
+  background: var(--paper);
+  color: var(--ink);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .light .eyebrow {
+  color: #6a675f;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .sec-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 24px 60px;
+  align-items: end;
+  margin-bottom: clamp(34px, 5vw, 70px);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .sec-head .eyebrow {
+  margin-bottom: 18px;
+}
+@media (max-width: 980px) {
+  .wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .sec-head {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* the brief: what to bring */
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .ask {
+  list-style: none;
+  display: grid;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .ask li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .ask li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .light .ask li {
+  border-color: var(--line-d);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .ask li i {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  padding-top: 5px;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .ask li b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 22px;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .ask li span {
+  color: var(--soft);
+  font-size: 15px;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .light .ask li span {
+  color: #55534c;
+}
+
+/* loupe */
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .loupe {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 250px;
+  height: 250px;
+  margin: -125px 0 0 -125px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 96;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.2s,
+    transform 0.25s var(--ease);
+  background-repeat: no-repeat;
+  background-color: #fff;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+    inset 0 22px 40px rgba(255, 255, 255, 0.18),
+    inset 0 -24px 44px rgba(0, 0, 0, 0.35),
+    0 24px 60px rgba(0, 0, 0, 0.6);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .loupe.on {
+  opacity: 1;
+  transform: scale(1);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .loupe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(70% 45% at 30% 14%, rgba(255, 255, 255, 0.35), transparent 50%);
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .loupe b {
+  position: absolute;
+  left: 50%;
+  bottom: -34px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .loupe b:empty {
+  display: none;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) [data-loupe] {
+  cursor: zoom-in;
+}
+
+/* reveal helpers */
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) [data-split] .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.04em;
+}
+.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) [data-split] .w > span {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) * {
+    scroll-behavior: auto !important;
+  }
+}

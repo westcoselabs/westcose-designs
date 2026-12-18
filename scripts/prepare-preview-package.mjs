@@ -14,6 +14,7 @@ const directories = [
   "styles",
   "public",
   "content/proof-motion",
+  "content/proof-media/web-interface/browser",
 ];
 const files = [
   ...JSON.parse(await fs.readFile("content/proof-media-manifest.json", "utf8"))

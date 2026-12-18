@@ -1,15 +1,22 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePageLink } from "@/components/navigation/page-transition";
 import "./service-fonts.css";
 
 const runtimes = {
   apparel: () => import("./apparel-runtime.mjs"),
+  game: () => import("./game-runtime.mjs"),
+  identity: () => import("./identity-runtime.mjs"),
   logo: () => import("./logo-runtime.mjs"),
+  packaging: () => import("./packaging-runtime.mjs"),
+  print: () => import("./print-runtime.mjs"),
+  web: () => import("./web-runtime.mjs"),
 };
 
 export function ServiceDesign({ design, markup }: { design: keyof typeof runtimes; markup: string }) {
   const layout = useRef<HTMLDivElement>(null);
+  const follow = usePageLink();
 
   useEffect(() => {
     const root = layout.current;
@@ -44,6 +51,7 @@ export function ServiceDesign({ design, markup }: { design: keyof typeof runtime
       ref={layout}
       className={`wc-${design}-service`}
       data-nav-surface="dark"
+      onClick={follow}
       dangerouslySetInnerHTML={{ __html: markup }}
     />
   );

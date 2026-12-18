@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   outputFileTracingIncludes: {
+    "/website-design/media/*": ["./content/proof-media/web-interface/browser/*.webp"],
     "/api/capabilities": ["./output/pdf/westcose-capabilities-review.pdf"],
     "/api/proof-media/*": [...proofMedia.map(asset => asset.file), ...serviceDesignMedia].map(file => "./content/proof-media/" + file),
     "/api/proof-motion/*": ["./content/proof-motion/**/*"],

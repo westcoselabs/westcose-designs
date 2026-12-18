@@ -347,36 +347,6 @@
   background: radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, 0.14), transparent 45%);
 }
 
-.wc-interior .wc-apparel-service .sf-tape {
-  background: var(--accent);
-  color: var(--ink);
-  height: 56px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  white-space: nowrap;
-}
-.wc-interior .wc-apparel-service .sf-tape div {
-  display: flex;
-  gap: 36px;
-  font-family: var(--display);
-  font-weight: 700;
-  text-transform: uppercase;
-  font-size: 24px;
-  animation: wc-apparel-tape 30s linear infinite;
-  padding-left: 36px;
-}
-.wc-interior .wc-apparel-service .sf-tape span::after {
-  content: "✦";
-  margin-left: 36px;
-  font-size: 16px;
-  vertical-align: middle;
-}
-@keyframes wc-apparel-tape {
-  to {
-    transform: translateX(-50%);
-  }
-}
 /* ================= shared sections ================= */
 .wc-interior .wc-apparel-service .sec {
   padding: clamp(90px, 11vw, 170px) var(--gut);
@@ -700,9 +670,6 @@
 @media (prefers-reduced-motion: reduce) {
   .wc-interior .wc-apparel-service * {
     scroll-behavior: auto !important;
-  }
-  .wc-interior .wc-apparel-service .sf-tape div {
-    animation: none;
   }
 }
 
