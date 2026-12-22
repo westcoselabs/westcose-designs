@@ -57,7 +57,7 @@ corepack npm run build
 - Scene 06 keeps its destinations as server-rendered links and progressively mounts a demand-rendered React Three Fiber orbit only on capable fine-pointer desktops near the viewport. Touch, reduced-motion, forced-colors, and WebGL-failure paths use the static selector.
 - Scene 06 owns its scroll-to-Scene 07 white handoff locally. The orbit slows as the handoff resolves, and CSS sticky positioning remains the sole pin owner.
 - The approved Scene 07 is the Daylight email-led close. The dedicated interior `/start-a-project/` proof reuses the server-validated React Hook Form and Zod brief. The Node route retains its streaming body cap, honeypot, best-effort rate limit, escaped email templates, Resend batch delivery, and idempotent retry key.
-- Live project-brief delivery requires `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, and `CONTACT_TO_EMAIL`; see `.env.example`.
+- Both forms use the same server-only `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` and `CONTACT_TO_EMAIL`. Run `node --import tsx --test scripts/test-note.mjs scripts/test-contact.mjs` to check both delivery paths without sending mail.
 - Patch Logo 02 is the served navigation mark. The supplied six-up `W.svg` source is preserved, while its isolated monogram geometry is served as a clean derivative.
 - `Portfolio`, `scenes`, and the original `illustrations` files remain protected source assets except for the two source files explicitly moved into their canonical public locations for Phase 6. Web derivatives live under `public/experience` and `public/brand`.
 - The portfolio contains 27 client and studio projects. Garces remains deferred for attribution review. New project content is private during review.

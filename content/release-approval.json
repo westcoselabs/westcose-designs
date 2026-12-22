@@ -25,15 +25,15 @@
     },
     "inboxDelivery": {
       "status": "passed",
-      "evidence": "2026-12-22 22:07 UTC. Start a Project test WC-B0C6CBB8 used the protected production Vercel handler dpl_5ZwEgHDycsRUDzbfRY8GvJztatFo. HTTP 200 and matching reference. Resend delivered the branded studio brief and customer receipt. Both verified in the owner's Gmail Inbox. See seo/phase-2-launch.md for routing and test scope."
+      "evidence": "2026-12-22. Start a Project WC-B0C6CBB8 on dpl_5ZwEgHDycsRUDzbfRY8GvJztatFo and Contact Us 8C476E75 on dpl_4DgzN15NNGhmCUtWXVUM3NFiURCc used production Resend behind Vercel protection. Both returned HTTP 200 and matching references. Studio notices and visitor acknowledgments verified in the owner's Gmail Inbox. See seo/phase-2-launch.md for routing and test scope."
     },
     "hostAndCanonicalDomain": {
       "status": "pending",
-      "evidence": ""
+      "evidence": "Both domains verified in Vercel. Local public-host rehearsal passed all 54 HTTPS canonicals and both HTTP and www redirects. Public DNS still points at Bluehost. Verify the exact staged release, current DNS backup, domain routing and HTTPS before marking complete."
     },
     "realDeviceAndPerformance": {
       "status": "pending",
-      "evidence": ""
+      "evidence": "See seo/redesign-preflight.md for Chromium and WebKit automation and measured desktop and mobile loads. Physical Safari and Android Chrome tests on cellular remain open."
     },
     "wordpressBackupAndRestore": {
       "status": "passed",

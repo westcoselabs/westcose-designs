@@ -21,6 +21,8 @@ export default async function ServicesPage() {
     <nav className="wi-editorial-utility" aria-label="More about the studio">
       <Link href={routes.studio}>Meet Brandon ↗</Link>
       <Link href={routes.capabilities}>Explore capabilities ↗</Link>
+      <Link href={routes.industries}>Design by industry ↗</Link>
+      <Link href={routes.insights}>Read design field notes ↗</Link>
     </nav>
     <ProjectClose title="Tell me what you have in mind" /></div></div>;
 }

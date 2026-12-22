@@ -6,6 +6,7 @@ export const routes = {
   brief: "/start-a-project/",
   contact: "/contact-us/",
   capabilities: "/capabilities/",
+  industries: "/industries/",
   insights: "/insights/",
   privacy: "/privacy-policy/",
   labs: "/westcose-labs/",

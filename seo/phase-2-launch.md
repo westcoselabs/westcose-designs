@@ -4,10 +4,12 @@
 
 Launch the full Next.js redesign on Vercel when delivery and production checks pass. Use the [smaller site](../recovery/README.md) only if a rollback is needed. Google already saw the hosting suspension, so close the remaining checks promptly. The [Search Console baseline](phase-1-recovery.md) is the reference for recovery. An earlier copy of WordPress is in the owner's possession. It has not been restored or independently tested.
 
+See the [final preflight report](redesign-preflight.md) for Contact Us delivery, the current private build, crawl results and remaining release steps. Earlier preview URLs below are test records only.
+
 | Item | Current state |
 | --- | --- |
 | Public traffic | On December 22 the apex returned 302 to the Bluehost suspension page. No launch or new sitemap submission has occurred. |
-| Full design | [Private Vercel preview](https://westcose-designs-8kcvr9dko-westcoselabs.vercel.app). Vercel sign-in and local review credentials are required. Search crawlers are blocked. |
+| Full design | [Latest protected deployment](https://westcose-designs-613hqj37t-westcoselabs.vercel.app). Vercel sign-in and local review credentials are required. Search crawlers are blocked. |
 | Release content | 54 intended canonical pages including all eight services, 27 approved projects, three industry pages and four articles. The gallery includes seven features and 20 supporting projects, with 26 additional pieces grouped into the work. |
 | Legacy links | All 124 entries in the [migration map](migration-map.json) remain in force. There are 11 HTTP 200 responses, 19 permanent redirects, 92 retired URLs and two expected 404s. Keep both legacy image files. Previous-order assistance stays outside the sitemap. |
 | Contact | Send public inquiries to westcose.co@gmail.com. Phone and text use (612) 741-7277. The owner uses no domain inbox. Technical web inquiries point to [WestCose Labs](https://westcoselabs.com/contact). |
@@ -40,7 +42,13 @@ At 2:07 PM Pacific, the redesigned Start a Project form running locally sent a s
 - **Sender** — The [verified sending domain](https://resend.com/domains/e4730d60-1bbe-400e-84a6-582cb07e0d91) uses one DKIM TXT at `resend._domainkey.briefs` and CNAMEs `rsend.briefs` and `send.briefs` to `rsend.forge.rmta.net` and `send.forge.rmta.net`. Both Bluehost nameservers served the records. Receiving at Resend remains off. The original website and mail records were preserved.
 - **Credentials** — The [Vercel production settings](https://vercel.com/westcoselabs/westcose-designs/settings/environment-variables) contain a domain-restricted sending-only `RESEND_API_KEY` stored as a secret, `CONTACT_FROM_EMAIL` set to `WestCose Designs <hello@briefs.westcosedesigns.com>` and `CONTACT_TO_EMAIL` set to `westcose.co@gmail.com`. A temporary Vercel test credential was revoked after use. Never commit credentials or enable this key for general previews.
 - **Messages** — [HTML templates](../lib/project-emails.ts) use live text, inline styles and a layout that does not depend on remote images. The studio message includes the project type, name, email, company, summary, budget, timing, production details and reply action. The client receives a short confirmation with a reference. The test used the same Gmail address for both roles. The [mocked test](../scripts/test-contact.mjs) independently checks reply routing with distinct addresses, escaping, retry identity and error handling.
-- **Scope** — Delivery evidence covers the Start a Project form. A separate contact note feature was being edited in the workspace during the test and is outside that evidence. Check any additional mail path before including it in a release. Repeat a controlled smoke test from the final staged site if the handler, form, deployment settings or template changes.
+- **Scope** — This test covered Start a Project. A separate test covered Contact Us below. Repeat delivery checks if the mail handler, recipient, credentials or template changes.
+
+### Contact Us delivery verified on December 22, 2026
+
+The [protected Vercel deployment](https://vercel.com/westcoselabs/westcose-designs/4DgzN15NNGhmCUtWXVUM3NFiURCc) served the card and handled a single synthetic Packaging & Labels submission at 2:25 PM Pacific. The form displayed its receipt after HTTP 200. Both [Gmail Inbox messages](https://mail.google.com/mail/u/1/#search/in%3Ainbox+from%3Ahello%40briefs.westcosedesigns.com+8C476E75) matched reference `8C476E75`. The same owner address played both roles. Separate mocked tests verify visitor and studio reply addresses, escaping, deduplication, throttling and provider errors. The visitor receipt omits the private note. The live send used the production Resend credentials. The test credential for Vercel access was revoked.
+
+Both forms now use the same three server settings. A failed receipt after a successful studio send will show a receipt warning without asking the visitor to duplicate their submission. The later keyboard-focus and layout adjustments leave the delivery handler and templates unchanged.
 
 ### Prepare the full release
 
@@ -54,12 +62,12 @@ Push-Location -LiteralPath $site
 npm ci
 npm run release:check
 Pop-Location
-node --import tsx --test scripts/test-contact.mjs
+node --import tsx --test scripts/test-contact.mjs scripts/test-note.mjs
 ```
 
 The release checker in the generated site should continue to report pending evidence until it is recorded. It checks only variables available to that process. A local shell cannot see the project's production secrets. The automated contact test intercepts all provider requests. See the separate Gmail evidence above for the actual test.
 
-For local preview, run the following from the repository after creating the isolated package. Use only the local, ignored preview file and a loopback address. Do not copy any environment files into a package.
+For local preview, run the following from the repository after creating the isolated package. Use only the local, ignored preview file and a loopback address. Do not copy any environment files into a package. The homepage and robots.txt are generated during compilation. Use the same mode at build time and runtime, including on Vercel. The crawler checks for homepage links to catch an accidental single-page build.
 
 ```powershell
 $site = Get-Content -LiteralPath output/recovery/design.txt -Raw

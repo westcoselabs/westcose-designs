@@ -121,6 +121,8 @@ export function mountDesign(root) {
     if (still.matches) return;
     try {
       const { mountGlass } = await import("./web-glass-showcase.mjs");
+      // Let the browser paint the first screen before compiling the glass shaders.
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       if (signal.aborted || token !== generation) return;
       dispose = mountGlass(show, compact.matches, restore);
     } catch {

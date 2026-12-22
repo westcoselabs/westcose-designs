@@ -19,9 +19,11 @@ assert(
   !staged || cloud,
   "Staging checks require this project’s protected deployment URL",
 );
-const productionBuild = staged || isPublic;
+const rehearsal = process.argv.includes("--local-production");
+assert(!rehearsal || local, "A local rehearsal must stay on loopback");
+const productionBuild = staged || isPublic || rehearsal;
 const headers = {};
-if (!isPublic) {
+if (!isPublic && !rehearsal) {
   const {
     WESTCOSE_PREVIEW_USER: user,
     WESTCOSE_PREVIEW_PASSWORD: password,
@@ -33,8 +35,10 @@ if (!isPublic) {
       "Basic " + Buffer.from(user + ":" + password).toString("base64");
   }
   if (cloud) {
-    assert(token);
-    headers["x-vercel-trusted-oidc-idp-token"] = token;
+    const automation = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
+    assert(token || automation);
+    if (automation) headers["x-vercel-protection-bypass"] = automation;
+    else headers["x-vercel-trusted-oidc-idp-token"] = token;
   }
 }
 const get = (p, method = "GET") => {
@@ -52,6 +56,7 @@ const issues = [],
   descriptions = new Set(),
   media = new Set(),
   incoming = new Set(),
+  outgoing = new Map(),
   external = new Set(),
   summaries = [];
 const failures = (p, reason) => issues.push(p + " " + reason);
@@ -70,7 +75,7 @@ const batch = async (items, action) => {
     }),
   );
 };
-if (!isPublic) {
+if (!isPublic && !rehearsal) {
   const r = await fetch(base + "/portfolio/", { redirect: "manual" });
   assert(cloud ? [302, 401, 403].includes(r.status) : r.status === 401);
   await r.body?.cancel();
@@ -79,16 +84,27 @@ const sitemap = await get("/sitemap.xml");
 assert.equal(sitemap.status, 200);
 const xml = await sitemap.text();
 const links = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+assert.equal(links.length, new Set(links).size, "Duplicate sitemap locations");
 assert.deepEqual(
   new Set(links),
   new Set((productionBuild ? paths : ["/"]).map((p) => origin + p)),
 );
-const robots = await (await get("/robots.txt")).text();
+const robotsResponse = await get("/robots.txt");
+assert.equal(robotsResponse.status, 200);
+const robots = await robotsResponse.text();
+assert(robots.includes("Sitemap: " + origin + "/sitemap.xml"));
 assert.equal(/Disallow: \/(?:\r?\n|$)/.test(robots), !productionBuild);
 await batch(paths, async (p) => {
   const res = await get(p);
   assert.equal(res.status, 200);
   const html = await res.text();
+  if (p === "/") {
+    // The homepage is generated at build time. Runtime-only flags can leave
+    // visitors with the single-page fallback even when all routes return 200.
+    for (const target of ["/shop/", "/website-design/", "/portfolio/", "/contact-us/", "/start-a-project/"]) {
+      assert(html.includes('href="' + target + '"'), "missing homepage link " + target);
+    }
+  }
   assert.equal(
     (res.headers.get("x-robots-tag") ?? "").includes("noindex"),
     !isPublic,
@@ -134,6 +150,8 @@ await batch(paths, async (p) => {
     "sms:+16127417277",
   ])
     if (!html.includes(value)) failures(p, "missing " + value.split(":")[0]);
+  const destinations = new Set();
+  outgoing.set(p, destinations);
   for (const m of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
     const url = new URL(m[1], origin + p);
     if (!url.href.startsWith("https://") && !m[1].startsWith("/")) continue;
@@ -142,6 +160,7 @@ await batch(paths, async (p) => {
       continue;
     }
     incoming.add(url.pathname);
+    if (paths.includes(url.pathname)) destinations.add(url.pathname);
     if (
       !paths.includes(url.pathname) &&
       url.pathname !== "/return-policy/" &&
@@ -214,7 +233,11 @@ await batch(media, async (p) => {
   )
     failures(p, "asset status " + r.status);
 });
-const orphans = paths.filter((p) => !incoming.has(p));
+// A group of pages can link to one another without any path from the homepage.
+const reachable = new Set(["/"]);
+for (const source of reachable)
+  for (const target of outgoing.get(source) ?? []) reachable.add(target);
+const orphans = paths.filter((p) => !reachable.has(p));
 const results = {
   base,
   pages: summaries.length,
@@ -223,6 +246,7 @@ const results = {
   media: media.size,
   titles: titles.size,
   descriptions: descriptions.size,
+  reachable: reachable.size,
   orphans,
   failures: issues.length,
 };
@@ -230,13 +254,15 @@ fs.writeFileSync(
   path.join(
     site,
     "..",
-    isPublic
-      ? "public-check.json"
-      : staged
-        ? "staged-check.json"
-        : cloud
-          ? "hosted-check.json"
-          : "local-check.json",
+    rehearsal
+      ? "simulation-check.json"
+      : isPublic
+        ? "public-check.json"
+        : staged
+          ? "staged-check.json"
+          : cloud
+            ? "hosted-check.json"
+            : "local-check.json",
   ),
   JSON.stringify(
     { results, issues, summaries, external: [...external] },

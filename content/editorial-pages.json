@@ -672,7 +672,7 @@
         "id": "inquiries",
         "title": "Information you choose to send.",
         "paragraphs": [
-          "The project brief asks for contact details and information about the work you are considering. WestCose uses that information to review the inquiry, respond and discuss the project. Please provide only what is needed for that conversation."
+          "The contact card asks for your name, email address and a note, plus a phone number if you want a call or text. The project brief also asks about the work you are considering. WestCose uses that information to review the inquiry, respond and discuss the project. Please provide only what is needed for that conversation."
         ]
       },
       {
@@ -680,7 +680,7 @@
         "id": "delivery",
         "title": "Delivering the inquiry.",
         "paragraphs": [
-          "Submissions are sent to the studio through Resend, the email delivery provider used by the site. If you contact the studio directly by email, your message is handled through the email services involved in that exchange.",
+          "Resend delivers contact cards and project briefs to the studio’s inbox and sends a confirmation to the address you enter. The website does not keep its own copy. If you contact the studio directly by email, your message is handled through the email services involved in that exchange.",
           "Do not include passwords, payment-card information or sensitive personal records in the project summary. If a project requires confidential material, discuss an appropriate way to share it first."
         ]
       },
