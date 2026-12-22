@@ -67,11 +67,14 @@ async function batch(items, action) {
 }
 const sitemap = await get("/sitemap.xml");
 assert.equal(sitemap.status, 200);
+assert.match(sitemap.headers.get("content-type") ?? "", /xml/i);
 const xml = await sitemap.text();
 const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 assert.equal(locs.length, 36);
 assert.deepEqual(new Set(locs), new Set(expected.map((p) => origin + p)));
-const robots = await (await get("/robots.txt")).text();
+const robotResponse = await get("/robots.txt");
+assert.equal(robotResponse.status, 200);
+const robots = await robotResponse.text();
 assert(
   robots.includes("Sitemap: " + origin + "/sitemap.xml") &&
     !/Disallow:\s*\//i.test(robots),
@@ -210,6 +213,22 @@ assert.equal(
   new URL(alias.headers.get("location"), base).href,
   base.origin + "/portfolio/?service=logo-design",
 );
+if (isLive) {
+  for (const [path, target] of [
+    ["/", "/"],
+    ["/website-design/", "/website-design/"],
+    ["/work?service=logo-design", "/portfolio/?service=logo-design"],
+    ["/services/logo-design/", "/logo-design/"],
+  ]) {
+    const r = await fetch("https://www.westcosedesigns.com" + path, {
+      redirect: "manual",
+      signal: AbortSignal.timeout(20000),
+    });
+    assert([301, 308].includes(r.status), "www redirect for " + path);
+    assert.equal(r.headers.get("location"), origin + target);
+    await r.body?.cancel();
+  }
+}
 if (local) {
   // Simulate the external Host and scheme forwarded by the production edge.
   function atDomain(host, path, scheme = "https") {
@@ -250,7 +269,11 @@ if (local) {
     assert([301, 308].includes(r.statusCode));
     assert.equal(r.headers.location, origin + target);
   }
-  const dir = fs.readFileSync("output/recovery/candidate.txt", "utf8");
+}
+// Include video, alternate artwork and other lazy assets absent from HTML
+// when a copy of the matching release is available for the live check.
+if (local || (isLive && fs.existsSync("output/recovery/candidate.txt"))) {
+  const dir = fs.readFileSync("output/recovery/candidate.txt", "utf8").trim();
   const files = fs.readdirSync(dir + "/public/work-media");
   assert.equal(files.length, selection.derivatives);
   for (const file of files) media.add("/work-media/" + file);
