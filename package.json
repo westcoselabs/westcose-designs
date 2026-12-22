@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "recovery:package": "node --conditions=react-server --import tsx scripts/package-recovery.mjs",
+    "recovery:check": "node scripts/check-recovery.mjs",
     "prebuild": "tsx scripts/check-release.ts --build",
     "release:check": "tsx scripts/check-release.ts",
     "release:review": "tsx scripts/build-release-review.mjs",

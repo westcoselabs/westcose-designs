@@ -115,14 +115,14 @@ export function previewProjects(projects: ContentProject[]) {
 }
 
 // Alternate client, studio and print projects after the hand-picked opening sequence.
-function directory(projects: ContentProject[]) {
+function directory(projects: ContentProject[], includeCollection: boolean) {
   const bySlug = new Map(projects.map(project => [project.slug, project]));
   const select = (slugs: string[]) => slugs.flatMap(slug => {
     const item = bySlug.get(slug);
     bySlug.delete(slug);
     return item ? [item] : [];
   });
-  bySlug.delete("westcose-illustration");
+  if (!includeCollection) bySlug.delete("westcose-illustration");
   const first = select(preview.featured);
   const last = select(curation.secondary);
   const clients: ContentProject[] = [], art: ContentProject[] = [], print: ContentProject[] = [];
@@ -145,8 +145,8 @@ type Spotlight = {
   thumbnail: string; tone: string; application?: string; applicationAlt?: string;
 };
 
-export function portfolioData(projects: ContentProject[], localPreview: boolean) {
-  const visible = localPreview ? directory(projects) : projects;
+export function portfolioData(projects: ContentProject[], localPreview: boolean, includeCollection = false) {
+  const visible = localPreview ? directory(projects, includeCollection) : projects;
   const cards = visible.map(project => {
     const { slug, title, client, role, hero, services, industry, audiences } = project;
     const cover = localPreview ? covers[slug] : undefined;

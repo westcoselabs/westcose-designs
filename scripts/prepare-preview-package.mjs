@@ -44,6 +44,9 @@ const files = [
   "content/release-approval.json",
   "content/launch-scope.json",
   "content/portfolio-curation.json",
+  "content/portfolio-preview.json",
+  "content/showcase-sources.json",
+  "design/liquid-glass-2.glsl",
   "output/pdf/westcose-capabilities-review.pdf",
 ];
 const forbidden =

@@ -35,7 +35,7 @@
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
   }
-  & h1,
+  & .wc-hero-display,
   & p {
     margin: 0;
   }
@@ -79,27 +79,28 @@
     will-change: transform, opacity;
   }
   .kicker {
+    margin: 0;
     font: 600 clamp(10px, 1.3svh, 12.5px)/1.4 var(--wc-font-mono);
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: #7fd6d6;
   }
-  h1 {
+  .wc-hero-display {
     margin: clamp(10px, 2.1svh, 24px) 0 0 -0.03em;
     font: 700 clamp(46px, min(9.4svh, 5.75vw), 128px)/0.985 var(--wc-font-display);
     letter-spacing: -0.028em;
     text-transform: uppercase;
   }
-  h1 span {
+  .wc-hero-display span {
     display: block;
     overflow: clip;
     overflow-clip-margin: 0.06em;
   }
-  h1 b {
+  .wc-hero-display b {
     display: block;
     font-weight: inherit;
   }
-  h1 span:last-child {
+  .wc-hero-display span:last-child {
     color: #f4611d;
   }
   .lead {
@@ -180,10 +181,10 @@
   }
 
   /* The last word is drawn molten by the canvas. The text stays for reading and selecting. */
-  h1 .molten b {
+  .wc-hero-display .molten b {
     color: transparent;
   }
-  h1 .molten b::selection {
+  .wc-hero-display .molten b::selection {
     color: #fff;
     background: #f4611d66;
   }
@@ -281,19 +282,19 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (scripting: enabled) {
-  .wc-home-experience[data-opening-complete="false"] .wc-molten h1 b {
+  .wc-home-experience[data-opening-complete="false"] .wc-molten .wc-hero-display b {
     transform: translateY(105%);
   }
   .wc-home-experience[data-opening-complete="false"] .wc-molten :is(.kicker, .lead, .btn span) {
     opacity: 0;
   }
-  .wc-molten h1 b {
+  .wc-molten .wc-hero-display b {
     transition: transform 0.94s var(--ease);
   }
-  .wc-molten h1 span:nth-child(2) b {
+  .wc-molten .wc-hero-display span:nth-child(2) b {
     transition-delay: 0.08s;
   }
-  .wc-molten h1 span:nth-child(3) b {
+  .wc-molten .wc-hero-display span:nth-child(3) b {
     transition-delay: 0.16s;
   }
   .wc-molten :is(.kicker, .lead, .btn span) {
@@ -322,7 +323,7 @@
     & .line {
       font-size: clamp(11px, 1.25vw, 13px);
     }
-    & h1 {
+    & .wc-hero-display {
       font-size: min(9.1svh, 5.7vw);
     }
   }
@@ -337,7 +338,7 @@
     & .line {
       display: none;
     }
-    & h1 {
+    & .wc-hero-display {
       font-size: min(9.3svh, 6vw);
       margin-top: 0;
     }
@@ -360,7 +361,7 @@
   }
 }
 @media (min-aspect-ratio: 1/1) and (max-height: 370px) {
-  .wc-molten h1 {
+  .wc-molten .wc-hero-display {
     font-size: 8.4svh;
   }
   .wc-molten .copy .btn {
@@ -373,7 +374,7 @@
       top: calc(74px + 2.6svh);
       width: calc(100% - var(--gutter) * 2);
     }
-    & h1 {
+    & .wc-hero-display {
       font-size: clamp(32px, min(7.2svh, 14.35cqw), 86px);
       margin-top: 1.1svh;
     }
@@ -479,7 +480,7 @@
   .wc-molten .lead {
     display: none;
   }
-  .wc-molten h1 {
+  .wc-molten .wc-hero-display {
     font-size: min(6.4svh, 14.35cqw);
   }
   .wc-molten .copy {

@@ -1,14 +1,14 @@
 import type { ContentProject as Project, ContentSection } from "@/lib/content/model";
-import { briefUrl, projectUrl, routes } from "@/lib/interior/routes";
+import { briefUrl, projectUrl, routes, serviceLabels } from "@/lib/interior/routes";
 import { Artwork } from "./artwork";
 import { JobTicket, Action } from "./primitives";
 import { ContentSections } from "./content-sections";
 import { StructuredData } from "./structured-data";
 import { contentStructuredData } from "@/lib/seo/structured-data";
 
-export function ContentProject({project}: {project: Project}) {
+export function ContentProject({project, contactHref}: {project: Project; contactHref?: string}) {
   const service = project.close.service;
-  const inquiry = briefUrl(service, project.slug);
+  const inquiry = contactHref ?? briefUrl(service, project.slug);
   const action = service === "illustration" ? "Start an illustration project"
     : service === "apparel-merchandise" ? "Start an apparel project"
     : service === "print-design" ? "Start a print project" : "Start a project";
@@ -22,7 +22,10 @@ export function ContentProject({project}: {project: Project}) {
     <div className="brand-story__wrap">
       <JobTicket trail={[{label:"Work",href:routes.work},{label:project.title}]} />
       <header className="brand-story__opening">
-        <div>{project.client !== project.title && <span className="brand-story__client">{project.client}</span>}<h1 tabIndex={-1}>{project.title}</h1></div>
+        <div>
+          <h1 className="brand-story__client" tabIndex={-1}>{project.client} · {serviceLabels[project.services[0]]}</h1>
+          <p className="brand-story__title">{project.title}</p>
+        </div>
         <p className="brand-story__role">{project.role}</p>
       </header>
       <div className="brand-story__hero" style={{background:project.surface}}><Artwork artwork={project.hero} priority /></div>

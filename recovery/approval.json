@@ -1,0 +1,17 @@
+{
+  "approved": "2026-12-22",
+  "authority": "Owner approved the 27 designed projects and the designed portfolio directory for the interim website. Only these identities and their associated presentation artwork may ship.",
+  "projects": [
+    "greenfield", "lafferty-daniels", "mnt", "westcose-world", "vested",
+    "full-cycle-glass", "hillbilly-flannel", "eightysixd", "nineteenth-hole",
+    "kern-energy", "west-coast-construction", "simply-decorated", "proformance",
+    "nutra-zone", "cal-coast", "strands-co", "puck-heads", "westcose-illustration",
+    "hog", "lobos", "purple-riot", "yorba", "runnin-rowdy", "conspiracy-cards",
+    "lamberts-mobile-mechanic", "grape", "boss-plumbing"
+  ],
+  "audiences": {
+    "westcose-illustration": ["lifestyle", "streetwear"],
+    "westcose-world": ["lifestyle"],
+    "full-cycle-glass": ["lifestyle"]
+  }
+}

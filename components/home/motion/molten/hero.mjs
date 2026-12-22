@@ -117,7 +117,7 @@ export function mountMolten(stageEl, ready, failed) {
   const copy = $(".copy"),
     deck = $(".deck"),
     dots = all(".dots button"),
-    molten = $("h1 span:last-child"),
+    molten = $(".wc-hero-display span:last-child"),
     canvas = $("canvas");
   const heroStage = { gl: new Stage(canvas), ready: false };
   const abort = new AbortController();
@@ -404,7 +404,7 @@ export function mountMolten(stageEl, ready, failed) {
     const cta = local($(".btn", copy)),
       gut = copy.offsetLeft;
     const headline = Math.max(
-      ...all("h1 b").map((b) => {
+      ...all(".wc-hero-display b").map((b) => {
         const r = document.createRange();
         r.selectNodeContents(b);
         return r.getBoundingClientRect().right - off.e;

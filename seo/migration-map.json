@@ -42,7 +42,7 @@
       "old_url": "/category/graphic-design/",
       "decision": "redirect",
       "status": 301,
-      "destination": "/insights/",
+      "destination": "/services/",
       "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
       "verified_at": "2026-11-14T01:44:58.044Z",
       "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
@@ -51,7 +51,7 @@
       "old_url": "/category/illustrations/",
       "decision": "redirect",
       "status": 301,
-      "destination": "/insights/",
+      "destination": "/illustration-design/",
       "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
       "verified_at": "2026-11-14T01:44:58.044Z",
       "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
@@ -84,10 +84,19 @@
       "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
     },
     {
+      "old_url": "/creating-custom-illustration-designs-for-streetwear-brands-in-adobe-fresco/",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/illustration-design/",
+      "evidence": "Live WordPress crawl, December 17, 2026. Linked noindex article outside the sitemap.",
+      "verified_at": "2026-12-17",
+      "reason": "Practical article content incorporated into the corresponding service."
+    },
+    {
       "old_url": "/graphic-design-articles/",
       "decision": "redirect",
       "status": 301,
-      "destination": "/insights/",
+      "destination": "/services/",
       "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
       "verified_at": "2026-11-14T01:44:58.044Z",
       "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
@@ -982,6 +991,15 @@
       "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
       "verified_at": "2026-11-14T01:44:58.044Z",
       "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
+    },
+    {
+      "old_url": "/professional-graphic-design-with-west-cose-designs/",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/services/",
+      "evidence": "Live WordPress crawl, December 17, 2026. Linked noindex article outside the sitemap.",
+      "verified_at": "2026-12-17",
+      "reason": "Practical article content incorporated into the corresponding service."
     },
     {
       "old_url": "/return-policy/",

@@ -4,7 +4,8 @@ export function isPortfolioSpotlight(slug: string) {
   return curation.spotlight.includes(slug);
 }
 export function isExcludedProject(slug: string) {
-  return curation.excluded.includes(slug);
+  const excluded: readonly string[] = curation.excluded;
+  return excluded.includes(slug);
 }
 export function curateProjects<T extends { slug: string }>(
   projects: readonly T[],

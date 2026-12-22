@@ -4,15 +4,17 @@ import { editorialPath } from "../content/editorial-model";
 import { canPublishDocument } from "../content/publication";
 import { projectUrl, serviceRoutes } from "../interior/routes";
 import { absoluteUrl, siteConfig } from "./site";
+import { studioContact } from "../contact";
 export const organizationData = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": absoluteUrl("/#studio"),
   name: siteConfig.name,
   url: siteConfig.url,
-  email: "hello@westcosedesigns.com",
+  email: studioContact.email,
+  telephone: studioContact.dial,
   description:
-    "Independent graphic design studio in Bakersfield, California, working with brands across the United States.",
+    "Independent online graphic design studio serving Bakersfield, California and clients across the United States.",
   areaServed: { "@type": "Country", name: "United States" },
 };
 export function contentStructuredData(doc: ContentDocument) {

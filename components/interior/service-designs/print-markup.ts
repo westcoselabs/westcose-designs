@@ -10,7 +10,7 @@ const cardBack = `<div class="piece card card-back">
     <div>
       <b>Brandon Francis</b>
       <small>Designer &amp; Illustrator</small>
-      <span>hello@westcosedesigns.com</span>
+      <span>westcose.co@gmail.com</span>
       <span>westcosedesigns.com</span>
     </div>
   </div>`;

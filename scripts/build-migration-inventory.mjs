@@ -22,14 +22,18 @@ for (const path of [
   "/services/logo-design/",
   "/services/illustration/",
   "/services/web-interface/",
+  "/professional-graphic-design-with-west-cose-designs/",
+  "/creating-custom-illustration-designs-for-streetwear-brands-in-adobe-fresco/",
 ])
   paths.add(path);
 const redirects = {
   "/work/": "/portfolio/",
   "/contact/": "/contact-us/",
-  "/graphic-design-articles/": "/insights/",
-  "/category/graphic-design/": "/insights/",
-  "/category/illustrations/": "/insights/",
+  "/graphic-design-articles/": "/services/",
+  "/category/graphic-design/": "/services/",
+  "/category/illustrations/": "/illustration-design/",
+  "/professional-graphic-design-with-west-cose-designs/": "/services/",
+  "/creating-custom-illustration-designs-for-streetwear-brands-in-adobe-fresco/": "/illustration-design/",
   "/product/website-design/": "/website-design/",
   "/services/logo-design/": "/logo-design/",
   "/services/illustration/": "/illustration-design/",

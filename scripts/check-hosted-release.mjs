@@ -17,6 +17,18 @@ if (
   throw Error("Use an HTTPS URL without credentials and preview/public mode.");
 const base = url.origin;
 const headers = {};
+const edge = {};
+if (input.includes("--vercel-preview")) {
+  // Send the linked project's short-lived development identity only to its
+  // immutable Preview hostname. No redirects may forward these headers.
+  if (
+    mode !== "preview" ||
+    !/^westcose-designs-[a-z0-9]{9}-westcoselabs\.vercel\.app$/.test(url.host) ||
+    !process.env.VERCEL_OIDC_TOKEN
+  )
+    throw Error("Use a WestCose preview deployment and a local Vercel session.");
+  edge["x-vercel-trusted-oidc-idp-token"] = process.env.VERCEL_OIDC_TOKEN;
+}
 if (mode === "preview") {
   if (
     !process.env.WESTCOSE_PREVIEW_USER ||
@@ -28,13 +40,18 @@ if (mode === "preview") {
 const checks = [];
 async function get(path, auth = true) {
   return fetch(base + path, {
-    headers: auth ? headers : {},
+    headers: auth ? { ...edge, ...headers } : edge,
     redirect: "manual",
     signal: AbortSignal.timeout(20000),
   });
 }
 function check(name, passed) {
   checks.push({ name, passed });
+}
+if (input.includes("--vercel-preview")) {
+  const anonymous = await fetch(base, { redirect: "manual", signal: AbortSignal.timeout(20000) });
+  check("Vercel sign-in protects the preview", [302, 401, 403].includes(anonymous.status) &&
+    /noindex/.test(anonymous.headers.get("x-robots-tag") || ""));
 }
 const legacyMedia = JSON.parse(
   await fs.readFile("seo/legacy-media-manifest.json", "utf8"),
@@ -62,13 +79,20 @@ for (const path of [
   "/",
   "/portfolio/",
   "/start-a-project/",
+  "/capabilities/",
   "/api/capabilities/",
 ]) {
   const anonymous = await get(path, false);
   if (mode === "preview")
     check(`Preview denies anonymous ${path}`, anonymous.status === 401);
   const response = mode === "preview" ? await get(path) : anonymous;
-  check(`${path} returns 200`, response.status === 200);
+  const retired = path === "/api/capabilities/";
+  const expected = retired ? 410 : 200;
+  check(`${path} returns ${expected}`, response.status === expected);
+  if (retired)
+    check("Retired deck directs readers to the HTML page", (await response.text()).includes("/capabilities/") &&
+      /no-store/.test(response.headers.get("cache-control") || "") &&
+      /noindex/.test(response.headers.get("x-robots-tag") || ""));
   check(
     `${path} HSTS`,
     /max-age=\d+/.test(response.headers.get("strict-transport-security") || ""),

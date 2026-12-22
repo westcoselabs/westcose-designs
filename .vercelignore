@@ -35,6 +35,11 @@
 !/content/release-approval.json
 !/content/launch-scope.json
 !/content/portfolio-curation.json
+!/content/portfolio-preview.json
+!/content/showcase-sources.json
+!/design
+/design/*
+!/design/liquid-glass-2.glsl
 !/content/proof-media
 !/content/proof-motion
 !/output

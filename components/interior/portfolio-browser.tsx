@@ -9,7 +9,7 @@ import {
   Globe, MagnifyingGlass, Package, PencilSimple, PenNib, Printer, Rows, Shapes,
   SlidersHorizontal, Sparkle, SquaresFour, Stack, TShirt, X,
 } from "@phosphor-icons/react";
-import type { PortfolioData } from "@/lib/content/portfolio";
+import type { PortfolioData } from "@/lib/interior/portfolio-types";
 import { audiences } from "@/lib/interior/audiences";
 import { lockInteractionScroll } from "@/lib/interior/interaction-lock";
 import { projectUrl, routes, serviceLabels, type ServiceSlug } from "@/lib/interior/routes";
@@ -67,9 +67,9 @@ function Spotlight({ items }: { items: PortfolioData["spotlights"] }) {
         </div>
       </div>
       <div className="pf-lede">
-        <span className="pf-kicker"><Sparkle weight="fill" aria-hidden />Project spotlight</span>
+        <h2 className="pf-kicker"><Sparkle weight="fill" aria-hidden />Project spotlight</h2>
         <div aria-live="polite" aria-atomic="true">
-          <h2>{slide.title}</h2>
+          <div className="pf-slide-title">{slide.title}</div>
           <p>{slide.client} <span>/</span> {slide.caption}</p>
         </div>
         <Link prefetch={false} scroll={false} href={projectUrl(slide.slug)} onClick={markOrigin}
@@ -119,7 +119,7 @@ function archiveUrl(filters: Filters) {
   return routes.work + (query.size ? "?" + query : "");
 }
 
-export function PortfolioBrowser({ cards, spotlights, filters }: PortfolioData & { filters: Filters }) {
+export function PortfolioBrowser({ cards, spotlights, filters, inquiry = routes.brief }: PortfolioData & { filters: Filters; inquiry?: string }) {
   const [current, setCurrent] = useState(filters);
   const [saved, setSaved] = useState<string[]>([]);
   const search = useRef<HTMLInputElement>(null);
@@ -215,7 +215,7 @@ export function PortfolioBrowser({ cards, spotlights, filters }: PortfolioData &
   const navigation = (
     <>
       <nav aria-label="Library">
-        <h2>Library</h2>
+        <div className="pf-filter-label">Library</div>
         {library.map(({ value, label, count, Icon }) => (
           <button key={value} aria-pressed={collection === value}
             onClick={() => update({ view, sort, collection: value }, true)}>
@@ -224,7 +224,7 @@ export function PortfolioBrowser({ cards, spotlights, filters }: PortfolioData &
         ))}
       </nav>
       <nav aria-label="Disciplines">
-        <h2>Disciplines</h2>
+        <div className="pf-filter-label">Disciplines</div>
         {(Object.keys(disciplines) as Discipline[]).map(key => {
           const Icon = disciplines[key];
           const count = cards.filter(card => inDiscipline(card, key)).length;
@@ -254,7 +254,10 @@ export function PortfolioBrowser({ cards, spotlights, filters }: PortfolioData &
         </dialog>
         <div className="pf-content">
           <header className="pf-top">
-            <h1 tabIndex={-1}>Portfolio</h1>
+            <div className="pf-page-title">
+              <h1 className="pf-kicker" tabIndex={-1}>Graphic design portfolio</h1>
+              <p>Portfolio</p>
+            </div>
             <button className="pf-open pf-glass" aria-haspopup="dialog" onClick={() => {
               unlock.current = lockInteractionScroll();
               drawer.current?.showModal();
@@ -330,7 +333,7 @@ export function PortfolioBrowser({ cards, spotlights, filters }: PortfolioData &
           </section>
           <div className="pf-end">
             <TransitionLink href={routes.services}>Explore services <ArrowUpRight aria-hidden /></TransitionLink>
-            <TransitionLink href={routes.brief}>Start a project <ArrowUpRight aria-hidden /></TransitionLink>
+            <TransitionLink href={inquiry}>Start a project <ArrowUpRight aria-hidden /></TransitionLink>
           </div>
         </div>
       </div>

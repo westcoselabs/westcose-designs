@@ -38,7 +38,21 @@ From the candidate's `site` directory, a fresh dependency install and `npm run b
 
 The upload allowlist follows [Vercel's `.vercelignore` documentation](https://vercel.com/docs/deployments/vercel-ignore). It is an upload boundary, not a substitute for runtime authentication or the release gate.
 
-## Connection and verification
+## December 22, 2026 update
+
+The [protected redesign](https://westcose-designs-pcklogoks-westcoselabs.vercel.app) now runs in Preview under the existing westcoselabs/westcose-designs project. The production environment serves a separate [recovery release](../recovery/README.md). Automatic production domain assignment is disabled. Do not promote the full redesign while its release checks are pending.
+
+Vercel team sign-in and the application's reviewer login are both required. The local review login is in the owner's ignored `.env.westcose-preview.local` file. Keep it private. For the hosted check, use the linked candidate's local development token and the exact generated preview URL. From the workspace root in PowerShell run
+
+```powershell
+$site = (Get-Content -LiteralPath output/release/preview-package.json -Raw | ConvertFrom-Json).site
+$oidcFile = Join-Path $site '.env.local'
+node --env-file=.env.westcose-preview.local --env-file=$oidcFile scripts/check-hosted-release.mjs --vercel-preview --mode preview --url https://westcose-designs-pcklogoks-westcoselabs.vercel.app
+```
+
+Refresh the short-lived development login in the linked candidate directory when it expires. The old PDF endpoint now returns 410. Review the current HTML page at /capabilities/. See the [recovery log](../seo/phase-1-recovery.md) for results.
+
+## Original connection notes before deployment
 
 A Vercel plugin was found and suggested in chat. The stored local CLI token could not read the account, current team or projects (403 responses); no project, environment variable or deployment was created. Connect the intended Vercel account/team before continuing hosting work. Do not paste access tokens or passwords into chat.
 

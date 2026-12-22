@@ -129,11 +129,14 @@ await run(
     });
     assert.equal(image.status, 200);
     assert.match(image.headers.get("cache-control"), /private/);
-    const pdf = await fetch(base + "/api/capabilities/", { headers });
-    assert.equal(pdf.status, 200);
-    assert.match(pdf.headers.get("content-type"), /application\/pdf/);
-    assert.match(pdf.headers.get("cache-control"), /private/);
-    assert.match(pdf.headers.get("x-robots-tag"), /noindex/);
+    const skills = await fetch(base + "/capabilities/", { headers });
+    assert.equal(skills.status, 200);
+    assert.match(skills.headers.get("x-robots-tag"), /noindex/);
+    const retiredDeck = await fetch(base + "/api/capabilities/", { headers });
+    assert.equal(retiredDeck.status, 410);
+    assert.match(retiredDeck.headers.get("cache-control"), /no-store/);
+    assert.match(retiredDeck.headers.get("x-robots-tag"), /noindex/);
+    assert.match(await retiredDeck.text(), /\/capabilities\//);
     const sitemap = await (
       await fetch(base + "/sitemap.xml", { headers })
     ).text();

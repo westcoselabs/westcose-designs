@@ -3,7 +3,9 @@
  * There is no form: every way in opens a real conversation with the studio.
  */
 export const studioContact = {
-  email: "hello@westcosedesigns.com",
+  email: "westcose.co@gmail.com",
+  phone: "(612) 741-7277",
+  dial: "+16127417277",
   // Set to a Cal.com / Calendly URL once booking is live. Until then the
   // intro-call request is a prefilled email.
   bookingUrl: null as string | null,

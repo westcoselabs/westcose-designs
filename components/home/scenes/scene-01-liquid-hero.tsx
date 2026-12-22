@@ -68,14 +68,14 @@ export function Scene01LiquidHero() {
         </picture>
         <canvas className="wc-molten-canvas" aria-hidden="true" />
         <div className="copy wc-coastal-hero__copy">
-          <p className="kicker">Coastal misfits. Creative engines.</p>
-          <h1 id="scene-01-title" tabIndex={-1}>
+          <h1 className="kicker" id="scene-01-title" tabIndex={-1}>Graphic design in Bakersfield, CA</h1>
+          <p className="wc-hero-display">
             {["We build", "Things people", "Remember."].map((line) => (
               <span key={line}>
                 <b>{line}</b>{" "}
               </span>
             ))}
-          </h1>
+          </p>
           <p className="lead">
             Branding, illustration, apparel and web design, crafted in the WestCose style.
           </p>

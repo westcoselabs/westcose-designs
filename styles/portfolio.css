@@ -37,8 +37,8 @@
   --pf-tint: rgb(25 26 28 / 72%);
   color: inherit;
 }
-.pf-nav h2, .pf-kicker { font: 600 12px/1.4 var(--wc-font-mono); letter-spacing: .105em; text-transform: uppercase }
-.pf-nav h2 { color: var(--soft); margin: 8px 10px 11px }
+.pf-nav .pf-filter-label, .pf .pf-spot .pf-kicker { font: 600 12px/1.4 var(--wc-font-mono); letter-spacing: .105em; text-transform: uppercase }
+.pf-nav .pf-filter-label { color: var(--soft); margin: 8px 10px 11px }
 .pf-nav nav { display: grid; gap: 3px }
 .pf-nav nav + nav { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 18px }
 .pf-nav nav button { justify-content: start; padding: 0 10px; min-height: clamp(38px,4.5dvh,47px); border-radius: 23px; color: #d4d5d8; font: 600 clamp(13px,.95vw,15px)/1.28 var(--wc-font-sans); text-align: left; scroll-margin: 3px }
@@ -54,13 +54,14 @@
 .pf-drawer > div { min-height: 100%; padding: 18px }
 .pf-drawer::backdrop { background: #030406a6; backdrop-filter: blur(4px) }
 .pf-close { position: absolute; top: 12px; right: 14px; width: 44px; height: 44px }
-.pf-drawer h2 { margin-bottom: 18px }
+.pf-drawer .pf-filter-label { margin-bottom: 18px }
 .pf-drawer nav button { min-height: 44px; font-size: 15px }
 
 /* Search and spotlight */
 .pf-top, .pf-search, .pf-tools, .pf-views, .pf-tools form, .pf-active, .pf-active a, .pf-kicker, .pf-paging, .pf-spot a { display: flex; align-items: center; gap: 10px }
 .pf-top { justify-content: space-between; margin: 0 0 20px }
-.pf-top h1 { font-size: clamp(26px,2.1vw,36px) }
+.pf .pf-page-title .pf-kicker { margin: 0 0 5px; color: var(--soft); font: 600 11px/1.35 var(--wc-font-mono); text-transform: uppercase; letter-spacing: .08em }
+.pf-top .pf-page-title p { margin: 0; font: 700 clamp(26px,2.1vw,36px)/1.15 var(--wc-font-sans); letter-spacing: -.04em }
 .pf-search { height: 43px; width: clamp(250px,25vw,380px); padding: 0 16px; border-radius: 25px; color: #dadbe0 }
 .pf-search input { color: white; min-width: 0; flex: 1; font: 500 14px var(--wc-font-sans); background: none }
 .pf-search input:focus-visible { outline: none }
@@ -91,7 +92,7 @@
 .pf-lede { max-width: 37%; margin-block: auto }
 .pf-kicker { color: #ff9e70 }
 .pf-kicker svg { width: 19px; height: 19px }
-.pf-spot h2 { font: 700 clamp(36px,6cqw,95px)/.98 var(--wc-font-display); letter-spacing: -.035em; text-transform: uppercase; margin: .32em 0 .25em; text-wrap: balance; overflow-wrap: anywhere }
+.pf-spot .pf-slide-title { font: 700 clamp(36px,6cqw,95px)/.98 var(--wc-font-display); letter-spacing: -.035em; text-transform: uppercase; margin: .32em 0 .25em; text-wrap: balance; overflow-wrap: anywhere }
 .pf-spot p { font-size: clamp(14px,1.28cqw,19px); line-height: 1.5; font-weight: 550; color: #ede8df }
 .pf-spot p span { color: #ff9e70; margin-inline: .15em }
 .pf-spot a { min-height: 44px; border-radius: 24px; padding: 0 18px; gap: 14px; background: #fcf9f2; color: #141414; margin-top: clamp(18px,2.3cqw,36px); font: 700 14px var(--wc-font-sans); width: fit-content }
@@ -183,7 +184,7 @@
   .pf.wi-ink { --offset: 94px; --gap: 14px; --radius: 11px }
   .pf-shell { width: 91% }
   .pf-top { display: grid; grid-template-columns: 1fr auto; margin-bottom: 16px; gap: 13px }
-  .pf-top h1 { font-size: 23px }
+  .pf-top .pf-page-title p { font-size: 23px }
   .pf-search { grid-column: 1/-1; width: 100% }
   .pf-search input { font-size: 16px }
   .pf-search kbd, .pf-paging span { display: none }
@@ -198,7 +199,7 @@
   .pf-spot[data-scene=westcose-world] .pf-application { inset: 32% 5% 5% 35% }
   .pf-lede { max-width: none }
   .pf-kicker { font-size: 10px }
-  .pf-spot h2 { font-size: clamp(29px,8.3vw,49px); margin-block: 10px 6px }
+  .pf-spot .pf-slide-title { font-size: clamp(29px,8.3vw,49px); margin-block: 10px 6px }
   .pf-spot p { font-size: 13px }
   .pf-spot a { margin-top: 16px; font-size: 13px }
   .pf-paging { align-self: center; width: min(100%,410px); justify-content: space-between; gap: 0; padding: 3px }
@@ -222,5 +223,5 @@
 }
 @media (max-width:370px) {
   .pf-spot p { font-size: 12px }
-  .pf-spot h2 { font-size: 27px }
+  .pf-spot .pf-slide-title { font-size: 27px }
 }
