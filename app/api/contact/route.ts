@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import {
+  buildInternalHtml,
+  buildConfirmationHtml,
+  confirmationLine,
+} from "@/lib/project-emails";
 import { z } from "zod";
 import { createHash } from "node:crypto";
 
@@ -142,26 +147,8 @@ function checkRateLimit(request: Request, inquiry: ProjectInquiry) {
   );
 }
 
-function escapeHtml(value: string) {
-  return value.replace(
-    /[&<>'"]/g,
-    (character) =>
-      ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        "'": "&#39;",
-        '"': "&quot;",
-      })[character] ?? character,
-  );
-}
-
 function present(value?: string) {
   return value || "Not provided";
-}
-
-function htmlValue(value?: string) {
-  return escapeHtml(present(value)).replace(/\r?\n/g, "<br />");
 }
 
 function buildInternalText(inquiry: ProjectInquiry) {
@@ -180,50 +167,21 @@ function buildInternalText(inquiry: ProjectInquiry) {
   ].join("\n");
 }
 
-function buildInternalHtml(inquiry: ProjectInquiry) {
-  const rows = (
-    [
-      ["Submission ID", inquiry.submissionId],
-      ["Project type", inquiry.projectType],
-      ["Name", inquiry.name],
-      ["Company", inquiry.company],
-      ["Email", inquiry.email],
-      ["Budget", inquiry.budget],
-      ["Timeline", inquiry.timeline],
-      ["Production", inquiry.production],
-    ] satisfies [string, string | undefined][]
-  )
-    .map(
-      ([label, value]) =>
-        `<tr><th align="left" style="padding:8px 16px 8px 0;vertical-align:top">${escapeHtml(label)}</th><td style="padding:8px 0">${htmlValue(value)}</td></tr>`,
-    )
-    .join("");
-
-  return `<main style="font-family:Arial,sans-serif;color:#0c0c0b;line-height:1.5"><h1 style="font-size:24px">New WestCose project brief</h1><table style="border-collapse:collapse">${rows}</table><h2 style="font-size:18px;margin-top:32px">Project summary</h2><p>${htmlValue(inquiry.projectSummary)}</p></main>`;
-}
-
-function confirmationLine(inquiry: ProjectInquiry) {
-  return inquiry.projectType === "Not Sure Yet"
-    ? "We received your project brief."
-    : `We received your ${inquiry.projectType.toLowerCase()} project brief.`;
-}
-
 function buildConfirmationText(inquiry: ProjectInquiry) {
   return [
     `Hi ${inquiry.name},`,
     "",
     confirmationLine(inquiry),
     "",
-    "We will review the details and reply with the right next questions.",
+    "We’ll review the details and follow up with any questions.",
+    "If you’d like to add a reference or update your timeline, reply to this email.",
+    "",
+    "Brandon Francis",
     "",
     `Reference: ${inquiry.submissionId}`,
     "",
     "WestCose Designs",
   ].join("\n");
-}
-
-function buildConfirmationHtml(inquiry: ProjectInquiry) {
-  return `<main style="font-family:Arial,sans-serif;color:#0c0c0b;line-height:1.6"><p>Hi ${escapeHtml(inquiry.name)},</p><p>${escapeHtml(confirmationLine(inquiry))}</p><p>We will review the details and reply with the right next questions.</p><p style="color:#5f5d56;font-size:13px">Reference: ${escapeHtml(inquiry.submissionId)}</p><p>WestCose Designs</p></main>`;
 }
 
 function readEmailEnvironment() {
@@ -326,7 +284,7 @@ export async function POST(request: Request) {
           from: emailEnvironment.from,
           to: emailEnvironment.to,
           replyTo: inquiry.email,
-          subject: `New project brief: ${inquiry.projectType}`,
+          subject: `New project brief · ${inquiry.projectType} · WC-${inquiry.submissionId.slice(0, 8).toUpperCase()}`,
           text: buildInternalText(inquiry),
           html: buildInternalHtml(inquiry),
         },

@@ -4,6 +4,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { POST } from "../app/api/contact/route.ts";
+import {
+  buildInternalHtml,
+  buildConfirmationHtml,
+} from "../lib/project-emails.ts";
 
 const url = "https://westcosedesigns.com/api/contact/";
 const data = {
@@ -21,6 +25,28 @@ const submit = (body, origin = new URL(url).origin) =>
       body: JSON.stringify(body),
     }),
   );
+
+test("the client receipt keeps optional brief details private", () => {
+  const brief = {
+    ...data,
+    company: "Pine & Co",
+    budget: "$3,000",
+    timeline: "September",
+    production: "Digital exports\n<test>",
+  };
+  const notice = buildInternalHtml(brief);
+  const receipt = buildConfirmationHtml(brief);
+  for (const detail of [
+    "Pine &amp; Co",
+    "$3,000",
+    "September",
+    "Digital exports<br>&lt;test&gt;",
+  ]) {
+    assert.ok(notice.includes(detail));
+    assert.ok(!receipt.includes(detail));
+  }
+  assert.ok(!notice.includes("Not provided"));
+});
 
 test("brief delivery, reply routing, safe retries and failure handling", async (t) => {
   const calls = [];
@@ -70,6 +96,23 @@ test("brief delivery, reply routing, safe retries and failure handling", async (
     assert.ok(email.text.includes(data.submissionId));
     assert.doesNotMatch(email.html, /<Client>|<test>/);
   }
+  assert.match(notice.html, /New project brief/);
+  assert.ok(
+    notice.subject.endsWith(
+      "WC-" + data.submissionId.slice(0, 8).toUpperCase(),
+    ),
+  );
+  assert.match(notice.html, /Review &lt;Client&gt;/);
+  assert.match(notice.html, /&lt;test&gt;/);
+  assert.match(notice.html, /mailto:requester@example.com\?subject=/);
+  assert.match(notice.html, /Reply to client/);
+  assert.match(notice.html, /Not provided/);
+  for (const email of batch) {
+    assert.ok(email.html.includes(data.submissionId));
+    assert.match(email.html, /WestCose Designs/);
+    assert.doesNotMatch(email.html, /<(?:script|img|form)\b/i);
+  }
+  assert.doesNotMatch(confirmation.html, /new bakery|Reply to client/i);
   assert.equal(notice.to, process.env.CONTACT_TO_EMAIL);
   assert.equal(notice.reply_to, data.email);
   assert.ok(notice.text.includes(data.projectSummary));

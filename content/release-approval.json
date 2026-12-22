@@ -24,8 +24,8 @@
       "evidence": "Resend is disclosed on the privacy page. Site analytics and Speed Insights remain disabled. Website actions go to the owner's Gmail, phone and SMS."
     },
     "inboxDelivery": {
-      "status": "pending",
-      "evidence": ""
+      "status": "passed",
+      "evidence": "2026-12-22 22:07 UTC. Start a Project test WC-B0C6CBB8 used the protected production Vercel handler dpl_5ZwEgHDycsRUDzbfRY8GvJztatFo. HTTP 200 and matching reference. Resend delivered the branded studio brief and customer receipt. Both verified in the owner's Gmail Inbox. See seo/phase-2-launch.md for routing and test scope."
     },
     "hostAndCanonicalDomain": {
       "status": "pending",
