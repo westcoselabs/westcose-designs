@@ -46,8 +46,8 @@ html:has(.wc-studio-page) { background: #0c0c0b; color-scheme: dark; }
   img,svg{max-width:100%;display:block}
   svg.icon{width:1.25em;height:1.25em;fill:currentColor;flex:none}
   [hidden]{display:none!important}
-  h1,h2,h3{line-height:1.04;text-wrap:balance}
-  h1,h2{font:700 clamp(3rem,6.5vw,6rem)/1 var(--wc-font-display);letter-spacing:-.035em;text-transform:uppercase}
+  .studio-name,h2,h3{line-height:1.04;text-wrap:balance}
+  .studio-name,h2{font:700 clamp(3rem,6.5vw,6rem)/1 var(--wc-font-display);letter-spacing:-.035em;text-transform:uppercase}
   p,blockquote{font-size:clamp(1rem,1.27vw,1.24rem);line-height:1.5;text-wrap:pretty}
   .actions,.link,.cta{display:flex;align-items:center}
   .actions{gap:12px 26px;flex-wrap:wrap}
@@ -146,8 +146,8 @@ html:has(.wc-studio-page) { background: #0c0c0b; color-scheme: dark; }
 
   .poster{min-height:max(710px,100svh);display:grid;align-items:center;padding:110px var(--pad) 80px;position:relative;isolation:isolate;overflow:clip}
   .headline{position:relative;z-index:2;width:fit-content}
-  .headline h1{font-size:min(12.05vw,21.5svh,203px);line-height:.94;letter-spacing:-.04em;margin-left:-.035em}
-  .headline h1>span{display:block}
+  .headline .studio-name{font-size:min(12.05vw,21.5svh,203px);line-height:.94;letter-spacing:-.04em;margin-left:-.035em}
+  .headline .studio-name>span{display:block}
   .headline p{font-size:clamp(18px,1.72vw,29px);letter-spacing:-.027em;line-height:1.35;font-weight:510;margin:clamp(28px,4.4svh,58px) 0 26px}
   .paste-up{position:absolute;right:max(0px,(100vw - 1690px)/2);width:min(57vw,935px,86svh);top:50%;aspect-ratio:1.05;transform:translateY(-50%);isolation:isolate;pointer-events:none}
   .paint{width:111%;max-width:none;position:absolute;top:13%;left:13%;transform:rotate(-9deg) translate3d(var(--tx,0px),var(--drift,0px),0)}
@@ -177,7 +177,7 @@ html:has(.wc-studio-page) { background: #0c0c0b; color-scheme: dark; }
   @media(min-width:821px) and (max-height:720px){
    .poster{min-height:660px}
    .paste-up{width:min(57vw,600px)}
-   .headline h1{font-size:min(12vw,139px)}
+   .headline .studio-name{font-size:min(12vw,139px)}
   }
   @media(max-width:1050px){
    .headline .actions{gap:14px}
@@ -187,8 +187,8 @@ html:has(.wc-studio-page) { background: #0c0c0b; color-scheme: dark; }
   @media(max-width:820px){
    .poster{min-height:100svh;display:flex;flex-direction:column;align-items:stretch;justify-content:center;padding:108px var(--pad) 55px}
    .headline{width:100%;z-index:auto}
-   .headline h1{font-size:min(18vw,13svh);position:relative;z-index:2}
-   .headline h1>span+span{margin-left:8vw}
+   .headline .studio-name{font-size:min(18vw,13svh);position:relative;z-index:2}
+   .headline .studio-name>span+span{margin-left:8vw}
    .headline p{font-size:18px;margin:22px 0 16px}
    .headline .actions{gap:22px}
    .paste-up{position:relative;right:auto;top:auto;width:min(96vw,57svh);transform:none;align-self:center;margin-top:-6%;margin-left:14%}
@@ -204,8 +204,8 @@ html:has(.wc-studio-page) { background: #0c0c0b; color-scheme: dark; }
   }
   @media(max-width:600px){
    .poster{padding:94px var(--pad) 53px}
-   .headline h1{font-size:min(22.5vw,11.9svh)}
-   .headline h1>span+span{margin-left:0}
+   .headline .studio-name{font-size:min(22.5vw,11.9svh)}
+   .headline .studio-name>span+span{margin-left:0}
    .headline p{font-size:17px;line-height:1.35;margin:18px 0}
    .headline .actions{gap:16px}
    .headline .cta,.headline .link{font-size:14px}
@@ -222,10 +222,10 @@ html:has(.wc-studio-page) { background: #0c0c0b; color-scheme: dark; }
    .scroll-hint,.variant{font-size:12px}
   }
   @media(min-width:821px) and (max-width:940px){.sticky-note{bottom:0;left:17%}}
-  @media(min-width:1600px){.headline h1{font-size:min(12vw,21svh,220px)}}
+  @media(min-width:1600px){.headline .studio-name{font-size:min(12vw,21svh,220px)}}
   @media(prefers-reduced-motion:no-preference){
-   .headline h1>span{animation:studio-letterpress .85s var(--ease)}
-   .headline h1>span+span{animation-duration:1.05s}
+   .headline .studio-name>span{animation:studio-letterpress .85s var(--ease)}
+   .headline .studio-name>span+span{animation-duration:1.05s}
    .cutout{animation:studio-paste .95s var(--ease)}
    .sticky-note{animation:studio-place 1.1s var(--ease)}
   }
@@ -238,12 +238,12 @@ html:has(.wc-studio-page) { background: #0c0c0b; color-scheme: dark; }
   .poster{min-height:max(700px,100svh);padding-top:120px;padding-bottom:94px;background:radial-gradient(ellipse at 76% 37%,#193235 0%,#0c1415 34%,#090a09 70%)}
   .poster::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090908 0%,#09090880 20%,transparent 55%),linear-gradient(0deg,#0c0c0b,transparent 18%);z-index:-1;pointer-events:none}
   .outline{position:absolute;z-index:-2;left:16%;top:37%;transform:translateY(-50%);font:700 min(22vw,390px)/1 var(--wc-font-display);color:transparent;letter-spacing:-.027em;text-transform:uppercase;-webkit-text-stroke:2px #f15a17b8;white-space:nowrap}
-  .headline h1{font-size:min(11.35vw,19svh,195px);line-height:.975}
+  .headline .studio-name{font-size:min(11.35vw,19svh,195px);line-height:.975}
   @media(min-width:821px) and (max-height:765px){
    .poster .headline p{margin-block:20px 10px}
    .poster .headline .where{margin-bottom:15px}
   }
-  .headline h1>span:last-child{color:var(--accent)}
+  .headline .studio-name>span:last-child{color:var(--accent)}
   .headline p{margin:30px 0 24px;font-size:clamp(17px,1.42vw,24px);letter-spacing:-.018em;line-height:1.55}
   .headline .cta,.headline .link,.scroll-hint,.variant,.turn .reset{font:600 12px/1.25 var(--wc-font-mono);letter-spacing:.06em;text-transform:uppercase}
   .headline .cta{color:var(--wc-signal-bright);background:none;padding:0;gap:11px}
@@ -335,10 +335,10 @@ html:has(.wc-studio-page) { background: #0c0c0b; color-scheme: dark; }
   @media(max-width:820px){
    .poster{min-height:100svh;padding:98px var(--pad) 58px}
    .outline{font-size:28vw;left:-6%;top:57%;-webkit-text-stroke:1px #f15a17af}
-   .headline h1{font-size:min(21vw,10.8svh)}
+   .headline .studio-name{font-size:min(21vw,10.8svh)}
    .headline .where{font-size:11px;gap:11px;margin-bottom:12px}
    .headline .where::before{width:12px;height:12px}
-   .headline h1>span+span{margin-left:0}
+   .headline .studio-name>span+span{margin-left:0}
    .headline p{font-size:17px;margin:16px 0 6px}
    .headline .actions{gap:20px}
    .paste-up{width:min(93vw,55svh);margin:-48px -12% 0 0;top:auto;right:auto;position:relative}
@@ -544,7 +544,7 @@ html:has(.wc-studio-page) { background: #0c0c0b; color-scheme: dark; }
     > :not(.career,.work),.actions,.stamp,.journey,.role .icon,.audience,.work-title a,.pieces figure div,.pieces .icon{display:none!important}
     .career,.work,.career-intro,.role,.history,.role-body,.pieces{display:block!important;position:static!important;max-width:none!important;background:white!important;margin:0!important;padding:0!important;box-shadow:none!important;color:#161713!important}
     .career p,.work p,.role .dates{color:#21211f}
-    .career::after{content:"Bakersfield, California   ·   hello@westcosedesigns.com"}
+    .career::after{content:"Bakersfield, California   ·   westcose.co@gmail.com"}
     .career::before{content:"Brandon Francis   /   WestCose Designs";font:700 23pt var(--wc-font-display)}
     .career-intro>p{display:none}
     .career h2,.work h2{font:700 14pt var(--wc-font-sans);margin:10pt 0}

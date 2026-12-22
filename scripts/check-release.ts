@@ -10,7 +10,6 @@ import extraProjects from "../content/phase5-projects.json";
 import extraServices from "../content/phase5-services.json";
 import editorialData from "../content/editorial-pages.json";
 import capabilities from "../content/capabilities.json";
-import pdf from "../content/capabilities-pdf-manifest.json";
 import migration from "../seo/migration-map.json";
 import legacyMedia from "../seo/legacy-media-manifest.json";
 
@@ -80,23 +79,7 @@ async function main() {
       .createHash("sha256")
       .update(await fs.readFile(file))
       .digest("hex");
-  for (const [file, expected] of Object.entries(pdf.sourceHashes)) {
-    // The capabilities document is tied to the exact reviewed content revision.
-    try {
-      if ((await hash(file)) !== expected)
-        problems.push(`Stale capabilities PDF source: ${file}`);
-    } catch {
-      problems.push(`Missing capabilities source: ${file}`);
-    }
-  }
-  try {
-    if ((await hash(pdf.file)) !== pdf.sha256)
-      problems.push("Capabilities PDF bytes do not match the manifest.");
-  } catch {
-    problems.push("Capabilities PDF is missing.");
-  }
-  if (pdf.publication !== "approved")
-    problems.push("The generated capabilities PDF is still a review edition.");
+  // Capabilities is an HTML page. The former review PDF is retired (410).
   for (const media of legacyMedia) {
     if (
       !/^\/wp-content\/uploads\/\d{4}\/\d{2}\/[a-zA-Z0-9._-]+$/.test(

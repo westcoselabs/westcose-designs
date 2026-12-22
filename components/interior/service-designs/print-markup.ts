@@ -72,11 +72,11 @@ export const printMarkup = `
   <section class="hero" id="top" aria-labelledby="headline">
     <div class="wall">
       <div class="poster">
-        <h1 id="headline" tabindex="-1" aria-label="Good design ends up everywhere.">
+        <div id="headline" tabindex="-1">
           <span class="line first"><span>Good</span> design</span>
           <span class="line outline">ends up</span>
           <span class="line">everywhere<span class="stop">.</span></span>
-        </h1>
+        </div>
         <button type="button" class="replay" aria-label="Drop again" title="Drop the stickers again">
           <img src="/api/proof-media/service-identity-patch.svg" alt="" width="1080" height="1080" draggable="false" fetchpriority="high">
           <span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>Drop again</span>
@@ -85,7 +85,7 @@ export const printMarkup = `
       <div class="fall-zone" aria-hidden="true"><div class="landing"></div></div>
     </div>
     <div class="hero-foot" data-nav-surface="light">
-      <p>I design <strong>business cards, flyers, signs and stickers.</strong> You get print&#8209;ready files for the printer you choose.</p>
+      <div><h1 class="mono print-kicker" tabindex="-1">Print design</h1><p>I design <strong>business cards, flyers, signs and stickers.</strong> You get print&#8209;ready files for the printer you choose.</p></div>
       <span class="mono">Drag to toss · Click to add</span>
       <a class="btn btn-accent" href="${briefUrl("print-design")}">Start a print project${arrow}</a>
     </div>

@@ -195,7 +195,7 @@ export const webMarkup = `
   <div class="pin" data-phase="open">
     <canvas aria-hidden="true"></canvas><div class="shade" aria-hidden="true"></div>
     <div class="opening">
-      <h1><small class="where mono">Bakersfield web design</small> <span>Websites</span> <span>built around</span> <span>what <em>people</em></span> <span><em>come to do.</em></span></h1>
+      <h1 tabindex="-1" class="where mono">Bakersfield web design</h1><div class="web-display"><span>Websites</span> <span>built around</span> <span>what <em>people</em></span> <span><em>come to do.</em></span></div>
       <p>I figure out what your visitors came for, then put it where they can’t miss it. <span class="wide">Here are five I’ve built.</span> The full portfolio lives on my other site, WestCose Labs.</p>
       <div class="actions">${labsLink}<a class="link" href="#riley">See five sites ${arrowDown}</a></div>
     </div>

@@ -97,7 +97,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en" className={`${displayFont.variable} ${bodyFont.variable}`}>
       <body>
-        {interiorPublicEnabled() && <StructuredData data={organizationData} />}
+        <StructuredData data={organizationData} />
         <SmoothScrollRuntime />
         <a className="wc-skip-link" href="#main-content">
           Skip to main content

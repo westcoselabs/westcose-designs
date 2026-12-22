@@ -943,10 +943,7 @@ export function mountDesign(root) {
           bImg = $("#bImg"),
           pair = $("#pair"),
           stage = $("#stage");
-        [...M.FRONTS, ...M.BACKS].forEach((i) => {
-          const im = new Image();
-          im.src = i.src;
-        });
+        // The mixer requests each alternative when it is selected.
         const put = (img, it) => {
           img.src = it.src;
           img.alt = it.alt;

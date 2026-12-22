@@ -1,6 +1,6 @@
 # SEO migration workspace
 
-Start with the [December recovery log](phase-1-recovery.md) and [interim release guide](../recovery/README.md). Earlier WordPress plans below are historical.
+Start with the [full Next.js launch](phase-2-launch.md). The [December recovery log](phase-1-recovery.md) contains the Search Console baseline. The [interim release guide](../recovery/README.md) describes the rollback build. Earlier WordPress plans below are historical.
 
 This directory holds the working evidence for the WordPress-to-Next.js migration.
 

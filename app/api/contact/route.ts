@@ -333,6 +333,7 @@ export async function POST(request: Request) {
         {
           from: emailEnvironment.from,
           to: inquiry.email,
+          replyTo: emailEnvironment.to,
           subject: "We received your WestCose project brief",
           text: buildConfirmationText(inquiry),
           html: buildConfirmationHtml(inquiry),

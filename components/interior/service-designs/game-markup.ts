@@ -14,8 +14,8 @@ export const gameMarkup = `
 
     <aside class="lo-side">
       <div class="lo-intro">
-        <span class="lo-k">Game artwork · WestCose World</span>
-        <h1 tabindex="-1" class="lo-h1"><span class="s">Build your</span><em>Dead Coast</em><em>loadout.</em></h1>
+        <h1 tabindex="-1" class="lo-k">Game artwork · WestCose World</h1>
+        <div tabindex="-1" class="lo-h1"><span class="s">Build your</span><em>Dead Coast</em><em>loadout.</em></div>
         <p class="lo-lede"><b>Pick a deck, choose a shirt, and flip the skater to see the back print.</b> This is how players try the original boards and tees in WestCose World.</p>
       </div>
       <nav class="lo-depts" aria-label="Shop departments">
@@ -48,14 +48,14 @@ export const gameMarkup = `
       <div class="lo-inv">
         <div class="lo-inv-h"><b data-inv-t>The Threads</b><span data-inv-c>03 of 25 designs</span></div>
         <div class="lo-tiles" data-tiles="apparel" role="radiogroup" aria-label="Choose a shirt">
-          <label class="lo-tile is-picked"><input type="radio" name="lo-shirt" value="westcose-social-club" checked aria-label="Dead Coast Social Club"><span class="tv"><span class="ix">WC / 02</span><img src="/api/proof-media/service-game-lo-westcose-social-club-art.webp" alt=""><span class="stamp">✓ Picked</span></span><span class="nm">Dead Coast Social Club</span><span class="lo-tile-st">Ready to equip</span></label>
-          <label class="lo-tile"><input type="radio" name="lo-shirt" value="dead-coast-gullty-as-charged" aria-label="Gullty as Charged"><span class="tv"><span class="ix">WC / 07</span><img src="/api/proof-media/service-game-lo-dead-coast-gullty-as-charged-art.webp" alt=""><span class="stamp">✓ Picked</span></span><span class="nm">Gullty as Charged</span><span class="lo-tile-st">Dead Coast</span></label>
-          <label class="lo-tile"><input type="radio" name="lo-shirt" value="perks-kick-push" aria-label="Kick Push"><span class="tv"><span class="ix">WC / 22</span><img src="/api/proof-media/service-game-lo-perks-kick-push-art.webp" alt=""><span class="stamp">✓ Picked</span></span><span class="nm">Kick Push</span><span class="lo-tile-st">Perks</span></label>
+          <label class="lo-tile is-picked"><input type="radio" name="lo-shirt" value="westcose-social-club" checked aria-label="Dead Coast Social Club"><span class="tv"><span class="ix">WC / 02</span><img loading="lazy" decoding="async" src="/api/proof-media/service-game-lo-westcose-social-club-art.webp" alt=""><span class="stamp">✓ Picked</span></span><span class="nm">Dead Coast Social Club</span><span class="lo-tile-st">Ready to equip</span></label>
+          <label class="lo-tile"><input type="radio" name="lo-shirt" value="dead-coast-gullty-as-charged" aria-label="Gullty as Charged"><span class="tv"><span class="ix">WC / 07</span><img loading="lazy" decoding="async" src="/api/proof-media/service-game-lo-dead-coast-gullty-as-charged-art.webp" alt=""><span class="stamp">✓ Picked</span></span><span class="nm">Gullty as Charged</span><span class="lo-tile-st">Dead Coast</span></label>
+          <label class="lo-tile"><input type="radio" name="lo-shirt" value="perks-kick-push" aria-label="Kick Push"><span class="tv"><span class="ix">WC / 22</span><img loading="lazy" decoding="async" src="/api/proof-media/service-game-lo-perks-kick-push-art.webp" alt=""><span class="stamp">✓ Picked</span></span><span class="nm">Kick Push</span><span class="lo-tile-st">Perks</span></label>
         </div>
         <div class="lo-tiles" data-tiles="boards" role="radiogroup" aria-label="Choose a board" hidden>
-          <label class="lo-tile is-picked"><input type="radio" name="lo-board" value="westcose-collage-never-nothing" checked aria-label="Collage / Never Nothing"><span class="tv"><span class="ix">WC / 06</span><img src="/api/proof-media/service-game-lo-westcose-collage-never-nothing.webp" alt=""><span class="stamp">✓ Picked</span></span><span class="nm">Collage / Never Nothing</span><span class="lo-tile-st">Ready to equip</span></label>
-          <label class="lo-tile"><input type="radio" name="lo-board" value="dead-coast-mascot-classic" aria-label="Mascot Classic"><span class="tv"><span class="ix">WC / 11</span><img src="/api/proof-media/service-game-lo-dead-coast-mascot-classic.webp" alt=""><span class="stamp">✓ Picked</span></span><span class="nm">Mascot Classic</span><span class="lo-tile-st">Dead Coast</span></label>
-          <label class="lo-tile"><input type="radio" name="lo-board" value="dead-coast-keep-out" aria-label="Keep Out"><span class="tv"><span class="ix">WC / 02</span><img src="/api/proof-media/service-game-lo-dead-coast-keep-out.webp" alt=""><span class="stamp">✓ Picked</span></span><span class="nm">Keep Out</span><span class="lo-tile-st">Dead Coast</span></label>
+          <label class="lo-tile is-picked"><input type="radio" name="lo-board" value="westcose-collage-never-nothing" checked aria-label="Collage / Never Nothing"><span class="tv"><span class="ix">WC / 06</span><img loading="lazy" decoding="async" src="/api/proof-media/service-game-lo-westcose-collage-never-nothing.webp" alt=""><span class="stamp">✓ Picked</span></span><span class="nm">Collage / Never Nothing</span><span class="lo-tile-st">Ready to equip</span></label>
+          <label class="lo-tile"><input type="radio" name="lo-board" value="dead-coast-mascot-classic" aria-label="Mascot Classic"><span class="tv"><span class="ix">WC / 11</span><img loading="lazy" decoding="async" src="/api/proof-media/service-game-lo-dead-coast-mascot-classic.webp" alt=""><span class="stamp">✓ Picked</span></span><span class="nm">Mascot Classic</span><span class="lo-tile-st">Dead Coast</span></label>
+          <label class="lo-tile"><input type="radio" name="lo-board" value="dead-coast-keep-out" aria-label="Keep Out"><span class="tv"><span class="ix">WC / 02</span><img loading="lazy" decoding="async" src="/api/proof-media/service-game-lo-dead-coast-keep-out.webp" alt=""><span class="stamp">✓ Picked</span></span><span class="nm">Keep Out</span><span class="lo-tile-st">Dead Coast</span></label>
         </div>
       </div>
       <div class="lo-more"><span>Three of each, from the game’s full counter.</span><a href="#decks">All twelve decks ↓</a></div>
@@ -80,7 +80,7 @@ export const gameMarkup = `
           <svg class="ann" id="ann" viewBox="0 0 1440 900" aria-hidden="true"></svg>
         </div>
         <div class="real-side">
-          <div><p class="eyebrow mono" style="margin-bottom:14px">The same counter, in the game</p><h2 class="h2">Open it.<br>Pick. <em style="color:var(--paint)">Equip.</em></h2></div>
+          <div><h2 class="eyebrow mono" style="margin-bottom:14px">The same counter, in the game</h2><div class="h2">Open it.<br>Pick. <em style="color:var(--paint)">Equip.</em></div></div>
           <p class="lede">Above is a stand-in built for this page. This is the Loadout itself, captured from a local build: opening the counter, picking a board and a shirt, previewing both, and equipping the setup.</p>
           <ol class="steps" id="steps"></ol>
           <div class="real-m" id="realM" aria-live="polite"></div>
@@ -88,7 +88,7 @@ export const gameMarkup = `
         </div>
         <div class="real-bar" aria-hidden="true"><i id="realBar"></i></div>
       </div>
-      <div class="deck-cut" aria-hidden="true"><img alt="" src="/api/proof-media/service-game-lo-westcose-collage-never-nothing.webp"></div>
+      <div class="deck-cut" aria-hidden="true"><img loading="lazy" decoding="async" alt="" src="/api/proof-media/service-game-lo-westcose-collage-never-nothing.webp"></div>
     </div>
   </div>
 </section>
@@ -97,7 +97,7 @@ export const gameMarkup = `
 <section class="wall" id="decks" aria-label="The deck wall" data-tone="light" data-nav-surface="light">
   <div class="wall-pin" id="wallPin">
     <div class="wall-head">
-      <div><p class="eyebrow mono" style="margin-bottom:14px;color:#6a675f">02 — The decks behind the picker</p><h2 class="h2">The Deck Wall.</h2></div>
+      <div><h2 class="eyebrow mono" style="margin-bottom:14px;color:#6a675f">02 — The decks behind the picker</h2><div class="h2">The Deck Wall.</div></div>
       <p class="lede">The game’s board counter, extended. Twelve decks from the archive at the same height, each one tagged with the name it carries in the Loadout. Tap any deck for the full art.</p>
       <div class="wall-ct" aria-hidden="true"><span id="wallN">01</span> / 12<small>Archive decks</small></div>
     </div>
@@ -110,36 +110,36 @@ export const gameMarkup = `
 <section class="study" id="study" aria-label="Close study: the seagull deck" data-tone="light" data-nav-surface="light">
   <div class="study-pin" id="deckPin">
     <div class="study-copy">
-      <p class="eyebrow mono">Close study · Seagull Mascot</p>
-      <h2 class="h2" data-split>Nose up.<br>Crop marked.</h2>
+      <h2 class="eyebrow mono">Close study · Seagull Mascot</h2>
+      <div class="h2" data-split>Nose up.<br>Crop marked.</div>
       <p class="lede">The archive deck is <b>Mascot Classic</b> in the Loadout: same title, same art. On its way into the game it becomes a padded texture, then a preview that shows only what the board’s rounded ends keep.</p>
       <dl><dt>Artwork</dt><dd>320 × 960 runtime flat, nose at the top</dd><dt>Texture</dt><dd>512 × 1024, art stretched to fill, padding past the crop</dd><dt>Preview</dt><dd>The silhouette a player sees in the picker</dd></dl>
     </div>
     <div class="trio" id="trio">
-      <figure class="tr"><div class="im"><img src="/api/proof-media/deck-flat.webp" alt="Seagull Mascot deck, full design" data-loupe="/api/proof-media/deck-flat-full.webp" data-loupe-label="Full design">
+      <figure class="tr"><div class="im"><img loading="lazy" decoding="async" src="/api/proof-media/deck-flat.webp" alt="Seagull Mascot deck, full design" data-loupe="/api/proof-media/deck-flat-full.webp" data-loupe-label="Full design">
         <svg viewBox="0 0 320 960" preserveAspectRatio="none" aria-hidden="true"><path class="nose-a" d="M160 -60V-150M126 -116l34-34 34 34"/><text class="nose" x="160" y="-170" text-anchor="middle">nose</text></svg></div>
         <figcaption><b>Full design</b><span>Original artwork · 320 × 960</span></figcaption></figure>
-      <figure class="tr"><div class="im"><img src="/api/proof-media/deck-map.webp" alt="Seagull Mascot padded texture" data-loupe="/api/proof-media/deck-map-full.webp" data-loupe-label="Padded texture">
+      <figure class="tr"><div class="im"><img loading="lazy" decoding="async" src="/api/proof-media/deck-map.webp" alt="Seagull Mascot padded texture" data-loupe="/api/proof-media/deck-map-full.webp" data-loupe-label="Padded texture">
         <svg viewBox="0 0 512 1024" preserveAspectRatio="none" aria-hidden="true"><rect class="crop" x="10" y="8" width="492" height="1008" rx="246" ry="170"/><line class="dim-l" x1="0" y1="-30" x2="512" y2="-30"/><text class="dim" x="256" y="-44" text-anchor="middle">512</text></svg></div>
         <figcaption><b>Padded texture</b><span>Rounded crop marked in red</span></figcaption></figure>
-      <figure class="tr"><div class="im"><img src="/api/proof-media/deck-preview.webp" alt="Seagull Mascot silhouette preview" data-loupe="/api/proof-media/deck-preview-full.webp" data-loupe-label="Silhouette preview"></div>
+      <figure class="tr"><div class="im"><img loading="lazy" decoding="async" src="/api/proof-media/deck-preview.webp" alt="Seagull Mascot silhouette preview" data-loupe="/api/proof-media/deck-preview-full.webp" data-loupe-label="Silhouette preview"></div>
         <figcaption><b>Silhouette preview</b><span>What the picker shows</span></figcaption></figure>
     </div>
   </div>
   <div class="study-pin" id="shirtPin">
     <div class="study-copy">
-      <p class="eyebrow mono">Close study · Dead Coast Social Club</p>
-      <h2 class="h2" data-split>Flat art to<br>UV atlas to<br>skater.</h2>
+      <h2 class="eyebrow mono">Close study · Dead Coast Social Club</h2>
+      <div class="h2" data-split>Flat art to<br>UV atlas to<br>skater.</div>
       <p class="lede">The shirt from the top of the page, taken apart. The same Social Club artwork appears in all three frames: the flat file, its place on the shirt texture, and the fitted skater.</p>
       <div class="why"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M30 12a12 12 0 1 0 2 10"/><path d="M33 5v8h-8"/></svg><div><b>Why it’s upside down</b><span>The shirt’s back panel is unwrapped upside down in its UV layout. The print goes in rotated 180°, so it reads upright once it wraps the skater.</span></div></div>
       <div class="stage-names" id="uvNames"><span class="chip on">Flat art</span><span class="chip">UV atlas</span><span class="chip">On the skater</span></div>
     </div>
     <div class="uv" id="uv">
       <span class="lbl" id="uvLbl">Original artwork · flat</span>
-      <img class="atlas" src="/api/proof-media/shirt-atlas.webp" alt="Shirt UV atlas with the Social Club back print rotated 180 degrees">
+      <img loading="lazy" decoding="async" class="atlas" src="/api/proof-media/shirt-atlas.webp" alt="Shirt UV atlas with the Social Club back print rotated 180 degrees">
       <span class="isle"><span>back panel island</span></span><span class="chest"><span>chest</span></span>
-      <img class="skater" src="/api/proof-media/shirt-game.webp" alt="Skater wearing the Social Club shirt in game">
-      <div class="flat"><img src="/api/proof-media/shirt-art.webp" alt="Dead Coast Social Club back artwork, flat"></div>
+      <img loading="lazy" decoding="async" class="skater" src="/api/proof-media/shirt-game.webp" alt="Skater wearing the Social Club shirt in game">
+      <div class="flat"><img loading="lazy" decoding="async" src="/api/proof-media/shirt-art.webp" alt="Dead Coast Social Club back artwork, flat"></div>
     </div>
   </div>
 </section>
@@ -147,27 +147,27 @@ export const gameMarkup = `
 <!-- ================= 3 · ART FOR THE WALLS ================= -->
 <section class="walls sec" id="walls" aria-label="Art for the walls" data-tone="light" data-nav-surface="light">
   <div class="sec-head" style="margin-bottom:0">
-    <div><p class="eyebrow mono" style="color:#55534c">03 — Art for the walls</p><h2 class="h2" data-split style="margin-top:18px">WestCose<br>or nothing.</h2></div>
+    <div><h2 class="eyebrow mono" style="color:#55534c">03 — Art for the walls</h2><div class="h2" data-split style="margin-top:18px">WestCose<br>or nothing.</div></div>
     <p class="lede d">From player gear to the graphics that make the town recognizable. The feature piece first, then each graphic with the surface it was drawn for.</p>
   </div>
   <div class="spray" id="spray">
     <svg viewBox="0 0 1600 900" role="img" aria-label="WestCose or Nothing feature artwork">
       <defs><filter id="sprayBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter><mask id="sprayMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><rect width="1600" height="900" fill="#000"/><g id="sprayDots" filter="url(#sprayBlur)" fill="#fff"></g></mask></defs>
-      <image href="/api/proof-media/dead-coast-building-art-westcose-or-nothing.webp" width="1600" height="900" mask="url(#sprayMask)"/>
+      <image data-wall-art="/api/proof-media/dead-coast-building-art-westcose-or-nothing.webp" width="1600" height="900" mask="url(#sprayMask)"/>
     </svg>
     <div class="cap"><span class="src art">WestCose or Nothing · feature wall</span><span class="src">Revealed as you scroll</span></div>
   </div>
   <div class="paste" id="paste"></div>
   <div class="store">
     <figure><img src="/api/proof-media/shop-front.webp" alt="The WestCose shop front in WestCose Courtyard, in game" loading="lazy"><span class="scr-tag" style="color:#c9c5b8"><i style="background:#9aa39e;box-shadow:none;animation:none"></i> In-game capture · WestCose Courtyard</span></figure>
-    <div><p class="eyebrow mono" style="color:#55534c;margin-bottom:14px">Where the banner lives</p><h3 class="h3" style="font-size:clamp(28px,2.6vw,40px);margin-bottom:14px">The shop is the backdrop for all of it.</h3><p style="color:#3d3a33;max-width:46ch">The banner, stencils and gallery pieces dress the courtyard around the counter you just used. Close in-game details of each piece are the next captures to add; until then each graphic is shown flat with its intended surface named.</p></div>
+    <div><h3 class="eyebrow mono" style="color:#55534c;margin-bottom:14px">Where the banner lives</h3><div class="h3" style="font-size:clamp(28px,2.6vw,40px);margin-bottom:14px">The shop is the backdrop for all of it.</div><p style="color:#3d3a33;max-width:46ch">The banner, stencils and gallery pieces dress the courtyard around the counter you just used. Close in-game details of each piece are the next captures to add; until then each graphic is shown flat with its intended surface named.</p></div>
   </div>
 </section>
 
 <!-- ================= 4 · STICKERS ================= -->
 <section class="stk night-sec" id="stickers" aria-label="Dead Coast sticker collection" data-tone="dark" data-nav-surface="dark">
   <div class="sec-head">
-    <div><p class="eyebrow mono">04 — Dead Coast sticker collection</p><h2 class="h2" data-split>Sixteen stickers.<br><em>One</em> you can wear.</h2></div>
+    <div><h2 class="eyebrow mono">04 — Dead Coast sticker collection</h2><div class="h2" data-split>Sixteen stickers.<br><em>One</em> you can wear.</div></div>
     <p class="lede">The whole sheet, dropped on grip tape. Throw them around; tap one to read it properly. Gullty as Charged is the sticker and the shirt from the shop window.</p>
   </div>
   <div class="stk-grid">
@@ -178,8 +178,8 @@ export const gameMarkup = `
     <div class="side">
       <div class="gcard">
         <div class="g-pair"><img class="g-st" src="/api/proof-media/dead-coast-stickers-gullty-as-charged.webp" alt="Gullty as Charged sticker" loading="lazy"><figure class="g-tee"><img src="/api/proof-media/service-game-lo-dead-coast-gullty-as-charged-back.webp" alt="Skater wearing the Gullty as Charged shirt, back view" loading="lazy"><figcaption>In the Loadout · WC / 07</figcaption></figure></div>
-        <p class="eyebrow mono" style="color:#b9cfa0">Sticker → shirt</p>
-        <h3 class="h3">Gullty as Charged</h3>
+        <h3 class="eyebrow mono" style="color:#b9cfa0">Sticker → shirt</h3>
+        <div class="h3">Gullty as Charged</div>
         <p>The mugshot gull holds its own as a die-cut sticker and as a full back print. Same drawing, two jobs: a silhouette that cuts cleanly, and lettering that still reads across a skater’s shoulders.</p>
         <button class="btn btn-accent" id="tryOn">Try on the shirt<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
       </div>
@@ -191,7 +191,7 @@ export const gameMarkup = `
 <!-- ================= 5 · TWO IDENTITIES ================= -->
 <section class="ids night-sec" id="identity" aria-label="Two identities within Dead Coast" data-tone="dark" data-nav-surface="dark">
   <div class="sec-head">
-    <div><p class="eyebrow mono">05 — Two identities within Dead Coast</p><h2 class="h2" data-split>The town<br>has <em>a mascot.</em></h2></div>
+    <div><h2 class="eyebrow mono">05 — Two identities within Dead Coast</h2><div class="h2" data-split>The town<br>has <em>a mascot.</em></div></div>
     <p class="lede">Dead Coast is a small family of marks: the seagull, the lettering, the lockup that puts them together, and the signpost that hangs it in the world. They light up across town wherever a player can stand.</p>
   </div>
   <div class="marks" id="marks"></div>
@@ -207,7 +207,7 @@ export const gameMarkup = `
   <div class="tubes" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="rc-in">
     <div class="sec-head">
-      <div><p class="eyebrow mono" style="color:#9fc0c9">The other identity</p><h2 class="h2">Then the<br><em>water authority.</em></h2></div>
+      <div><h2 class="eyebrow mono" style="color:#9fc0c9">The other identity</h2><div class="h2">Then the<br><em>water authority.</em></div></div>
       <p class="lede">Across town the lights are fluorescent and the tone changes. The WestCose Reclamation Authority speaks in a formal signature, numbered signage and public-service posters, the kind of civic branding that makes the outbreak hit harder when it arrives.</p>
     </div>
     <div class="rc-sig">
@@ -221,8 +221,8 @@ export const gameMarkup = `
   <div class="sr-pin" id="srPin">
     <div class="sr-c sr-c1">
       <div class="sr-copy">
-        <p class="eyebrow mono">Public service</p>
-        <h2 class="h2">Every drop<br>deserves a<br><em>second chance.</em></h2>
+        <h2 class="eyebrow mono">Public service</h2>
+        <div class="h2">Every drop<br>deserves a<br><em>second chance.</em></div>
         <p class="lede">Cheerful water drops, clean pipes, a sunrise over the plant. The Authority’s posters sell the town on its own treatment works.</p>
         <span class="src art">Company posters · Every Drop, Keep the Coast Clean, Making Waves</span>
       </div>
@@ -234,8 +234,8 @@ export const gameMarkup = `
     </div>
     <div class="sr-c sr-c2" aria-hidden="true">
       <div class="sr-copy">
-        <p class="eyebrow mono">Outbreak</p>
-        <h2 class="h2">Quarantine<br><em>division.</em></h2>
+        <h2 class="eyebrow mono">Outbreak</h2>
+        <div class="h2">Quarantine<br><em>division.</em></div>
         <p class="lede">Same plant, same palette, gone sour. The outbreak posters go up over the civic ones, so the setting tells the story before anything moves.</p>
         <span class="src art">Zombie posters · Quarantine Division, The Night Shift, Surf Skate Zombie</span>
       </div>
@@ -256,8 +256,8 @@ export const gameMarkup = `
 <section class="perks sec" id="perks" aria-label="The seven perks of Outbreak Reclamation" data-tone="dark" data-nav-surface="dark">
   <div class="perk-feature">
     <div class="perk-intro">
-      <p class="eyebrow mono">06 — Outbreak · Reclamation</p>
-      <h2 class="h2" data-split>Seven sodas.<br><em>Seven perks.</em></h2>
+      <h2 class="eyebrow mono">06 — Outbreak · Reclamation</h2>
+      <div class="h2" data-split>Seven sodas.<br><em>Seven perks.</em></div>
       <p class="lede">We drew seven perk icons for WestCose World’s zombie survival mode. Spend points at a vending machine and finish the soda to activate a perk. The icon above the machine stays on your HUD until you go down.</p>
     </div>
     <figure class="perk-scene">
@@ -289,8 +289,8 @@ export const gameMarkup = `
   <div class="dbrs" id="dbrs">
     <div class="sec-head">
       <div>
-        <p class="eyebrow mono">Machine artwork &amp; HUD icons</p>
-        <h2 class="h2" data-split>Read it <em>on the run.</em></h2>
+        <h2 class="eyebrow mono">Machine artwork &amp; HUD icons</h2>
+        <div class="h2" data-split>Read it <em>on the run.</em></div>
       </div>
       <p class="lede">Each soda gets a full illustration on the machine. For the sign and the row of active perks on screen, we kept one detail you can spot mid-wave. A life ring means a second chance. Skate shoes mean speed.</p>
     </div>
@@ -313,8 +313,8 @@ export const gameMarkup = `
 
   <aside class="perk-shop" aria-label="Perk shirts in the WestCose Shop">
     <div>
-      <p class="eyebrow mono">After the round · WestCose Shop</p>
-      <h3 class="h3">Wear your favorite perk.</h3>
+      <h3 class="eyebrow mono">After the round · WestCose Shop</h3>
+      <div class="h3">Wear your favorite perk.</div>
       <p>Want to wear the perk that saved your run? We made a tee for every soda, with the icon on the chest and the machine art across the back.</p>
       <p>Next time you play, open <b>Apparel → Perks</b> in the WestCose Shop. Pick a tee and choose <b>Equip setup</b> to put it on your skater. You’ll still need the soda for the perk.</p>
       <a class="mono" href="https://world.westcose.com" target="_blank" rel="noopener">Play WestCose World ↗</a>
@@ -334,7 +334,7 @@ export const gameMarkup = `
 <!-- ================= 7 · MORE PRODUCTION + WORK WITH WESTCOSE ================= -->
 <section class="work sec" id="production" aria-label="More production work" data-tone="light" data-nav-surface="light">
   <div class="sec-head">
-    <div><p class="eyebrow mono" style="color:#6a675f">07 — More production</p><h2 class="h2" data-split style="margin-top:18px">From lettering<br>to boardwalk.</h2></div>
+    <div><h2 class="eyebrow mono" style="color:#6a675f">07 — More production</h2><div class="h2" data-split style="margin-top:18px">From lettering<br>to boardwalk.</div></div>
     <p class="lede d">The Dead Coast Pier sign, credited stage by stage, and a 2D sprite study from CITRYN Fight Club.</p>
   </div>
   <div class="pier" id="pier">
@@ -354,7 +354,7 @@ export const gameMarkup = `
 <section class="hire sec" id="start" aria-label="Work with WestCose" data-tone="light" data-nav-surface="light">
   <div class="sun" aria-hidden="true"></div>
   <div class="sec-head">
-    <div><p class="eyebrow mono">Work with WestCose · sunrise</p><h2 class="h2" data-split style="margin-top:18px">Art that ships<br>in the <em>build.</em></h2></div>
+    <div><h2 class="eyebrow mono">Work with WestCose · sunrise</h2><div class="h2" data-split style="margin-top:18px">Art that ships<br>in the <em>build.</em></div></div>
     <p class="lede">Bring the engine and the scene. The work comes back as files the game can load, with notes on where each one goes and a proof from inside the build whenever the project allows it.</p>
   </div>
   <div class="hire-grid" data-rise="kids">

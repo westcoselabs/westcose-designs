@@ -13,14 +13,14 @@
 .wc-interior :is(h1, h2, h3, p, figure, dl, dd, ol) {
   margin: 0;
 }
-.wc-interior :is(h1, h2, h3) {
+.wc-interior :is(h1, h2, h3, :where(.wi-display)) {
   font-family: var(--wc-font-display);
   text-transform: uppercase;
   font-weight: 600;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
-.wc-interior h1 {
+.wc-interior :is(h1, :where(.wi-display)) {
   font-size: clamp(4.2rem, 8.8vw, 9rem);
   line-height: 1.01;
 }
@@ -81,7 +81,7 @@
   padding: 11rem 0 4.5rem;
   max-width: 1150px;
 }
-.wi-heading h1 {
+.wi-heading .wi-display {
   max-width: 12ch;
 }
 .wc-interior .wi-eyebrow {
@@ -917,7 +917,7 @@
   .wi-wrap {
     width: calc(100% - 2.5rem);
   }
-  .wc-interior h1 {
+  .wc-interior :is(h1, :where(.wi-display)) {
     font-size: clamp(3.8rem, 13vw, 6rem);
   }
   .wc-interior h2 {
@@ -926,7 +926,7 @@
   .wi-heading {
     padding: 8.5rem 0 3rem;
   }
-  .wi-heading h1 {
+  .wi-heading .wi-display {
     max-width: 11ch;
   }
   .wi-heading .wi-lede {

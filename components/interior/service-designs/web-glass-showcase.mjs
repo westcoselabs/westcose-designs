@@ -305,7 +305,7 @@ export function mountGlass(show, compact, onFailure) {
       const l =
         opening.offsetLeft +
         Math.max(
-          ...$$(".opening h1 > span").map((e) => e.offsetLeft + e.offsetWidth),
+          ...$$(".opening .web-display > span").map((e) => e.offsetLeft + e.offsetWidth),
         ) +
         vw * 0.028;
       G.hero = fitted(

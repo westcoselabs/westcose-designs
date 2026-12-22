@@ -119,7 +119,7 @@ export function releaseProblems(
   if (collection.services.length !== launchScope.services)
     problems.push(`Launch scope requires ${launchScope.services} services.`);
   if (capabilities.publication !== "approved")
-    problems.push("Capabilities copy/PDF publication is not approved.");
+    problems.push("Capabilities page publication is not approved.");
   const approvedProjectSlugs = new Set(
     collection.projects.filter(canPublishDocument).map((p) => p.slug),
   );

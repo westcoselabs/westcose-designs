@@ -100,8 +100,8 @@ function Introduction({ plain }: { plain: boolean }) {
       <section className="poster" aria-labelledby="name">
         <div className="outline" aria-hidden="true">WestCose</div>
         <div className="headline">
-          <span className="where">Behind WestCose Designs</span>
-          <h1 id="name" tabIndex={-1}><span>Brandon</span> <span>Francis.</span></h1>
+          <h1 className="where" id="name" tabIndex={-1}>Brandon Francis · WestCose Designs</h1>
+          <div className="studio-name"><span>Brandon</span> <span>Francis.</span></div>
           <p>Designer, illustrator and developer<br /> in Bakersfield, California.</p>
           <div className="actions">
             <a className="cta" href="#studios">Meet the studios <ArrowDown className="icon" /></a>

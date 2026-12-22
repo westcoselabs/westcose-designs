@@ -57,13 +57,13 @@ export function SiteFooter({ navigation }: { navigation: NavigationModel }) {
                 <span>{siteConfig.name}</span>
               </Link>
               <p className="wc-site-footer__tagline">
-                Independent graphic design studio in Bakersfield, California:
-                brand identity, illustration, apparel graphics and visual systems.
+                Online graphic design studio serving Bakersfield, California and clients across the US.
               </p>
               <a className="wc-site-footer__email" href={emailHref}>
                 <span>{studioContact.email}</span>
                 <ArrowUpRight aria-hidden="true" size={26} weight="bold" />
               </a>
+              <p className="wc-site-footer__tagline"><a href={"tel:" + studioContact.dial}>Call {studioContact.phone}</a> · <a href={"sms:" + studioContact.dial}>Text Brandon</a></p>
             </div>
 
             <div className="wc-site-footer__columns">

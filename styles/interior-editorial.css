@@ -28,7 +28,7 @@
 .wi-project-cover {
   padding-bottom: 4rem;
 }
-.wi-project-cover .wi-heading h1 {
+.wi-project-cover .wi-heading .wi-display {
   white-space: pre-line;
   max-width: 15ch;
 }
@@ -74,7 +74,7 @@
 .wi-project-cover--collection .wi-eyebrow {
   grid-column: 1/-1;
 }
-.wi-project-cover--collection .wi-heading h1 {
+.wi-project-cover--collection .wi-heading .wi-display {
   font-size: clamp(4rem, 7vw, 7.5rem);
 }
 .wi-project-cover--product {
@@ -84,7 +84,7 @@
   margin-inline: auto;
   text-align: center;
 }
-.wi-project-cover--product .wi-heading h1 {
+.wi-project-cover--product .wi-heading .wi-display {
   margin-inline: auto;
   max-width: 15ch;
 }
@@ -218,7 +218,7 @@
 .wi-editorial--article .wi-heading {
   padding-top: 2rem;
 }
-.wi-editorial--article .wi-heading h1 {
+.wi-editorial--article .wi-heading .wi-display {
   font-size: clamp(3.8rem, 7.2vw, 7.5rem);
   max-width: 17ch;
 }
@@ -340,7 +340,7 @@
   .wi-project-cover--poster .wi-artwork__image img {
     padding: 0;
   }
-  .wi-project-cover--collection .wi-heading h1,
+  .wi-project-cover--collection .wi-heading .wi-display,
   .wi-sector-opening h1 {
     font-size: clamp(3.4rem, 13vw, 5rem);
   }
@@ -357,7 +357,7 @@
   .wi-back-link {
     margin-top: 8rem;
   }
-  .wi-editorial--article .wi-heading h1 {
+  .wi-editorial--article .wi-heading .wi-display {
     font-size: clamp(3.2rem, 12vw, 4.5rem);
   }
   .wi-reading p {

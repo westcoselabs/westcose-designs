@@ -108,17 +108,18 @@ export function proxy(request: NextRequest) {
   } else {
     url.pathname = canonicalPath(url.pathname);
   }
-  if (
-    interiorPublicEnabled() &&
-    ["westcosedesigns.com", "www.westcosedesigns.com"].includes(url.hostname)
-  ) {
+  const host = request.headers.get("host")?.toLowerCase() ?? url.hostname;
+  const isDomain = host === "westcosedesigns.com" || host === "www.westcosedesigns.com";
+  const scheme = request.headers.get("x-forwarded-proto")?.split(",")[0] ?? url.protocol.slice(0, -1);
+  const canonicalHost = interiorPublicEnabled() && isDomain;
+  if (canonicalHost) {
     url.hostname = "westcosedesigns.com";
     url.protocol = "https:";
     url.port = "";
   }
-  if (url.toString() !== request.url) {
+  if (url.pathname !== request.nextUrl.pathname || (canonicalHost && (host !== url.hostname || scheme === "http"))) {
     const redirect = NextResponse.redirect(url, redirectStatus);
-    if (preview || !isIndexableEnvironment())
+    if (!isDomain || preview || !isIndexableEnvironment())
       redirect.headers.set("X-Robots-Tag", "noindex, nofollow");
     if (preview) redirect.headers.set("Cache-Control", "private, no-store");
     return redirect;
@@ -132,10 +133,12 @@ export function proxy(request: NextRequest) {
         url.pathname,
       );
   }
-  const response = NextResponse.next();
+  const headers = new Headers(request.headers);
+  headers.set("x-westcose-path", url.pathname);
+  const response = NextResponse.next({ request: { headers } });
   if (preview || request.cookies.has("westcose_editor_preview"))
     response.headers.set("Cache-Control", "private, no-store");
-  if (preview || !isIndexableEnvironment())
+  if (!isDomain || preview || !isIndexableEnvironment())
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
   return response;
 }

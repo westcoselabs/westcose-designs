@@ -60,21 +60,21 @@
   border-radius: inherit;
   box-shadow: inset 0 0 0 1px #ffffff1a;
 }
-.sb-kicker {
+.studio-brief .sb-kicker {
   font: 650 12px/1.4 var(--wc-font-mono);
   text-transform: uppercase;
   color: #ff915e;
   letter-spacing: .1em;
 }
 .sb-kicker svg { width: 18px; height: 18px }
-.sb-copy h1 {
+.sb-copy .sb-display {
   margin: .24em 0 .32em;
   font: 700 clamp(44px,4.55vw,77px)/1.02 var(--wc-font-display);
   text-transform: uppercase;
   letter-spacing: -.035em;
   text-wrap: initial;
 }
-.sb-copy h1 span, .sb-email svg { color: var(--sb-orange) }
+.sb-copy .sb-display span, .sb-email svg { color: var(--sb-orange) }
 .sb-copy p { max-width: 48ch; color: #ece9e4; font-size: clamp(15px,1.15vw,19px); line-height: 1.6; letter-spacing: -.015em }
 .sb-copy .sb-email {
   width: fit-content;
@@ -226,7 +226,7 @@
 @media(min-width:981px) and (max-height:850px) {
   .studio-brief.wi-ink { --sb-top: 114px; --sb-gap: 15px }
   .sb-intro { padding: 34px }
-  .sb-copy h1 { font-size: clamp(46px,4vw,70px) }
+  .sb-copy .sb-display { font-size: clamp(46px,4vw,70px) }
   .sb-composer { padding: 4px 0 }
   .sb-composer textarea { min-height: 102px; height: 106px }
   .sb-composer .sb-title { margin-bottom: 0 }
@@ -247,7 +247,7 @@
   .sb-intro::before { background: linear-gradient(90deg,#080809fa,#080809ce 54%,#15110f00 85%) }
   .sb-intro img.sb-photo { width: 65% !important; margin-left: auto; object-position: center 42% }
   .sb-copy { max-width: 60% }
-  .sb-copy h1 { font-size: clamp(35px,6vw,54px) }
+  .sb-copy .sb-display { font-size: clamp(35px,6vw,54px) }
   .sb-copy .sb-email { margin-top: 16px }
   .sb-composer { padding: 0 }
   .sb-composer :is(input,select,textarea) { font-size: 16px }
@@ -259,12 +259,12 @@
   .sb-intro::before { background: linear-gradient(0deg,#09090a 0%,#090909df 36%,transparent 85%),linear-gradient(90deg,#080808f5,#08080800) }
   .sb-intro img.sb-photo { width: 53% !important; height: 81% !important; object-position: 30% 31%; mask-image: linear-gradient(90deg,transparent,#000 42%) }
   .sb-copy { max-width: 100% }
-  .sb-copy h1 { font-size: clamp(30px,8.1vw,49px) }
+  .sb-copy .sb-display { font-size: clamp(30px,8.1vw,49px) }
   .sb-copy p { font-size: 14px; line-height: 1.55; max-width: 45ch }
   .sb-copy .sb-email { font-size: 14px; gap: 9px }
   .sb-email small { font-size: 12px; margin-top: 3px }
   .sb-email img { width: 37px; height: 37px }
-  .sb-kicker { font-size: 10px }
+  .studio-brief .sb-kicker { font-size: 10px }
   .sb-composer h2 { font-size: clamp(21px,6vw,28px) }
   .sb-composer .sb-title { margin-bottom: 0 }
   .sb-title a { font-size: 12px; gap: 5px }

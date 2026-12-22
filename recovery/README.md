@@ -1,6 +1,6 @@
 # WestCose Designs recovery release
 
-The public interim site has its own Next.js entry point. The repository root builds the private redesign and its release checks still apply. Both use the original WestCose portfolio components, fonts and artwork.
+Keep this smaller build available for rollback. The [full Next.js redesign](../seo/phase-2-launch.md) is the first choice for the domain. Use `npm run design:package` for the full site. The commands below reproduce the smaller fallback only.
 
 ## Reproduce the approved release
 

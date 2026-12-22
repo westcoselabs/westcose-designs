@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
+import { PageTrail } from "@/components/interior/page-trail";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import {
@@ -42,6 +44,7 @@ export default async function InteriorLayout({
           </form>
         </aside>
       )}
+      <PageTrail path={(await headers()).get("x-westcose-path") ?? ""} />
       {children}
       <InteriorMotion />
       <InteriorChoreography />

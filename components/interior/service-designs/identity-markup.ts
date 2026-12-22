@@ -3,11 +3,11 @@ export const identityMarkup = `
 <section class="bk" id="top" aria-label="Brand identity">
   <div class="bk-pin">
     <div class="hero-copy" id="heroCopy">
-      <p class="eyebrow mono" data-intro>WestCose / Brand Identity</p>
-      <h1 tabindex="-1" class="h1" aria-label="The logo is page one.">
+      <h1 tabindex="-1" class="eyebrow mono" data-intro>Brand identity design</h1>
+      <div tabindex="-1" class="h1">
         <span class="ln"><span>The logo is</span></span>
         <span class="ln"><span><em>page one.</em></span></span>
-      </h1>
+      </div>
       <p class="lede" data-intro>A logo project gives you the mark. A brand kit — optional, and quoted individually — is the rest of the book: which script goes on which cap, what fills the patch, how the repeat lines up, and every file, named. This one is WestCose’s own.</p>
       <div class="decide" data-intro aria-label="How brand identity is bought">
         <div class="step glass"><i>Step 01 · Logo project</i><b><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12.5l5 5L20 6"/></svg></span>The mark</b><span>Establishes the signature.</span></div>
@@ -178,18 +178,18 @@ export const identityMarkup = `
 <!-- ===== 02 LOGO FAMILY ===== -->
 <section data-nav-surface="dark" class="fam" id="family">
   <div class="sec-head">
-    <div><p class="eyebrow mono">Chapter 01 of the kit</p><h2 class="h2" style="margin-top:18px">The logo<br><em>family.</em></h2></div>
+    <div><h2 class="eyebrow mono">Chapter 01 of the kit</h2><div class="h2" style="margin-top:18px">The logo<br><em>family.</em></div></div>
     <p class="lede">A cap needs a clear signature. A patch needs a compact mark. See how the WestCose script and monogram work across the kit.</p>
   </div>
   <div class="fgrid" id="fgrid">
-    <div class="fc"><span class="art"><img src="/api/proof-media/service-identity-script.svg" alt="Horizontal script, black"></span><b>Horizontal</b><span class="f">WestCose logo NEW.svg · black</span></div>
-    <div class="fc"><span class="art dk"><img src="/api/proof-media/service-identity-script-white.svg" alt="Horizontal script, reversed"></span><b>Reversed</b><span class="f">Same vector in white · dark crowns, dark headers</span></div>
-    <div class="fc"><span class="art"><img src="/api/proof-media/service-identity-mono.svg" alt="W monogram, black" style="max-height:62%"></span><b>Monogram</b><span class="f">W.svg · black</span></div>
-    <div class="fc"><span class="art dk"><img src="/api/proof-media/service-identity-mono-gold.svg" alt="W monogram, gold" style="max-height:62%"></span><b>Monogram, gold</b><span class="f">W.svg · #D5A75A</span></div>
-    <div class="fc"><span class="art"><img src="/api/proof-media/service-identity-patch.svg" alt="Circular emblem, full color" style="max-height:72%"></span><b>Emblem</b><span class="f">Patch Logo-01.svg · gold ring</span></div>
-    <div class="fc"><span class="art"><img src="/api/proof-media/service-identity-patch-cut.svg" alt="Circular emblem, one color cut" style="max-height:72%"></span><b>Emblem, 1-color</b><span class="f">Patch Logo cut.svg · vinyl &amp; engraving</span></div>
-    <div class="fc"><span class="art"><img src="/api/proof-media/service-identity-arrow-badge.svg" alt="Script inside a chevron badge"></span><b>Badge</b><span class="f">westcose-arrow.svg</span></div>
-    <div class="fc"><span class="art dk"><img src="/api/proof-media/service-identity-alternate.svg" alt="Arched alternate wordmark"></span><b>Alternate</b><span class="f">alternate-01.svg</span></div>
+    <div class="fc"><span class="art"><img loading="lazy" decoding="async" src="/api/proof-media/service-identity-script.svg" alt="Horizontal script, black"></span><b>Horizontal</b><span class="f">WestCose logo NEW.svg · black</span></div>
+    <div class="fc"><span class="art dk"><img loading="lazy" decoding="async" src="/api/proof-media/service-identity-script-white.svg" alt="Horizontal script, reversed"></span><b>Reversed</b><span class="f">Same vector in white · dark crowns, dark headers</span></div>
+    <div class="fc"><span class="art"><img loading="lazy" decoding="async" src="/api/proof-media/service-identity-mono.svg" alt="W monogram, black" style="max-height:62%"></span><b>Monogram</b><span class="f">W.svg · black</span></div>
+    <div class="fc"><span class="art dk"><img loading="lazy" decoding="async" src="/api/proof-media/service-identity-mono-gold.svg" alt="W monogram, gold" style="max-height:62%"></span><b>Monogram, gold</b><span class="f">W.svg · #D5A75A</span></div>
+    <div class="fc"><span class="art"><img loading="lazy" decoding="async" src="/api/proof-media/service-identity-patch.svg" alt="Circular emblem, full color" style="max-height:72%"></span><b>Emblem</b><span class="f">Patch Logo-01.svg · gold ring</span></div>
+    <div class="fc"><span class="art"><img loading="lazy" decoding="async" src="/api/proof-media/service-identity-patch-cut.svg" alt="Circular emblem, one color cut" style="max-height:72%"></span><b>Emblem, 1-color</b><span class="f">Patch Logo cut.svg · vinyl &amp; engraving</span></div>
+    <div class="fc"><span class="art"><img loading="lazy" decoding="async" src="/api/proof-media/service-identity-arrow-badge.svg" alt="Script inside a chevron badge"></span><b>Badge</b><span class="f">westcose-arrow.svg</span></div>
+    <div class="fc"><span class="art dk"><img loading="lazy" decoding="async" src="/api/proof-media/service-identity-alternate.svg" alt="Arched alternate wordmark"></span><b>Alternate</b><span class="f">alternate-01.svg</span></div>
     <div class="fc"><span class="art tile-dark" role="img" aria-label="Black script and monogram on a white ground"></span><b>Repeat, dark</b><span class="f">pattern-02.svg · light fabric</span></div>
     <div class="fc"><span class="art tile-light" role="img" aria-label="White script and monogram on a black ground"></span><b>Repeat, light</b><span class="f">pattern-01.svg · dark fabric</span></div>
   </div>
@@ -201,7 +201,7 @@ export const identityMarkup = `
 
 <!-- ===== 03 FAQ ===== -->
 <section class="faq" id="faq">
-  <div><p class="eyebrow mono">Questions</p><h2 class="h2" style="margin-top:18px">Read the<br><em>fine print.</em></h2></div>
+  <div><h2 class="eyebrow mono">Questions</h2><div class="h2" style="margin-top:18px">Read the<br><em>fine print.</em></div></div>
   <div>
     <details><summary>Do I need a logo first?<i></i></summary><p>Yes — the kit builds on an approved mark. If you don’t have one yet, a <a href="/logo-design/">logo project</a> establishes it. If you do, bring the editable files.</p></details>
     <details><summary>What goes on the list of first places?<i></i></summary><p>Wherever the mark has to show up first: caps, patches, an all-over print, tees, your website, signs. Each one becomes a decision the kit settles — like which script goes on which crown.</p></details>

@@ -77,7 +77,7 @@ test("migration validation rejects pending decisions, loops, chains and unverifi
     migration.entries.length,
   );
 });
-test("the revised 31-project scope keeps deferred Garces outside the release", () => {
+test("the approved 27-project scope keeps deferred and excluded work outside the release", () => {
   const collection = {
     projects: [...original.projects, ...extraProjects].map((value) =>
       projectSchema.parse(value),
@@ -86,7 +86,7 @@ test("the revised 31-project scope keeps deferred Garces outside the release", (
       serviceSchema.parse(value),
     ),
   };
-  expect(launchScope.projects).toEqual({ features: 8, plates: 23 });
+  expect(launchScope.projects).toEqual({ features: 7, plates: 20 });
   const problems = () =>
     releaseProblems(collection, [], capabilities, approval, migration.entries);
   expect(
@@ -102,6 +102,12 @@ test("the revised 31-project scope keeps deferred Garces outside the release", (
   expect(problems()).toContain(
     "Deferred project must remain outside this launch: garces-high-school",
   );
+  for (const slug of launchScope.excludedProjects) {
+    plate.slug = slug;
+    expect(problems()).toContain(
+      "Excluded project must not be attributed to WestCose: " + slug,
+    );
+  }
   expect(releaseApproved(approval)).toBe(false);
 });
 test("owner retirement resolves commerce while the original image URLs remain preserved", () => {
@@ -193,16 +199,21 @@ test("private preview never loads analytics, exposes honest choices and keeps me
   expect(vendors).toEqual([]);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/portfolio/westcose-world/");
-  const image = page.locator(".wi-world-opening__image img");
+  const image = page.getByRole("img", {
+    name: /promotional artwork of the spherical WestCose World coast/,
+  });
   await expect
     .poll(() => image.evaluate((node) => (node as HTMLImageElement).currentSrc))
-    .toContain("coast-key-art-v3-small.webp");
+    .toMatch(/\/coast-key-art-v3-small(?:-[a-f0-9]{16})?\.webp$/);
+  await expect.poll(() =>
+    image.evaluate((node) => (node as HTMLImageElement).naturalWidth),
+  ).toBeGreaterThan(0);
   await page.goto("/");
   await expect(page).toHaveTitle(
-    "Graphic Design & Branding Studio in Bakersfield, CA | WestCose Designs",
+    "Graphic Design & Branding in Bakersfield, CA | WestCose Designs",
   );
-  await expect(page.locator(".wc-site-footer__tagline")).toContainText(
-    "Independent graphic design studio in Bakersfield, California",
+  await expect(page.locator(".wc-site-footer__tagline").first()).toContainText(
+    "Online graphic design studio serving Bakersfield, California",
   );
   await expect(
     page.locator('#scene-06 a[href="/shop/"]').first(),

@@ -23,7 +23,7 @@ const studios = {
     name: "Shop", work: "Apparel, prints & goods",
     alt: "The apparel shop with a WestCose sign",
     description: "Want a WestCose piece of your own? This is where my drawings turn into studio apparel, prints and goods.",
-    links: [["Visit the shop", "https://shop.westcose.com"], ["Commission apparel", serviceRoutes["apparel-merchandise"]]],
+    links: [["Shop and order help", routes.shop], ["Commission apparel", serviceRoutes["apparel-merchandise"]]],
   },
 };
 
@@ -140,7 +140,7 @@ function mountTour(section: HTMLElement) {
     } catch {
       viewer?.dispose();
     }
-  }, { rootMargin: "700px 0px" });
+  }, { rootMargin: "220px 0px" });
   vicinity.observe(section);
 
   return () => {

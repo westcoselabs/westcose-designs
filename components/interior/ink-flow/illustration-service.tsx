@@ -1,5 +1,4 @@
 import { TransitionLink as Link } from "@/components/navigation/page-transition";
-import { contentIsPreview } from "@/lib/content/repository";
 import Image from "next/image";
 import type { ContentService } from "@/lib/content/model";
 import { briefUrl, projectUrl, serviceRoutes } from "@/lib/interior/routes";
@@ -43,7 +42,6 @@ export async function IllustrationService({
   hasMnt: boolean;
   hasStudioPortfolio: boolean;
 }) {
-  const previewStory = hasMnt && (await contentIsPreview());
   const galleries = service.sections.filter(section => section.type === "gallery" && section.id !== "workshop");
   return (
     <article className="ink-flow" data-nav-surface="dark">
@@ -58,14 +56,14 @@ export async function IllustrationService({
       <StructuredData data={contentStructuredData(service)} />
       <section className="if-hero" aria-labelledby="if-title">
         <div className="if-hero-copy">
-          <p className="if-kicker">WestCose / Illustration</p>
-          <h1 id="if-title" tabIndex={-1}>
+          <h1 id="if-title" tabIndex={-1} className="if-kicker">Custom illustration &amp; apparel artwork</h1>
+          <div className="if-display">
             Your idea,
             <br className="if-wide-break" /> drawn{" "}
             <br className="if-phone-break" />
             <em>line</em>
             <br className="if-wide-break" /> by line.
-          </h1>
+          </div>
           <p className="if-lede">
             Custom illustration for shirts, posters and merch. Bring the idea
             and the pieces you want in it. We compose it, ink it, color it and
@@ -155,21 +153,19 @@ export async function IllustrationService({
           </div>
           {hasMnt && (
             <Link className="if-more" href={projectUrl("mnt")}>
-              {previewStory && (
-                <span className="if-story-art" aria-hidden="true">
-                  {["surf", "hockey", "pumpkin", "horseman"].map((piece) => (
-                    <Image
-                      unoptimized
-                      key={piece}
-                      width={64}
-                      height={64}
-                      loading="lazy"
-                      alt=""
-                      src={"/api/proof-media/mnt-" + piece + "-small.webp"}
-                    />
-                  ))}
-                </span>
-              )}
+              <span className="if-story-art" aria-hidden="true">
+                {["surf", "hockey", "pumpkin", "horseman"].map((piece) => (
+                  <Image
+                    unoptimized
+                    key={piece}
+                    width={64}
+                    height={64}
+                    loading="lazy"
+                    alt=""
+                    src={"/api/proof-media/mnt-" + piece + "-small.webp"}
+                  />
+                ))}
+              </span>
               <span>
                 <strong>More from MNT</strong> Surf, hockey and Halloween
                 artwork from the same collection.

@@ -6,7 +6,6 @@ import { emailHref, studioContact } from "@/lib/contact";
 import { getContentProject } from "@/lib/content/repository";
 import { slugSchema } from "@/lib/content/model";
 import { inquiryTypeForService } from "@/lib/interior/inquiry";
-import { interiorPreviewEnabled } from "@/lib/interior/release";
 import "@/styles/studio-brief.css";
 
 export const metadata: Metadata = {
@@ -23,7 +22,6 @@ export default async function BriefPage({
   const { service, project } = await searchParams;
   const slug = slugSchema.safeParse(project);
   const reference = slug.success ? await getContentProject(slug.data) : undefined;
-  const preview = interiorPreviewEnabled();
   const initialProjectType = inquiryTypeForService(service ?? reference?.close.service) ?? "Not Sure Yet";
 
   return (
@@ -32,18 +30,16 @@ export default async function BriefPage({
         <section className="sb-intro" aria-labelledby="brief-title">
           <Image
             className="sb-photo"
-            src={preview
-              ? "/api/proof-media/westcose-summer-2026-westcose-designs-studio.webp"
-              : "/experience/falling-studio/falling-cinema-portrait.webp"}
+            src="/api/proof-media/westcose-summer-2026-westcose-designs-studio.webp"
             alt="" fill unoptimized priority
           />
           <div className="sb-copy">
-            <span className="sb-kicker"><Sparkle weight="fill" aria-hidden />Start a project</span>
-            <h1 id="brief-title" tabIndex={-1}>Tell me what<br />you need made<span>.</span></h1>
+            <h1 id="brief-title" tabIndex={-1} className="sb-kicker"><Sparkle weight="fill" aria-hidden />Start a project</h1>
+            <div className="sb-display">Tell me what<br />you need made<span>.</span></div>
             <p>A few lines are enough. I’ll read your brief and reply with a few questions or a quote if I have everything I need.</p>
             <a className="sb-email" href={emailHref}>
               <Image
-                src={preview ? "/api/proof-media/studio-headshot-small.webp" : "/brand/westcose-monogram-reversed.svg"}
+                src="/api/proof-media/studio-headshot-small.webp"
                 alt="" width={48} height={48} unoptimized
               />
               <span>Email Brandon<small>{studioContact.email}</small></span>

@@ -1,5 +1,7 @@
 # WestCose Designs recovery log
 
+The owner chose the [full Next.js launch](phase-2-launch.md) and confirmed Gmail is the only inbox. The earlier sequence for publishing a temporary site and testing Bluehost mail is historical. Keep the baseline below for comparison.
+
 ## December 22, 2026
 
 The previous WordPress site and its robots and sitemap endpoints redirected to a Bluehost account suspension notice. Google Search Console showed Googlebot fetching the notice on December 21. The last index coverage report, dated December 17, showed 25 indexed pages and 88 excluded. Google's security and manual action reports were clear on December 22. The suspension date itself is unknown.

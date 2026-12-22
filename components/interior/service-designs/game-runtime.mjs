@@ -182,11 +182,7 @@ export function mountDesign(element) {
           board = () => BOARDS.find((b) => b.id === S.board);
         const q = (s) => $(s, root),
           qa = (s) => $$(s, root);
-        const preload = [...SHIRTS.flatMap((s) => [s.front, s.back]), ...BOARDS.map((b) => b.art)];
-        preload.forEach((src) => {
-          const i = new Image();
-          i.src = src;
-        });
+        // Load the chosen artwork on demand. Hidden alternatives used to compete with the hero.
         const swap = (img, src, alt, from = {}) => {
           if (!img || img.getAttribute("src") === src) {
             if (img) img.alt = alt;
@@ -560,13 +556,25 @@ export function mountDesign(element) {
       }
 
       /* ================= 1b · the real one ================= */
+      // These elements share a bounding box, so native image lazy loading
+      // otherwise requests the entire sequence at the same time.
+      function nearArtwork(target, load) {
+        const observer = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          observer.disconnect();
+          load();
+        }, { rootMargin: "400px 0px" });
+        observer.observe(target);
+        onCleanup(() => observer.disconnect());
+      }
+
       function real() {
         const C = GM.CAPTURES,
           fr = $("#frames"),
           ann = $("#ann");
         fr.innerHTML = C.map(
           (c, i) =>
-            `<img src="${c.src}" alt="${c.t}: ${c.d}" class="${i ? "" : "on"}" ${i > 1 ? 'loading="lazy"' : ""}>`,
+            `<img ${i === 0 ? `src="${c.src}"` : ""} alt="${c.t}: ${c.d}" class="${i ? "" : "on"}" decoding="async">`,
         ).join("");
         $("#steps").innerHTML = C.map(
           (c, i) => `<li><i>0${i + 1}</i><b>${c.t}</b><span>${c.d}</span></li>`,
@@ -623,6 +631,11 @@ export function mountDesign(element) {
         const imgs = $$("img", fr),
           lis = $$("#steps li"),
           gs = $$("g", ann);
+        nearArtwork(fr, () => {
+          imgs.forEach((img, i) => {
+            if (!img.hasAttribute("src")) img.src = C[i].src;
+          });
+        });
         gs.forEach((g) => {
           const p = $("path", g),
             L = p.getTotalLength();
@@ -634,6 +647,7 @@ export function mountDesign(element) {
         const go = (i) => {
           if (i === cur) return;
           cur = i;
+          if (!imgs[i].hasAttribute("src")) imgs[i].src = C[i].src;
           imgs.forEach((im, k) => im.classList.toggle("on", k === i));
           lis.forEach((li, k) => {
             li.classList.toggle("on", k === i);
@@ -724,7 +738,7 @@ export function mountDesign(element) {
       const D = GM.DECKS;
       $("#track").innerHTML = D.map(
         (d, i) =>
-          `<button class="dk" data-k="${d.key}" data-i="${i}" aria-label="${d.title}, in game as ${d.game}. Open full artwork"><span class="peg"></span><img src="${d.src}" alt="${d.title} deck" ${i > 5 ? 'loading="lazy"' : ""}><span class="dk-tag"><b>${d.title}</b><span>In game · ${d.game}</span></span></button>`,
+          `<button class="dk" data-k="${d.key}" data-i="${i}" aria-label="${d.title}, in game as ${d.game}. Open full artwork"><span class="peg"></span><img src="${d.src}" alt="${d.title} deck" loading="lazy" decoding="async"><span class="dk-tag"><b>${d.title}</b><span>In game · ${d.game}</span></span></button>`,
       ).join("");
       function markMine() {
         $$(".dk").forEach((b) => b.classList.toggle("mine", b.dataset.k === mine));
@@ -874,6 +888,8 @@ export function mountDesign(element) {
 
       /* ================= 3 · walls ================= */
       function walls() {
+        const mural = $("#spray image[data-wall-art]");
+        nearArtwork($("#spray"), () => mural.setAttribute("href", mural.dataset.wallArt));
         /* spray: soft dots laid along a tagger's zigzag, grown by scroll */
         const g = $("#sprayDots"),
           dots = [],

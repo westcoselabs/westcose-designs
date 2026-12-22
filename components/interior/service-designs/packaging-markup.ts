@@ -2,8 +2,8 @@ export const packagingMarkup = `
 <!-- ============ 1 · See the package before it goes to press ============ -->
 <section class="hero" id="top" data-tone="dark" data-nav-surface="dark" aria-labelledby="hH">
   <div class="hero-copy">
-    <p class="eyebrow mono" data-intro>Packaging &amp; Labels</p>
-    <h1 tabindex="-1" class="h1" id="hH" aria-label="See how it will print, cut and fold."><span class="ln"><span>See how it</span></span><span class="ln"><span>will <span class="w-print">print,</span></span></span><span class="ln"><span><span class="w-cut">cut</span> and <span class="w-fold">fold.</span></span></span></h1>
+    <h1 tabindex="-1" class="eyebrow mono" data-intro>Packaging &amp; label design</h1>
+    <div tabindex="-1" class="h1" id="hH"><span class="ln"><span>See how it</span></span><span class="ln"><span>will <span class="w-print">print,</span></span></span><span class="ln"><span><span class="w-cut">cut</span> and <span class="w-fold">fold.</span></span></span></div>
     <p class="lede" id="lede" data-intro>I design labels and packaging artwork on your printer’s template and prepare an approval proof you can check before production.</p>
     <p class="key mono" data-intro aria-hidden="true"><span><i></i>Print</span><span class="kc"><i></i>Cut</span><span class="kf"><i></i>Fold</span></p>
     <div class="cta-row" data-intro><a class="btn btn-accent" href="/start-a-project/?service=packaging-labels">Start a packaging project<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn btn-line" href="#open">Inspect the dieline ↓</a></div>
@@ -23,8 +23,8 @@ export const packagingMarkup = `
 <section class="open" id="open" data-tone="dark" data-nav-surface="dark" aria-labelledby="oH">
   <div class="open-pin" id="openPin">
     <div class="open-side">
-      <p class="eyebrow mono">01 — Open up the carton</p>
-      <h2 class="h2" id="oH">Take it apart.<br><em>Lay it flat.</em></h2>
+      <h2 class="eyebrow mono">01 — Open up the carton</h2>
+      <div class="h2" id="oH">Take it apart.<br><em>Lay it flat.</em></div>
       <p class="lede">Keep scrolling: the seal lifts, the panels separate and the carton unfolds onto the printer’s template with the lines that cut, fold and glue it.</p>
       <div class="views" id="views" data-v="0" role="group" aria-label="Carton view"><i class="thumb"></i><button aria-pressed="true" data-v="0">Finished</button><button aria-pressed="false" data-v="1">Flat template</button></div>
       <div class="calls-w" id="callsW"><ol class="calls" id="calls"></ol><p class="src concept st-src">Dead Coast Sticker Pack · illustrative dieline; the printer supplies the production template</p></div>
@@ -55,7 +55,7 @@ export const packagingMarkup = `
 <!-- ============ 3 · Check the label at the edge ============ -->
 <section class="edge sec" id="edge" data-tone="dark" data-nav-surface="dark" aria-labelledby="eH">
   <div class="sec-head">
-    <div><p class="eyebrow mono">02 — Check the label at the edge</p><h2 class="h2" id="eH" data-split>Move the cutter.<br><em>Watch the edge.</em></h2></div>
+    <div><h2 class="eyebrow mono">02 — Check the label at the edge</h2><div class="h2" id="eH" data-split>Move the cutter.<br><em>Watch the edge.</em></div></div>
     <p class="lede">A die can land slightly off its line. Slide the cut off-center to see why background art runs into the bleed and copy stays inside the safe area. The offset is exaggerated so you can see it.</p>
   </div>
   <div class="cmp">
@@ -95,7 +95,7 @@ export const packagingMarkup = `
 <!-- ============ 4 · Approve the proof and hand it off ============ -->
 <section class="proofs sec" id="proof" data-tone="dark" data-nav-surface="dark" aria-labelledby="pH">
   <div class="sec-head">
-    <div><p class="eyebrow mono">03 — Approve the proof and hand it off</p><h2 class="h2" id="pH" data-split>Check it on the proof.<br><em>Ship a checked file.</em></h2></div>
+    <div><h2 class="eyebrow mono">03 — Approve the proof and hand it off</h2><div class="h2" id="pH" data-split>Check it on the proof.<br><em>Ship a checked file.</em></div></div>
     <p class="lede">You check a dimensioned proof of the worked example. The printer receives a vendor-ready PDF that has already been through preflight.</p>
   </div>
   <div class="desk">
@@ -124,8 +124,8 @@ export const packagingMarkup = `
 <section class="start" id="start" data-tone="dark" data-nav-surface="dark" aria-labelledby="sH">
   <svg class="neon" id="neon" aria-hidden="true"></svg>
   <div class="start-in">
-    <p class="eyebrow mono">Packaging &amp; Labels</p>
-    <h2 class="h2" id="sH" data-split>Start a packaging <em>project.</em></h2>
+    <h2 class="eyebrow mono">Packaging &amp; Labels</h2>
+    <div class="h2" id="sH" data-split>Start a packaging <em>project.</em></div>
     <p class="lede">Bring an approved design or a package that still needs its look. Artwork development and production setup are scoped to the job.</p>
     <div class="cta-row"><a class="btn btn-accent" href="/start-a-project/?service=packaging-labels">Start a packaging project<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   </div>

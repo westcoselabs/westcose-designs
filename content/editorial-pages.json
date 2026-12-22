@@ -627,7 +627,7 @@
     "slug": "shop",
     "title": "The next chapter is coming",
     "eyebrow": "WestCose Shop",
-    "summary": "The shop is moving to a new home.",
+    "summary": "Find help with previous WestCose orders, see original artwork and ask about custom apparel while the shop is closed.",
     "publication": "review",
     "draft": true,
     "revision": "2026-11-13",
@@ -657,7 +657,7 @@
     "slug": "privacy-policy",
     "title": "Privacy",
     "eyebrow": "Your project information",
-    "summary": "How information submitted through the project inquiry is used.",
+    "summary": "How WestCose Designs uses contact details, project requests and saved portfolio selections.",
     "publication": "review",
     "draft": true,
     "revision": "2026-11-13",
@@ -697,7 +697,7 @@
         "id": "site-use",
         "title": "Site operation.",
         "paragraphs": [
-          "The website and its hosting services process the requests needed to display pages and handle forms. Contact the studio if you have questions about your use of the site or information you have shared."
+          "Vercel hosts the website. Saving a project stores its identifier in your browser until you remove it or clear your site data. The website and its hosting services process the requests needed to display pages and handle forms. Contact the studio if you have questions about your use of the site or information you have shared."
         ]
       }
     ],

@@ -94,8 +94,10 @@ export function EditorialDocument({
                     <span>Email the studio</span>
                   </a>
                   <a className="wi-text-link" href={introCallHref}>
-                    Book an intro call ↗
+                    Arrange an intro call ↗
                   </a>
+                  <a className="wi-text-link" href="tel:+16127417277">Call (612) 741-7277</a>
+                  <a className="wi-text-link" href="sms:+16127417277">Send a text</a>
                 </div>
               )}
             </PageHeading>

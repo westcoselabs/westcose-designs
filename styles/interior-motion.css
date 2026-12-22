@@ -276,7 +276,7 @@
   }
 }
 @media (max-width: 760px) {
-  .wi-project-cover--plate .wi-heading h1 {
+  .wi-project-cover--plate .wi-heading .wi-display {
     font-size: clamp(2.5rem, 11.5vw, 4.2rem);
   }
   .wi-comparison__plates {

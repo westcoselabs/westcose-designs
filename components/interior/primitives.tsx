@@ -56,10 +56,10 @@ export function PageHeading({
   return (
     <header className="wi-heading" data-wi-opening>
       {ticket && <JobTicket trail={ticket} meta={meta} />}
-      {eyebrow && <p className="wi-eyebrow">{eyebrow}</p>}
-      <h1 tabIndex={-1}>
-        <EditorialLines text={title} stop />
-      </h1>
+      {eyebrow ? <>
+        <h1 tabIndex={-1} className="wi-eyebrow">{eyebrow}</h1>
+        <div className="wi-display"><EditorialLines text={title} stop /></div>
+      </> : <h1 tabIndex={-1} className="wi-display"><EditorialLines text={title} stop /></h1>}
       {children && <div className="wi-lede">{children}</div>}
     </header>
   );

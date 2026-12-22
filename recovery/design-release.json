@@ -1,0 +1,42 @@
+{
+  "reviewDate": "2026-12-22",
+  "scope": "Full redesigned pages accepted by the owner, with 27 project identities and supporting pieces controlled by selection.json. Publication requires working Resend delivery and the remaining launch checks.",
+  "pages": [
+    "studio",
+    "contact-us",
+    "westcose-labs",
+    "shop",
+    "privacy-policy"
+  ],
+  "industries": [
+    "education",
+    "industrial-trade",
+    "consumer-lifestyle"
+  ],
+  "articles": [
+    "building-a-school-identity-family",
+    "preparing-artwork-for-apparel",
+    "keeping-a-packaging-range-consistent",
+    "from-illustration-to-game-asset"
+  ],
+  "services": {
+    "brand-identity": "Brand Identity Design in Bakersfield, CA",
+    "logo-design": "Custom Logo Design in Bakersfield, CA",
+    "illustration": "Custom Illustration & Apparel Artwork",
+    "web-interface": "Website Design in Bakersfield, CA",
+    "game-artwork": "Custom Video Game Artwork & Graphics",
+    "apparel-merchandise": "Apparel Graphics & Merchandise Design",
+    "packaging-labels": "Product Packaging & Label Design",
+    "print-design": "Print Design for Cards, Flyers, Signs & Stickers"
+  },
+  "editorialTitles": {
+    "education": "School Branding, District Logos & Mascot Design",
+    "industrial-trade": "Graphic Design for Construction & Trade Businesses",
+    "consumer-lifestyle": "Branding for Consumer & Lifestyle Products",
+    "studio": "Meet Brandon Francis, Bakersfield Graphic Designer",
+    "contact-us": "Contact Brandon Francis for Graphic Design",
+    "westcose-labs": "WestCose Labs Website Development",
+    "shop": "WestCose Shop & Help With Past Orders",
+    "privacy-policy": "Website Privacy & Project Inquiries"
+  }
+}

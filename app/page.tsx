@@ -5,13 +5,13 @@ export const metadata = {
   icons: { icon: "/brand/westcose-monogram.svg" },
   title: {
     absolute:
-      "Graphic Design & Branding Studio in Bakersfield, CA | WestCose Designs",
+      "Graphic Design & Branding in Bakersfield, CA | WestCose Designs",
   },
   description:
-    "WestCose Designs is an independent graphic design studio in Bakersfield, California: brand identity, logo design, illustration, apparel graphics and website design for brands across the United States.",
+    "Commission a logo, brand identity, illustration or website from Brandon Francis. WestCose Designs serves Bakersfield and works online with clients across the US.",
   openGraph: {
     title:
-      "Graphic Design & Branding Studio in Bakersfield, CA | WestCose Designs",
+      "Graphic Design & Branding in Bakersfield, CA | WestCose Designs",
     description:
       "Independent graphic design studio in Bakersfield, California, working with brands across the United States.",
     url: "/",

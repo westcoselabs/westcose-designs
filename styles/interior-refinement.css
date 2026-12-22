@@ -15,7 +15,7 @@
 
 /* Openings make room for the work, with one shared typographic scale. */
 .wi-portfolio-page .wi-heading, .wi-services-page .wi-heading { max-width: none; padding-bottom: 2.75rem; }
-.wi-portfolio-page .wi-heading h1, .wi-services-page .wi-heading h1 { font-size: clamp(3.6rem, 7.6vw, 7rem); }
+.wi-portfolio-page .wi-heading .wi-display, .wi-services-page .wi-heading .wi-display { font-size: clamp(3.6rem, 7.6vw, 7rem); }
 .wi-portfolio-page .wi-heading .wi-ticket, .wi-services-page .wi-heading .wi-ticket { margin-bottom: 2rem; }
 .wi-portfolio-page .wi-heading .wi-lede { max-width: 46ch; margin-top: 1.4rem; }
 .wi-portfolio-page .wi-filter-bar { top: calc(clamp(1rem, 3.9svh, 2.625rem) + 4.75rem); padding: .75rem 1.1rem; margin-bottom: 2rem; }
@@ -92,7 +92,7 @@
 
 /* A brief sheet and a publication you can actually use. */
 .wi-brief-page .wi-heading { padding-bottom: 2rem; }
-.wi-brief-page .wi-heading h1 { font-size: clamp(3.6rem, 7vw, 7rem); }
+.wi-brief-page .wi-heading .wi-display { font-size: clamp(3.6rem, 7vw, 7rem); }
 .wi-brief-page .wi-opening-actions { margin-top: 1.25rem; }
 .wi-brief-page .wi-brief-stage { align-items: start; padding-top: 1rem; }
 .wi-brief-page .wi-brief-stage > .wi-stamp { margin-top: 3rem; }
@@ -105,7 +105,7 @@
 .wi-editorial--contact-us .wi-contact-card { color: inherit; }
 .wi-editorial--contact-us .wi-contact-card > a:last-child { color: #f5834e; }
 .wi-editorial--contact-us .wi-contact-card > a:first-of-type { font-size: clamp(1.35rem, 4vw, 4.25rem); }
-.wi-capabilities-page .wi-heading h1 { font-size: clamp(3.6rem, 7vw, 7rem); }
+.wi-capabilities-page .wi-heading .wi-display { font-size: clamp(3.6rem, 7vw, 7rem); }
 .wi-capabilities-page .wi-capabilities-actions { margin-bottom: 2.5rem; }
 .wi-capabilities-contents { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; border-top: 1px solid var(--wi-line); border-bottom: 1px solid var(--wi-line); padding-block: 1.25rem; }
 .wi-capabilities-contents a { display: flex; gap: 1rem; align-items: center; min-height: 44px; text-decoration: none; }
@@ -132,20 +132,20 @@
 .wi-feature-note h2 + p { margin-top: 1.5rem; }
 .wi-feature-note .wi-text-link { display: inline-flex; margin-top: 1.5rem; }
 .wi-insights-page .wi-notes-index > a { padding-inline: 0; gap: 1.5rem; }
-.wi-insights-page .wi-heading h1 { max-width: 18ch; font-size: clamp(3rem, 6.3vw, 6.5rem); }
+.wi-insights-page .wi-heading .wi-display { max-width: 18ch; font-size: clamp(3rem, 6.3vw, 6.5rem); }
 .wi-insights-page .wi-notes-index h2 { font-size: clamp(2rem, 3.4vw, 3.5rem); }
 .wi-article-layout { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); gap: 7%; align-items: start; }
 .wi-article-layout .wi-article-contents { position: sticky; top: 9rem; margin: 3.5rem 0 0; padding: 1.5rem 0; border-top: 1px solid var(--wi-line); }
 .wi-article-layout .wi-article-contents a { font-size: .9rem; line-height: 1.6; }
 .wi-article-layout .wi-reading { margin: 0; width: 100%; }
 .wi-editorial--article .wi-heading { max-width: 1120px; }
-.wi-editorial--article .wi-heading h1 { font-size: clamp(3.2rem, 6.5vw, 6.6rem); }
+.wi-editorial--article .wi-heading .wi-display { font-size: clamp(3.2rem, 6.5vw, 6.6rem); }
 .wi-editorial--article .wi-article-meta { padding-block: 1.25rem; font-size: .85rem; }
-.wi-editorial--privacy-policy .wi-heading h1, .wi-editorial--shop .wi-heading h1 { font-size: clamp(3rem, 6vw, 6rem); }
+.wi-editorial--privacy-policy .wi-heading .wi-display, .wi-editorial--shop .wi-heading .wi-display { font-size: clamp(3rem, 6vw, 6rem); }
 .wi-editorial--privacy-policy .wi-story { padding-block: 2.75rem; }
 .wi-editorial--westcose-labs .wi-editorial-opening { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; align-items: center; padding-top: 9.5rem; }
 .wi-editorial--westcose-labs .wi-heading { padding-top: 0; }
-.wi-editorial--westcose-labs .wi-heading h1 { font-size: clamp(3.5rem, 6vw, 6.5rem); }
+.wi-editorial--westcose-labs .wi-heading .wi-display { font-size: clamp(3.5rem, 6vw, 6.5rem); }
 
 @media (max-width: 1000px) {
   .wi-service-index__intro { position: static; }
@@ -160,7 +160,7 @@
   .wc-interior .wi-heading, .wi-editorial--article .wi-heading { padding-top: 7.5rem; }
   .wc-interior .wi-section-title { display: block; margin-bottom: 2rem; }
   .wc-interior .wi-section-title > p { margin-top: 1rem; }
-  .wi-portfolio-page .wi-heading h1, .wi-services-page .wi-heading h1 { font-size: clamp(3rem, 12vw, 4.7rem); }
+  .wi-portfolio-page .wi-heading .wi-display, .wi-services-page .wi-heading .wi-display { font-size: clamp(3rem, 12vw, 4.7rem); }
   .wi-portfolio-page .wi-filter-bar { top: auto; position: relative; }
   .wi-projects--plates .wi-project--feature:nth-child(n) { grid-column: 1/-1; padding-top: 0; }
   .wi-projects--plates { gap: 2.5rem; }
@@ -185,7 +185,7 @@
   [data-project-composition="editorial"] .wi-project-cover > .wi-wrap { padding-top: 7.5rem; gap: 2rem; }
   .wi-brief-page .wi-heading .wi-lede { margin-top: 1.1rem; }
   .wi-brief-page .wi-heading { padding-bottom: 1.25rem; }
-  .wi-brief-page .wi-heading h1 { font-size: clamp(3rem, 12vw, 4rem); }
+  .wi-brief-page .wi-heading .wi-display { font-size: clamp(3rem, 12vw, 4rem); }
   .wi-brief-page .wi-ticket { margin-bottom: 1.75rem; }
   .wi-brief-page .wi-opening-actions { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
   .wi-brief-page .wi-opening-actions .wi-text-link { min-height: 44px; margin: 0; padding-block: .5rem; }
@@ -207,7 +207,7 @@
   .wi-filter-bar { background: #181817; border: 1px solid currentColor; }
 }
 @media (max-width: 360px) {
-  .wc-interior .wi-heading h1, .wc-interior .wi-case-opening h1,
+  .wc-interior .wi-heading .wi-display, .wc-interior .wi-case-opening h1,
   .wc-interior .wi-world-opening h1, .wc-interior .wi-service-opening h1 { font-size: 2.85rem; }
   .wc-interior .wi-action { gap: .65rem; font-size: .85rem; white-space: normal; }
 }

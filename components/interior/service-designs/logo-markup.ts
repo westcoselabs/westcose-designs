@@ -6,12 +6,12 @@ export const logoMarkup = `
   <div class="hero-scrim"></div>
   <div class="lens-tag glass" id="lensTag" aria-hidden="true"><b id="lensZoom">×2.2</b><span id="lensName">—</span></div>
   <div class="hero-copy">
-    <p class="eyebrow mono">WestCose / Logo Design</p>
-    <h1 class="h1" aria-label="A good logo survives the close look.">
+    <h1 tabindex="-1" class="eyebrow mono">Custom logo design in Bakersfield, CA</h1>
+    <div class="h1">
       <span class="ln"><span>A good logo</span></span>
       <span class="ln"><span>survives the</span></span>
       <span class="ln"><span><em>close</em> look.</span></span>
-    </h1>
+    </div>
     <p class="lede">Custom logo design that starts with several distinct directions, narrows with your feedback and finishes as one signature — in color, in one color and in every file you need.</p>
     <div class="cta-row">
       <a class="btn btn-solid" href="/start-a-project/?service=logo-design">Start a logo project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
@@ -23,7 +23,7 @@ export const logoMarkup = `
 
 <!-- ===== 02 PROCESS — pulled into focus ===== -->
 <section class="focus" id="process">
-  <div class="focus-head"><div><p class="eyebrow mono">The process</p><h2 class="h2" style="margin-top:18px">Pulled into<br><em>focus.</em></h2></div><p class="lede">Four stages. Each one narrows the field until a single mark is sharp.</p></div>
+  <div class="focus-head"><div><h2 class="eyebrow mono">The process</h2><div class="h2" style="margin-top:18px">Pulled into<br><em>focus.</em></div></div><p class="lede">Four stages. Each one narrows the field until a single mark is sharp.</p></div>
   <article class="fstep"><span class="ap">f/1.4</span><h3>Tell us what<br>it’s for</h3><div class="txt"><p>Wide open. Before anything is drawn, we learn what the mark has to do.</p><ul><li>Brand name</li><li>Who it’s for</li><li>Where it’ll be used</li><li>Existing artwork</li><li>What it must keep</li></ul></div></article>
   <article class="fstep"><span class="ap">f/2.8</span><h3>React to several<br>directions</h3><div class="txt"><p>Your first presentation lays out distinct directions side by side, each with notes on what it’s for. You react to real options — not one take-it-or-leave-it logo.</p></div></article>
   <article class="fstep"><span class="ap">f/5.6</span><h3>Pick, combine,<br>refine</h3><div class="txt"><p>Tell us what’s working. Favorite parts can come from different directions — we combine them, refine, and repeat until one direction stands out.</p></div></article>
@@ -34,8 +34,8 @@ export const logoMarkup = `
 <section class="r1" id="rounds">
   <div class="r1-pin">
     <div class="r1-copy">
-      <p class="eyebrow mono">A real project · Greenfield Union School District</p>
-      <h2 class="h2">Round one:<br>real <em>options.</em></h2>
+      <h2 class="eyebrow mono">A real project · Greenfield Union School District</h2>
+      <div class="h2">Round one:<br>real <em>options.</em></div>
       <p class="lede">Greenfield’s first presentation laid two main routes side by side, each with notes on what it’s for — plus a few extra ideas worth a look.</p>
       <ul class="legend">
         <li><b>A</b><span><strong>Circular seal.</strong> Leans into tradition, with easy color swaps for letterhead and seals.</span></li>
@@ -47,8 +47,8 @@ export const logoMarkup = `
     <div class="r1-stage" id="r1Stage">
       <div class="pg blank" data-n="1"></div>
       <div class="pg blank" data-n="2"></div>
-      <div class="pg" id="pgA"><img src="/api/proof-media/gf-early-seal.webp" alt="Greenfield round one, circular seal concept sheet with notes" data-loupe="/api/proof-media/gf-early-seal-full.webp"></div>
-      <div class="pg" id="pgB"><img src="/api/proof-media/gf-early-shield.webp" alt="Greenfield round one, shield concept sheet with notes" data-loupe="/api/proof-media/gf-early-shield-full.webp"></div>
+      <div class="pg" id="pgA"><img loading="lazy" decoding="async" src="/api/proof-media/gf-early-seal.webp" alt="Greenfield round one, circular seal concept sheet with notes" data-loupe="/api/proof-media/gf-early-seal-full.webp"></div>
+      <div class="pg" id="pgB"><img loading="lazy" decoding="async" src="/api/proof-media/gf-early-shield.webp" alt="Greenfield round one, shield concept sheet with notes" data-loupe="/api/proof-media/gf-early-shield-full.webp"></div>
       <div class="pg blank" data-n="5"></div>
       <div class="pg blank" data-n="6"></div>
       <div class="pg blank" data-n="7"></div>
@@ -63,8 +63,8 @@ export const logoMarkup = `
 <section class="picks" id="picks">
   <div class="picks-pin">
     <div class="picks-copy">
-      <p class="eyebrow mono">Round two · Greenfield</p>
-      <h2 class="h2">You pick.<br>We <em>refine.</em></h2>
+      <h2 class="eyebrow mono">Round two · Greenfield</h2>
+      <div class="h2">You pick.<br>We <em>refine.</em></div>
       <p class="lede">Feedback doesn’t have to choose a whole logo. Round two kept the pieces that were working and combined them into one seal.</p>
       <ol class="psteps" id="psteps">
         <li><span class="n">1</span><div><b>Pick what’s working</b><span>The circular seal, the book-and-tree symbol, the emerald and gold.</span></div></li>
@@ -74,7 +74,7 @@ export const logoMarkup = `
     </div>
     <div class="picks-stage">
       <div class="psheet" id="psheet">
-        <img src="/api/proof-media/gf-early-seal.webp" alt="Greenfield round-one circular seal sheet" data-loupe="/api/proof-media/gf-early-seal-full.webp">
+        <img loading="lazy" decoding="async" src="/api/proof-media/gf-early-seal.webp" alt="Greenfield round-one circular seal sheet" data-loupe="/api/proof-media/gf-early-seal-full.webp">
         <div class="hl" style="left:45%;top:22%;width:43%;height:33.5%"><i>♥ Picked · the seal</i></div>
         <div class="hl below" style="left:16%;top:56%;width:34%;height:9%"><i>♥ Picked · the symbol</i></div>
         <div class="hl" style="left:14.5%;top:43.6%;width:31.5%;height:12%"><i>♥ Picked · the colors</i></div>
@@ -99,8 +99,8 @@ export const logoMarkup = `
 <section class="sep" id="finalize">
   <div class="sep-pin">
     <div class="sep-copy">
-      <p class="eyebrow mono">Finalize and prepare</p>
-      <h2 class="h2">Lock it in.<br><em>Pack it up.</em></h2>
+      <h2 class="eyebrow mono">Finalize and prepare</h2>
+      <div class="h2">Lock it in.<br><em>Pack it up.</em></div>
       <p class="lede">Once a direction wins, every detail gets locked — then the finished logo is prepared in each version you’ll use.</p>
       <ol class="steps" id="steps">
         <li><span class="n">01</span><div><b>Color</b><p>Regal Emerald and Rich Gold, carried through as a refined gold gradient.</p></div></li>
@@ -115,12 +115,12 @@ export const logoMarkup = `
         <div class="screen" style="--i:1"><div class="ink" id="ink1"></div><span class="tag mono">Layer 02 · Gold</span></div>
         <div class="screen" style="--i:2"><div class="ink" id="ink2"></div><span class="tag mono">Layer 03 · Lettering</span></div>
         <div class="screen" style="--i:3"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.3"/><circle cx="50" cy="50" r="41"/><circle cx="50" cy="50" r="31.5" class="f"/><line x1="-6" y1="63.5" x2="106" y2="63.5"/><line x1="-6" y1="72" x2="106" y2="72"/><line x1="50" y1="-6" x2="50" y2="106" class="f"/><line x1="-6" y1="50" x2="106" y2="50" class="f"/><circle cx="50" cy="50" r="1.6"/></svg><span class="tag mono">Layer 04 · Spacing</span></div>
-        <div class="composite" id="composite"><img src="/api/proof-media/greenfield-seal.webp" alt="The finished Greenfield seal"></div>
+        <div class="composite" id="composite"><img loading="lazy" decoding="async" src="/api/proof-media/greenfield-seal.webp" alt="The finished Greenfield seal"></div>
       </div>
       <div class="vcards" id="vcards">
-        <div class="vcard glass"><div class="v dark"><img src="/api/proof-media/greenfield-seal.webp" alt=""></div><b>Full color</b><small>AI · EPS · PDF</small></div>
-        <div class="vcard glass"><div class="v bone"><img src="/api/proof-media/greenfield-mono.webp" alt=""></div><b>One color</b><small>Embroidery · stamps</small></div>
-        <div class="vcard glass"><div class="v ink"><img src="/api/proof-media/greenfield-mono.webp" alt=""></div><b>Reversed</b><small>Dark backgrounds</small></div>
+        <div class="vcard glass"><div class="v dark"><img loading="lazy" decoding="async" src="/api/proof-media/greenfield-seal.webp" alt=""></div><b>Full color</b><small>AI · EPS · PDF</small></div>
+        <div class="vcard glass"><div class="v bone"><img loading="lazy" decoding="async" src="/api/proof-media/greenfield-mono.webp" alt=""></div><b>One color</b><small>Embroidery · stamps</small></div>
+        <div class="vcard glass"><div class="v ink"><img loading="lazy" decoding="async" src="/api/proof-media/greenfield-mono.webp" alt=""></div><b>Reversed</b><small>Dark backgrounds</small></div>
         <div class="vcard glass"><div class="v px"><canvas id="pxCv" width="400" height="400" aria-hidden="true"></canvas></div><b>Small size</b><small>Checked at 40 px</small></div>
       </div>
     </div>
@@ -132,11 +132,11 @@ export const logoMarkup = `
   <div class="final-pin">
     <div class="leafcount mono"><b id="leafN">14</b><span>leaves<br>14 schools</span></div>
     <div class="final-stage">
-      <div class="seal3d" id="seal3d"><div class="seal-zoom" id="sealZoom"><img src="/api/proof-media/greenfield-seal-full.webp" alt="Greenfield Union School District final seal: tree with fourteen leaves over an open book, emerald and gold"><div class="foil" id="foil"></div></div></div>
+      <div class="seal3d" id="seal3d"><div class="seal-zoom" id="sealZoom"><img loading="lazy" decoding="async" src="/api/proof-media/greenfield-seal-full.webp" alt="Greenfield Union School District final seal: tree with fourteen leaves over an open book, emerald and gold"><div class="foil" id="foil"></div></div></div>
     </div>
     <div class="final-copy" id="finalCopy">
-      <p class="eyebrow mono">The signature</p>
-      <h2 class="h2">One seal.<br><em>Fourteen</em><br>schools.</h2>
+      <h2 class="eyebrow mono">The signature</h2>
+      <div class="h2">One seal.<br><em>Fourteen</em><br>schools.</div>
     </div>
     <div class="final-meta mono" id="finalMeta"><span>Greenfield Union School District</span><span>District seal · final</span><a href="/portfolio/greenfield/">See the full Greenfield story →</a></div>
   </div>
@@ -144,21 +144,21 @@ export const logoMarkup = `
 
 <!-- ===== 07 HANDOFF ===== -->
 <section class="kit" id="handoff">
-  <div class="kit-head"><div><p class="eyebrow mono">What you take home</p><h2 class="h2" style="margin-top:18px">One logo.<br><em>Every</em> file.</h2></div><p class="lede">The handoff for a logo project. Pricing, timing and revision rounds are set in your quote.</p></div>
+  <div class="kit-head"><div><h2 class="eyebrow mono">What you take home</h2><div class="h2" style="margin-top:18px">One logo.<br><em>Every</em> file.</div></div><p class="lede">The handoff for a logo project. Pricing, timing and revision rounds are set in your quote.</p></div>
   <div class="kit-grid">
-    <div class="k glass w3"><div class="vis color"><img src="/api/proof-media/greenfield-seal.webp" alt="Final logo in agreed color"></div><b>Final logo · agreed color</b><p>The approved signature in its finished palette.</p></div>
-    <div class="k glass w3"><div class="vis mono"><div><img src="/api/proof-media/greenfield-mono.webp" alt="One-color version, dark on light"></div><div><img src="/api/proof-media/greenfield-mono.webp" alt="One-color version reversed"></div></div><b>One-color versions</b><p>Dark on light and reversed, for embroidery, stamps and single-ink print.</p></div>
+    <div class="k glass w3"><div class="vis color"><img loading="lazy" decoding="async" src="/api/proof-media/greenfield-seal.webp" alt="Final logo in agreed color"></div><b>Final logo · agreed color</b><p>The approved signature in its finished palette.</p></div>
+    <div class="k glass w3"><div class="vis mono"><div><img loading="lazy" decoding="async" src="/api/proof-media/greenfield-mono.webp" alt="One-color version, dark on light"></div><div><img loading="lazy" decoding="async" src="/api/proof-media/greenfield-mono.webp" alt="One-color version reversed"></div></div><b>One-color versions</b><p>Dark on light and reversed, for embroidery, stamps and single-ink print.</p></div>
     <div class="k glass w2"><div class="vis vec"><svg viewBox="0 0 200 120" aria-hidden="true" class="vec-anim"><path d="M20 90 C 40 20, 90 10, 100 60 S 160 110, 180 30" fill="none" stroke="#ece8dc" stroke-width="2"/><g stroke="#e18453" stroke-width="1"><line x1="20" y1="90" x2="40" y2="20"/><line x1="100" y1="60" x2="90" y2="10"/><line x1="100" y1="60" x2="110" y2="110"/><line x1="180" y1="30" x2="160" y2="110"/></g><g fill="#0b0c0c" stroke="#e18453" stroke-width="1.5"><rect x="16" y="86" width="8" height="8"/><rect x="96" y="56" width="8" height="8"/><rect x="176" y="26" width="8" height="8"/></g><g fill="#e18453"><circle cx="40" cy="20" r="3"/><circle cx="90" cy="10" r="3"/><circle cx="110" cy="110" r="3"/><circle cx="160" cy="110" r="3"/></g></svg></div><b>Editable vector</b><p>Source artwork that scales to any size.</p><div class="fmt"><span>AI</span><span>EPS</span><span>SVG</span></div></div>
     <div class="k glass w2"><div class="vis pdf"><svg viewBox="0 0 120 120" width="62%" aria-hidden="true"><g stroke="#0c0c0b" stroke-width="1"><path d="M22 14v8M14 22h8M98 14v8M98 22h8M22 98v8M14 98h8M98 98v8M98 98h8"/></g><rect x="26" y="26" width="68" height="68" fill="#fbfaf7" stroke="#0c0c0b" stroke-width="1"/><image href="/api/proof-media/greenfield-seal-small.webp" x="36" y="36" width="48" height="48"/><text x="60" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#0c0c0b">PRINT · CMYK</text></svg></div><b>Print PDF</b><p>Ready for the printer, the sign shop and the embroiderer.</p><div class="fmt"><span>PDF</span></div></div>
-    <div class="k glass w2"><div class="vis png"><img src="/api/proof-media/greenfield-seal.webp" alt="Transparent digital export"></div><b>Transparent exports</b><p>Clean edges on any background — web, social, slides.</p><div class="fmt"><span>PNG</span><span>SVG</span></div></div>
-    <div class="k glass xlink w6"><div class="xl"><div class="vis"><img src="/api/proof-media/greenfield-lockup.webp" alt="Greenfield Union horizontal lockup"></div><div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><b>Need the whole system?</b><p>Horizontal and vertical lockups, palettes, type, patterns and applications are a brand kit — that’s Brand Identity.</p><a class="btn glass" href="/services/brand-identity/" style="height:46px">Explore Brand Identity <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div></div>
+    <div class="k glass w2"><div class="vis png"><img loading="lazy" decoding="async" src="/api/proof-media/greenfield-seal.webp" alt="Transparent digital export"></div><b>Transparent exports</b><p>Clean edges on any background — web, social, slides.</p><div class="fmt"><span>PNG</span><span>SVG</span></div></div>
+    <div class="k glass xlink w6"><div class="xl"><div class="vis"><img loading="lazy" decoding="async" src="/api/proof-media/greenfield-lockup.webp" alt="Greenfield Union horizontal lockup"></div><div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><b>Need the whole system?</b><p>Horizontal and vertical lockups, palettes, type, patterns and applications are a brand kit — that’s Brand Identity.</p><a class="btn glass" href="/services/brand-identity/" style="height:46px">Explore Brand Identity <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div></div>
   </div>
 </section>
 
 <!-- ===== 08 UNDER THE GLASS ===== -->
 <section class="case" id="work">
   <div class="case-head">
-    <div><p class="eyebrow mono">Under the glass</p><h2 class="h2" style="margin-top:18px">More marks,<br>more <em>rounds.</em></h2></div>
+    <div><h2 class="eyebrow mono">Under the glass</h2><div class="h2" style="margin-top:18px">More marks,<br>more <em>rounds.</em></div></div>
     <p class="lede">Every identity ships with the alternates around it. Open a family sheet and run the loupe over it.</p>
   </div>
   <div class="case-grid" id="caseGrid"></div>
@@ -167,7 +167,7 @@ export const logoMarkup = `
 
 <!-- ===== 09 FAQ ===== -->
 <section class="faq">
-  <div><p class="eyebrow mono">Questions</p><h2 class="h2" style="margin-top:18px">Looked at<br><em>closely.</em></h2></div>
+  <div><h2 class="eyebrow mono">Questions</h2><div class="h2" style="margin-top:18px">Looked at<br><em>closely.</em></div></div>
   <div>
     <details><summary>What should I bring?<i></i></summary><p>Your brand name, who it’s for, where the logo will be used, any existing artwork, and anything the new mark needs to keep — a color, a symbol, a founding year.</p></details>
     <details><summary>How many directions and rounds?<i></i></summary><p>The first presentation gives you several distinct directions to discuss. Greenfield’s project ran four presentations; your scope, timing and number of revision rounds are set in your quote.</p></details>
@@ -190,7 +190,7 @@ export const logoMarkup = `
   </div>
 </section>
 <dialog class="lb" id="lb" aria-labelledby="lbTitle">
-  <div class="lb-view"><img id="lbImg" alt=""></div>
+  <div class="lb-view"><img loading="lazy" decoding="async" id="lbImg" alt=""></div>
   <div class="lb-meta"><div><b id="lbTitle"></b><p class="mono" id="lbSub" style="color:var(--muted);margin-top:4px">Hover to inspect</p></div><button class="lb-close mono" id="lbClose">Close</button></div>
 </dialog>
 <div class="loupe" id="loupe" aria-hidden="true"></div>

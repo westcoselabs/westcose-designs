@@ -115,7 +115,7 @@
   position: relative;
   container-type: size;
 }
-.wc-interior .wc-print-service .poster h1 {
+.wc-interior .wc-print-service .poster #headline {
   position: absolute;
   z-index: 1;
   pointer-events: none;
@@ -306,7 +306,7 @@
     --landing: 24vw;
     grid-template-rows: minmax(660px, 1fr) auto;
   }
-  .wc-interior .wc-print-service .poster h1 {
+  .wc-interior .wc-print-service .poster #headline {
     top: 48%;
     font-size: min(18.3cqw, 27cqh);
   }
@@ -330,7 +330,7 @@
   .wc-interior .wc-print-service .wall {
     padding: 92px 5.5vw var(--landing);
   }
-  .wc-interior .wc-print-service .poster h1 {
+  .wc-interior .wc-print-service .poster #headline {
     top: 48%;
     font-size: min(18.6cqw, 20.4cqh);
     line-height: 0.982;
@@ -395,7 +395,7 @@
   .wc-interior .wc-print-service .wall {
     padding-top: 88px;
   }
-  .wc-interior .wc-print-service .poster h1 {
+  .wc-interior .wc-print-service .poster #headline {
     top: 47%;
     font-size: min(9.75cqw, 34cqh);
     line-height: 0.94;
@@ -1422,3 +1422,5 @@ body:has(.wc-print-service dialog[open]) {
     animation: none !important;
   }
 }
+
+.wc-interior .wc-print-service .hero-foot h1.print-kicker { display:block; font: 600 11px/1.4 var(--mono); text-transform:uppercase; letter-spacing:.08em; margin:0 0 4px; }
