@@ -11,9 +11,8 @@ export function analyticsAllowed() {
 function snapshot() {
   if (!analyticsAllowed()) return "blocked";
   try {
-    return localStorage.getItem(consentKey) === "granted"
-      ? "granted"
-      : "denied";
+    const choice = localStorage.getItem(consentKey);
+    return choice === "granted" || choice === "denied" ? choice : "undecided";
   } catch {
     return "unavailable";
   }

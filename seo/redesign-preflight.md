@@ -1,6 +1,8 @@
 # WestCose Designs preflight
 
-December 22, 2026 · Full Next.js redesign · Public launch pending
+December 22, 2026 · Full Next.js redesign · Pre-launch snapshot
+
+See the [launch record](launch-record.md) for the subsequent deployment, DNS changes and public checks.
 
 ## Decision
 

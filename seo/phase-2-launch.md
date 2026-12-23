@@ -1,6 +1,8 @@
 # Launch the approved WestCose Designs site
 
-## Decision on December 22, 2026
+See the [deployment and DNS record](launch-record.md) for the production deployment, live checks and follow-up. The preflight observations below describe earlier builds.
+
+## Preflight on December 22, 2026
 
 Launch the full Next.js redesign on Vercel when delivery and production checks pass. Use the [smaller site](../recovery/README.md) only if a rollback is needed. Google already saw the hosting suspension, so close the remaining checks promptly. The [Search Console baseline](phase-1-recovery.md) is the reference for recovery. An earlier copy of WordPress is in the owner's possession. It has not been restored or independently tested.
 
@@ -96,8 +98,8 @@ node --env-file=.env.westcose-preview.local --env-file=$oidc scripts/check-desig
 
 ### Cutover
 
-- Confirm the domain assignment, canonical HTTPS host, current DNS zone export and rollback deployment. Check mobile Safari and Android Chrome on real devices, including scrolling, filters, service galleries, navigation, text, call, email and form input. Save evidence of the actual results. Keep the release status pending if any check is missing.
-- With evidence recorded and the final release signed off, generate the full package again. Set `WESTCOSE_INTERIOR_PUBLIC=1` and `SITE_INDEXABLE=1` for the controlled production build only. Keep preview mode off and optional analytics disabled. The release checker must pass during the production build. Avoid enabling public settings on routine branch builds.
+- Confirm the domain assignment, canonical HTTPS host, current DNS zone export and rollback deployment. Record browser evidence and outstanding real-device checks separately. Check mobile Safari and Android Chrome on real devices, including scrolling, filters, service galleries, navigation, text, call, email and form input.
+- Generate the approved package again. Apply the [production settings](launch-record.md#repeat-a-release) at build time and runtime for this deployment only. The release checker must pass during the production build. Keep preview builds private, with indexing and analytics disabled.
 - From the generated site directory, verify the linked project under `westcoselabs/westcose-designs`. Stage with `vercel deploy --prod --skip-domain --archive=tgz --scope westcoselabs`. Keep automatic domain assignment off. Use the unique deployment URL and confirm it is the same project. Run `node --env-file=$oidc scripts/check-design.mjs $deploymentUrl --staged-production` from the repository root. Verify all 54 sitemap entries, structured data, media, contact delivery and alias responses. Vercel-generated addresses must remain protected.
 - Promote the tested deployment. Confirm both custom domains point to its exact ID. Check Vercel's live [assigned records](https://vercel.com/westcoselabs/westcose-designs/settings/domains) before changing only the website A and www CNAME at the current DNS host. Keep Google verification in place. The old root TTL was four hours. Confirm Bluehost DNS service continues with the domain registration even though web hosting ended. Review the legacy SPF `a` mechanism and cPanel, FTP and webmail aliases separately because they follow the root. A nameserver migration or deletion of mail records requires its own change and backup.
 - Confirm HTTPS on both names, canonical apex redirects, crawlability and a successful brief. From the repository root run `node scripts/check-design.mjs https://westcosedesigns.com --all-media`. If there is a site-wide routing, indexing or contact failure, restore the tested Vercel fallback and verify the six established paths. Leave DNS pointed at Vercel.

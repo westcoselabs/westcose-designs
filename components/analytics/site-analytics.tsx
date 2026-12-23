@@ -1,14 +1,17 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import {
   analyticsEvent,
+  consentEvent,
   consentKey,
   type StudioEvent,
 } from "@/lib/analytics/events";
 import { serviceRoutes } from "@/lib/interior/routes";
 import { analyticsAllowed, useAnalyticsConsent } from "@/lib/analytics/consent";
+import styles from "./site-analytics.module.css";
 
 type AnalyticsWindow = Window & {
   dataLayer?: unknown[];
@@ -27,12 +30,24 @@ export function SiteAnalytics({
   paths: string[];
 }) {
   const pathname = usePathname();
-  const consented = useAnalyticsConsent() === "granted";
+  const choice = useAnalyticsConsent();
+  const [dismissed, setDismissed] = useState(false);
+  const live = enabled && typeof window !== "undefined" &&
+    window.location.origin === "https://westcosedesigns.com";
+  function choose(value: "granted" | "denied") {
+    setDismissed(true);
+    try {
+      localStorage.setItem(consentKey, value);
+      window.dispatchEvent(new Event(consentEvent));
+    } catch {
+      // Leave measurement off when storage is unavailable.
+    }
+  }
   const configured = useRef(false);
   const lastPage = useRef<string | null>(null);
   const known = new Set(paths);
   const safePath = known.has(pathname) ? pathname : null;
-  const active = enabled && consented;
+  const active = live && choice === "granted";
   useEffect(() => {
     if (!enabled || !/^G-[A-Z0-9]+$/.test(measurementId)) return;
     const win = window as unknown as AnalyticsWindow;
@@ -64,7 +79,7 @@ export function SiteAnalytics({
         send_page_view: false,
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
-        page_location: "https://westcosedesigns.com/",
+        page_location: `https://westcosedesigns.com${safePath}`,
         page_referrer: "",
       });
       const script = document.createElement("script");
@@ -136,6 +151,21 @@ export function SiteAnalytics({
       document.removeEventListener("click", click);
     };
   }, [active, safePath, measurementId, pathname]);
+  if (live && safePath && safePath !== "/privacy-policy/" &&
+      choice === "undecided" && !dismissed) {
+    return (
+      <aside className={styles.choice} aria-label="Optional analytics">
+        <p>
+          May we use Google Analytics cookies to see which pages people visit?{" "}
+          <Link href="/privacy-policy/#analytics-choice" prefetch={false}>Privacy</Link>
+        </p>
+        <div>
+          <button type="button" onClick={() => choose("denied")}>No thanks</button>
+          <button type="button" onClick={() => choose("granted")}>Allow analytics</button>
+        </div>
+      </aside>
+    );
+  }
   return active && speedInsights && safePath ? (
     <SpeedInsights
       beforeSend={(event) => {

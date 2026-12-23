@@ -37,9 +37,10 @@ export function AnalyticsPreferences({ enabled }: { enabled: boolean }) {
     <section className="wi-section" aria-labelledby="analytics-choice">
       <h2 id="analytics-choice">Your analytics choice.</h2>
       <p>
-        Optional analytics help the studio understand which work and services
-        people explore. They stay off until you allow them. Form answers are not
-        sent to analytics. You can change your choice here at any time.
+        With your permission, Google Analytics uses cookies to measure page
+        visits and actions such as starting a brief or sending an inquiry.
+        We keep form answers out of these events. You can change your choice
+        here at any time.
       </p>
       <div
         className="wi-segmented"

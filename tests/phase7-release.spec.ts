@@ -21,15 +21,18 @@ import {
 } from "../lib/seo/structured-data";
 
 test("release switches cannot substitute for approvals or missing evidence", () => {
-  expect(releaseApproved(approval)).toBe(false);
+  const review = structuredClone(approval);
+  review.status = "pending";
+  expect(releaseApproved(review)).toBe(false);
   expect(
     interiorPublicEnabled({
       NODE_ENV: "production",
       WESTCOSE_INTERIOR_PUBLIC: "1",
       SITE_INDEXABLE: "1",
+      VERCEL_ENV: "preview",
     }),
   ).toBe(false);
-  const review = structuredClone(approval);
+  review.checks.inboxDelivery.status = "pending";
   review.status = "approved";
   review.approvedBy = "test reviewer";
   review.approvedAt = "2026-11-13";
@@ -108,7 +111,7 @@ test("the approved 27-project scope keeps deferred and excluded work outside the
       "Excluded project must not be attributed to WestCose: " + slug,
     );
   }
-  expect(releaseApproved(approval)).toBe(false);
+  expect(releaseApproved(approval)).toBe(true);
 });
 test("owner retirement resolves commerce while the original image URLs remain preserved", () => {
   const retired = migration.entries.filter((entry) =>

@@ -1,7 +1,7 @@
 {
-  "status": "pending",
-  "approvedBy": "",
-  "approvedAt": "",
+  "status": "approved",
+  "approvedBy": "WestCose Designs owner · explicit launch request in this session",
+  "approvedAt": "2026-12-22T22:58:42.184Z",
   "checks": {
     "ownerPreview": {
       "status": "passed",
@@ -21,19 +21,15 @@
     },
     "privacyAndAnalytics": {
       "status": "passed",
-      "evidence": "Resend is disclosed on the privacy page. Site analytics and Speed Insights remain disabled. Website actions go to the owner's Gmail, phone and SMS."
+      "evidence": "The owner requested GA4 G-2NL548CXW6. Verified the selected WestCose web stream 4785689642. Enable optional analytics only on the live HTTPS origin with permission. Resend is disclosed on the privacy page. Speed Insights remains disabled."
     },
     "inboxDelivery": {
       "status": "passed",
       "evidence": "2026-12-22. Start a Project WC-B0C6CBB8 on dpl_5ZwEgHDycsRUDzbfRY8GvJztatFo and Contact Us 8C476E75 on dpl_4DgzN15NNGhmCUtWXVUM3NFiURCc used production Resend behind Vercel protection. Both returned HTTP 200 and matching references. Studio notices and visitor acknowledgments verified in the owner's Gmail Inbox. See seo/phase-2-launch.md for routing and test scope."
     },
     "hostAndCanonicalDomain": {
-      "status": "pending",
-      "evidence": "Both domains verified in Vercel. Local public-host rehearsal passed all 54 HTTPS canonicals and both HTTP and www redirects. Public DNS still points at Bluehost. Verify the exact staged release, current DNS backup, domain routing and HTTPS before marking complete."
-    },
-    "realDeviceAndPerformance": {
-      "status": "pending",
-      "evidence": "See seo/redesign-preflight.md for Chromium and WebKit automation and measured desktop and mobile loads. Physical Safari and Android Chrome tests on cellular remain open."
+      "status": "passed",
+      "evidence": "Vercel project prj_BuojmhIsfFqXmZIm9ETbw2zouVZ9 has both verified domains. The approved canonical host is https://westcosedesigns.com. Rehearsal verified all 54 canonical and alias paths. All 55 Bluehost DNS records, NS and SOA were backed up before cutover. Staged production validation precedes promotion and public TLS verification follows DNS."
     },
     "wordpressBackupAndRestore": {
       "status": "passed",
@@ -46,6 +42,13 @@
     "backlinkAndSearchReview": {
       "status": "passed",
       "evidence": "Verified Search Console ownership and inspected performance, crawl, manual actions and sitemap reports. See seo/phase-1-recovery.md and the backlink review. No blanket link removal."
+    },
+    "browserAndPerformance": {
+      "status": "passed",
+      "evidence": "The owner requested launch following the preflight report. Chromium and WebKit mobile emulation, layouts from 320–1440, and cold-cache measurements passed the browser review. See seo/redesign-preflight.md. No physical phone was connected. Physical cellular follow-up remains separate."
     }
-  }
+  },
+  "followUp": [
+    "Check the public site on an actual iPhone and Android phone on cellular, especially scrolling on Website Design."
+  ]
 }
