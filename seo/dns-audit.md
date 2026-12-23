@@ -19,6 +19,14 @@ The old responses advertise a four-hour TTL. A resolver can cache an old answer 
 
 Vercel issued the www certificate. At audit time the apex still failed HTTPS validation. No competing apex CNAME, AAAA, HTTPS record, restrictive apex CAA or parent DS was found. The www target's CAA responses included Let's Encrypt. A nonexistent child name returned NXDOMAIN on both servers. The old ACME TXT record is under a different hostname. Removing calendar, FTP, mail and cPanel entries does not resolve conflicting answers for the apex. [Vercel's domain checks](https://vercel.com/docs/domains/working-with-domains/add-a-domain) focus on the records at the exact hostname in use.
 
+### Bluehost follow-up
+
+At 4:54 pm Pacific both servers returned the earlier SOA serial `126122216` once and the current serial `126122218` seven times each. Three of 16 A queries returned the retired IP. All 16 www queries returned the intended alias. The support representative confirmed the saved root address and supplied an editor screenshot. The other visible A records, `website-f0d8d39e` and `whm.website-f0d8d39e`, are distinct subdomains. The two SOA versions were reported to support at 4:55 pm. The inquiry was limited to a read-only synchronization check.
+
+### Future DNS hosting
+
+Bluehost can remain the registrar and handle renewals if [Vercel hosts DNS](https://vercel.com/docs/domains/managing-dns-records). At 4:49 pm the Vercel DNS inventory was empty. No nameservers were changed. Resolve the current outage first. Prepare and test the new zone and its ownership, web, mail and verification records before delegating. If any legacy records have unresolved dependencies, retain them through the transition and review them separately. Use the nameservers assigned to this specific domain. Check DNSSEC at the registrar and verify both zones remain functional during propagation. Keep the previous zone available for rollback.
+
 ### Support note for Bluehost
 
 > Please check authoritative zone synchronization for westcosedesigns.com on all DNS nodes. At 2026-12-23 00:36 UTC, repeated nonrecursive authoritative requests to 162.159.25.175 returned the retired 162.241.252.140 with TTL 14400 twice out of eight requests, and the intended 216.150.1.1 with TTL 900 six times. Both nameservers also occasionally returned the old www alias to westcosedesigns.com instead of 06db01d6d3110358.vercel-dns-016.com. The editor shows the correct values, and the new SOA serial is 126122218. Please check for stale zone copies, confirm DNS will remain active without the former hosting plan, and advise on synchronization. Preserve all records, nameservers, domain registration and account settings.

@@ -10,6 +10,11 @@ December 22, 2026. All times are Pacific. The public host is [westcosedesigns.co
 | December 22, 2:07 and 2:25 pm | [Start a Project and Contact Us](phase-2-launch.md) delivered their studio notices and customer receipts to the owner's Gmail Inbox using Resend. References were `WC-B0C6CBB8` and `8C476E75`. |
 | 3:07 pm | Promoted [the full redesign](https://vercel.com/westcoselabs/westcose-designs/6mj9qSv6TPxHxWs1SLLRyW4xMGPY). Both custom domain alias records returned `dpl_6mj9qSv6TPxHxWs1SLLRyW4xMGPY`. |
 | 3:08–3:09 pm | Changed the two web entries at Bluehost. The before-and-after comparison in the DNS editor matched the other 53 records. DNS caches and the Bluehost nameservers initially returned mixed answers. |
+| 5:03 pm | Vercel issued the apex certificate. Both hostnames passed HTTPS. A mobile Chromium session loaded the requested GA4 tag after opt-in and Google accepted the canonical page view for stream `G-2NL548CXW6` with HTTP 204. |
+| 5:08–5:11 pm | On the Vercel destination, the production crawl passed all 54 canonical pages, 124 migration entries and 1,614 media URLs. All 108 HTTP and www redirect checks passed. The two form endpoints returned 422 for empty briefs. DNS still varied by network. Two of 16 authoritative A lookups returned the previous host, and one Chrome session reached its suspension page. |
+| 5:10–5:12 pm | Google's live inspection fetched the redesigned homepage and marked it available for indexing. A separate live test retrieved the XML sitemap with redesigned URLs. Search Console then confirmed successful submission. The sitemap report displayed December 22 as the submission date and December 17 as the last processed read. The new discovery count was pending. |
+
+The live mobile performance run measured largest contentful paint at 3.44 seconds on Home and 2.84 seconds on Contact. The other seven tested routes ranged from 0.92 to 1.56 seconds. These were single lab measurements. Review real-user data as it becomes available.
 
 ## DNS
 
