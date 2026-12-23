@@ -232,9 +232,9 @@ const snapshot =
 const lock = "recovery/selection.json";
 if (process.argv.includes("--record-selection"))
   fs.writeFileSync(lock, snapshot, { flag: "wx" });
-assert.equal(
-  fs.readFileSync(lock, "utf8"),
-  snapshot,
+assert.deepEqual(
+  JSON.parse(fs.readFileSync(lock, "utf8")),
+  JSON.parse(snapshot),
   "Portfolio changed since review. Check the proposed selection.",
 );
 

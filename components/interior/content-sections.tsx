@@ -99,7 +99,7 @@ export function ContentSections({
             <SectionHeading section={section} />
             <div className="wi-school-gallery">
               {section.items.map((item, index) => (
-                <div key={index}>
+                  <div key={index} id={item.anchor}>
                   <Artwork
                     artwork={item.artwork}
                     sizes="(max-width: 760px) 90vw, 30vw"

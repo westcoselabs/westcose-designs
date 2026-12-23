@@ -28,7 +28,7 @@ export function ContentProject({project, contactHref}: {project: Project; contac
         </div>
         <p className="brand-story__role">{project.role}</p>
       </header>
-      <div className="brand-story__hero" style={{background:project.surface}}><Artwork artwork={project.hero} priority /></div>
+      <div id="project-artwork" className="brand-story__hero" style={{background:project.surface}}><Artwork artwork={project.hero} priority /></div>
       <p className="brand-story__summary">{project.summary}</p>
       {chapters.length > 0 && <nav className="brand-story__contents" aria-label="Project chapters">{chapters.map(s => <a href={"#"+s.id} key={s.id}>{s.title.replace(/\.$/,"")}</a>)}</nav>}
       <ContentSections sections={chapters} projects={[]} path={projectUrl(project.slug)} />

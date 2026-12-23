@@ -4,7 +4,7 @@ import { createClient } from "@sanity/client";
 import { draftMode } from "next/headers";
 import { unstable_cache } from "next/cache";
 import { fixtureContent } from "./fixtures";
-import { previewProjects } from "./portfolio";
+import { previewGalleryProjects } from "./portfolio";
 import { adaptSanityCollection } from "./sanity-adapter";
 import { visibleContent } from "./model";
 import { contentQuery, CONTENT_TAG } from "./queries";
@@ -59,7 +59,7 @@ export const getContent = cache(async () => {
   const source = process.env.WESTCOSE_CONTENT_SOURCE || "local";
   if (["local", "fixtures"].includes(source)) {
     const content = visibleContent(fixtureContent(), preview);
-    if (preview) content.projects = previewProjects(content.projects);
+    if (preview) content.projects = previewGalleryProjects(content.projects);
     return content;
   }
   if (source !== "sanity") throw new Error("Unknown WESTCOSE_CONTENT_SOURCE");

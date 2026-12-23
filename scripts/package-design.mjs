@@ -30,7 +30,8 @@ const { migrationProblems } = require("../lib/release/readiness.ts");
 const base = path.resolve("output/recovery");
 fs.mkdirSync(base, { recursive: true });
 const refresh = process.argv.includes("--refresh");
-const pointer = path.join(base, "design.txt");
+const galleryPreview = process.argv.includes("--gallery-preview");
+const pointer = path.join(base, galleryPreview ? "gallery-preview.txt" : "design.txt");
 const target = refresh
   ? path.dirname(fs.readFileSync(pointer, "utf8").trim())
   : fs.mkdtempSync(path.join(base, "design-"));
@@ -83,6 +84,10 @@ const approved = (doc) => {
   assert(canPublishDocument(doc), doc.slug);
   return doc;
 };
+const gallery = galleryPreview
+  ? (await import("./portfolio-gallery-preview.mjs")).buildGalleryPreview()
+  : undefined;
+if (gallery) put("public/portfolio-review.html", gallery.review);
 const raw = fixtureContent();
 const services = raw.services.map((s) => {
   assert(Object.hasOwn(record.services, s.slug), s.slug);
@@ -140,7 +145,7 @@ json("content/phase5-projects.json", first(projects, "projects", false));
 json("content/phase5-services.json", first(services, "services", false));
 json("content/capabilities.json", capabilities);
 json("content/editorial-pages.json", editorials);
-json("content/approved-directory.json", directory);
+json("content/approved-directory.json", gallery?.directory ?? directory);
 put("lib/content/portfolio.ts", read("recovery/design/portfolio.ts"));
 for (const file of [
   "content/portfolio-curation.json",
@@ -282,7 +287,7 @@ fs.writeFileSync(
   path.join(target, "manifest.json"),
   JSON.stringify(manifest, null, 2) + "\n",
 );
-fs.writeFileSync(path.join(base, "design.txt"), dir);
+fs.writeFileSync(pointer, dir);
 console.log(
   "Prepared",
   paths.length,

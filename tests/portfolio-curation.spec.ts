@@ -4,6 +4,7 @@ import preview from "../content/portfolio-preview.json";
 import curation from "../content/portfolio-curation.json";
 import original from "../content/editorial-fixtures.json";
 import extra from "../content/phase5-projects.json";
+import { flyerCollectionSlug } from "../lib/content/flyer-collections";
 import services from "../content/phase5-services.json";
 import editorials from "../content/editorial-pages.json";
 
@@ -101,16 +102,21 @@ test("named projects open with the chosen marks and keep client engagements sepa
   }
 });
 
-test("Flyers filters twenty print projects and carries the chosen one to the brief", async ({ page }) => {
+test("Flyers groups twenty designs by company and preserves individual brief links", async ({ page }) => {
   await page.setViewportSize({width:390,height:844});
   await page.goto("/portfolio/");
   await page.locator(".pf-open").click();
   await page.getByRole("button", {name:/^Flyers/}).click();
   await expect(page).toHaveURL(/service=flyers/);
   await expect(page.locator(".pf-spot")).toHaveCount(0);
-  await expect(page.locator(".brand-card")).toHaveCount(20);
+  await expect(page.locator(".brand-card")).toHaveCount(14);
   const targets = await page.locator(".brand-card").evaluateAll(nodes => nodes.map(node => node.getAttribute("href")));
-  expect(new Set(targets).size).toBe(20);
+  expect(new Set(targets).size).toBe(14);
+  await page.locator('[data-brand="flyers-simply-decorated-by-riley"]').click();
+  const viewer = page.locator(".brand-viewer");
+  for (const slug of ["tehachapi-flyer", "moving-sale-flyer", "simply-decorated-estate-sale"])
+    await expect(viewer.locator("#" + slug + " img")).toHaveCount(1);
+  await page.keyboard.press("Escape");
   await page.goto("/portfolio/?service=print-design");
   const print = await page.locator(".brand-card").evaluateAll(nodes => nodes.map(node => node.getAttribute("href")));
   expect(print).toEqual(expect.arrayContaining(targets));
@@ -156,10 +162,14 @@ test("portfolio shows the curated collection and removed pages/media cannot be r
 }) => {
   await page.goto("/portfolio/");
   const slugs = await page.locator(".brand-card").evaluateAll(nodes => nodes.map(node => node.dataset.brand));
-  expect(new Set(slugs).size).toBe(110);
-  expect(slugs).toHaveLength(110);
+  expect(new Set(slugs).size).toBe(104);
+  expect(slugs).toHaveLength(104);
   expect(slugs).not.toContain("westcose-illustration");
-  expect(slugs.slice(0,preview.featured.length)).toEqual(preview.featured);
+  const featured = [...new Set(preview.featured.map(slug => {
+    const flyer = preview.flyers.find(entry => entry.slug === slug);
+    return flyer ? flyerCollectionSlug(flyer.client) : slug;
+  }))];
+  expect(slugs.slice(0,featured.length)).toEqual(featured);
   expect(slugs.slice(-3)).toEqual(curation.secondary);
   await expect(page.locator(".pf-original img")).toHaveAttribute("src", /westcose-art-low-tide-high-risk\.webp/);
   await expect(page.locator(".pf-application img")).toHaveAttribute("src", /low-tide-high-risk-motel\.webp/);

@@ -17,6 +17,13 @@ const requested =
   process.env.WESTCOSE_INTERIOR_PUBLIC === "1" ||
   process.env.SITE_INDEXABLE === "1";
 async function main() {
+  if (requested || process.env.VERCEL_ENV === "production") {
+    const privateGallery = await fs.stat("public/portfolio-review.html").catch(error => {
+      if (error.code !== "ENOENT") throw error;
+      return null;
+    });
+    if (privateGallery) throw new Error("This portfolio review package is for protected previews only.");
+  }
   // Ordinary preview builds remain usable while release decisions are being resolved.
   if (process.argv.includes("--build") && !requested) {
     console.log("Private build: public release and indexing remain off.");

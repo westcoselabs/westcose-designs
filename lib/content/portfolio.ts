@@ -6,6 +6,7 @@ import manifest from "@/content/proof-media-manifest.json";
 import { featuredBrands } from "@/lib/interior/audiences";
 import { isExcludedProject } from "./curation";
 import { projectSchema, type ContentProject, type ContentSection } from "./model";
+import { flyerCollectionSlug, groupFlyerCards, pieceArtwork } from "./flyer-collections";
 
 const media = new Map(manifest.map(item => [item.id, item]));
 const sources = new Map(inventory.assets.map(item => [item.id, item]));
@@ -173,3 +174,35 @@ export function portfolioData(projects: ContentProject[], localPreview: boolean,
 }
 
 export type PortfolioData = ReturnType<typeof portfolioData>;
+
+export function previewGalleryProjects(projects: ContentProject[]) {
+  const all = previewProjects(projects);
+  const byClient = new Map<string, ContentProject[]>();
+  for (const project of all.filter(p => flyers.has(p.slug))) {
+    const list = byClient.get(project.client) ?? [];
+    list.push(project);
+    byClient.set(project.client, list);
+  }
+  for (const [client, works] of byClient) {
+    const first = works[0];
+    const slug = flyerCollectionSlug(client);
+    const title = client + " Flyers";
+    all.push(projectSchema.parse({
+      ...first, id: "project-" + slug, slug, title,
+      summary: works.map(p => p.title).join(" · "),
+      opening: { ...first.opening, title },
+      sections: works.map(p => ({
+        id: p.slug, title: p.title, type: "gallery",
+        items: pieceArtwork(p).map(artwork => ({ title: artwork.caption, artwork })),
+      })),
+    }));
+  }
+  return all;
+}
+
+export function galleryData(projects: ContentProject[], preview: boolean) {
+  if (!preview) return portfolioData(projects, false);
+  const collections = new Set(projects.filter(p => flyers.has(p.slug)).map(p => flyerCollectionSlug(p.client)));
+  const data = portfolioData(projects.filter(p => !collections.has(p.slug)), true);
+  return { ...data, cards: groupFlyerCards(data.cards) };
+}

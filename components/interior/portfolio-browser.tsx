@@ -95,7 +95,7 @@ function Spotlight({ items }: { items: PortfolioData["spotlights"] }) {
 function ProjectCard({ card, saved, toggle }: { card: Card; saved: boolean; toggle: () => void }) {
   return (
     <article className="pf-project">
-      <Link prefetch={false} scroll={false} href={projectUrl(card.slug)} className="brand-card"
+      <Link prefetch={false} scroll={false} href={projectUrl(card.targetSlug ?? card.slug) + (card.chapter ? "#" + card.chapter : "")} className="brand-card"
         data-brand={card.slug} onClick={markOrigin}>
         <span className="pf-tile" style={{ backgroundColor: card.background }}>
           <Image unoptimized src={card.src} alt="" width={640} height={640} />
@@ -119,7 +119,7 @@ function archiveUrl(filters: Filters) {
   return routes.work + (query.size ? "?" + query : "");
 }
 
-export function PortfolioBrowser({ cards, spotlights, filters, inquiry = routes.brief }: PortfolioData & { filters: Filters; inquiry?: string }) {
+export function PortfolioBrowser({ cards, spotlights, filters, reviewHref, inquiry = routes.brief }: PortfolioData & { filters: Filters; inquiry?: string }) {
   const [current, setCurrent] = useState(filters);
   const [saved, setSaved] = useState<string[]>([]);
   const search = useRef<HTMLInputElement>(null);
@@ -145,7 +145,7 @@ export function PortfolioBrowser({ cards, spotlights, filters, inquiry = routes.
         if (Array.isArray(data)) {
           // The old collection bookmark follows its original lead illustration.
           if (data.includes("westcose-illustration")) data.push("low-tide-high-risk");
-          setSaved(cards.filter(card => data.includes(card.slug)).map(card => card.slug));
+          setSaved(cards.filter(card => data.includes(card.slug) || card.memberSlugs?.some(slug => data.includes(slug))).map(card => card.slug));
         }
       } catch { /* Storage may be disabled. Saved work still functions in this tab. */ }
     }
@@ -204,7 +204,7 @@ export function PortfolioBrowser({ cards, spotlights, filters, inquiry = routes.
     if (industry && card.industry !== industry) return false;
     if (collection === "recent" && !card.recent || collection === "curated" && card.recent) return false;
     if (collection === "saved" && !saved.includes(card.slug)) return false;
-    const keywords = normalize([card.client, card.title, card.slug, card.caption,
+    const keywords = normalize([card.client, card.title, card.slug, card.caption, card.keywords,
       card.flyer ? "Flyers" : "", ...card.services.map(key => serviceLabels[key])].join(" "));
     return q.trim().split(/\s+/).every(word => keywords.includes(normalize(word)));
   });
@@ -332,6 +332,7 @@ export function PortfolioBrowser({ cards, spotlights, filters, inquiry = routes.
             </div>}
           </section>
           <div className="pf-end">
+            {reviewHref && <a href={reviewHref}>Review remaining work <ArrowUpRight aria-hidden /></a>}
             <TransitionLink href={routes.services}>Explore services <ArrowUpRight aria-hidden /></TransitionLink>
             <TransitionLink href={inquiry}>Start a project <ArrowUpRight aria-hidden /></TransitionLink>
           </div>

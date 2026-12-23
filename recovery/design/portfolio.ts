@@ -13,7 +13,10 @@ export function portfolioData(projects: ContentProject[], _preview: boolean) {
   const visible = new Set(projects.map((project) => project.slug));
   const directory = data as PortfolioData;
   return {
-    cards: directory.cards.filter((card) => visible.has(card.slug)),
+    reviewHref: directory.reviewHref,
+    cards: directory.cards.filter((card) => visible.has(card.targetSlug ?? card.slug)),
     spotlights: directory.spotlights.filter((spot) => visible.has(spot.slug)),
   };
 }
+
+export { previewProjects as previewGalleryProjects, portfolioData as galleryData };

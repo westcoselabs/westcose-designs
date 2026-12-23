@@ -14,7 +14,12 @@ export function BrandShowcase({ title, children }: { title: string; children: Re
     const origin = document.querySelector<HTMLElement>("[data-showcase-origin]");
     const unlock = lockInteractionScroll();
     dialog.showModal();
+    const initialScroll = requestAnimationFrame(() => {
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (target && dialog.contains(target)) target.scrollIntoView({ block: "start", behavior: "instant" });
+    });
     return () => {
+      cancelAnimationFrame(initialScroll);
       dialog.close();
       unlock();
       if (origin?.isConnected) origin.focus({ preventScroll: true });

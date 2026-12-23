@@ -95,7 +95,7 @@ export const sectionSchema = z.discriminatedUnion("type", [
     type: z.literal("gallery"),
     ...base,
     items: z
-      .array(z.object({ title: text, artwork: artworkSchema }))
+        .array(z.object({ title: text, artwork: artworkSchema, anchor: slugSchema.optional() }))
       .min(1)
       .max(30),
   }),
