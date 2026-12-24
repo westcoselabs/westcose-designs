@@ -1,5 +1,8 @@
 export function mountViewer(show, catalog, initialSlug, onDismiss, onProject) {
   const { projects, media: files } = catalog;
+  // A related story can be outside the current search. Arrow navigation
+  // always returns to the directory sequence instead of changing the filter.
+  const sequence = projects.slice();
   const scope = new AbortController();
   const timers = new Set();
   function listen(target, event, handler, options = {}) {
@@ -326,6 +329,12 @@ export function mountViewer(show, catalog, initialSlug, onDismiss, onProject) {
             118,
           );
       this.ttl.style.setProperty("--fs", fs + "px");
+      // Match the actual display font, including long school and mascot names.
+      if (this.p.related) {
+        const heading = $(".name",this.ttl);
+        if (heading.scrollWidth > heading.clientWidth && heading.clientWidth)
+          this.ttl.style.setProperty("--fs", (fs * heading.clientWidth / heading.scrollWidth * 0.97) + "px");
+      }
       this.mainH = this.ttl.firstChild.offsetHeight;
       this.moreH = this.ttl.lastChild.offsetHeight;
       this.base = 0;
@@ -347,7 +356,9 @@ export function mountViewer(show, catalog, initialSlug, onDismiss, onProject) {
         this.m,
         phone
           ? { x: m, y: top, w: W - m * 2, h: Math.max(40, textTop - top - 18) }
-          : { x: W * 0.43, y: top, w: W * 0.53, h: Hs - dc - top * 2 },
+          : this.p.related
+            ? { x: W * 0.465, y: top, w: W * 0.49, h: Hs - dc - top * 2 }
+            : { x: W * 0.43, y: top, w: W * 0.53, h: Hs - dc - top * 2 },
       );
       return { t, textY: -(dc + rest), ...f };
     }
@@ -445,7 +456,38 @@ export function mountViewer(show, catalog, initialSlug, onDismiss, onProject) {
   const wordy = (q) => (q.title || "").length > 44; // a sentence reads as a sentence, not as a headline
   const words = (q) =>
     `<div class="words">${wordy(q) ? `<p class="line">${safe(q.title)}.</p>` : `<b>${safe(q.title || "")}</b>`}${q.back ? `<b>${safe(q.back)}</b>` : ""}</div>`;
-  function plate(q) {
+  function chapter(q, index) {
+    const section = el("section", "sec wc-chapter");
+    const pin = el("div", "pin");
+    const dim = el("div", "dim");
+    section.setAttribute("aria-label", q.title);
+    section.dataset.chapter = q.at;
+    section.append(pin, dim);
+    const info = el("div", "wc-chapter-copy");
+    info.innerHTML = `<small>${String(index+1).padStart(2, "0")} / ${String(stage.p.plates.length).padStart(2, "0")}</small><h3>${safe(q.title)}</h3><p>${safe(q.text || "")}</p>`;
+    const grid = el("div", "wc-chapter-grid");
+    grid.dataset.count = q.items.length;
+    const hosts = q.items.map(o => {
+      const box = el("button");
+      box.type = "button";
+      box.setAttribute("aria-label", "Enlarge " + o.title);
+      const image = pic(o.id, o.title);
+      const label = el("span", "", safe(o.title));
+      box.append(image, label);
+      box.addEventListener("click", () => {
+        if (state !== "open" || !zoom.hidden) return;
+        if (phone && D.v > 4) return D.go(0);
+        openZoom(view(box));
+      });
+      grid.append(box);
+      return {box, o, imgs:[image]};
+    });
+    pin.append(info, grid);
+    return {el:section, pin, dim, q, kind:q.kind, hosts, tone:"dark", pcs:[]};
+  }
+
+  function plate(q, index) {
+    if (q.kind === "chapter") return chapter(q, index);
     const kind = q.kind,
       s = el("section", `sec k-${kind}${q.edge ? " edge" : ""}`),
       pin = el("div", "pin"),
@@ -552,6 +594,7 @@ export function mountViewer(show, catalog, initialSlug, onDismiss, onProject) {
     return { k, x, y };
   }
   function place(s) {
+    if (s.kind === "chapter") return;
     const low = H < 520,
       n = s.hosts.length,
       hw = n > 1 && !phone ? W / 2 : W,
@@ -630,6 +673,7 @@ export function mountViewer(show, catalog, initialSlug, onDismiss, onProject) {
     cur = i;
     const p = projects[i];
     stage = ready || new Stage(i);
+    sheet.dataset.study = p.related ? p.slug : "";
     side = null;
     X.set(0);
     Y.set(0);
@@ -673,6 +717,32 @@ export function mountViewer(show, catalog, initialSlug, onDismiss, onProject) {
     <div class="hop"><button type="button" data-hop="-1"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>Previous project</button><button type="button" data-hop="1">Next project<svg viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>`,
     );
     end.querySelector(".ask a").href = p.href;
+    if (p.related?.length) {
+      const links = el("nav", "wc-siblings");
+      links.setAttribute("aria-label", "Related Greenfield projects");
+      links.append(el("h3", "", "More from Greenfield"));
+      for (const slug of p.related) {
+        const item = catalog.siblings?.find(other => other.slug === slug);
+        if (!item) continue;
+        const link = el("a", "", safe(item.title) + " ↗");
+        link.href = "/portfolio/" + encodeURIComponent(slug) + "/";
+        link.addEventListener("click", e => {
+          if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+          e.preventDefault();
+          e.stopPropagation();
+          if (side) return;
+          const pos = sequence.findIndex(other => other.slug === slug);
+          projects[cur] = sequence[cur];
+          const next = pos < 0 ? cur : pos;
+          projects[next] = item;
+          build(next);
+          onProject(slug);
+          scroller.focus({preventScroll:true});
+        });
+        links.append(link);
+      }
+      if (links.children.length > 1) end.querySelector(".facts").append(links);
+    }
     end.style.zIndex = secs.length + 1;
     story.append(end);
     show
@@ -698,7 +768,7 @@ export function mountViewer(show, catalog, initialSlug, onDismiss, onProject) {
         b.type = "button";
         b.setAttribute(
           "aria-label",
-          (k ? q.title : p.title) || "Piece " + (k + 1),
+          (k ? s.q.kind === "chapter" ? s.q.title : q.title : p.title) || "Piece " + (k + 1),
         );
         b.append(t);
         b.addEventListener("click", (e) => {
@@ -926,6 +996,7 @@ export function mountViewer(show, catalog, initialSlug, onDismiss, onProject) {
           ? b.setAttribute("aria-current", "true")
           : b.removeAttribute("aria-current"),
       );
+      closer.hidden = secs[active].kind === "chapter";
       closer.lastChild.textContent =
         !active && stage.p.dive.length ? "Close-ups" : "Zoom in";
     }
@@ -1068,6 +1139,7 @@ export function mountViewer(show, catalog, initialSlug, onDismiss, onProject) {
     fly.hidden = true;
     F.set(1);
     tilesBack();
+    projects[cur] = sequence[cur];
     build(i, st);
     onProject(projects[i].slug);
     draw();
@@ -1487,7 +1559,7 @@ export function mountViewer(show, catalog, initialSlug, onDismiss, onProject) {
   const z = { k: 1, x: 0, y: 0, pts: new Map(), tap: 0 };
   /* What is on screen: the piece under the finger, or the main one. */
   function view(target) {
-    const s = secs[active],
+    const s = (target && secs.find(sec => sec.kind === "chapter" && sec.el.contains(target))) || secs[active],
       b = sheet.getBoundingClientRect();
     if (s.kind === "hero")
       return {
@@ -1505,11 +1577,16 @@ export function mountViewer(show, catalog, initialSlug, onDismiss, onProject) {
         s.hosts[0],
       img = h.imgs[s.spin ? shown(s) : 0] || h.imgs[0],
       r = img.getBoundingClientRect();
+    // Match the visible drawing inside an object-fit: contain comparison panel.
+    const fit = s.kind === "chapter" && fitIn(img.m, {
+      x: r.left, y: r.top, w: r.width, h: r.height,
+    });
     return {
+      trigger: fit ? h.box : undefined,
       m: img.m,
-      x: r.left,
-      y: r.top,
-      k: r.width,
+      x: fit ? fit.x : r.left,
+      y: fit ? fit.y : r.top,
+      k: fit ? fit.k * img.m.w : r.width,
       room: h.o.room || ["#000000", "#000000"],
       spots: [],
     };
@@ -1638,7 +1715,7 @@ export function mountViewer(show, catalog, initialSlug, onDismiss, onProject) {
         }
         zoom.style.transition = "";
         z.leaving = false;
-        if (state === "open") scroller.focus({ preventScroll: true });
+        if (state === "open") (z.from.trigger || scroller).focus({ preventScroll: true });
       },
       calm ? 0 : 320,
     );

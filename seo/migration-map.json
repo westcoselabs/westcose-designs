@@ -1119,6 +1119,60 @@
       "evidence": "seo/legacy-url-inventory.md; seo/source-sitemaps-2026-11-13.json; Search Console Pages.csv",
       "verified_at": "2026-11-14T01:44:58.044Z",
       "reason": "Equivalent destination in the migration plan, or canonical sitemap replacement."
+    },
+    {
+      "old_url": "/portfolio/greenfield-community/",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/portfolio/greenfield-school-identities/#community",
+      "evidence": "Greenfield school gallery consolidation",
+      "verified_at": "2026-12-24T03:34:56.628Z",
+      "reason": "The school artwork now has its own anchor in the district-wide identity study."
+    },
+    {
+      "old_url": "/portfolio/greenfield-crescent/",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/portfolio/greenfield-school-identities/#crescent",
+      "evidence": "Greenfield school gallery consolidation",
+      "verified_at": "2026-12-24T03:34:56.631Z",
+      "reason": "The school artwork now has its own anchor in the district-wide identity study."
+    },
+    {
+      "old_url": "/portfolio/greenfield-fairview/",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/portfolio/greenfield-school-identities/#fairview",
+      "evidence": "Greenfield school gallery consolidation",
+      "verified_at": "2026-12-24T03:34:56.631Z",
+      "reason": "The school artwork now has its own anchor in the district-wide identity study."
+    },
+    {
+      "old_url": "/portfolio/greenfield-granite/",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/portfolio/greenfield-school-identities/#granite-pointe",
+      "evidence": "Greenfield school gallery consolidation",
+      "verified_at": "2026-12-24T03:34:56.631Z",
+      "reason": "The school artwork now has its own anchor in the district-wide identity study."
+    },
+    {
+      "old_url": "/portfolio/greenfield-horizon/",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/portfolio/greenfield-school-identities/#horizon",
+      "evidence": "Greenfield school gallery consolidation",
+      "verified_at": "2026-12-24T03:34:56.631Z",
+      "reason": "The school artwork now has its own anchor in the district-wide identity study."
+    },
+    {
+      "old_url": "/portfolio/greenfield-planz/",
+      "decision": "redirect",
+      "status": 301,
+      "destination": "/portfolio/greenfield-school-identities/#planz",
+      "evidence": "Greenfield school gallery consolidation",
+      "verified_at": "2026-12-24T03:34:56.631Z",
+      "reason": "The school artwork now has its own anchor in the district-wide identity study."
     }
   ]
 }

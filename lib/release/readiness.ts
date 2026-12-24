@@ -50,7 +50,7 @@ export function migrationProblems(
     if (entry.decision === "hold" && (!entry.title || !entry.description))
       problems.push(`Holding page needs its own useful copy: ${entry.old_url}`);
     if (entry.decision === "redirect") {
-      const target = entry.destination;
+      const target = entry.destination?.split("#")[0];
       if (!target || !destinations.has(target))
         problems.push(
           `Unverified redirect destination: ${entry.old_url} → ${target}`,

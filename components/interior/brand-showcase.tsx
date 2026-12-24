@@ -8,6 +8,7 @@ import type { ViewerCatalog } from "@/lib/content/portfolio-viewer/catalog";
 import { projectUrl } from "@/lib/interior/routes";
 import { mountViewer } from "./portfolio-viewer/viewer.mjs";
 import "@/styles/portfolio-viewer.css";
+import "@/styles/portfolio-chapters.css";
 
 export function BrandShowcase({
   slug,
@@ -31,6 +32,7 @@ export function BrandShowcase({
     // A search, discipline, or saved collection sets the order of the project arrows.
     const slugs = new Set(Array.from(cards, (card) => card.dataset.brand!));
     slugs.add(slug);
+    const siblings = catalog.projects.filter(p => p.related?.length);
     const projects = [...slugs].flatMap((key) =>
       bySlug.has(key) ? [bySlug.get(key)!] : [],
     );
@@ -38,7 +40,7 @@ export function BrandShowcase({
     const unlock = lockInteractionScroll();
     const unmount = mountViewer(
       dialogRef.current!,
-      { ...catalog, projects },
+      { ...catalog, projects, siblings },
       slugs.has(restored) ? restored : slug,
       () => router.back(),
       (nextSlug) => {

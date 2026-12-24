@@ -84,19 +84,19 @@ test("portfolio filters, view and history preserve the same collection", async (
   page,
 }) => {
   await page.goto("/portfolio/");
-  await expect(page.locator(".brand-card")).toHaveCount(104);
+  await expect(page.locator(".brand-card")).toHaveCount(101);
   await page.getByRole("button", {name:/^Brand Identity/}).click();
   await expect(page).toHaveURL(/service=brand-identity/);
   await page.getByLabel("Audience", { exact: true }).selectOption("education");
-  await expect(page.locator(".brand-card")).toHaveCount(7);
+  await expect(page.locator(".brand-card")).toHaveCount(4);
   await page.getByRole("button", { name: "List view" }).click();
-  await expect(page.locator('.brand-directory[data-list=true] .brand-card')).toHaveCount(7);
+  await expect(page.locator('.brand-directory[data-list=true] .brand-card')).toHaveCount(4);
   await page.goto("/portfolio/?service=game-artwork&industry=education");
   await expect(
     page.getByRole("heading", { name: "No matching work." }),
   ).toBeVisible();
   await page.getByRole("link", { name: "Clear filters", exact: true }).click();
-  await expect(page.locator(".brand-card")).toHaveCount(104);
+  await expect(page.locator(".brand-card")).toHaveCount(101);
   await page.goBack();
   await expect(
     page.getByRole("heading", { name: "No matching work." }),

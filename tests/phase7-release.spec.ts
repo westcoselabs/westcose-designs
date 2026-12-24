@@ -80,7 +80,7 @@ test("migration validation rejects pending decisions, loops, chains and unverifi
     migration.entries.length,
   );
 });
-test("the approved 27-project scope keeps deferred and excluded work outside the release", () => {
+test("the planned 30-project scope keeps deferred and excluded work outside the release", () => {
   const collection = {
     projects: [...original.projects, ...extraProjects].map((value) =>
       projectSchema.parse(value),
@@ -89,7 +89,7 @@ test("the approved 27-project scope keeps deferred and excluded work outside the
       serviceSchema.parse(value),
     ),
   };
-  expect(launchScope.projects).toEqual({ features: 7, plates: 20 });
+  expect(launchScope.projects).toEqual({ features: 10, plates: 20 });
   const problems = () =>
     releaseProblems(collection, [], capabilities, approval, migration.entries);
   expect(

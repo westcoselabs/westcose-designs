@@ -1,0 +1,90 @@
+/* The case studies use the existing paper, job ticket, display face and project footer. */
+.gf-study { --identity: #005043; --field: #dce5d7; }
+.gf-study[data-study="greenfield-school-identities"] { --identity: #423c30; --field: #e7decc; }
+.gf-study[data-study="mckee-middle-school"] { --identity: #003fa2; --field: #ffca31; }
+.gf-study[data-study="kendrick-elementary"] { --identity: #a10c1c; --field: #e7d9ce; }
+.gf-study .brand-story__wrap { max-width: 1216px; }
+.gf-study .gf-opening {grid-template-columns: minmax(0,.89fr) minmax(0,1.11fr); gap: 5%; padding: clamp(32px,4vw,56px) 0 44px;}
+.gf-study .gf-kicker {font:600 .79rem/1.4 var(--wc-font-sans); text-transform:uppercase; color:var(--identity); letter-spacing:.07em}
+.gf-study .gf-opening h1 {font-size:clamp(3.5rem,6.1vw,6.1rem);line-height:.98;margin: .2em 0 .28em;overflow-wrap:anywhere}
+.gf-study .gf-opening strong {color:var(--identity);font-size:1.12rem}
+.gf-study .gf-opening p {margin-top:1em;max-width:41ch;line-height:1.6}
+.gf-study .brand-story__contents {border-top:1px solid #18191738;gap:10px 24px}
+.gf-study .brand-story__contents a {color:inherit;line-height:1.5}
+.gf-study .gf-section,.gf-study .gf-related {padding:clamp(42px,6vw,85px) 0;border-bottom:1px solid #18191738}
+.gf-section header {display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:.6rem 7%;margin-bottom:clamp(22px,3vw,44px)}
+.gf-section .gf-kicker {grid-column:1/-1}
+.gf-section header h2,.gf-study .gf-related h2 {font-size:clamp(2.4rem,4.65vw,4.1rem);line-height:1.02}
+.gf-section header p {line-height:1.58;font-size:clamp(1rem,1.35vw,1.14rem)}
+.gf-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(12px,1.55vw,24px)}
+.gf-grid[data-count="1"] {grid-template-columns:1fr}
+.gf-grid:is([data-count="3"],[data-count="11"]) {grid-template-columns:repeat(3,minmax(0,1fr))}
+.gf-grid[data-count="4"] {grid-template-columns:repeat(4,minmax(0,1fr))}
+.gf-study [id] {scroll-margin-top:6rem}
+.gf-art .gf-frame {position:relative;border-radius:16px;background:#fff;padding:9%;overflow:hidden}
+.gf-art picture {display:block;aspect-ratio:1.15}
+.gf-art picture img {display:block;width:100%;height:100%;object-fit:contain}
+.gf-opening .gf-frame {background:var(--field);padding:10%}
+.gf-opening picture {aspect-ratio:1.35}
+.gf-opening .gf-art .gf-frame {padding:7.5%}
+.gf-study :is(#collaboration,#color,#lettering,#starting-point) picture {aspect-ratio:1.56}
+.gf-art figcaption {color:#252521;margin-top:12px;font-size:.92rem;font-weight:600;line-height:1.4}
+.gf-art .wi-enlarge {inset:auto 8px 8px auto;border-radius:50%;width:44px;height:44px;justify-content:center;padding:0;background:#191815e8;color:white;border:none}
+.gf-art .wi-enlarge::after {content:"";position:absolute;inset:-100vh -100vw;cursor:zoom-in}
+.gf-art .wi-enlarge:hover {background:var(--identity);color:white}
+.gf-study :is(#identity-family,#standards,#directions,#applications) picture {aspect-ratio: .88}
+.gf-study #standards picture {aspect-ratio:.7}
+.gf-study :is(#standards,#directions) .gf-frame {padding:5%}
+.gf-study :is(#departments,#configurations,#combined) picture {aspect-ratio:2.5}
+.gf-study #combined .gf-frame {background:var(--field);padding:5%}
+.gf-study #revisions .gf-frame {padding:3%}
+.gf-study #revisions picture {aspect-ratio:2}
+.gf-study #selected .gf-frame {background:var(--field)}
+.gf-study #identity-family figcaption a {color:inherit;text-underline-offset:4px;text-decoration-color:#1819174d}
+.gf-study #identity-family figcaption a:hover {text-decoration-color:currentColor}
+.gf-study #garment picture {aspect-ratio:1.48}
+.gf-study #symbolism .gf-grid>div:first-child .gf-frame {background:var(--field)}
+.gf-study #symbolism picture {aspect-ratio:1}
+@media(min-width:621px){
+  .gf-study #symbolism .gf-grid {grid-template-columns:1.2fr 1fr}
+  .gf-study #symbolism .gf-grid>div:first-child {grid-row:span 2;align-self:center}
+  .gf-study #symbolism .gf-grid>div:not(:first-child) .gf-frame {padding:4% 10%}
+  .gf-study #symbolism .gf-grid>div:nth-child(2) picture {aspect-ratio:1.65}
+  .gf-study #symbolism .gf-grid>div:last-child picture {aspect-ratio:3}
+}
+@media(max-width:620px){
+  .gf-study #symbolism .gf-grid>div:last-child picture {aspect-ratio:2.3}
+}
+.gf-study .gf-related {border-bottom:0}
+.gf-related h2 {margin-bottom:25px}
+.gf-related a {display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:8px;padding:18px 0;border-top:1px solid #18191738;text-decoration:none;color:inherit}
+.gf-related a:hover {color:var(--identity);text-decoration:underline}
+.gf-related strong {font:600 clamp(1.35rem,2.3vw,2rem)/1 var(--wc-font-display);text-transform:uppercase}
+.gf-related span:last-child {font-size:1.5rem}
+.gf-inspect[open] {font-family:var(--wc-font-sans);width:96vw;height:94dvh;max-width:none;max-height:none;background:white;color:#171817;border:none;display:flex;flex-direction:column;overflow:hidden;border-radius:16px;padding:0;margin:auto}
+.gf-inspect::backdrop {background:#0c0c0ce0}
+.gf-inspect header {display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid #dedede}
+.gf-inspect header button {cursor:pointer;display:grid;place-items:center;background:#191815;color:white;border:0;border-radius:50%;width:44px;height:44px}
+.gf-inspect p {padding:10px 18px}
+.gf-pan {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.gf-pan button {display:block;width:100%;height:100%;padding:12px;background:white;border:0;cursor:zoom-in}
+.gf-pan img {display:block;width:100%;height:100%;object-fit:contain}
+.gf-pan button[aria-pressed="true"] {width:220%;height:220%;cursor:zoom-out}
+@media(max-width:800px){
+  .gf-study .gf-opening,.gf-section header {display:block}
+  .gf-study .gf-opening h1 {font-size:clamp(2.5rem,10vw,4.5rem)}
+  .gf-study .gf-opening figure {margin-top:24px}
+  .gf-section header h2 {margin:8px 0 16px}
+  .gf-grid[data-count="4"],.gf-grid[data-count="11"] {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gf-study #revisions picture {aspect-ratio:1.1}
+  .gf-related a {grid-template-columns:1fr auto}
+  .gf-related span:nth-child(2) {grid-column:1;font-size:.9rem}
+  .gf-related span:last-child {grid-column:2;grid-row:1/3}
+}
+@media(max-width:620px){
+  .gf-grid:not([data-count="11"]) {grid-template-columns:1fr}
+  .gf-grid[data-count="11"] .gf-frame {padding:10px 10px 40px}
+  .gf-grid[data-count="11"] .wi-enlarge {width:32px;height:32px;min-height:32px;right:5px;bottom:5px}
+  .gf-art figcaption {font-size:.83rem}
+  .gf-study #applications picture,.gf-study #directions picture {aspect-ratio:1.08}
+}

@@ -199,7 +199,7 @@ export function PortfolioBrowser({ cards, spotlights, filters, reviewHref, inqui
   const matches = cards.filter(card => {
     if (service && !inDiscipline(card, service)) return false;
     if (audience && !card.audiences.includes(audience)) return false;
-    if (brand && card.slug !== brand && card.parent !== brand &&
+    if (brand && card.slug !== brand && card.parent !== brand && !card.memberSlugs?.includes(brand) &&
         !(brand === "westcose-illustration" && card.studio && card.slug !== "westcose-world")) return false;
     if (industry && card.industry !== industry) return false;
     if (collection === "recent" && !card.recent || collection === "curated" && card.recent) return false;
@@ -312,7 +312,7 @@ export function PortfolioBrowser({ cards, spotlights, filters, reviewHref, inqui
                 {service && collection && <span>{serviceName}</span>}
                 {audience && <span>{Object.hasOwn(audiences, audience) ? audiences[audience as keyof typeof audiences] : audience}</span>}
                 {industry && <span>{industry.replaceAll("-", " ")}</span>}
-                {brand && <span>{cards.find(c => c.slug === brand)?.client || brand}</span>}
+                {brand && <span>{cards.find(c => c.slug === brand || c.memberSlugs?.includes(brand))?.client || brand}</span>}
                 <a href={routes.work} onClick={e => { e.preventDefault(); update({ view, sort }, true); }}>
                   <X aria-hidden />Clear filters
                 </a>

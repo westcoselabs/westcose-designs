@@ -29,15 +29,22 @@ const approval = require("../recovery/approval.json");
 const curation = require("../content/portfolio-curation.json");
 const scope = require("../content/launch-scope.json");
 const raw = fixtureContent().projects;
+// The smaller recovery site remains pinned to its original selection.
+const redesign = path.basename(process.argv[1]) === "package-design.mjs";
+const { greenfieldStudies } = require("../lib/content/greenfield.ts");
 const selected = new Set(approval.projects);
 assert.equal(selected.size, 27);
+if (redesign) {
+  for (const slug of greenfieldStudies) selected.add(slug);
+  assert.equal(selected.size, scope.projects.features + scope.projects.plates);
+}
 assert.deepEqual(new Set(raw.map((x) => x.slug)), selected);
 for (const slug of [...curation.excluded, ...scope.deferredProjects])
   assert(!selected.has(slug));
 const all = previewProjects(raw);
 const projects = all.filter((p) => selected.has(p.slug));
 const bySlug = new Map(projects.map((p) => [p.slug, p]));
-assert.equal(projects.length, 27);
+assert.equal(projects.length, selected.size);
 const directory = portfolioData(projects, true, true);
 assert.deepEqual(new Set(directory.cards.map((c) => c.slug)), selected);
 const layout = portfolioData(all, true);
@@ -193,7 +200,7 @@ for (const p of projects) {
   p.relatedProjects = (p.relatedProjects ?? []).filter((s) => selected.has(s));
   p.draft = false;
   p.publication = "approved";
-  p.seo = { noIndex: false };
+  p.seo = redesign && greenfieldStudies.includes(p.slug) ? { ...p.seo, noIndex: false } : { noIndex: false };
   for (const section of p.sections) {
     if (section.action?.href === "/services/brand-identity/")
       section.action.href = "/services/";
@@ -223,7 +230,7 @@ assert(
 const snapshot =
   JSON.stringify(
     {
-      approved: approval.approved,
+      ...(redesign ? { baseApproval: approval.approved, greenfieldStudies } : { approved: approval.approved }),
       projects: projects.map((p) => p.slug),
       pieces: pieces.map((p) => p.slug),
       catalogHash: digest(catalog),
@@ -233,16 +240,22 @@ const snapshot =
     null,
     2,
   ) + "\n";
-const lock = "recovery/selection.json";
-if (process.argv.includes("--record-selection"))
-  fs.writeFileSync(lock, snapshot, { flag: "wx" });
-assert.deepEqual(
-  JSON.parse(fs.readFileSync(lock, "utf8")),
-  JSON.parse(snapshot),
-  "Portfolio changed since review. Check the proposed selection.",
-);
+const lock = redesign ? "recovery/greenfield-selection.json" : "recovery/selection.json";
+const review = redesign && process.argv.includes("--review");
+if (!review) {
+  if (process.argv.includes("--record-selection"))
+    fs.writeFileSync(lock, snapshot, { flag: "wx" });
+  assert(fs.existsSync(lock), "Pending review. Run npm run design:package -- --review to check the proposed selection.");
+  assert.deepEqual(
+    JSON.parse(fs.readFileSync(lock, "utf8")),
+    JSON.parse(snapshot),
+    "Portfolio changed since review. Check the proposed selection.",
+  );
+}
 
 export {
+  review,
+  snapshot,
   projects,
   directory,
   pieces,

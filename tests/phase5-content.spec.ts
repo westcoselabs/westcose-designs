@@ -31,8 +31,8 @@ const routes = [
 ];
 
 test("expanded content has complete relationships and cannot publish unresolved provenance", () => {
-  expect(projects).toHaveLength(27);
-  expect(projects.filter((item) => item.kind === "feature")).toHaveLength(7);
+  expect(projects).toHaveLength(30);
+  expect(projects.filter((item) => item.kind === "feature")).toHaveLength(10);
   expect(projects.some((item) => item.slug === "garces-high-school")).toBe(
     false,
   );

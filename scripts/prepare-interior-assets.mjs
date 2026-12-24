@@ -34,32 +34,32 @@ const sources = [
   [
     "community",
     `${district}/District Wide/Community School/Vector/svg/Community School-01.svg`,
-    "Original",
+    "Adapted",
   ],
   [
     "crescent",
     `${district}/District Wide/Crescent Elementary/Vector/svg/Crescent Elementaryc-01.svg`,
-    "Original",
+    "Adapted",
   ],
   [
     "fairview",
     `${district}/District Wide/Fairview Elementary/Vectors/svg/Fairview Elementary-01.svg`,
-    "Original",
+    "Adapted",
   ],
   [
     "granite",
     `${district}/District Wide/Granite Pointe Elementary/Vectors/svg/Granite Pointe Elementary-01.svg`,
-    "Original",
+    "Adapted",
   ],
   [
     "horizon",
     `${district}/District Wide/Horizon Elementary/Vectors/svg/Horizon Elementary-01.svg`,
-    "Original",
+    "Adapted",
   ],
   [
     "planz",
     `${district}/District Wide/Planz Elementary/Vectors/svg/Planz Elementary-01.svg`,
-    "Original",
+    "Adapted",
   ],
   ...[
     "pier-game",

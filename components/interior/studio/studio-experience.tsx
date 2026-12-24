@@ -10,7 +10,7 @@ import { Resume } from "./resume";
 import { DeckWall } from "./deck-wall";
 
 const selected = [
-  ["greenfield", "Greenfield", "District seal and family of school marks", "greenfield-seal", 1600, 1600],
+  ["greenfield", "Greenfield", "District seal and visual identity", "greenfield-seal", 1600, 1600],
   ["mnt", "MNT", "The Golfing Bear illustration for a shirt back", "mnt-golf", 1252, 1600],
   ["lafferty-daniels", "Lafferty Daniels", "The Waterbury flag repeat for a polo and cap", "lafferty-polo", 1600, 1600],
   ["simply-decorated", "Simply Decorated", "Riley’s identity, estate-sale flyer and website", "riley-desktop", 1294, 1159],

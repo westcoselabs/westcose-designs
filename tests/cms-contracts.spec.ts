@@ -25,6 +25,9 @@ const secret = "local-test-secret-that-is-not-a-real-credential";
 function projectedDocuments(): Record<string, unknown>[] {
   return createSeedDocuments().map((doc) => ({
     ...doc,
+    relatedProjects: ((doc.relatedProjects || []) as { _ref: string }[]).map(
+      item => item._ref.replace(/^project-/, ""),
+    ),
     services: ((doc.services || []) as { _ref: string }[]).map((item) => ({
       ref: item._ref,
     })),
@@ -62,13 +65,13 @@ function approveImages(value: unknown): unknown {
 
 test("draft seed round-trips a feature, visual project and service without uploading assets", () => {
   const seed = createSeedDocuments();
-  expect(seed).toHaveLength(17);
+  expect(seed).toHaveLength(18);
   expect(seed.every((doc) => String(doc._id).startsWith("drafts."))).toBe(true);
   expect(JSON.stringify(seed)).not.toMatch(/iCloudDrive|sourceHash|sourcePath/);
   const collection = adaptSanityCollection(projectedDocuments(), config);
-  expect(collection.projects).toHaveLength(7);
+  expect(collection.projects).toHaveLength(10);
   expect(collection.services).toHaveLength(1);
-  expect(collection.issues).toHaveLength(9); // Incomplete future services are not routes.
+  expect(collection.issues).toHaveLength(7); // Incomplete future services are not routes.
   expect(
     collection.projects
       .find((p) => p.slug === "greenfield")
@@ -77,9 +80,13 @@ test("draft seed round-trips a feature, visual project and service without uploa
   expect(collection.projects.find((p) => p.slug === "vested")?.kind).toBe(
     "plate",
   );
-  expect(collection.services[0].sections.some((s) => s.type === "faq")).toBe(
-    true,
+  expect(collection.services[0].sections.map(s => s.type)).toEqual(
+    expect.arrayContaining(["process", "gallery", "relatedProject", "deliverables"]),
   );
+  const schools = collection.projects.find(p => p.slug === "greenfield-school-identities")!;
+  expect(schools.relatedProjects).toEqual(["greenfield", "mckee-middle-school", "kendrick-elementary"]);
+  const family = schools.sections.find(s => s.type === "gallery");
+  expect(family?.items.map(i => i.anchor)).toContain("granite-pointe");
   expect(visibleContent(collection, false).projects).toHaveLength(0);
   expect(visibleContent(collection, false).services).toHaveLength(0);
 });

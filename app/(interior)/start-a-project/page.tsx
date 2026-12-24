@@ -4,6 +4,7 @@ import { ArrowUpRight, Sparkle } from "@phosphor-icons/react/ssr";
 import { ProjectBriefForm } from "@/components/forms/project-brief-form";
 import { emailHref, studioContact } from "@/lib/contact";
 import { getContentProject } from "@/lib/content/repository";
+import { formerSchools, schoolCollection, schoolArtwork } from "@/lib/content/greenfield";
 import { slugSchema } from "@/lib/content/model";
 import { inquiryTypeForService } from "@/lib/interior/inquiry";
 import "@/styles/studio-brief.css";
@@ -21,7 +22,9 @@ export default async function BriefPage({
 }) {
   const { service, project } = await searchParams;
   const slug = slugSchema.safeParse(project);
-  const reference = slug.success ? await getContentProject(slug.data) : undefined;
+  const school = slug.success ? formerSchools.get(slug.data) : undefined;
+  const reference = slug.success ? await getContentProject(school ? schoolCollection : slug.data) : undefined;
+  const item = school && reference ? schoolArtwork(reference).find(s => s.anchor === school) : undefined;
   const initialProjectType = inquiryTypeForService(service ?? reference?.close.service) ?? "Not Sure Yet";
 
   return (
@@ -52,9 +55,9 @@ export default async function BriefPage({
             variant="studio"
             initialProjectType={initialProjectType}
             reference={reference && {
-              title: reference.title,
+              title: item?.title ?? reference.title,
               slug: reference.slug,
-              image: reference.hero.smallSrc ?? reference.hero.src,
+              image: item?.artwork.smallSrc ?? reference.hero.smallSrc ?? reference.hero.src,
               surface: reference.surface,
             }}
           />

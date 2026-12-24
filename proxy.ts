@@ -103,7 +103,9 @@ export function proxy(request: NextRequest) {
     legacy?.decision === "redirect" &&
     legacy.destination
   ) {
-    url.pathname = legacy.destination;
+    const [pathname, fragment] = legacy.destination.split("#");
+    url.pathname = pathname;
+    if (fragment) url.hash = fragment;
     redirectStatus = 301;
   } else {
     url.pathname = canonicalPath(url.pathname);

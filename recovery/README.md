@@ -2,6 +2,12 @@
 
 Keep this smaller build available for rollback. The [full Next.js redesign](../seo/phase-2-launch.md) is the first choice for the domain. Use `npm run design:package` for the full site. The commands below reproduce the smaller fallback only.
 
+## Review the Greenfield revision locally
+
+Run `npm run design:package -- --review` for a private check of the four studies, media fingerprints, directory, sitemap and redirects. The report goes to `output/recovery/greenfield-review.json`. This check leaves the release pointers and earlier selections in place.
+
+The revised design requires a separate selection. After the owner reviews the proposed stories and clears the artwork for publication, use the existing one-time `npm run design:package -- --record-selection` workflow to pin `recovery/greenfield-selection.json`. Inspect the new package locally before deployment. Keep the earlier recovery package for rollback. The source revision immediately before the four-study change is `5150e90`.
+
 ## Reproduce the approved release
 
 Use Node 24 with the repository's locked npm dependencies and full Git history including the reviewed project revision `d23efb1`. From the repository root, run the following in PowerShell.

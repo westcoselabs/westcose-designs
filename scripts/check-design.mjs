@@ -202,7 +202,7 @@ await batch(
     assert.equal(res.status, 301);
     assert.equal(
       new URL(res.headers.get("location"), base).href,
-      base + row.destination + query,
+      base + row.destination.replace(/(?=#|$)/, query),
     );
     await res.body?.cancel();
   },

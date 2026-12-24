@@ -8,6 +8,8 @@ import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 import {
   projects as originalProjects,
+  review,
+  snapshot,
   receipts,
   output,
   digest,
@@ -30,14 +32,15 @@ const base = path.resolve("output/recovery");
 fs.mkdirSync(base, { recursive: true });
 const refresh = process.argv.includes("--refresh");
 const pointer = path.join(base, "design.txt");
-const target = refresh
+assert(!(review && refresh), "A review cannot refresh a package");
+const target = review ? path.join(base, "design-review") : refresh
   ? path.dirname(fs.readFileSync(pointer, "utf8").trim())
   : fs.mkdtempSync(path.join(base, "design-"));
 assert(
   path.dirname(target) === base &&
     /^design-[a-zA-Z0-9]+$/.test(path.basename(target)),
 );
-assert.equal(fs.realpathSync(target), target);
+if (!review) assert.equal(fs.realpathSync(target), target);
 const previous = refresh
   ? JSON.parse(fs.readFileSync(path.join(target, "manifest.json"), "utf8"))
       .files
@@ -54,8 +57,12 @@ function put(file, bytes) {
     file,
   );
   assert(!Object.hasOwn(files, file), "Duplicate " + file);
-  fs.mkdirSync(path.dirname(out), { recursive: true });
   const hash = digest(bytes);
+  if (review) {
+    files[file] = hash;
+    return;
+  }
+  fs.mkdirSync(path.dirname(out), { recursive: true });
   if (previous[file]) {
     assert.equal(fs.realpathSync(out), out);
     assert.equal(
@@ -87,8 +94,15 @@ const release = require("../recovery/gallery-release.json");
 const { previewGalleryProjects, galleryData } = require("../lib/content/portfolio.ts");
 const sourceProjects = previewGalleryProjects(raw.projects);
 const directory = galleryData(sourceProjects, true);
-assert.deepEqual(new Set(directory.cards.map(card => card.slug)), new Set(release.projects));
-const selected = new Set(release.projects);
+const { formerSchools, greenfieldStudies } = require("../lib/content/greenfield.ts");
+const selected = new Set([...release.projects.filter(slug => !formerSchools.has(slug)), ...greenfieldStudies]);
+assert.equal(selected.size, 101);
+assert.equal(directory.cards.length, selected.size);
+assert.deepEqual(new Set(directory.cards.map(card => card.slug)), selected);
+assert.deepEqual(
+  directory.cards.map(card => card.slug).filter(slug => !greenfieldStudies.includes(slug)),
+  release.projects.filter(slug => !formerSchools.has(slug) && slug !== "greenfield"),
+);
 const existing = new Set(originalProjects.map(project => project.slug));
 const additions = sourceProjects.filter(project => selected.has(project.slug) && !existing.has(project.slug));
 const projects = [...originalProjects, ...additions.map(project => {
@@ -122,7 +136,7 @@ for (const p of projects) {
       ?.href;
     if (section.action && href) section.action.href = href;
   }
-  p.seo.title = p.title + " · " + p.role;
+  p.seo.title ??= p.title + " · " + p.role;
   projectSchema.parse(p);
   assert(canPublishDocument(p));
 }
@@ -131,7 +145,25 @@ const capabilities = {
   publication: "approved",
 };
 const paths = publicRoutes({ projects, services }, editorials, true);
-assert.equal(paths.length, 54 + additions.length, "Unexpected set of canonical pages");
+const { serviceRoutes, projectUrl } = require("../lib/interior/routes.ts");
+const expected = new Set([
+  "/", "/start-a-project/", "/portfolio/", "/services/", "/industries/", "/insights/", "/capabilities/",
+  ...record.pages.map(slug => "/" + slug + "/"),
+  ...record.articles.map(slug => "/insights/" + slug + "/"),
+  ...record.industries.map(slug => "/industries/" + slug + "/"),
+  ...Object.keys(record.services).map(slug => serviceRoutes[slug]),
+  ...[...selected, "westcose-illustration"].map(projectUrl),
+]);
+assert.equal(paths.length, expected.size);
+assert.deepEqual(new Set(paths), expected, "Unexpected set of canonical pages");
+for (const slug of greenfieldStudies) {
+  const project = projects.find(p => p.slug === slug);
+  assert.equal(project.kind, "feature");
+  assert.equal(project.seo.title, raw.projects.find(p => p.slug === slug).seo.title);
+  assert(project.hero.src.startsWith("/work-media/"), "Missing social artwork for " + slug);
+  assert.deepEqual(new Set(project.relatedProjects), new Set(greenfieldStudies.filter(s => s !== slug)));
+}
+for (const slug of formerSchools.keys()) assert(!paths.includes("/portfolio/" + slug + "/"));
 assert.deepEqual(
   migrationProblems(
     require("../seo/migration-map.json").entries,
@@ -298,6 +330,15 @@ for (const file of Object.keys(previous))
     files[file],
     "Create a fresh package to remove obsolete asset " + file,
   );
+if (review) {
+  const report = path.join(base, "greenfield-review.json");
+  fs.writeFileSync(report, JSON.stringify({
+    status: "Pending review", selection: JSON.parse(snapshot), paths,
+    cards: directory.cards.map(c => c.slug), fileCount: Object.keys(files).length,
+  }, null, 2) + "\n");
+  console.log("Checked", paths.length, "canonical pages and", directory.cards.length, "cards. No package written.", report);
+  process.exit(0);
+}
 const manifest = { paths, files };
 fs.writeFileSync(
   path.join(target, "manifest.json"),

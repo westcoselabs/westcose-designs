@@ -2,6 +2,7 @@ import "server-only";
 import type { ContentProject } from "../model";
 import { galleryData, hasPublishedViewerArtwork } from "../portfolio";
 import { briefUrl } from "@/lib/interior/routes";
+import { isGreenfieldStudy } from "../greenfield";
 import stories from "./stories.json";
 import artwork from "./artwork.json";
 
@@ -30,6 +31,7 @@ type Story = {
   lead: Piece & { id: string; room: Room };
   plates: Piece[];
   dive: (number | string)[][];
+  related?: string[];
 };
 type Media = {
   w: number;
@@ -44,6 +46,7 @@ type Asset = ContentProject["hero"];
 export type ViewerCatalog = {
   projects: (Story & { href: string })[];
   media: Record<string, Media>;
+  siblings?: ViewerCatalog["projects"];
 };
 
 const presets = new Map(
@@ -99,13 +102,24 @@ function publishedStory(
   media: ViewerCatalog["media"],
 ): Story {
   const preset = presets.get(project.slug);
-  const room = preset?.lead.room ?? ["#18191b", "#414349"];
+  const study = isGreenfieldStudy(project.slug);
+  const room = study ? [project.surface, project.surface, "light"] : preset?.lead.room ?? ["#18191b", "#414349"];
   const images = projectArtwork(project);
   const pieces = images.map((asset, index) => {
     const id = project.slug + ":" + index;
     media[id] = assetMedia(asset);
     return { id, kind: "print", title: asset.caption, room };
   });
+  // Keep the exact artwork groups, labels and order of the full case study.
+  const bySource = new Map(images.map((image, index) => [image.src, pieces[index]]));
+  const chapters = study && project.sections.flatMap(section =>
+    section.type === "gallery" ? [{
+      kind: "chapter", title: section.title, text: section.description, at: section.id,
+      items: section.items.map(item => ({
+        ...bySource.get(item.artwork.src)!, title: item.title, room: ["#ffffff", "#ffffff", "light"],
+      })),
+    }] : []
+  );
   // Retain the art direction when the CMS supplies the corresponding published files.
   // Unknown or newly added artwork still gets a panel using its own caption and dimensions.
   const available = new Map(
@@ -140,7 +154,8 @@ function publishedStory(
     summary: project.summary,
     deliverables: project.deliverables,
     lead: heroMatches ? preset.lead : pieces[0],
-    plates: [
+    related: study ? project.relatedProjects : undefined,
+    plates: chapters && chapters.length ? chapters : [
       ...curated,
       ...pieces.slice(1).filter((piece) => !shown.has(piece)),
     ],

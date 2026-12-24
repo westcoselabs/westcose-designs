@@ -551,7 +551,9 @@ export const schemaTypes = [
     name: "galleryItem",
     title: "Gallery item",
     type: "object",
-    fields: [requiredText("title", "Title"), image("artwork", "Artwork")],
+    fields: [requiredText("title", "Title"), image("artwork", "Artwork"),
+      defineField({ name: "anchor", title: "Gallery link anchor", type: "string", validation: rule => rule.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/) }),
+    ],
   }),
   defineType({
     name: "questionAnswer",

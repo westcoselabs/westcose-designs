@@ -176,17 +176,17 @@ try {
           await page.waitForTimeout(1200);
         }
         if (slug === "/portfolio/") {
-          assert.equal(await page.locator(".brand-card").count(), 27);
+          assert.equal(await page.locator(".brand-card").count(), 101);
           await page
             .locator('.brand-card[data-brand="mnt"]')
             .click({ timeout: 6000 });
           await page.waitForSelector(".brand-viewer", { timeout: 6000 });
-          await page.locator(".brand-viewer__close").click({ timeout: 6000 });
+          await page.locator(".brand-viewer .bar .close").click({ timeout: 6000 });
           await page
             .locator(".pf-search input")
             .fill("Greenfield", { timeout: 6000 });
           await page.waitForFunction(
-            () => document.querySelectorAll(".brand-card").length === 1,
+            () => document.querySelectorAll(".brand-card").length === 4,
             null,
             { timeout: 5000 },
           );

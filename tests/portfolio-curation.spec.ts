@@ -132,7 +132,7 @@ test("curation honors authorship exclusions, spotlight tiers and iCloud recency"
     ...projects,
     ...curation.excluded.map(slug => ({ slug })),
   ]);
-  expect(result).toHaveLength(27);
+  expect(result).toHaveLength(30);
   expect(new Set(result.slice(0, 9).map((p) => p.slug))).toEqual(
     new Set(curation.spotlight),
   );
@@ -163,8 +163,8 @@ test("portfolio shows the curated collection and removed pages/media cannot be r
 }) => {
   await page.goto("/portfolio/");
   const slugs = await page.locator(".brand-card").evaluateAll(nodes => nodes.map(node => node.dataset.brand));
-  expect(new Set(slugs).size).toBe(104);
-  expect(slugs).toHaveLength(104);
+  expect(new Set(slugs).size).toBe(101);
+  expect(slugs).toHaveLength(101);
   expect(slugs).not.toContain("westcose-illustration");
   const featured = [...new Set(preview.featured.map(slug => {
     const flyer = preview.flyers.find(entry => entry.slug === slug);

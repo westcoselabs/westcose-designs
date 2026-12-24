@@ -1,246 +1,1664 @@
 {
   "projects": [
     {
+      "type": "project",
+      "id": "project-greenfield",
       "slug": "greenfield",
       "title": "Greenfield",
       "client": "Greenfield Union School District",
       "kind": "feature",
-      "summary": "A district identity with room for every school to be itself.",
-      "role": "Visual identity and school marks",
+      "role": "District seal & identity",
+      "summary": "Greenfield’s motto once ran diagonally across its logo. The new seal keeps those words and gives the district a signature that works across offices and campuses.",
       "deliverables": [
         "District seal",
-        "Signature variations",
-        "School identities"
+        "Brand standards",
+        "Department signatures",
+        "Stationery"
       ],
-      "status": "Identity artwork",
       "services": [
         "brand-identity",
         "logo-design",
-        "illustration"
+        "print-design"
       ],
+      "status": "Identity artwork",
       "industry": "education",
+      "audiences": [
+        "education"
+      ],
       "hero": {
         "src": "/api/proof-media/greenfield-seal.webp",
-        "fullSrc": "/api/proof-media/greenfield-seal-full.webp",
         "smallSrc": "/api/proof-media/greenfield-seal-small.webp",
-        "alt": "Greenfield Union School District seal in green, gold and cream",
-        "caption": "The district seal: a tree, an open book and the commitment “Dedicated to children.”",
+        "fullSrc": "/api/proof-media/greenfield-seal-full.webp",
         "width": 1600,
         "height": 1600,
+        "alt": "Greenfield Union School District seal in dark green and gold with a tree growing from an open book",
+        "caption": "The official district seal",
         "provenance": "Original",
-        "approval": "review"
+        "approval": "review",
+        "fit": "contain",
+        "inspectDetail": true
       },
       "gallery": [],
       "publication": "review",
-      "surface": "#d7d6c1",
-      "id": "project-greenfield",
-      "type": "project",
       "draft": false,
       "seo": {
+        "title": "Greenfield Union School District logo redesign & brand identity",
+        "description": "Greenfield’s motto once ran diagonally across its logo. The new seal keeps those words and gives the district a signature that works across offices and campuses.",
         "noIndex": false
       },
+      "surface": "#e2e7db",
       "openingDevice": "district",
-      "relatedProjects": [],
+      "relatedProjects": [
+        "greenfield-school-identities",
+        "mckee-middle-school",
+        "kendrick-elementary"
+      ],
       "opening": {
         "eyebrow": "Greenfield Union School District",
-        "title": "One district.\nMany identities",
-        "intro": "A shared foundation. A distinct character for every school.",
-        "action": {
-          "label": "Explore the identity family ↓",
-          "href": "#identity-family"
-        }
+        "title": "Greenfield",
+        "intro": "Greenfield’s motto once ran diagonally across its logo. The new seal keeps those words and gives the district a signature that works across offices and campuses."
       },
       "sections": [
         {
-          "id": "section-1",
-          "title": "A district is a family.\nNot a uniform.",
-          "type": "story",
-          "paragraphs": [
-            "The district needs a recognizable identity of its own. Its schools need room for their mascots, histories and communities.",
-            "The work shown here brings those two scales together: a formal district seal and signature, alongside individual school identities with their own color and character."
-          ]
-        },
-        {
-          "id": "district-signature",
-          "title": "The shared signature.",
-          "description": "A clear hierarchy from the seal to the full district name.",
-          "type": "steps",
-          "label": "District signature variations",
-          "steps": [
+          "type": "gallery",
+          "id": "heritage",
+          "title": "A familiar promise",
+          "description": "“Dedicated to Children” was the most prominent part of the old mark. The new design gives the district name the outer ring and keeps the promise directly below the book.",
+          "items": [
             {
-              "label": "Signature",
-              "title": "The full name, held together.",
-              "description": "The seal and district name form one stacked signature. The mark retains its detailed center while the wordmark establishes a clear reading order.",
+              "title": "Previous district logo",
               "artwork": {
-                "src": "/api/proof-media/greenfield-lockup.webp",
-                "fullSrc": "/api/proof-media/greenfield-lockup-full.webp",
-                "smallSrc": "/api/proof-media/greenfield-lockup-small.webp",
-                "alt": "Greenfield Union School District stacked signature",
-                "caption": "The district signature pairs the seal with the full organization name.",
-                "width": 1600,
-                "height": 769,
-                "provenance": "Original",
-                "approval": "review"
+                "src": "/api/proof-media/gusd-former.webp",
+                "smallSrc": "/api/proof-media/gusd-former-small.webp",
+                "fullSrc": "/api/proof-media/gusd-former-full.webp",
+                "width": 1440,
+                "height": 1186,
+                "alt": "Green and yellow roundel with the original diagonal motto",
+                "caption": "Previous district logo",
+                "provenance": "Sourced",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
               }
             },
             {
-              "label": "Seal",
-              "title": "Meaning inside the mark.",
-              "description": "The tree and open book sit at the center. The district name and “Dedicated to children” remain part of the identity, rather than explanatory text around it.",
+              "title": "Redesigned seal",
               "artwork": {
                 "src": "/api/proof-media/greenfield-seal.webp",
-                "fullSrc": "/api/proof-media/greenfield-seal-full.webp",
                 "smallSrc": "/api/proof-media/greenfield-seal-small.webp",
-                "alt": "Greenfield Union School District seal in green, gold and cream",
-                "caption": "The district seal: a tree, an open book and the commitment “Dedicated to children.”",
+                "fullSrc": "/api/proof-media/greenfield-seal-full.webp",
                 "width": 1600,
                 "height": 1600,
+                "alt": "The motto now runs horizontally inside the gold double rule",
+                "caption": "Redesigned seal",
                 "provenance": "Original",
-                "approval": "review"
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
               }
-            },
-            {
-              "label": "One color",
-              "title": "Recognition without color.",
-              "description": "A separate one-color artwork version keeps the same structure when a full-color seal is not appropriate.",
-              "artwork": {
-                "src": "/api/proof-media/greenfield-mono.webp",
-                "fullSrc": "/api/proof-media/greenfield-mono-full.webp",
-                "smallSrc": "/api/proof-media/greenfield-mono-small.webp",
-                "alt": "Single-color Greenfield Union School District seal",
-                "caption": "A one-color version preserves the same lettering and central symbols.",
-                "width": 1600,
-                "height": 1600,
-                "provenance": "Original",
-                "approval": "review"
-              }
-            }
-          ],
-          "notes": [
-            {
-              "title": "The center carries the idea",
-              "text": "The tree and open book are visible in the source seal. They give the district mark a shared focal point."
-            },
-            {
-              "title": "The name has its own hierarchy",
-              "text": "The stacked signature separates “Greenfield Union” from “School District” while retaining the relationship to the seal."
-            },
-            {
-              "title": "A version for a simpler reproduction",
-              "text": "The one-color file is separate artwork from the archive, not an automatic filter applied to the color seal."
             }
           ]
         },
         {
-          "id": "identity-family",
-          "title": "Different schools.\nDistinct voices.",
-          "description": "A selection of six school identities. Each mark is shown complete, with its original proportions.",
           "type": "gallery",
+          "id": "directions",
+          "title": "Three ways into the brief",
+          "description": "I tested how far the identity could move while still feeling familiar. A ribbon kept the old silhouette. A divided seal held several symbols. A shield gave the name a more formal setting.",
+          "items": [
+            {
+              "title": "Refresh studies",
+              "artwork": {
+                "src": "/api/proof-media/gusd-ribbon.webp",
+                "smallSrc": "/api/proof-media/gusd-ribbon-small.webp",
+                "fullSrc": "/api/proof-media/gusd-ribbon-full.webp",
+                "width": 1196,
+                "height": 1440,
+                "alt": "Two treatments of the Greenfield name across a circular mark",
+                "caption": "Refresh studies",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Circular concept",
+              "artwork": {
+                "src": "/api/proof-media/gusd-seal-study.webp",
+                "smallSrc": "/api/proof-media/gusd-seal-study-small.webp",
+                "fullSrc": "/api/proof-media/gusd-seal-study-full.webp",
+                "width": 1440,
+                "height": 951,
+                "alt": "A four-part shield set inside a round district seal",
+                "caption": "Circular concept",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Shield concept",
+              "artwork": {
+                "src": "/api/proof-media/gusd-shield.webp",
+                "smallSrc": "/api/proof-media/gusd-shield-small.webp",
+                "fullSrc": "/api/proof-media/gusd-shield-full.webp",
+                "width": 1440,
+                "height": 1366,
+                "alt": "A torch and laurel frame the shield and school district name",
+                "caption": "Shield concept",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "symbolism",
+          "title": "Inside the seal",
+          "description": "The open book stands for education. A tree takes root in its pages, a symbol of growth in the community. Its 14 leaves represent the schools in the original brief. Three stars honor the founding districts, just below the motto and the year 1896.",
+          "items": [
+            {
+              "title": "The selected arrangement",
+              "artwork": {
+                "src": "/api/proof-media/greenfield-seal.webp",
+                "smallSrc": "/api/proof-media/greenfield-seal-small.webp",
+                "fullSrc": "/api/proof-media/greenfield-seal-full.webp",
+                "width": 1600,
+                "height": 1600,
+                "alt": "Tree, book, roots, founding date, motto and stars in the approved seal",
+                "caption": "The selected arrangement",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "01 / The book and 14 leaves",
+              "artwork": {
+                "src": "/api/proof-media/gusd-tree.webp",
+                "smallSrc": "/api/proof-media/gusd-tree-small.webp",
+                "fullSrc": "/api/proof-media/gusd-tree-full.webp",
+                "width": 1440,
+                "height": 1023,
+                "alt": "Gold branches spread above an open book, with roots reaching into the pages",
+                "caption": "01 / The book and 14 leaves",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "02 / The founding districts",
+              "artwork": {
+                "src": "/api/proof-media/gusd-heritage.webp",
+                "smallSrc": "/api/proof-media/gusd-heritage-small.webp",
+                "fullSrc": "/api/proof-media/gusd-heritage-full.webp",
+                "width": 1440,
+                "height": 407,
+                "alt": "EST. 1896 above the words Dedicated to Children and three white stars",
+                "caption": "02 / The founding districts",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "district-signature",
+          "title": "One seal, several scales",
+          "description": "The full name needs room on a form. The seal needs to hold together on a card. I tested the lettering at reduced sizes and built separate signatures for each setting.",
+          "items": [
+            {
+              "title": "Lettering and star studies",
+              "artwork": {
+                "src": "/api/proof-media/gusd-study.webp",
+                "smallSrc": "/api/proof-media/gusd-study-small.webp",
+                "fullSrc": "/api/proof-media/gusd-study-full.webp",
+                "width": 1248,
+                "height": 1440,
+                "alt": "Two seal drawings compare the motto position and the space for three stars",
+                "caption": "Lettering and star studies",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Stacked signature",
+              "artwork": {
+                "src": "/api/proof-media/greenfield-lockup.webp",
+                "smallSrc": "/api/proof-media/greenfield-lockup-small.webp",
+                "fullSrc": "/api/proof-media/greenfield-lockup-full.webp",
+                "width": 1600,
+                "height": 769,
+                "alt": "District seal above the Greenfield Union wordmark",
+                "caption": "Stacked signature",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Single-color seal",
+              "artwork": {
+                "src": "/api/proof-media/greenfield-mono.webp",
+                "smallSrc": "/api/proof-media/greenfield-mono-small.webp",
+                "fullSrc": "/api/proof-media/greenfield-mono-full.webp",
+                "width": 1600,
+                "height": 1600,
+                "alt": "The same emblem drawn for reproduction in one ink",
+                "caption": "Single-color seal",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Print size study",
+              "artwork": {
+                "src": "/api/proof-media/gusd-size.webp",
+                "smallSrc": "/api/proof-media/gusd-size-small.webp",
+                "fullSrc": "/api/proof-media/gusd-size-full.webp",
+                "width": 1440,
+                "height": 656,
+                "alt": "A row of seal proofs from half an inch to two inches",
+                "caption": "Print size study",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "standards",
+          "title": "A guide for the next document",
+          "description": "The standards pair each mark with its intended use. Color and typography references help a department build new materials that still read as Greenfield.",
+          "items": [
+            {
+              "title": "Logo hierarchy",
+              "artwork": {
+                "src": "/api/proof-media/gusd-architecture.webp",
+                "smallSrc": "/api/proof-media/gusd-architecture-small.webp",
+                "fullSrc": "/api/proof-media/gusd-architecture-full.webp",
+                "width": 1113,
+                "height": 1440,
+                "alt": "Brand guide showing the relationship between the seal and signatures",
+                "caption": "Logo hierarchy",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Color specifications",
+              "artwork": {
+                "src": "/api/proof-media/gusd-palette.webp",
+                "smallSrc": "/api/proof-media/gusd-palette-small.webp",
+                "fullSrc": "/api/proof-media/gusd-palette-full.webp",
+                "width": 1113,
+                "height": 1440,
+                "alt": "Green, gold, ivory and charcoal swatches in the brand guidelines",
+                "caption": "Color specifications",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Typography",
+              "artwork": {
+                "src": "/api/proof-media/gusd-type.webp",
+                "smallSrc": "/api/proof-media/gusd-type-small.webp",
+                "fullSrc": "/api/proof-media/gusd-type-full.webp",
+                "width": 1113,
+                "height": 1440,
+                "alt": "Display, supporting and administrative type in the district guide",
+                "caption": "Typography",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Seal variations",
+              "artwork": {
+                "src": "/api/proof-media/gusd-standards.webp",
+                "smallSrc": "/api/proof-media/gusd-standards-small.webp",
+                "fullSrc": "/api/proof-media/gusd-standards-full.webp",
+                "width": 1113,
+                "height": 1440,
+                "alt": "Full color, single ink, reversed and gold seal treatments",
+                "caption": "Seal variations",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "departments",
+          "title": "From one office to the next",
+          "description": "A consistent signature gives each department a line of its own. The district name and seal stay together as the office name changes.",
+          "items": [
+            {
+              "title": "Nutrition",
+              "artwork": {
+                "src": "/api/proof-media/gusd-nutrition.webp",
+                "smallSrc": "/api/proof-media/gusd-nutrition-small.webp",
+                "fullSrc": "/api/proof-media/gusd-nutrition-full.webp",
+                "width": 1440,
+                "height": 233,
+                "alt": "District signature for the nutrition department",
+                "caption": "Nutrition",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Technology",
+              "artwork": {
+                "src": "/api/proof-media/gusd-technology.webp",
+                "smallSrc": "/api/proof-media/gusd-technology-small.webp",
+                "fullSrc": "/api/proof-media/gusd-technology-full.webp",
+                "width": 1440,
+                "height": 233,
+                "alt": "District signature for the technology department",
+                "caption": "Technology",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Letterhead detail",
+              "artwork": {
+                "src": "/api/proof-media/gusd-letter.webp",
+                "smallSrc": "/api/proof-media/gusd-letter-small.webp",
+                "fullSrc": "/api/proof-media/gusd-letter-full.webp",
+                "width": 1440,
+                "height": 280,
+                "alt": "Horizontal seal and name at the top of district letterhead",
+                "caption": "Letterhead detail",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "applications",
+          "title": "At the desk and on campus",
+          "description": "The stationery set carries the seal from the face of a business card to the watermark of a memo. Apparel mockups test how the identity reads against fabric.",
+          "items": [
+            {
+              "title": "Business card mockup",
+              "artwork": {
+                "src": "/api/proof-media/gusd-card.webp",
+                "smallSrc": "/api/proof-media/gusd-card-small.webp",
+                "fullSrc": "/api/proof-media/gusd-card-full.webp",
+                "width": 1197,
+                "height": 1440,
+                "alt": "Front and reverse of a district business card with sample text",
+                "caption": "Business card mockup",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Memo template detail",
+              "artwork": {
+                "src": "/api/proof-media/gusd-memo.webp",
+                "smallSrc": "/api/proof-media/gusd-memo-small.webp",
+                "fullSrc": "/api/proof-media/gusd-memo-full.webp",
+                "width": 1220,
+                "height": 1440,
+                "alt": "Blank memo fields above a pale seal watermark",
+                "caption": "Memo template detail",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Apparel mockups",
+              "artwork": {
+                "src": "/api/proof-media/gusd-apparel.webp",
+                "smallSrc": "/api/proof-media/gusd-apparel-small.webp",
+                "fullSrc": "/api/proof-media/gusd-apparel-full.webp",
+                "width": 1440,
+                "height": 915,
+                "alt": "Uniform and cap concepts from the brand guide",
+                "caption": "Apparel mockups",
+                "provenance": "Sourced",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        }
+      ],
+      "close": {
+        "title": "Start a project",
+        "service": "brand-identity"
+      }
+    },
+    {
+      "type": "project",
+      "id": "project-greenfield-school-identities",
+      "slug": "greenfield-school-identities",
+      "title": "Eleven school identities",
+      "client": "Greenfield Union School District",
+      "kind": "feature",
+      "role": "Artwork refinement & production",
+      "summary": "Across 13 campuses, 11 schools already had identities of their own. I rebuilt their artwork and organized the files for everyday use. McKee and Kendrick each needed a new design.",
+      "deliverables": [
+        "Vector artwork",
+        "Alternate layouts",
+        "Single-color marks",
+        "Garment files"
+      ],
+      "services": [
+        "brand-identity",
+        "print-design"
+      ],
+      "status": "Identity artwork",
+      "industry": "education",
+      "audiences": [
+        "education"
+      ],
+      "hero": {
+        "src": "/api/proof-media/sites-cover.webp",
+        "smallSrc": "/api/proof-media/sites-cover-small.webp",
+        "fullSrc": "/api/proof-media/sites-cover-full.webp",
+        "width": 1440,
+        "height": 960,
+        "alt": "Six school marks from the Greenfield collection, including a hornet, lion and eagle",
+        "caption": "Existing school identities, refined for production",
+        "provenance": "Adapted",
+        "approval": "review",
+        "fit": "contain",
+        "inspectDetail": true
+      },
+      "gallery": [],
+      "publication": "review",
+      "draft": false,
+      "seo": {
+        "title": "Greenfield school brand systems for 11 campuses",
+        "description": "Across 13 campuses, 11 schools already had identities of their own. I rebuilt their artwork and organized the files for everyday use. McKee and Kendrick each needed a new design.",
+        "noIndex": false
+      },
+      "surface": "#f1eadd",
+      "openingDevice": "collection",
+      "relatedProjects": [
+        "greenfield",
+        "mckee-middle-school",
+        "kendrick-elementary"
+      ],
+      "opening": {
+        "eyebrow": "Greenfield Union School District",
+        "title": "Eleven school identities",
+        "intro": "Across 13 campuses, 11 schools already had identities of their own. I rebuilt their artwork and organized the files for everyday use. McKee and Kendrick each needed a new design."
+      },
+      "sections": [
+        {
+          "type": "gallery",
+          "id": "identity-family",
+          "title": "Eleven starting points",
+          "description": "These schools brought their own logos. My work was to preserve what each community recognized, refine the artwork and give staff a reliable set of files for print and screen.",
           "items": [
             {
               "title": "Greenfield Community School",
               "artwork": {
                 "src": "/api/proof-media/community.webp",
-                "fullSrc": "/api/proof-media/community-full.webp",
                 "smallSrc": "/api/proof-media/community-small.webp",
-                "alt": "Greenfield Community School school identity",
-                "caption": "Greenfield Community School. A distinct school mark within the district portfolio.",
+                "fullSrc": "/api/proof-media/community-full.webp",
                 "width": 1600,
                 "height": 1600,
-                "provenance": "Original",
-                "approval": "review"
-              }
+                "alt": "A yellow hornet crosses a black and gold ring",
+                "caption": "Greenfield Community School",
+                "provenance": "Adapted",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              },
+              "anchor": "community"
             },
             {
               "title": "Crescent Elementary",
               "artwork": {
                 "src": "/api/proof-media/crescent.webp",
-                "fullSrc": "/api/proof-media/crescent-full.webp",
                 "smallSrc": "/api/proof-media/crescent-small.webp",
-                "alt": "Crescent Elementary school identity",
-                "caption": "Crescent Elementary. A distinct school mark within the district portfolio.",
+                "fullSrc": "/api/proof-media/crescent-full.webp",
                 "width": 1600,
                 "height": 1083,
-                "provenance": "Original",
-                "approval": "review"
-              }
+                "alt": "A wolf against mountains and a crescent moon over the Wolves script",
+                "caption": "Crescent Elementary",
+                "provenance": "Adapted",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              },
+              "anchor": "crescent"
             },
             {
               "title": "Fairview Elementary",
               "artwork": {
                 "src": "/api/proof-media/fairview.webp",
-                "fullSrc": "/api/proof-media/fairview-full.webp",
                 "smallSrc": "/api/proof-media/fairview-small.webp",
-                "alt": "Fairview Elementary school identity",
-                "caption": "Fairview Elementary. A distinct school mark within the district portfolio.",
+                "fullSrc": "/api/proof-media/fairview-full.webp",
                 "width": 1600,
                 "height": 1600,
-                "provenance": "Original",
-                "approval": "review"
-              }
+                "alt": "A bird of prey in a turquoise and black seal",
+                "caption": "Fairview Elementary",
+                "provenance": "Adapted",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              },
+              "anchor": "fairview"
             },
             {
               "title": "Granite Pointe Elementary",
               "artwork": {
                 "src": "/api/proof-media/granite.webp",
-                "fullSrc": "/api/proof-media/granite-full.webp",
                 "smallSrc": "/api/proof-media/granite-small.webp",
-                "alt": "Granite Pointe Elementary school identity",
-                "caption": "Granite Pointe Elementary. A distinct school mark within the district portfolio.",
+                "fullSrc": "/api/proof-media/granite-full.webp",
                 "width": 1600,
                 "height": 1600,
-                "provenance": "Original",
-                "approval": "review"
-              }
+                "alt": "A bear in front of mountain peaks",
+                "caption": "Granite Pointe Elementary",
+                "provenance": "Adapted",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              },
+              "anchor": "granite-pointe"
+            },
+            {
+              "title": "Greenfield Middle School",
+              "artwork": {
+                "src": "/api/proof-media/sites-eagles.webp",
+                "smallSrc": "/api/proof-media/sites-eagles-small.webp",
+                "fullSrc": "/api/proof-media/sites-eagles-full.webp",
+                "width": 1440,
+                "height": 1440,
+                "alt": "An eagle in a deep green circular emblem",
+                "caption": "Greenfield Middle School",
+                "provenance": "Adapted",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              },
+              "anchor": "greenfield-middle"
             },
             {
               "title": "Horizon Elementary",
               "artwork": {
                 "src": "/api/proof-media/horizon.webp",
-                "fullSrc": "/api/proof-media/horizon-full.webp",
                 "smallSrc": "/api/proof-media/horizon-small.webp",
-                "alt": "Horizon Elementary school identity",
-                "caption": "Horizon Elementary. A distinct school mark within the district portfolio.",
+                "fullSrc": "/api/proof-media/horizon-full.webp",
                 "width": 1600,
                 "height": 1600,
-                "provenance": "Original",
-                "approval": "review"
-              }
+                "alt": "Blue H and an orange sunburst for Horizon",
+                "caption": "Horizon Elementary",
+                "provenance": "Adapted",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              },
+              "anchor": "horizon"
+            },
+            {
+              "title": "Ollivier Middle School",
+              "artwork": {
+                "src": "/api/proof-media/sites-ollivier.webp",
+                "smallSrc": "/api/proof-media/sites-ollivier-small.webp",
+                "fullSrc": "/api/proof-media/sites-ollivier-full.webp",
+                "width": 1440,
+                "height": 1440,
+                "alt": "A blue, black and silver lion emblem",
+                "caption": "Ollivier Middle School",
+                "provenance": "Adapted",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              },
+              "anchor": "ollivier"
+            },
+            {
+              "title": "Palla Elementary",
+              "artwork": {
+                "src": "/api/proof-media/sites-palla.webp",
+                "smallSrc": "/api/proof-media/sites-palla-small.webp",
+                "fullSrc": "/api/proof-media/sites-palla-full.webp",
+                "width": 1440,
+                "height": 1440,
+                "alt": "Palla’s bulldog above a purple script wordmark",
+                "caption": "Palla Elementary",
+                "provenance": "Adapted",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              },
+              "anchor": "palla"
             },
             {
               "title": "Planz Elementary",
               "artwork": {
                 "src": "/api/proof-media/planz.webp",
-                "fullSrc": "/api/proof-media/planz-full.webp",
                 "smallSrc": "/api/proof-media/planz-small.webp",
-                "alt": "Planz Elementary school identity",
-                "caption": "Planz Elementary. A distinct school mark within the district portfolio.",
+                "fullSrc": "/api/proof-media/planz-full.webp",
                 "width": 1600,
                 "height": 885,
-                "provenance": "Original",
-                "approval": "review"
+                "alt": "A gray panther beneath the Panthers lettering",
+                "caption": "Planz Elementary",
+                "provenance": "Adapted",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              },
+              "anchor": "planz"
+            },
+            {
+              "title": "Prosperity Elementary",
+              "artwork": {
+                "src": "/api/proof-media/sites-prosperity.webp",
+                "smallSrc": "/api/proof-media/sites-prosperity-small.webp",
+                "fullSrc": "/api/proof-media/sites-prosperity-full.webp",
+                "width": 1440,
+                "height": 765,
+                "alt": "Prosperity Pals eagle above the blue and black school name",
+                "caption": "Prosperity Elementary",
+                "provenance": "Adapted",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              },
+              "anchor": "prosperity"
+            },
+            {
+              "title": "Valle Verde Elementary",
+              "artwork": {
+                "src": "/api/proof-media/sites-valle.webp",
+                "smallSrc": "/api/proof-media/sites-valle-small.webp",
+                "fullSrc": "/api/proof-media/sites-valle-full.webp",
+                "width": 1440,
+                "height": 1440,
+                "alt": "A green viper coiled around a V above the Vipers lettering",
+                "caption": "Valle Verde Elementary",
+                "provenance": "Adapted",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              },
+              "anchor": "valle-verde"
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "crescent-comparison",
+          "title": "Crescent’s wolf",
+          "description": "At Crescent, the ears, eyes and gold outline carry much of the expression. Compare the supplied badge with the production vector, then look at the wolf on its own.",
+          "items": [
+            {
+              "title": "Supplied badge",
+              "artwork": {
+                "src": "/api/proof-media/sites-crescent-former.webp",
+                "smallSrc": "/api/proof-media/sites-crescent-former-small.webp",
+                "fullSrc": "/api/proof-media/sites-crescent-former-full.webp",
+                "width": 1440,
+                "height": 1113,
+                "alt": "Crescent’s existing circular Wolves badge",
+                "caption": "Supplied badge",
+                "provenance": "Sourced",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Refined vector",
+              "artwork": {
+                "src": "/api/proof-media/sites-wolves.webp",
+                "smallSrc": "/api/proof-media/sites-wolves-small.webp",
+                "fullSrc": "/api/proof-media/sites-wolves-full.webp",
+                "width": 1440,
+                "height": 1440,
+                "alt": "The Crescent Elementary Wolves emblem prepared for reproduction",
+                "caption": "Refined vector",
+                "provenance": "Adapted",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Standalone mascot",
+              "artwork": {
+                "src": "/api/proof-media/sites-wolf.webp",
+                "smallSrc": "/api/proof-media/sites-wolf-small.webp",
+                "fullSrc": "/api/proof-media/sites-wolf-full.webp",
+                "width": 1031,
+                "height": 1440,
+                "alt": "The wolf head isolated from the ring of lettering",
+                "caption": "Standalone mascot",
+                "provenance": "Adapted",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
               }
             }
           ]
         },
         {
-          "id": "section-4",
-          "title": "The work behind\nthe collection.",
-          "type": "story",
-          "paragraphs": [
-            "District seal and signature artwork, school-specific marks, and separate color and one-color files. The collection shows the identity work itself; it makes no claim about enrollment, recognition or other unmeasured results."
-          ],
-          "credit": "Identity artwork: WestCose Designs. Client: Greenfield Union School District.",
-          "action": {
-            "label": "Brand identity services",
-            "href": "/services/brand-identity/"
-          },
-          "share": true
+          "type": "gallery",
+          "id": "valle-comparison",
+          "title": "Keeping the Viper recognizable",
+          "description": "The snake wraps around the V and crosses two horizontal rules. Keeping those overlaps clear lets the mascot work both inside the full emblem and on its own.",
+          "items": [
+            {
+              "title": "Supplied emblem",
+              "artwork": {
+                "src": "/api/proof-media/sites-valle-former.webp",
+                "smallSrc": "/api/proof-media/sites-valle-former-small.webp",
+                "fullSrc": "/api/proof-media/sites-valle-former-full.webp",
+                "width": 1440,
+                "height": 1319,
+                "alt": "The original Valle Verde Vipers artwork",
+                "caption": "Supplied emblem",
+                "provenance": "Sourced",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Production emblem",
+              "artwork": {
+                "src": "/api/proof-media/sites-valle.webp",
+                "smallSrc": "/api/proof-media/sites-valle-small.webp",
+                "fullSrc": "/api/proof-media/sites-valle-full.webp",
+                "width": 1440,
+                "height": 1440,
+                "alt": "Valle Verde Vipers in the prepared vector file",
+                "caption": "Production emblem",
+                "provenance": "Adapted",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Standalone mascot",
+              "artwork": {
+                "src": "/api/proof-media/sites-viper.webp",
+                "smallSrc": "/api/proof-media/sites-viper-small.webp",
+                "fullSrc": "/api/proof-media/sites-viper-full.webp",
+                "width": 1111,
+                "height": 1440,
+                "alt": "The green viper and V without the school name",
+                "caption": "Standalone mascot",
+                "provenance": "Adapted",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "configurations",
+          "title": "The shape of the space",
+          "description": "A circular badge fits a profile image. A long line of type fits a document header or sign. These horizontal versions keep the mark visible beside the full school name.",
+          "items": [
+            {
+              "title": "Crescent horizontal",
+              "artwork": {
+                "src": "/api/proof-media/sites-wolf-wide.webp",
+                "smallSrc": "/api/proof-media/sites-wolf-wide-small.webp",
+                "fullSrc": "/api/proof-media/sites-wolf-wide-full.webp",
+                "width": 1440,
+                "height": 460,
+                "alt": "Single-color wolf head next to Crescent Elementary",
+                "caption": "Crescent horizontal",
+                "provenance": "Adapted",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Valle Verde horizontal",
+              "artwork": {
+                "src": "/api/proof-media/sites-valle-wide.webp",
+                "smallSrc": "/api/proof-media/sites-valle-wide-small.webp",
+                "fullSrc": "/api/proof-media/sites-valle-wide-full.webp",
+                "width": 1440,
+                "height": 300,
+                "alt": "The Vipers emblem next to the school name in two lines",
+                "caption": "Valle Verde horizontal",
+                "provenance": "Adapted",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "production",
+          "title": "When there’s only one ink",
+          "description": "A single-color job calls for deliberate gaps between shapes. Separate drawings preserve the wolf’s face and the path of the snake when the color drops away.",
+          "items": [
+            {
+              "title": "Crescent in one color",
+              "artwork": {
+                "src": "/api/proof-media/sites-wolf-ink.webp",
+                "smallSrc": "/api/proof-media/sites-wolf-ink-small.webp",
+                "fullSrc": "/api/proof-media/sites-wolf-ink-full.webp",
+                "width": 1440,
+                "height": 1440,
+                "alt": "Black and white circular Wolves emblem",
+                "caption": "Crescent in one color",
+                "provenance": "Adapted",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Valle Verde in one color",
+              "artwork": {
+                "src": "/api/proof-media/sites-viper-ink.webp",
+                "smallSrc": "/api/proof-media/sites-viper-ink-small.webp",
+                "fullSrc": "/api/proof-media/sites-viper-ink-full.webp",
+                "width": 1111,
+                "height": 1440,
+                "alt": "Single-color V and snake prepared for print",
+                "caption": "Valle Verde in one color",
+                "provenance": "Adapted",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "garment",
+          "title": "The Wolves in print",
+          "description": "A second version of the Wolves script lets a printer work with one ink. The shirt color can show through the lettering and the wolf’s face.",
+          "items": [
+            {
+              "title": "Crescent / Full-color garment artwork",
+              "artwork": {
+                "src": "/api/proof-media/sites-team.webp",
+                "smallSrc": "/api/proof-media/sites-team-small.webp",
+                "fullSrc": "/api/proof-media/sites-team-full.webp",
+                "width": 1440,
+                "height": 932,
+                "alt": "Crescent wolf with gold outlines above the silver Wolves script",
+                "caption": "Crescent / Full-color garment artwork",
+                "provenance": "Adapted",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Crescent / One-ink garment artwork",
+              "artwork": {
+                "src": "/api/proof-media/sites-team-ink.webp",
+                "smallSrc": "/api/proof-media/sites-team-ink-small.webp",
+                "fullSrc": "/api/proof-media/sites-team-ink-full.webp",
+                "width": 1440,
+                "height": 932,
+                "alt": "Black ink outlines the Wolves script and defines the eyes and fur",
+                "caption": "Crescent / One-ink garment artwork",
+                "provenance": "Adapted",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
         }
       ],
       "close": {
-        "title": "Build a family of your own.",
+        "title": "Start a project",
         "service": "brand-identity"
+      }
+    },
+    {
+      "type": "project",
+      "id": "project-mckee-middle-school",
+      "slug": "mckee-middle-school",
+      "title": "Roadrunners",
+      "client": "McKee Middle School",
+      "kind": "feature",
+      "role": "Mascot & athletic identity",
+      "summary": "McKee wanted its Roadrunner to feel ready for middle school athletics. The school found the stride in one drawing and the expression in another.",
+      "deliverables": [
+        "Roadrunner mascot",
+        "Athletic wordmarks",
+        "School emblem",
+        "Garment artwork"
+      ],
+      "services": [
+        "logo-design",
+        "brand-identity",
+        "illustration"
+      ],
+      "status": "Identity artwork",
+      "industry": "education",
+      "audiences": [
+        "education"
+      ],
+      "hero": {
+        "src": "/api/proof-media/mckee-runner.webp",
+        "smallSrc": "/api/proof-media/mckee-runner-small.webp",
+        "fullSrc": "/api/proof-media/mckee-runner-full.webp",
+        "width": 1440,
+        "height": 711,
+        "alt": "Royal blue Roadrunner sprinting right with a yellow wheel of motion and trailing dust",
+        "caption": "McKee’s redesigned Roadrunner",
+        "provenance": "Original",
+        "approval": "review",
+        "fit": "contain",
+        "inspectDetail": true
+      },
+      "gallery": [],
+      "publication": "review",
+      "draft": false,
+      "seo": {
+        "title": "McKee Middle School Roadrunners mascot rebrand",
+        "description": "McKee wanted its Roadrunner to feel ready for middle school athletics. The school found the stride in one drawing and the expression in another.",
+        "noIndex": false
+      },
+      "surface": "#ffca31",
+      "openingDevice": "editorial",
+      "relatedProjects": [
+        "greenfield",
+        "greenfield-school-identities",
+        "kendrick-elementary"
+      ],
+      "opening": {
+        "eyebrow": "McKee Middle School",
+        "title": "Roadrunners",
+        "intro": "McKee wanted its Roadrunner to feel ready for middle school athletics. The school found the stride in one drawing and the expression in another."
+      },
+      "sections": [
+        {
+          "type": "gallery",
+          "id": "starting-point",
+          "title": "From a stride to a sprint",
+          "description": "The longtime mascot ran on two visible feet. For a more collegiate feel, I pushed the body forward and turned the feet into a blur of yellow.",
+          "items": [
+            {
+              "title": "Previous school artwork",
+              "artwork": {
+                "src": "/api/proof-media/mckee-former.webp",
+                "smallSrc": "/api/proof-media/mckee-former-small.webp",
+                "fullSrc": "/api/proof-media/mckee-former-full.webp",
+                "width": 1440,
+                "height": 845,
+                "alt": "The former blue Roadrunner facing left above McKee Middle School",
+                "caption": "Previous school artwork",
+                "provenance": "Sourced",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Running concept A4",
+              "artwork": {
+                "src": "/api/proof-media/mckee-pose.webp",
+                "smallSrc": "/api/proof-media/mckee-pose-small.webp",
+                "fullSrc": "/api/proof-media/mckee-pose-full.webp",
+                "width": 1440,
+                "height": 806,
+                "alt": "A running Roadrunner with a swept tail and circular motion at its feet",
+                "caption": "Running concept A4",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "collaboration",
+          "title": "One pose, another expression",
+          "description": "The school chose the speed of A4 and the more mature face of A1. The angle of the eye and the line of the beak gave the bird a stronger focus.",
+          "items": [
+            {
+              "title": "A4 · The running pose",
+              "artwork": {
+                "src": "/api/proof-media/mckee-pose.webp",
+                "smallSrc": "/api/proof-media/mckee-pose-small.webp",
+                "fullSrc": "/api/proof-media/mckee-pose-full.webp",
+                "width": 1440,
+                "height": 806,
+                "alt": "Early running pose with a cloud of dust behind the bird",
+                "caption": "A4 · The running pose",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "A1 · The head",
+              "artwork": {
+                "src": "/api/proof-media/mckee-expression.webp",
+                "smallSrc": "/api/proof-media/mckee-expression-small.webp",
+                "fullSrc": "/api/proof-media/mckee-expression-full.webp",
+                "width": 1440,
+                "height": 801,
+                "alt": "Head study with a gold beak, pointed crest and narrowed eye",
+                "caption": "A1 · The head",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "combined",
+          "title": "Putting the two together",
+          "description": "I redrew the head into the running pose. The swept crest now follows the same line as the long tail, carrying the movement all the way through the bird.",
+          "items": [
+            {
+              "title": "Final running mascot",
+              "artwork": {
+                "src": "/api/proof-media/mckee-runner.webp",
+                "smallSrc": "/api/proof-media/mckee-runner-small.webp",
+                "fullSrc": "/api/proof-media/mckee-runner-full.webp",
+                "width": 1440,
+                "height": 711,
+                "alt": "The selected head and running body in the finished McKee mascot",
+                "caption": "Final running mascot",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "lettering",
+          "title": "Lettering that moves",
+          "description": "McKee’s history with AVID helped shape the collegiate brief. Upright varsity letters gave the name weight. A forward slant carried the momentum of the runner into the wordmark.",
+          "items": [
+            {
+              "title": "Varsity study",
+              "artwork": {
+                "src": "/api/proof-media/mckee-block.webp",
+                "smallSrc": "/api/proof-media/mckee-block-small.webp",
+                "fullSrc": "/api/proof-media/mckee-block-full.webp",
+                "width": 1440,
+                "height": 852,
+                "alt": "Block lettering paired with the Roadrunner head",
+                "caption": "Varsity study",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Slanted study",
+              "artwork": {
+                "src": "/api/proof-media/mckee-italic.webp",
+                "smallSrc": "/api/proof-media/mckee-italic-small.webp",
+                "fullSrc": "/api/proof-media/mckee-italic-full.webp",
+                "width": 1440,
+                "height": 937,
+                "alt": "Running bird over an angled McKee wordmark",
+                "caption": "Slanted study",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "color",
+          "title": "Making room for yellow",
+          "description": "Royal blue was familiar across the district. McKee asked for a stronger yellow presence, so I carried the accent around the silhouette and into the Roadrunners banner.",
+          "items": [
+            {
+              "title": "Blue-led study",
+              "artwork": {
+                "src": "/api/proof-media/mckee-blue.webp",
+                "smallSrc": "/api/proof-media/mckee-blue-small.webp",
+                "fullSrc": "/api/proof-media/mckee-blue-full.webp",
+                "width": 1440,
+                "height": 892,
+                "alt": "A blue outline around the head and the McKee name",
+                "caption": "Blue-led study",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Yellow-led study",
+              "artwork": {
+                "src": "/api/proof-media/mckee-yellow.webp",
+                "smallSrc": "/api/proof-media/mckee-yellow-small.webp",
+                "fullSrc": "/api/proof-media/mckee-yellow-full.webp",
+                "width": 1440,
+                "height": 920,
+                "alt": "A yellow edge and banner frame the athletic mark",
+                "caption": "Yellow-led study",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "family",
+          "title": "A mark for each setting",
+          "description": "The runner and full name work together across a wide space. The head fills a tighter frame, and the circular school emblem brings the founding year into the system.",
+          "items": [
+            {
+              "title": "Running signature",
+              "artwork": {
+                "src": "/api/proof-media/mckee-team.webp",
+                "smallSrc": "/api/proof-media/mckee-team-small.webp",
+                "fullSrc": "/api/proof-media/mckee-team-full.webp",
+                "width": 1440,
+                "height": 849,
+                "alt": "Running Roadrunner above the blue, silver and yellow school name",
+                "caption": "Running signature",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Athletic wordmark",
+              "artwork": {
+                "src": "/api/proof-media/mckee-crest.webp",
+                "smallSrc": "/api/proof-media/mckee-crest-small.webp",
+                "fullSrc": "/api/proof-media/mckee-crest-full.webp",
+                "width": 1440,
+                "height": 967,
+                "alt": "Gold-edged Roadrunner head above the McKee lettering",
+                "caption": "Athletic wordmark",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "School emblem",
+              "artwork": {
+                "src": "/api/proof-media/mckee-round.webp",
+                "smallSrc": "/api/proof-media/mckee-round-small.webp",
+                "fullSrc": "/api/proof-media/mckee-round-full.webp",
+                "width": 1440,
+                "height": 1440,
+                "alt": "Blue and yellow circular Roadrunners seal",
+                "caption": "School emblem",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "production",
+          "title": "Ready for a uniform",
+          "description": "The package includes separate artwork for garment printing. A single-ink version uses the spaces between the feathers to keep the runner legible.",
+          "items": [
+            {
+              "title": "Mascot head",
+              "artwork": {
+                "src": "/api/proof-media/mckee-head.webp",
+                "smallSrc": "/api/proof-media/mckee-head-small.webp",
+                "fullSrc": "/api/proof-media/mckee-head-full.webp",
+                "width": 1440,
+                "height": 728,
+                "alt": "Roadrunner in right-facing profile",
+                "caption": "Mascot head",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Two-color wordmark",
+              "artwork": {
+                "src": "/api/proof-media/mckee-type.webp",
+                "smallSrc": "/api/proof-media/mckee-type-small.webp",
+                "fullSrc": "/api/proof-media/mckee-type-full.webp",
+                "width": 1440,
+                "height": 317,
+                "alt": "Royal blue McKee name above yellow Middle School lettering",
+                "caption": "Two-color wordmark",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Garment print artwork",
+              "artwork": {
+                "src": "/api/proof-media/mckee-print.webp",
+                "smallSrc": "/api/proof-media/mckee-print-small.webp",
+                "fullSrc": "/api/proof-media/mckee-print-full.webp",
+                "width": 1440,
+                "height": 878,
+                "alt": "One-ink running signature from the garment production file",
+                "caption": "Garment print artwork",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        }
+      ],
+      "close": {
+        "title": "Start a project",
+        "service": "logo-design"
+      }
+    },
+    {
+      "type": "project",
+      "id": "project-kendrick-elementary",
+      "slug": "kendrick-elementary",
+      "title": "Kendrick Cougars",
+      "client": "W.A. Kendrick Elementary",
+      "kind": "feature",
+      "role": "School logo & identity",
+      "summary": "How much of a cougar can you keep in a single letter? Kendrick wanted the school spirit of its mascot in a mark that felt welcoming to elementary students.",
+      "deliverables": [
+        "School emblem",
+        "Monogram",
+        "Alternate signatures",
+        "Print artwork"
+      ],
+      "services": [
+        "logo-design",
+        "brand-identity"
+      ],
+      "status": "Identity artwork",
+      "industry": "education",
+      "audiences": [
+        "education"
+      ],
+      "hero": {
+        "src": "/api/proof-media/kendrick-official.webp",
+        "smallSrc": "/api/proof-media/kendrick-official-small.webp",
+        "fullSrc": "/api/proof-media/kendrick-official-full.webp",
+        "width": 1440,
+        "height": 1440,
+        "alt": "Red varsity K inside a black Kendrick Elementary ring with a Cougars banner and two paw prints",
+        "caption": "The official Kendrick Cougars emblem",
+        "provenance": "Original",
+        "approval": "review",
+        "fit": "contain",
+        "inspectDetail": true
+      },
+      "gallery": [],
+      "publication": "review",
+      "draft": false,
+      "seo": {
+        "title": "W.A. Kendrick Elementary Cougars logo redesign",
+        "description": "How much of a cougar can you keep in a single letter? Kendrick wanted the school spirit of its mascot in a mark that felt welcoming to elementary students.",
+        "noIndex": false
+      },
+      "surface": "#f1e5dc",
+      "openingDevice": "editorial",
+      "relatedProjects": [
+        "greenfield",
+        "greenfield-school-identities",
+        "mckee-middle-school"
+      ],
+      "opening": {
+        "eyebrow": "W.A. Kendrick Elementary",
+        "title": "Kendrick Cougars",
+        "intro": "How much of a cougar can you keep in a single letter? Kendrick wanted the school spirit of its mascot in a mark that felt welcoming to elementary students."
+      },
+      "sections": [
+        {
+          "type": "gallery",
+          "id": "cougar",
+          "title": "Starting with the cougar",
+          "description": "I began with the mascot families already knew. A sharper expression and more prominent claws gave the cougar intensity, but the school wanted a friendlier direction.",
+          "items": [
+            {
+              "title": "Previous school logo",
+              "artwork": {
+                "src": "/api/proof-media/kendrick-former.webp",
+                "smallSrc": "/api/proof-media/kendrick-former-small.webp",
+                "fullSrc": "/api/proof-media/kendrick-former-full.webp",
+                "width": 1440,
+                "height": 1440,
+                "alt": "Yellow cougar in the former round badge",
+                "caption": "Previous school logo",
+                "provenance": "Sourced",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Illustrated concept",
+              "artwork": {
+                "src": "/api/proof-media/kendrick-cougar.webp",
+                "smallSrc": "/api/proof-media/kendrick-cougar-small.webp",
+                "fullSrc": "/api/proof-media/kendrick-cougar-full.webp",
+                "width": 1440,
+                "height": 1290,
+                "alt": "A proposed redrawing of the cougar reaching forward",
+                "caption": "Illustrated concept",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Claw study",
+              "artwork": {
+                "src": "/api/proof-media/kendrick-claws.webp",
+                "smallSrc": "/api/proof-media/kendrick-claws-small.webp",
+                "fullSrc": "/api/proof-media/kendrick-claws-full.webp",
+                "width": 1440,
+                "height": 1440,
+                "alt": "Claws grip a red varsity K behind Cougars script",
+                "caption": "Claw study",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "letter",
+          "title": "A paw instead of a claw",
+          "description": "A paw print could suggest the mascot without showing teeth or claws. I tried it beside the script, inside the K and within a circular school badge.",
+          "items": [
+            {
+              "title": "Script study",
+              "artwork": {
+                "src": "/api/proof-media/kendrick-script.webp",
+                "smallSrc": "/api/proof-media/kendrick-script-small.webp",
+                "fullSrc": "/api/proof-media/kendrick-script-full.webp",
+                "width": 1440,
+                "height": 728,
+                "alt": "Kendrick script and a small paw at the end of the underline",
+                "caption": "Script study",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Monogram study",
+              "artwork": {
+                "src": "/api/proof-media/kendrick-paw.webp",
+                "smallSrc": "/api/proof-media/kendrick-paw-small.webp",
+                "fullSrc": "/api/proof-media/kendrick-paw-full.webp",
+                "width": 1238,
+                "height": 1440,
+                "alt": "A paw set in the open space of a large K",
+                "caption": "Monogram study",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Early emblem",
+              "artwork": {
+                "src": "/api/proof-media/kendrick-letter.webp",
+                "smallSrc": "/api/proof-media/kendrick-letter-small.webp",
+                "fullSrc": "/api/proof-media/kendrick-letter-full.webp",
+                "width": 1440,
+                "height": 1340,
+                "alt": "A K with paw detail and a school name banner",
+                "caption": "Early emblem",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "revisions",
+          "title": "Finding the right hierarchy",
+          "description": "I moved the school name to the ring and gave Cougars its own banner. Alternating red, black and white shifted the emphasis between the name and the letter.",
+          "items": [
+            {
+              "title": "Color and border studies",
+              "artwork": {
+                "src": "/api/proof-media/kendrick-studies.webp",
+                "smallSrc": "/api/proof-media/kendrick-studies-small.webp",
+                "fullSrc": "/api/proof-media/kendrick-studies-full.webp",
+                "width": 1440,
+                "height": 1372,
+                "alt": "Four variations of the round K emblem in red, black and white",
+                "caption": "Color and border studies",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "finalists",
+          "title": "The last two K’s",
+          "description": "School leaders, staff and campus groups narrowed the choice to two emblems. A flat red K keeps a simple silhouette. The alternative adds an inset edge and a second layer of depth.",
+          "items": [
+            {
+              "title": "Finalist A · Solid letter",
+              "artwork": {
+                "src": "/api/proof-media/kendrick-a.webp",
+                "smallSrc": "/api/proof-media/kendrick-a-small.webp",
+                "fullSrc": "/api/proof-media/kendrick-a-full.webp",
+                "width": 1440,
+                "height": 1410,
+                "alt": "The solid red K with a white keyline and small red paws",
+                "caption": "Finalist A · Solid letter",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Finalist B · Inset detail",
+              "artwork": {
+                "src": "/api/proof-media/kendrick-b.webp",
+                "smallSrc": "/api/proof-media/kendrick-b-small.webp",
+                "fullSrc": "/api/proof-media/kendrick-b-full.webp",
+                "width": 1440,
+                "height": 1410,
+                "alt": "The same banner and circle with an inset treatment on the K",
+                "caption": "Finalist B · Inset detail",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "selected",
+          "title": "A letter students can wear",
+          "description": "The school chose the solid K. In the final artwork, two small paw prints sit at either end of the banner. The same letter can stand alone when the full name would be too small.",
+          "items": [
+            {
+              "title": "Official school emblem",
+              "artwork": {
+                "src": "/api/proof-media/kendrick-official.webp",
+                "smallSrc": "/api/proof-media/kendrick-official-small.webp",
+                "fullSrc": "/api/proof-media/kendrick-official-full.webp",
+                "width": 1440,
+                "height": 1440,
+                "alt": "The chosen red K with Cougars flanked by black paws",
+                "caption": "Official school emblem",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Standalone K",
+              "artwork": {
+                "src": "/api/proof-media/kendrick-k.webp",
+                "smallSrc": "/api/proof-media/kendrick-k-small.webp",
+                "fullSrc": "/api/proof-media/kendrick-k-full.webp",
+                "width": 1410,
+                "height": 1440,
+                "alt": "Red K with black and white outlines",
+                "caption": "Standalone K",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "applications",
+          "title": "Wide, tall and single-color",
+          "description": "A horizontal signature fits document headers and signs. The stacked version keeps the full name together in a square. For apparel, a single ink picks out the K, both paw prints and the lettering around the ring.",
+          "items": [
+            {
+              "title": "Horizontal signature",
+              "artwork": {
+                "src": "/api/proof-media/kendrick-wide.webp",
+                "smallSrc": "/api/proof-media/kendrick-wide-small.webp",
+                "fullSrc": "/api/proof-media/kendrick-wide-full.webp",
+                "width": 1440,
+                "height": 332,
+                "alt": "K emblem to the left of the school name",
+                "caption": "Horizontal signature",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Stacked signature",
+              "artwork": {
+                "src": "/api/proof-media/kendrick-stacked.webp",
+                "smallSrc": "/api/proof-media/kendrick-stacked-small.webp",
+                "fullSrc": "/api/proof-media/kendrick-stacked-full.webp",
+                "width": 1440,
+                "height": 1283,
+                "alt": "K emblem above the full Kendrick Elementary wordmark",
+                "caption": "Stacked signature",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            },
+            {
+              "title": "Garment artwork / One ink",
+              "artwork": {
+                "src": "/api/proof-media/kendrick-ink.webp",
+                "smallSrc": "/api/proof-media/kendrick-ink-small.webp",
+                "fullSrc": "/api/proof-media/kendrick-ink-full.webp",
+                "width": 1440,
+                "height": 1389,
+                "alt": "Black K and two paw prints in the single-color Cougars emblem for garment printing",
+                "caption": "Garment artwork / One ink",
+                "provenance": "Original",
+                "approval": "review",
+                "fit": "contain",
+                "inspectDetail": true
+              }
+            }
+          ]
+        }
+      ],
+      "close": {
+        "title": "Start a project",
+        "service": "logo-design"
       }
     },
     {

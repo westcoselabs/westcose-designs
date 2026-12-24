@@ -1,5 +1,7 @@
 import "server-only";
+import { isGreenfieldStudy, spaceStudies, studyCard } from "./greenfield";
 import preview from "@/content/portfolio-preview.json";
+import galleryRelease from "@/recovery/gallery-release.json";
 import curation from "@/content/portfolio-curation.json";
 import inventory from "@/content/showcase-sources.json";
 import manifest from "@/content/proof-media-manifest.json";
@@ -147,12 +149,13 @@ type Spotlight = {
 };
 
 export function portfolioData(projects: ContentProject[], localPreview: boolean, includeCollection = false) {
-  const visible = localPreview ? directory(projects, includeCollection) : projects;
+  const visible = localPreview ? directory(projects, includeCollection) : spaceStudies(projects);
   const cards = visible.map(project => {
     const { slug, title, client, role, hero, services, industry, audiences } = project;
     const cover = localPreview ? covers[slug] : undefined;
     return {
-      slug, title, client, services, industry, audiences, parent: parents.get(slug),
+      slug, title, client, services, industry, audiences, parent: isGreenfieldStudy(slug) && slug !== "greenfield" ? "greenfield" : parents.get(slug),
+      ...(isGreenfieldStudy(slug) && studyCard(project)),
       caption: cover?.caption ?? role, studio: studio.has(slug), flyer: flyers.has(slug),
       recent: localPreview && recent.has(slug),
       src: cover ? proof(media.has(cover.art + "-small") ? cover.art + "-small" : cover.art) : hero.smallSrc ?? hero.src,
@@ -205,5 +208,12 @@ export function galleryData(projects: ContentProject[], preview: boolean) {
   if (!preview) return portfolioData(projects, false);
   const collections = new Set(projects.filter(p => flyers.has(p.slug)).map(p => flyerCollectionSlug(p.client)));
   const data = portfolioData(projects.filter(p => !collections.has(p.slug)), true);
-  return { ...data, cards: groupFlyerCards(data.cards) };
+  const cards = groupFlyerCards(data.cards);
+  // Removing six clients changes the interleaving of art and flyers. Keep the previous
+  // sequence for this revision, falling back to normal curation as the roster grows.
+  const bySlug = new Map(cards.map(card => [card.slug, card]));
+  const retained = galleryRelease.projects.flatMap(slug => bySlug.get(slug) ?? []);
+  const added = cards.filter(card => isGreenfieldStudy(card.slug) && card.slug !== "greenfield");
+  const order = retained.length + added.length === cards.length ? [...retained, ...added] : cards;
+  return { ...data, cards: spaceStudies(order) };
 }
