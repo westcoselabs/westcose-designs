@@ -3,6 +3,8 @@ import type { ContentProject } from "./model";
 import type { PortfolioData } from "@/lib/interior/portfolio-types";
 import data from "@/content/approved-directory.json";
 
+export const hasPublishedViewerArtwork = true;
+
 // The staged build and public build use the same reviewed directory.
 export function previewProjects(projects: ContentProject[]) {
   return projects;

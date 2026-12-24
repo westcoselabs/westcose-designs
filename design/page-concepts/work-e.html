@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#101113">
+  <title>Portfolio · Color Rooms | WestCose Designs</title>
+  <link rel="icon" href="../../public/brand/westcose-logo.svg">
+  <link rel="stylesheet" href="assets/showcase/showcase.css">
+</head>
+<body data-page="work" data-concept="e">
+  <!-- The page behind is a stand-in for the live portfolio, so the drawer can be judged in place. -->
+  <div class="page" id="page">
+    <header class="head">
+      <a class="logo" href="#"><img src="../../public/brand/westcose-monogram-reversed.svg" alt="" width="34" height="34"><span>WestCose</span></a>
+      <span class="start">Start a Project</span>
+      <span class="menu" aria-hidden="true"><i></i><i></i><i></i></span>
+    </header>
+    <main>
+      <div class="intro"><div><h1>Graphic design portfolio</h1><p>Portfolio</p></div></div>
+      <h2>Selected work <small id="count"></small></h2>
+      <div class="grid" id="grid"></div>
+    </main>
+  </div>
+
+  <dialog class="show" id="show">
+    <div class="veil"></div>
+    <div class="sheet">
+      <div class="scroller"><div class="story"></div></div>
+      <div class="over" aria-hidden="true"></div>
+      <nav class="dock" aria-label="Pieces in this project"></nav>
+      <div class="bar">
+        <span class="grab" aria-hidden="true"></span>
+        <span class="steps">
+          <button type="button" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+          <button type="button" data-step="1" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+        </span>
+        <button type="button" class="close" aria-label="Close project"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+    </div>
+    <img class="fly" alt="" hidden>
+    <div class="zoom" hidden>
+      <img alt="">
+      <button type="button" class="close" aria-label="Close detail view"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+  </dialog>
+
+  <!-- Review tool, not part of the design: shows the phone version on a computer. -->
+  <div class="review" id="review">
+    <span>Mockup</span><button type="button" data-view="desktop" aria-pressed="true">Desktop</button><button type="button" data-view="phone" aria-pressed="false">Phone</button><a href="work-d.html">Previous concept</a>
+  </div>
+  <div class="device" id="device" hidden><div class="device__body"></div></div>
+
+  <script src="assets/showcase/projects.js"></script>
+  <script src="assets/showcase/showcase.js"></script>
+</body>
+</html>

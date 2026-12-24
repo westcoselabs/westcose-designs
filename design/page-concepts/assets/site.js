@@ -20,7 +20,7 @@ const CHEV = '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-
 /* ===== the site map, as agreed in docs/direction/README.md =====
    a/b: the two proposals in this folder · done: an approved or finished concept elsewhere in design/ */
 const PAGES = {
-  "work":                { t: "Work", route: "/portfolio/", a: "work-a.html", b: "work-b.html", c: "work-c.html", e: "work-d.html", r2: "Design in Use|Dashboard" },
+  "work":                { t: "Work", route: "/portfolio/", a: "work-a.html", b: "work-b.html", c: "work-c.html", e: "work-d.html", x: "work-e.html", f: "work-f.html", g: "work-g.html", r2: "Design in Use|Dashboard|Color Rooms|Scroll & Stop|Flat File" },
   "services":            { t: "All services", route: "/services/", a: "services-a.html", b: "services-b.html" },
   "logo-design":         { t: "Logo Design", route: "/logo-design/", done: "../logo-concepts/f-design-rounds.html", d: "Design rounds narrowed to one final mark" },
   "brand-identity":      { t: "Brand Identity", route: "/services/brand-identity/", done: "../brand-identity-concepts/index.html", d: "Lockups, palettes, patterns and the kit" },

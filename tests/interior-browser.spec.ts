@@ -44,7 +44,7 @@ test("case-study return preserves filters and the homepage retains its own navig
   await expect(
     page
       .getByRole("navigation", { name: "Primary", exact: true })
-      .getByRole("link", { name: "Work", exact: true }),
+      .getByRole("link", { name: "Portfolio", exact: true }),
   ).toHaveAttribute("href", "/portfolio/");
 });
 

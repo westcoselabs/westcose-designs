@@ -200,6 +200,7 @@ export function previewGalleryProjects(projects: ContentProject[]) {
   return all;
 }
 
+export const hasPublishedViewerArtwork = false;
 export function galleryData(projects: ContentProject[], preview: boolean) {
   if (!preview) return portfolioData(projects, false);
   const collections = new Set(projects.filter(p => flyers.has(p.slug)).map(p => flyerCollectionSlug(p.client)));

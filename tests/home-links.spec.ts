@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { emailHref, introCallHref, startProjectHref, studioContact } from "../lib/contact";
 
 async function openHome(page: Page) {
   await page.goto("/", { waitUntil: "domcontentloaded" });
@@ -49,10 +50,11 @@ test("home, footer and both menus use reachable destinations", async ({
   );
   await expect(page.locator(".wc-daylight__way[data-primary]")).toHaveAttribute(
     "href",
-    interiors
-      ? "/start-a-project/"
-      : /^mailto:hello@westcosedesigns\.com\?subject=New%20project/,
+    interiors ? "/start-a-project/" : startProjectHref,
   );
+  const ways = page.getByRole("list", { name: "Ways to start" });
+  await expect(ways.getByRole("link", { name: /Book an intro call/ })).toHaveAttribute("href", introCallHref);
+  await expect(ways.getByRole("link", { name: /Email the studio/ })).toHaveAttribute("href", emailHref);
   expect(
     await page
       .locator(".wc-destination-card a")
@@ -81,7 +83,7 @@ test("home, footer and both menus use reachable destinations", async ({
   await expect(header.getByRole("link", { name: /^(Work|Portfolio)$/ })).toHaveCount(0);
   await expect(header.getByRole("link", { name: "Start a Project" })).toHaveAttribute(
     "href",
-    interiors ? "/start-a-project/" : /^mailto:hello@westcosedesigns\.com/,
+    interiors ? "/start-a-project/" : startProjectHref,
   );
   await page.getByRole("button", { name: "Menu", exact: true }).click();
   const sheet = page.getByRole("navigation", { name: "Mobile navigation" });
@@ -96,7 +98,9 @@ test("home, footer and both menus use reachable destinations", async ({
     expect(href).not.toMatch(/^#?$/);
     const url = new URL(href, page.url());
     if (url.protocol === "mailto:") {
-      expect(url.pathname).toBe("hello@westcosedesigns.com");
+      expect(url.pathname).toBe(studioContact.email);
+    } else if (url.protocol === "tel:" || url.protocol === "sms:") {
+      expect(url.pathname).toBe(studioContact.dial);
     } else if (url.origin !== new URL(page.url()).origin) {
       expect([
         "https://westcoselabs.com/",

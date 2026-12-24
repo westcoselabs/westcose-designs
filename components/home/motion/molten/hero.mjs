@@ -416,27 +416,24 @@ export function mountMolten(stageEl, ready, failed) {
       return r.offsetHeight + parseFloat(getComputedStyle(r).bottom);
     });
     if (small) {
-      L.cw = Math.min(Math.max(w * 0.7, Math.min(w - 46, 268)), 355);
-      L.ch = clamp(h * 0.185, 102, 176);
+      L.cw = Math.min(Math.max(w * 0.76, Math.min(w - 46, 268)), 355);
+      L.ch = clamp(h * 0.2, 102, 176);
       L.pitch = L.cw + 12;
       L.by =
         h -
-        Math.max(40, parseFloat(getComputedStyle(stageEl).getPropertyValue("--safe")) + 38 || 0);
-      const cardTop = L.by - L.ch,
-        t0 = cta.y + cta.h - h * 0.012,
-        ah = cardTop - t0 + L.ch * 0.95,
-        aw = Math.min(
-          Math.max(ah / 0.9007, w * 1.06),
-          Math.max(w * 0.56, (cardTop - t0 + L.ch * 0.72) / 0.81),
-        );
-      L.art = { w: Math.min(aw, w * 1.42) };
-      L.art.h = L.art.w * 0.9007;
-      // Let the hair sit alongside the CTA so the open service badge clears the face.
-      // Lift the whole texture, keeping the sun, smoke and reflection maps aligned.
+        Math.max(36, parseFloat(getComputedStyle(stageEl).getPropertyValue("--safe")) + 36 || 0);
+      // Fit the face between the button and the badge. Let the bottom
+      // of the illustration continue behind the transparent card.
+      const hair = cta.y - Math.min(22, h * 0.028);
+      const chin = L.by - Math.max(...L.words) - L.ch * 0.83;
+      const aspect = 0.9007;
+      const minWidth = Math.min(w * 1.06, h * 0.565);
+      L.art = { w: clamp((chin - hair) / (0.59 * aspect), minWidth, w * 1.3) };
+      L.art.h = L.art.w * aspect;
       L.art.x = (w - L.art.w) / 2;
-      L.art.y = Math.max(t0, cardTop + L.ch * 0.95 - L.art.h) - Math.min(h * 0.055, cta.h * 0.9);
-      // The chin is 60% down coast-phone.webp. Reserve a little space for the bob and perspective.
-      L.badgeTop = L.art.y + L.art.h * 0.6 + 14;
+      L.art.y = Math.max(hair, chin - L.art.h * 0.6);
+      // Leave clearance for the bob and perspective of the open badge.
+      L.badgeTop = L.art.y + L.art.h * 0.58 + 10;
       L.unit = L.ch;
     } else {
       L.gap = clamp(w * 0.011, 7, 20);

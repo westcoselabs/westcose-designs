@@ -203,7 +203,7 @@ function Navigation({
               style={{ opacity: selected ? 1 : 0 }}
               aria-hidden="true"
             />
-            {work && <Link className="tab work-direct" href={work.href} aria-current={interiorNavCurrent(pathname,"/portfolio/") ? "location" : undefined} onPointerEnter={close}>Work</Link>}
+            {work && <Link className="tab work-direct" href={work.href} aria-current={interiorNavCurrent(pathname,"/portfolio/") ? "location" : undefined} onPointerEnter={close}>Portfolio</Link>}
             {navigation.groups.map((group) => (
               <button
                 type="button"

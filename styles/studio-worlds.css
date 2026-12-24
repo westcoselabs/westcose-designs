@@ -196,7 +196,7 @@ body:has(.wc-scene-orbit__system[data-orbit-inspecting="true"]) .wc-site-header 
 @media (max-width: 63.999rem) and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (scripting: enabled) {
   .wc-scene-orbit:not([data-orbit-flow="true"]) {
     --wc-orbit-stack-top: calc(var(--wc-header-height) + 0.25rem);
-    --wc-orbit-stack-height: calc(100svh - var(--wc-orbit-stack-top) - var(--wc-orbit-editorial-space, 22rem));
+    --wc-orbit-stack-height: calc(100dvh - var(--wc-orbit-stack-top) - var(--wc-orbit-editorial-space, 22rem));
     min-height: 330svh;
   }
   .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__handoff {
@@ -377,7 +377,7 @@ body:has(.wc-scene-orbit__system[data-orbit-inspecting="true"]) .wc-site-header 
   .wc-studio__principles, .wc-studio__caption { display: none; }
 
   .wc-scene-orbit:not([data-orbit-flow="true"]) {
-    --wc-orbit-stack-height: calc(100svh - var(--wc-orbit-stack-top));
+    --wc-orbit-stack-height: calc(100dvh - var(--wc-orbit-stack-top));
   }
   .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__system:not([data-orbit-inspecting="true"]) .wc-scene-orbit__canvas-layer,
   .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__fallback {

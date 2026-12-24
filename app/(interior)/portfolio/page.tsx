@@ -4,7 +4,7 @@ import { contentIsPreview, getContent } from "@/lib/content/repository";
 import { galleryData } from "@/lib/content/portfolio";
 import "@/styles/portfolio.css";
 
-export const metadata: Metadata = { title:"Graphic Design Portfolio",description:"Explore 27 WestCose projects by Brandon Francis, including school identities, apparel, illustration, packaging and website design.",alternates:{canonical:"/portfolio/"} };
+export const metadata: Metadata = { title:"Graphic Design Portfolio",description:"Explore WestCose projects by Brandon Francis, including school identities, apparel, illustration, packaging and website design.",alternates:{canonical:"/portfolio/"} };
 export default async function PortfolioPage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}) {
   const [{projects},params] = await Promise.all([getContent(),searchParams]);
   const filters = Object.fromEntries(Object.entries(params).filter((pair): pair is [string,string] => typeof pair[1] === "string"));

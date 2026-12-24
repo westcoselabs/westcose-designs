@@ -1,0 +1,179 @@
+/* Work G, "Flat File": a print drawer (phone) and popup (desktop) over the unchanged portfolio page.
+   The drawer front is enameled in the project's color. Inside it stays neutral, so the artwork brings the color. */
+@font-face{font-family:"File Display";src:url("../../../../app/fonts/oswald-latin.woff2") format("woff2");font-weight:500 700;font-display:block}
+@font-face{font-family:"File Sans";src:url("../../../../app/fonts/manrope-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
+html.locked{overflow:hidden;scrollbar-gutter:auto}
+html.locked,html.locked body{background:#050506}
+.locked .behind *,.locked .behind *::before,.locked .behind *::after{animation-play-state:paused!important}   /* one looping animation behind the drawer costs a frame of finger lag */
+html.framed{scrollbar-width:none;scrollbar-gutter:auto}
+.behind a,.behind button{-webkit-tap-highlight-color:transparent}
+
+.file,.review{--display:"File Display","Arial Narrow",sans-serif;--sans:"File Sans",system-ui,sans-serif;--ink:#16181a;--soft:#3e4342;--lining:#a9ada9;--orange:#ff7947;--safe-b:env(safe-area-inset-bottom,0px);font:500 16px/1.5 var(--sans);letter-spacing:normal;-webkit-font-smoothing:antialiased}
+.file *,.review *{box-sizing:border-box;margin:0;padding:0}
+.file button,.review button{font:inherit;color:inherit;background:none;border:0;min-width:0;min-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.file a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.file img,.file canvas{display:block;max-width:none}
+.file [hidden]{display:none!important}
+.file svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.file :focus-visible{outline:3px solid #0b5cff;outline-offset:3px}
+.file{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--ink);overflow:hidden;overflow:clip;overscroll-behavior:none}
+.file::backdrop{background:none}
+.file .veil{position:absolute;inset:0;background:#050506;opacity:0;touch-action:none}
+
+/* ---- the drawer ---- */
+.file .drawer{position:absolute;left:0;right:0;top:10px;bottom:0;border-radius:14px 14px 0 0;will-change:transform;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;box-shadow:0 -18px 60px #000a}
+.file .drawer::after{content:"";position:absolute;left:0;right:0;top:100%;height:60px;background:#8f938f}      /* what shows when the drawer is pulled a little too far */
+.file .well{position:absolute;inset:0;border-radius:inherit;overflow:hidden;overflow:clip;background:var(--grain),radial-gradient(120% 70% at 30% 22%,#c3c7c2,transparent 72%),linear-gradient(#a4a8a4,#8f938f)}
+.file .well::after{content:"";position:absolute;inset:0;z-index:460;pointer-events:none;border-radius:inherit;box-shadow:inset 7px 0 9px -6px #0008,inset -7px 0 9px -6px #0006,inset 1px 0 #ffffff40,inset -1px 0 #ffffff40}
+
+/* the front: a steel face in the project's enamel, with the pull and the label */
+.file .front{position:absolute;z-index:470;left:0;right:0;top:0;height:72px;border-radius:14px 14px 0 0;color:#fff;outline:none!important;
+  background:linear-gradient(#ffffff4d,#ffffff12 3px,transparent 40%,#0000002e 94%,#00000059),radial-gradient(90% 190% at 22% -30%,var(--sheen),transparent 80%),var(--enamel);box-shadow:0 1px 0 #ffffff30,0 9px 16px -4px #0009}
+.file.pale .front{color:var(--ink)}
+.file .grip{position:absolute;top:7px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:5px;background:#0006;box-shadow:inset 0 1px 2px #0009,0 1px 0 #ffffff66}
+.file .label{position:absolute;left:16px;top:22px;max-width:calc(100% - 86px);height:40px;display:flex;align-items:center;padding:0 13px;border-radius:3px;color:var(--ink);background:linear-gradient(#fffef9,#eeece4);box-shadow:0 0 0 3px #cfd3d2,0 0 0 4px #0007,0 -2px 0 3px #f6f8f8,inset 0 2px 3px #0004}
+.file .label b{font:600 18px/1.4 var(--display);letter-spacing:.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file .label span{display:none}
+.file .close,.file .hops button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff;background:#0f1112cc}
+.file .front .close{position:absolute;right:10px;top:16px}
+.file .front .close,.file .hops button{box-shadow:inset 0 0 0 1px #ffffff3b}
+.file .hops{display:none}
+
+/* ---- the paper ---- */
+.file .pile{position:absolute;inset:0;pointer-events:none}
+.file .sh{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform;cursor:grab;pointer-events:auto}
+.file .sh canvas{position:absolute;pointer-events:none}
+.file .sh i{position:absolute;inset:0;border-radius:1px;pointer-events:none}
+.file .near{box-shadow:0 1px 2px #0006,0 5px 14px #00000040,0 14px 34px #00000024}
+.file .far{inset:3%!important;opacity:0;box-shadow:0 0 34px 8px #0000006b;background:#00000026;will-change:transform,opacity}
+.file .film .near{box-shadow:0 1px 2px #0004}
+.file .film .far{background:none;box-shadow:0 0 26px 2px #0003}
+
+/* ---- words and controls ---- */
+.file .tray{position:absolute;z-index:450;left:0;right:0;bottom:0;padding:0 18px calc(16px + var(--safe-b));pointer-events:none}
+.file .cap b{display:block;font:600 23px/1.15 var(--display);letter-spacing:-.003em;text-wrap:balance}
+.file .cap p{margin-top:4px;font-size:14.5px;line-height:1.45;color:#25292a}
+.file .cap{overflow:hidden;padding-bottom:5px}
+.file .cap.over{-webkit-mask:linear-gradient(#000 calc(100% - 22px),#0000);mask:linear-gradient(#000 calc(100% - 22px),#0000)}
+.file .cap .line{margin:0;font-weight:700;font-size:15.5px;color:var(--ink)}
+.file .tray.spread .cap{visibility:hidden}
+.file .tools{display:flex;align-items:center;gap:8px;margin-top:14px}
+.file .tools button{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 17px 0 14px;border-radius:24px;font-weight:700;font-size:14.5px;letter-spacing:-.01em;white-space:nowrap;color:#fff;background:var(--ink)}
+.file .turns{display:flex;align-items:center;margin-right:auto;height:48px;border-radius:24px;background:#ffffff70;pointer-events:auto}
+.file .turns button{width:44px;padding:0;color:var(--ink);background:none}
+.file .turns button:disabled{opacity:.28;cursor:default}
+.file .count{min-width:46px;text-align:center;font-weight:700;font-size:14.5px;font-variant-numeric:tabular-nums}
+.file .tools .closer{width:48px;padding:0}
+.file .tools .closer span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.file .turns[hidden]~.closer{margin-left:auto}
+.file .turns[hidden]~.flip:not([hidden])~.closer,.file .turns[hidden]~.lay:not([hidden])~.closer{margin-left:0}
+.file .turns[hidden]~.lay{margin-left:auto}
+.file .sided .tools{gap:6px}
+.file .sided .tools .lay{width:48px;padding:0}
+.file .sided .turns button{width:36px}
+.file .sided .count{min-width:42px}
+.file .sided .flip{padding:0 13px 0 11px;gap:6px}
+.file .tools>*{flex:none}
+.file .sided .lay span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.file button:active{transform:scale(.96)}
+@media (max-width:380px){.file .sided .closer{display:none}.file .turns button{width:32px}.file .tools{gap:6px}.file .tools .lay{padding:0 13px 0 11px;gap:6px}.file .sided .tools .lay{padding:0}}   /* a tap on the sheet does the same */
+
+/* ---- the project card, at the bottom of the drawer under the prints ---- */
+.file .base{position:absolute;z-index:1;top:88px;bottom:calc(16px + var(--safe-b));left:22px;right:16px;padding:26px 22px 14px;overflow:hidden auto;overscroll-behavior:none;touch-action:pan-y;scrollbar-width:none;border-radius:2px;background:linear-gradient(160deg,#fffefb,#f1f0ea);box-shadow:0 1px 2px #0006,0 5px 16px #0004;display:flex;flex-direction:column}
+.file .base::-webkit-scrollbar,.file .note::-webkit-scrollbar{display:none}
+.file .note h2{font:700 38px/1.02 var(--display);letter-spacing:-.012em;text-wrap:balance;margin:3px 0 7px}
+.file .who{font-weight:700;font-size:15px}
+.file .role{color:var(--soft);font-weight:600}
+.file .note p{font-size:15.5px}
+.file .note p+p{margin-top:10px}
+.file .note h3{font:700 16px/1.35 var(--sans);letter-spacing:-.012em;margin-top:20px}
+.file .note h3+p{margin-top:4px}
+.file .ask{margin-top:auto;padding-top:28px}
+.file .ask p{font:600 25px/1.1 var(--display)}
+.file .ask a{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:12px;padding:0 24px;border-radius:28px;font-weight:700;background:var(--orange);color:#1b0c04}
+.file .again{display:block;min-height:44px;margin:4px auto 0;padding:0 14px;font-weight:700;font-size:15px}
+.file .ways{display:flex;justify-content:space-between;margin:2px -10px 0;border-top:1px solid #0002}
+.file .ways button{display:flex;align-items:center;gap:6px;min-height:50px;padding:0 8px;font-weight:700;font-size:14.5px}
+
+/* ---- closer look ---- */
+.file .zoom{position:absolute;inset:0;z-index:9;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;background:var(--grain),var(--wall)}
+.file .zoom>img{position:absolute;left:0;top:0;transform-origin:0 0;-webkit-user-drag:none}
+.file .zoom .close{position:absolute;top:18px;right:14px}
+.file .tag{position:absolute;left:50%;bottom:calc(30px + var(--safe-b));max-width:calc(100% - 40px);translate:-50% 0;padding:10px 18px;border-radius:24px;font-weight:700;font-size:15.5px;line-height:1.3;white-space:nowrap;color:#fff;background:#101214e0;opacity:0;transition:opacity .25s;pointer-events:none}
+.file .tag.on{opacity:1}
+.file .zoom.has .tag{bottom:calc(112px + var(--safe-b))}
+.file .lenses{position:absolute;left:50%;bottom:calc(20px + var(--safe-b));translate:-50% 0;display:flex;gap:10px;padding:7px;border-radius:40px;background:#101214d9}
+.file .lenses:empty{display:none}
+.file .lenses button{width:62px;height:62px;border-radius:50%;background:var(--wall) no-repeat;box-shadow:inset 0 0 0 1px #ffffff3d;transition:transform .2s}
+.file .lenses button[aria-pressed=true]{box-shadow:0 0 0 3px #fff}
+
+/* ---- desktop popup (also phones held sideways): the same drawer seen from above, its front nearest to you ---- */
+@media (min-width:860px),(min-width:560px) and (max-height:520px){
+  .file .drawer{inset:0;margin:auto;width:min(1560px,100vw - 88px);height:min(980px,100dvh - 52px);border-radius:10px 10px 16px 16px;box-shadow:0 50px 120px #000c,0 4px 14px #0008}
+  .file .drawer::after{display:none}
+  .file .front{top:auto;bottom:0;height:78px;border-radius:0 0 16px 16px;background:linear-gradient(#ffffff80,#ffffff1f 3px,transparent 34%,#00000026 92%,#00000059),radial-gradient(60% 260% at 26% -40%,var(--sheen),transparent 80%),var(--enamel);box-shadow:0 -1px 0 #0009,0 -10px 18px -8px #0008}
+  .file .well{bottom:20px;background:var(--grain),radial-gradient(80% 90% at 30% 20%,#c6cac5,transparent 74%),linear-gradient(#8b8f8b,#a5a9a5 26%,#a1a5a1)}
+  .file .well::after{box-shadow:inset 0 16px 22px -14px #000a,inset 9px 0 12px -8px #0008,inset -9px 0 12px -8px #0007,inset 0 1px #ffffff40}
+  .file .grip{top:auto;bottom:16px;width:190px;height:24px;margin-left:-95px;border-radius:5px 5px 14px 14px;background:linear-gradient(#0009,#0005 60%,#ffffff2b);box-shadow:inset 0 3px 7px #000a,0 1px 0 #ffffff73}
+  .file .label{left:26px;top:18px;height:42px;padding:0 18px}
+  .file .label b{display:none}
+  .file .label span{display:block;font:600 19px/1.4 var(--display);white-space:nowrap}
+  .file .front .close{right:20px;top:17px}
+  .file .hops{position:absolute;right:76px;top:17px;display:flex;gap:8px}
+  .file .close:hover,.file .hops button:hover{background:#000}
+  .file .base{display:contents}
+  .file .note{position:absolute;z-index:1;top:40px;left:69.2%;right:3.4%;padding:32px 32px 34px;overflow:hidden auto;scrollbar-width:none;border-radius:2px;background:linear-gradient(160deg,#fffefb,#f1f0ea);box-shadow:0 1px 2px #0006,0 6px 20px #0004;rotate:.5deg}
+  .file .note h2{font-size:clamp(34px,3.3vw,58px);margin:6px 0 12px}
+  .file .who{font-size:17px}
+  .file .note p{font-size:clamp(15px,1.15vw,17px)}
+  .file .ask{position:absolute;z-index:0;margin:0;padding:0;width:min(520px,44%);translate:-50% -50%;text-align:center}
+  .file .ask p{font-weight:700;font-size:clamp(44px,4.6vw,76px);line-height:1;letter-spacing:-.015em;text-wrap:balance}
+  .file .ask a{display:inline-flex;min-height:62px;margin-top:28px;padding:0 34px;border-radius:32px;font-size:18px}
+  .file .ask a:hover{background:#ff8f63}
+  .file .again{margin-top:10px;font-size:16px}
+  .file .again:hover{text-decoration:underline;text-underline-offset:4px}
+  .file .ways{display:none}
+  .file .tray{left:69.2%;right:3.4%;bottom:104px;padding:0}
+  .file .tray.spread .cap{visibility:visible}
+  .file .note.more::after{content:"";position:sticky;display:block;bottom:-34px;height:54px;margin:-20px 0 -34px;background:linear-gradient(#f3f2ec00,#f3f2ec 70%);pointer-events:none}
+  .file .cap b{font-size:clamp(22px,1.9vw,31px)}
+  .file .cap p{font-size:16px}
+  .file .tools{flex-wrap:wrap;margin-top:16px}
+  .file .turns{margin-right:0}
+  .file .turns button:not(:disabled):hover{background:#fff}
+  .file .tools .lay:hover,.file .tools .flip:hover,.file .tools .closer:hover{background:#33383a}
+  .file .turns[hidden]~.closer,.file .turns[hidden]~.lay{margin-left:0}
+  .file .tag{font-size:18px;bottom:36px}
+  .file .zoom.has .tag{bottom:134px}
+  .file .lenses{bottom:26px;gap:12px;padding:8px}
+  .file .lenses button{width:76px;height:76px}
+}
+@media (min-width:560px) and (max-height:520px){
+  .file .drawer{width:calc(100vw - 16px);height:calc(100dvh - 10px)}
+  .file .front{height:48px}
+  .file .label{left:14px;top:9px;height:28px;padding:0 12px}.file .label span{font-size:15px}
+  .file .grip{bottom:9px;height:14px;width:120px;margin-left:-60px}
+  .file .front .close,.file .hops button{width:38px;height:38px}.file .front .close{top:5px;right:10px}.file .hops{top:5px;right:54px}
+  .file .note{top:14px;padding:14px 16px}
+  .file .note h2{font-size:23px;margin:2px 0 4px}.file .who{font-size:13px}.file .note p{font-size:13px}
+  .file .tray{bottom:58px}.file .cap p{display:none}.file .cap .line{display:block;font-size:13px}.file .cap b{font-size:17px}
+  .file .tools{margin-top:8px;gap:6px}.file .tools button{height:38px;font-size:13px;padding:0 12px 0 10px}.file .turns{height:38px}.file .turns button{width:32px;padding:0}.file .tools .closer{width:38px}.file .count{min-width:38px;font-size:13px}
+  .file .tools{flex-wrap:nowrap}.file .sided .tools .lay,.file .tools .lay,.file .tools .flip,.file .sided .tools .flip{width:38px;padding:0}.file .tools .lay span,.file .tools .flip span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .file .ask p{font-size:30px}.file .ask a{min-height:44px;margin-top:12px;font-size:15px;padding:0 20px}.file .again{margin-top:2px;font-size:14px}
+  .file .lenses button{width:52px;height:52px}.file .lenses{bottom:12px}.file .zoom.has .tag{bottom:90px}
+}
+
+@media (prefers-reduced-motion:reduce){.file,.file *{transition:none!important}}   /* the site's own rule adds a one-frame transition to everything, which would trail the finger */
+
+/* ---- review tool ---- */
+.review{position:fixed;z-index:9001;left:50%;bottom:18px;translate:-50% 0;display:flex;align-items:center;gap:3px;padding:5px 6px 5px 16px;border-radius:26px;background:#f7f4ec;color:#1a1815;font-weight:700;font-size:13px;box-shadow:0 10px 34px #0009}
+.review span{opacity:.6;margin-right:8px}
+.review button,.review a{padding:8px 14px;border-radius:20px;text-decoration:none;color:inherit}
+.review button[aria-pressed=true]{background:#1a1815;color:#fff}
+.review a{opacity:.7;font-weight:600}
+.device{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:#26262a;padding-bottom:60px}
+.device[hidden]{display:none}
+.device__body{box-sizing:border-box;width:414px;height:868px;padding:12px;border-radius:58px;background:#08080a;box-shadow:0 0 0 2px #56565c,0 40px 90px #000b;zoom:var(--fit,1)}
+.device iframe{display:block;width:390px;height:844px;border:0;border-radius:46px;background:#101113}
+.framed .review{display:none}
+@media (max-width:859px){.review{display:none}}

@@ -5,7 +5,6 @@
   --wc-daylight-paper: var(--wc-bone);
   --wc-daylight-ink: var(--wc-black);
   --wc-daylight-line: rgb(12 12 11 / 18%);
-  --wc-daylight-line-strong: rgb(12 12 11 / 38%);
 }
 
 .wc-daylight .wc-home-scene__stage {
@@ -19,6 +18,13 @@
 }
 
 .wc-daylight__motion {
+  --gutter: clamp(20px, 5vw, 72px);
+  --header: 96px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  font: 500 16px/1.5 var(--wc-font-sans);
+  isolation: isolate;
+  overflow: clip;
   position: relative;
 }
 
@@ -30,77 +36,91 @@
   scroll-margin-top: calc(var(--wc-header-height) + 2rem);
 }
 .wc-daylight__shop h3 {
-  margin-bottom: .5rem;
+  margin-bottom: 0.5rem;
   font: 700 2rem/1 var(--wc-font-display);
   text-transform: uppercase;
 }
-.wc-daylight__shop a { text-decoration: underline; text-underline-offset: .2em; }
+.wc-daylight__shop a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 @media (scripting: none) {
   /* The additional row of navigation stays visible without the menu script. */
-  .wc-daylight__shop { scroll-margin-top: calc(var(--wc-header-height) + 6rem); }
+  .wc-daylight__shop {
+    scroll-margin-top: calc(var(--wc-header-height) + 6rem);
+  }
 }
 
-/* Paper grid: 12 columns across the gutters. */
+/* The canvas is the size of the window and sticks while the section scrolls past. */
+.wc-daylight__motion > .wc-daylight__canvas {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100lvh;
+  margin-bottom: -100vh;
+  margin-bottom: -100lvh;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.wc-daylight__motion.gl-on > .wc-daylight__canvas {
+  opacity: 1;
+}
+/* The paper grid, for the still version. The canvas draws its own. */
 .wc-daylight__grid {
   position: absolute;
-  inset: 0 var(--wc-page-gutter);
+  inset: 0 var(--gutter);
   display: flex;
   justify-content: space-between;
   pointer-events: none;
 }
-
 .wc-daylight__grid span {
   width: 1px;
   background: rgb(12 12 11 / 6%);
-  transform-origin: top;
+}
+.wc-daylight__motion.gl-on .wc-daylight__grid {
+  visibility: hidden;
 }
 
 .wc-daylight__inner {
   position: relative;
+  z-index: 1;
   display: grid;
-  width: min(100%, calc(var(--wc-container-wide) + 2 * var(--wc-page-gutter)));
+  width: min(100%, 1440px);
   min-height: 100vh;
   min-height: 100svh;
   align-content: center;
-  gap: clamp(1.75rem, 4.5vh, 3.25rem);
+  gap: clamp(20px, 3.6vh, 40px);
   margin-inline: auto;
-  padding:
-    calc(var(--wc-header-height) + clamp(1rem, 4vh, 2.5rem))
-    var(--wc-page-gutter)
-    clamp(7rem, 13vh, 9.5rem);
+  padding: calc(var(--header) + clamp(10px, 3vh, 30px)) var(--gutter) clamp(88px, 12vh, 128px);
 }
 
 /* Meta row with a hairline that draws across on entrance. */
 .wc-daylight__meta {
-  --wc-daylight-rule: 1;
   position: relative;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--wc-space-2) var(--wc-space-8);
-  padding-bottom: var(--wc-space-4);
-  font-family: var(--wc-font-mono);
-  font-size: var(--wc-font-size-micro);
-  font-weight: var(--wc-weight-semibold);
+  gap: 6px 32px;
+  padding-bottom: 14px;
+  font: 600 11px/1.5 var(--wc-font-mono);
   letter-spacing: 0.18em;
-  line-height: var(--wc-leading-meta);
   text-transform: uppercase;
 }
-
 .wc-daylight__meta p:last-child {
   color: var(--wc-stone-600);
-  font-weight: var(--wc-weight-medium);
+  font-weight: 500;
 }
-
 .wc-daylight__meta::after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 1px;
-  background: var(--wc-daylight-line);
   content: "";
-  transform: scaleX(var(--wc-daylight-rule));
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: rgb(12 12 11 / 18%);
   transform-origin: left;
 }
 
@@ -109,78 +129,65 @@
   position: relative;
   container-type: inline-size;
 }
-
 .wc-daylight__title {
-  margin: 0;
-  color: var(--wc-daylight-ink);
-  font-family: var(--wc-font-display);
-  font-size: 14.4cqi;
-  font-weight: var(--wc-weight-bold);
+  font: 700 13.6cqi/0.9 var(--wc-font-display);
   letter-spacing: -0.005em;
-  line-height: 0.9;
   text-transform: uppercase;
 }
-
 .wc-daylight__line {
   display: block;
   overflow: clip;
-  /* Room for cap tops inside the mask without moving the baseline. */
   margin-top: -0.08em;
   padding-top: 0.08em;
   white-space: nowrap;
 }
-
 .wc-daylight__line > span {
   display: inline-block;
   transform-origin: left bottom;
 }
-
 .wc-daylight__period {
   display: inline-block;
   color: var(--wc-signal);
   transform-origin: center bottom;
 }
 
-/* Booking sticker: signal disc, ring text spins with the scroll. */
+/* Booking sticker: the sun of this page. The paper's engraving glows round it. */
 .wc-daylight__sticker {
   position: absolute;
-  top: 0.1cqi;
-  right: 4.6cqi;
+  top: 0.2cqi;
+  right: 4.4cqi;
   display: grid;
-  width: max(6.5rem, 12.8cqi);
-  aspect-ratio: 1;
-  margin: 0;
   place-items: center;
+  width: max(6.5rem, 12.6cqi);
+  aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--wc-signal);
-  box-shadow: 0 0.75rem 1.75rem rgb(185 87 47 / 25%);
+  background: radial-gradient(circle at 38% 30%, #ff8a4c, var(--wc-signal) 58%, #d9490c);
   color: var(--wc-black);
   transform: rotate(-8deg);
+  box-shadow:
+    0 0.9rem 2rem rgb(185 70 20 / 30%),
+    inset 0 2px 2px #ffffff55,
+    inset 0 -3px 6px #7a2a0640;
 }
-
 .wc-daylight__sticker-ring {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
+  animation: wc-daylight-spin 18s linear infinite;
 }
-
 .wc-daylight__sticker-ring circle {
   fill: none;
   stroke: rgb(12 12 11 / 35%);
   stroke-width: 1;
 }
-
 .wc-daylight__sticker-ring text {
   fill: var(--wc-black);
-  font-family: var(--wc-font-mono);
-  font-size: 10.5px;
-  font-weight: var(--wc-weight-semibold);
+  font: 600 10.5px var(--wc-font-mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-
 .wc-daylight__sticker-core {
   position: relative;
   display: grid;
@@ -189,298 +196,384 @@
   width: 62%;
   text-align: center;
 }
-
 .wc-daylight__sticker-kicker {
-  font-family: var(--wc-font-mono);
-  font-size: clamp(0.5rem, 0.65cqi, 0.62rem);
-  font-weight: var(--wc-weight-semibold);
+  font: 600 clamp(0.5rem, 0.65cqi, 0.62rem) var(--wc-font-mono);
   letter-spacing: 0.18em;
   opacity: 0.72;
   text-transform: uppercase;
 }
-
 .wc-daylight__sticker-core strong {
-  font-family: var(--wc-font-display);
-  font-size: max(1.05rem, 2.15cqi);
-  font-weight: var(--wc-weight-bold);
-  line-height: 0.95;
+  font: 700 max(1.05rem, 2.15cqi)/0.95 var(--wc-font-display);
   text-transform: uppercase;
 }
+@keyframes wc-daylight-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 
-/* Lower band: intro copy and the three ways in. */
+/* Lower band: the intro and the three ways in. */
 .wc-daylight__body {
   display: grid;
-  grid-template-columns: minmax(0, 0.41fr) minmax(0, 1fr);
-  align-items: start;
-  gap: var(--wc-space-10) clamp(2rem, 6vw, 5rem);
+  grid-template-columns: minmax(0, 0.34fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 28px clamp(28px, 4.4vw, 64px);
 }
-
 .wc-daylight__intro {
   display: grid;
-  max-width: 24rem;
-  gap: var(--wc-space-5);
-  padding-top: var(--wc-space-3);
+  align-content: start;
+  max-width: 22rem;
+  gap: 18px;
+  padding-top: 6px;
   color: var(--wc-stone-600);
-  font-size: var(--wc-font-size-body);
+  font-size: 16px;
   line-height: 1.5;
 }
-
 .wc-daylight__lede {
   color: var(--wc-graphite);
-  font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem);
-  font-weight: var(--wc-weight-semibold);
+  font-size: clamp(17px, 1.25vw, 19px);
+  font-weight: 650;
+  line-height: 1.42;
 }
-
 .wc-daylight__tag {
-  font-family: var(--wc-font-mono);
-  font-size: 0.66rem;
-  font-weight: var(--wc-weight-semibold);
+  font: 600 10.5px var(--wc-font-mono);
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
+/* ------------------------------------------------------------- the ways in
+   The glass, the ember and the chrome are drawn in the canvas. glass.mjs turns each
+   face with the same numbers, so the words and the glass move as one. */
 .wc-daylight__ways {
-  --wc-way-rule: 1;
-  position: relative;
   display: grid;
-  margin: 0;
+  grid-template-columns: 1.12fr 1fr;
+  grid-template-rows: repeat(2, minmax(142px, auto));
+  gap: 16px;
   padding: 0;
   list-style: none;
 }
-
-.wc-daylight__ways > li {
-  --wc-way-rule: 1;
+.wc-daylight__card {
   position: relative;
+  min-width: 0;
 }
-
-/* Hairlines draw left to right on entrance; the list closes with its own. */
-.wc-daylight__ways > li::before,
-.wc-daylight__ways::after {
-  position: absolute;
-  z-index: 1;
-  right: 0;
-  left: 0;
-  height: 1px;
-  background: var(--wc-daylight-line);
-  content: "";
-  pointer-events: none;
-  transform: scaleX(var(--wc-way-rule));
-  transform-origin: left;
+.wc-daylight__card[data-way="start"] {
+  grid-row: span 2;
 }
-
-.wc-daylight__ways > li::before {
-  top: 0;
-}
-
-.wc-daylight__ways::after {
-  bottom: 0;
-}
-
-.wc-daylight__way {
+.wc-daylight__card > a {
   position: relative;
+  display: block;
+  height: 100%;
+  min-height: 142px;
+  border-radius: 28px;
+  outline: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  touch-action: manipulation;
+}
+.wc-daylight__card > a:focus-visible {
+  outline: 2px solid var(--wc-black);
+  outline-offset: 5px;
+}
+.wc-daylight__face {
+  position: relative;
+  min-height: inherit;
+  height: 100%;
   display: grid;
-  min-height: clamp(4.5rem, 9.4vh, 5.25rem);
-  grid-template-columns: 2.25rem auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--wc-space-6);
-  padding: var(--wc-space-3) var(--wc-space-5) var(--wc-space-3) var(--wc-space-6);
-  color: var(--wc-daylight-ink);
-  isolation: isolate;
-  text-decoration: none;
+  border-radius: inherit;
+  transform-origin: 50% 50%;
+  will-change: transform;
 }
-
-/* Hover/focus: ink floods up from the baseline and the row inverts. */
-.wc-daylight__way::before {
+.wc-daylight__glyph {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+}
+.wc-daylight__glyph svg {
   position: absolute;
-  z-index: -1;
   inset: 0;
-  background: var(--wc-daylight-ink);
-  content: "";
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform var(--wc-duration-slow) var(--wc-ease-snap);
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.3s;
 }
-
-.wc-daylight__way-index {
-  color: var(--wc-stone-500);
-  font-family: var(--wc-font-mono);
-  font-size: 0.75rem;
-  font-weight: var(--wc-weight-semibold);
-  letter-spacing: 0.12em;
-  transition: color var(--wc-duration-standard) var(--wc-ease-soft);
+.wc-daylight__motion.gl-on .wc-daylight__glyph svg {
+  opacity: 0;
 }
-
-.wc-daylight__way[data-primary] .wc-daylight__way-index {
-  color: var(--wc-signal);
+.wc-daylight__words {
+  display: grid;
+  align-content: end;
+  min-width: 0;
 }
-
-.wc-daylight__way-title {
+.wc-daylight__words strong {
+  display: block;
   font-family: var(--wc-font-display);
-  font-size: clamp(1.6rem, 0.9rem + 2vw, 2.45rem);
-  font-weight: var(--wc-weight-semibold);
-  letter-spacing: 0.01em;
+  font-weight: 600;
+  letter-spacing: -0.003em;
   line-height: 1;
   text-transform: uppercase;
-  white-space: nowrap;
-  transition:
-    color var(--wc-duration-standard) var(--wc-ease-soft),
-    transform var(--wc-duration-slow) var(--wc-ease-snap);
+}
+.wc-daylight__words > span {
+  display: block;
+  font-weight: 600;
+  text-wrap: pretty;
 }
 
-.wc-daylight__way-detail {
+/* Start a project: a deep slab, filled with ember. */
+.wc-daylight__card[data-way="start"] > a {
+  min-height: 300px;
+}
+.wc-daylight__card[data-way="start"] .wc-daylight__face {
+  grid-template-rows: 1fr auto;
+  padding: clamp(22px, 2.2vw, 32px);
+}
+.wc-daylight__card[data-way="start"] .wc-daylight__glyph {
   justify-self: end;
+  align-self: start;
+  width: clamp(120px, 10.6vw, 158px);
+  margin: -8px -8px 0 0;
+}
+.wc-daylight__card[data-way="start"] strong {
+  font-size: clamp(38px, 3.7vw, 56px);
+  line-height: 0.95;
+}
+.wc-daylight__card[data-way="start"] .wc-daylight__words > span {
+  margin-top: 10px;
+  font-size: clamp(14.5px, 1.1vw, 16px);
+  color: #3a1a08;
+  max-width: 24em;
+}
+
+/* The call and the inbox: clear glass, the icon at the left. */
+.wc-daylight__card:not([data-way="start"]) .wc-daylight__face {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(14px, 1.5vw, 22px);
+  padding: 14px 24px 14px 16px;
+}
+.wc-daylight__card:not([data-way="start"]) .wc-daylight__glyph {
+  width: clamp(80px, 7vw, 102px);
+}
+.wc-daylight__card:not([data-way="start"]) .wc-daylight__words {
+  align-content: center;
+}
+.wc-daylight__card:not([data-way="start"]) strong {
+  font-size: clamp(23px, 2.05vw, 31px);
+}
+.wc-daylight__card:not([data-way="start"]) .wc-daylight__words > span {
+  margin-top: 7px;
+  font-size: 14.5px;
   color: var(--wc-stone-600);
-  font-size: 0.95rem;
-  font-weight: var(--wc-weight-medium);
-  text-align: right;
-  transition: color var(--wc-duration-standard) var(--wc-ease-soft);
+  overflow-wrap: anywhere;
+  transition: color 0.4s;
+}
+.wc-daylight__card.poured .wc-daylight__words > span {
+  color: #2c2117;
 }
 
-.wc-daylight__way-icon {
-  display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
-  place-items: center;
-  border: 1px solid var(--wc-daylight-line-strong);
-  border-radius: 50%;
-  color: var(--wc-daylight-ink);
+/* Still version: no WebGL, or before it starts. */
+.wc-daylight__motion:not(.gl-on) .wc-daylight__card > a {
+  background: rgb(255 255 255 / 42%);
+  box-shadow:
+    inset 0 0 0 1px rgb(12 12 11 / 14%),
+    inset 0 1px 0 #fff,
+    0 16px 30px -14px rgb(12 12 11 / 35%);
+}
+.wc-daylight__motion:not(.gl-on) .wc-daylight__card[data-way="start"] > a {
+  background: linear-gradient(160deg, #ffbf7a, #f6782c 45%, #e4520f);
+  box-shadow:
+    inset 0 0 0 1px #ffffff70,
+    inset 0 2px 1px #ffffffaa,
+    0 18px 34px -14px rgb(200 70 10 / 55%);
+}
+.wc-daylight__glyph svg > :is(path, rect) {
+  fill: #2a2724;
+}
+
+/* ------------------------------------------------------------- arrival
+   Resting styles are the final composition; the entrance only animates into them. */
+.wc-daylight__motion.entering .wc-daylight__meta::after {
+  transform: scaleX(0);
+}
+.wc-daylight__motion.entering .wc-daylight__meta p,
+.wc-daylight__motion.entering .wc-daylight__intro > * {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.wc-daylight__motion.entering .wc-daylight__line > span {
+  transform: translateY(112%) rotate(3deg);
+}
+.wc-daylight__motion.entering .wc-daylight__period {
+  transform: translateY(-140%) scale(0);
+}
+.wc-daylight__motion.entering .wc-daylight__sticker {
+  transform: scale(0) rotate(-170deg);
+}
+.wc-daylight__motion.entering .wc-daylight__words > * {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.wc-daylight__motion.in .wc-daylight__meta::after {
+  transform: none;
+  transition: transform 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.1s;
+}
+.wc-daylight__motion.in .wc-daylight__meta p {
+  opacity: 1;
+  transform: none;
   transition:
-    background-color var(--wc-duration-standard) var(--wc-ease-soft),
-    border-color var(--wc-duration-standard) var(--wc-ease-soft),
-    transform var(--wc-duration-slow) var(--wc-ease-snap);
+    opacity 0.8s 0.2s,
+    transform 0.8s var(--ease) 0.2s;
+}
+.wc-daylight__motion.in .wc-daylight__meta p + p {
+  transition-delay: 0.3s;
+}
+.wc-daylight__motion.in .wc-daylight__line > span {
+  transform: none;
+  transition: transform 1.2s var(--ease) 0.25s;
+}
+.wc-daylight__motion.in .wc-daylight__line + .wc-daylight__line > span {
+  transition-delay: 0.37s;
+}
+.wc-daylight__motion.in .wc-daylight__period {
+  transform: none;
+  transition: transform 0.8s var(--back) 0.95s;
+}
+.wc-daylight__motion.in .wc-daylight__sticker {
+  transform: rotate(-8deg);
+  transition: transform 1.3s cubic-bezier(0.3, 1.45, 0.5, 1) 0.55s;
+}
+.wc-daylight__motion.in .wc-daylight__intro > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.9s 0.75s,
+    transform 0.9s var(--ease) 0.75s;
+}
+.wc-daylight__motion.in .wc-daylight__intro > :nth-child(2) {
+  transition-delay: 0.83s;
+}
+.wc-daylight__motion.in .wc-daylight__intro > :nth-child(3) {
+  transition-delay: 0.91s;
+}
+.wc-daylight__card.in .wc-daylight__words > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s 0.45s,
+    transform 0.9s var(--ease) 0.45s;
+}
+.wc-daylight__card.in .wc-daylight__words > * + * {
+  transition-delay: 0.55s;
 }
 
-.wc-daylight__way[data-primary] .wc-daylight__way-icon {
-  border-color: transparent;
-  background: var(--wc-signal);
-}
-
-.wc-daylight__way:focus-visible {
-  outline: var(--wc-focus-width) solid var(--wc-signal);
-  outline-offset: 2px;
-}
-
-.wc-daylight__way:focus-visible::before {
-  transform: scaleY(1);
-}
-
-.wc-daylight__way:focus-visible :is(.wc-daylight__way-title) {
-  color: var(--wc-bone);
-}
-
-.wc-daylight__way:focus-visible .wc-daylight__way-detail {
-  color: var(--wc-stone-300);
-}
-
-.wc-daylight__way:focus-visible .wc-daylight__way-icon {
-  border-color: transparent;
-  background: var(--wc-signal);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .wc-daylight__way:hover::before {
-    transform: scaleY(1);
-  }
-
-  .wc-daylight__way:hover .wc-daylight__way-index {
-    color: var(--wc-signal-soft);
-  }
-
-  .wc-daylight__way:hover .wc-daylight__way-title {
-    color: var(--wc-bone);
-    transform: translateX(0.5rem);
-  }
-
-  .wc-daylight__way:hover .wc-daylight__way-detail {
-    color: var(--wc-stone-300);
-  }
-
-  .wc-daylight__way:hover .wc-daylight__way-icon {
-    border-color: transparent;
-    background: var(--wc-signal);
-    transform: scale(1.08);
-  }
-
-  .wc-daylight__way[data-primary]:hover .wc-daylight__way-icon {
-    transform: translate(0.15rem, -0.15rem);
-  }
-}
-
-/* Tablet: the ways in take the full width under the intro. */
-@media (max-width: 63.999rem) {
+/* ------------------------------------------------------------- tablet */
+@media (max-width: 1099px) {
   .wc-daylight__body {
     grid-template-columns: minmax(0, 1fr);
   }
-
   .wc-daylight__intro {
     max-width: 36rem;
   }
+  .wc-daylight__ways {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+  .wc-daylight__card[data-way="start"] {
+    grid-row: auto;
+    grid-column: span 2;
+  }
+  .wc-daylight__card[data-way="start"] > a {
+    min-height: 270px;
+  }
+  .wc-daylight__card:not([data-way="start"]) > a {
+    min-height: 150px;
+  }
 }
 
-/* Phones: the sticker moves above the headline and each row stacks its
-   detail under the title. */
-@media (max-width: 47.999rem) {
-  .wc-daylight__inner {
-    align-content: start;
-    gap: var(--wc-space-8);
-    padding-top: calc(var(--wc-header-height) + var(--wc-space-6));
+/* ------------------------------------------------------------- phones */
+@media (max-width: 759px) {
+  .wc-daylight__motion {
+    --header: 72px;
   }
 
+  .wc-daylight__inner {
+    align-content: start;
+    gap: 26px;
+    padding-top: calc(var(--header) + 26px);
+  }
   .wc-daylight__meta p:last-child {
     display: none;
   }
-
   .wc-daylight__headline {
-    padding-top: 6.75rem;
+    padding-top: 6.4rem;
   }
-
   .wc-daylight__title {
-    font-size: 15.4cqi;
+    font-size: 15.2cqi;
   }
-
   .wc-daylight__sticker {
     top: 0;
     right: 0;
     width: 6.25rem;
   }
-
   .wc-daylight__sticker-core strong {
     font-size: 1.05rem;
   }
-
-  .wc-daylight__way {
-    grid-template-columns: 1.75rem minmax(0, 1fr) auto;
-    grid-template-areas:
-      "index title icon"
-      "index detail icon";
-    gap: var(--wc-space-1) var(--wc-space-3);
-    padding: var(--wc-space-4) var(--wc-space-3) var(--wc-space-4) var(--wc-space-2);
+  .wc-daylight__intro {
+    gap: 14px;
+    font-size: 15px;
   }
-
-  .wc-daylight__way-index {
-    grid-area: index;
-    align-self: start;
-    padding-top: 0.45rem;
+  .wc-daylight__lede {
+    font-size: 16.5px;
   }
-
-  .wc-daylight__way-title {
-    grid-area: title;
-    font-size: clamp(1.25rem, 6vw, 1.75rem);
-    white-space: normal;
+  .wc-daylight__ways {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
   }
-
-  .wc-daylight__way-detail {
-    grid-area: detail;
-    justify-self: start;
-    font-size: 0.875rem;
-    text-align: left;
+  .wc-daylight__card[data-way="start"] {
+    grid-column: auto;
   }
-
-  .wc-daylight__way-icon {
-    grid-area: icon;
+  .wc-daylight__card > a {
+    border-radius: 24px;
+  }
+  .wc-daylight__card[data-way="start"] > a {
+    min-height: 244px;
+  }
+  .wc-daylight__card[data-way="start"] .wc-daylight__face {
+    padding: 22px;
+  }
+  .wc-daylight__card[data-way="start"] .wc-daylight__glyph {
+    width: 116px;
+    margin: -6px -6px 0 0;
+  }
+  .wc-daylight__card[data-way="start"] strong {
+    font-size: clamp(34px, 10vw, 42px);
+  }
+  .wc-daylight__card[data-way="start"] .wc-daylight__words > span {
+    font-size: 14.5px;
+    max-width: 19em;
+  }
+  .wc-daylight__card:not([data-way="start"]) > a {
+    min-height: 112px;
+  }
+  .wc-daylight__card:not([data-way="start"]) .wc-daylight__face {
+    padding: 12px 18px 12px 12px;
+    gap: 12px;
+  }
+  .wc-daylight__card:not([data-way="start"]) .wc-daylight__glyph {
+    width: 80px;
+  }
+  .wc-daylight__card:not([data-way="start"]) strong {
+    font-size: clamp(21px, 6.2vw, 25px);
+  }
+  .wc-daylight__card:not([data-way="start"]) .wc-daylight__words > span {
+    font-size: 13.5px;
+    margin-top: 5px;
   }
 }
 
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .wc-daylight__sticker-ring {
+    animation: none;
+  }
+}
 @media (forced-colors: active) {
   .wc-daylight .wc-home-scene__stage,
   .wc-daylight__sticker {
@@ -493,7 +586,7 @@
     border: 1px solid CanvasText;
   }
 
-  .wc-daylight__way::before {
-    display: none;
+  .wc-daylight__way {
+    border: 1px solid LinkText;
   }
 }

@@ -1,11 +1,11 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("desktop menu links to Work and keeps service descriptions in the dropdown", async ({ page }) => {
+test("desktop menu links to Portfolio and keeps service descriptions in the dropdown", async ({ page }) => {
   await page.goto("/portfolio/");
   await expect(page.locator(".wi-directory")).toHaveCount(0);
   const menu = page.locator(".wc-glass-menu");
-  await expect(menu.getByRole("link", { name: "Work", exact: true })).toHaveAttribute("href", "/portfolio/");
+  await expect(menu.getByRole("link", { name: "Portfolio", exact: true })).toHaveAttribute("href", "/portfolio/");
   await menu.getByRole("button", { name: "Services", exact: true }).hover();
   await expect(menu.locator(".panel .item")).toHaveCount(8);
   await expect(menu.locator(".panel .group")).toHaveCount(3);

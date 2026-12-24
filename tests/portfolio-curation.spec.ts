@@ -62,7 +62,8 @@ test("mobile library searches new artwork and remembers bookmarks", async ({ pag
   await expect(page.locator(".brand-card strong")).toHaveText(["Burgersfield"]);
   await page.locator(".brand-card").click();
   const viewer = page.getByRole("dialog", { name: "Burgersfield showcase" });
-  await expect(viewer.locator("#final-artwork img")).toHaveCount(4);
+  await expect(viewer.locator(".k-duo .pc img")).toHaveCount(2);
+  await expect(viewer.getByRole("button", {name:"Next project",includeHidden:true}).first()).toBeDisabled();
   await page.keyboard.press("Escape");
   await expect(page).toHaveURL(/collection=saved/);
   await page.getByRole("button", { name: "Save Burgersfield" }).click();
@@ -77,8 +78,8 @@ test("named projects open with the chosen marks and keep client engagements sepa
     await expect(card.locator("img")).toHaveAttribute("src", "/api/proof-media/" + id + "-small.webp");
     await card.click();
     const viewer = page.locator(".brand-viewer");
-    await expect(viewer.locator(".brand-story__hero img")).toHaveAttribute("src", new RegExp("/api/proof-media/" + id + "\\.webp$"));
-    await expect(viewer.locator(".brand-story__hero img")).toHaveCSS("object-fit", "contain");
+    await expect(viewer.locator(".hero .art")).toHaveAttribute("data-artwork", "/api/proof-media/" + id + ".webp");
+    await expect(viewer.locator(".hero canvas").first()).toBeVisible();
     await expect(viewer.locator('img[src*="last-night"]')).toHaveCount(0);
     await page.keyboard.press("Escape");
     await expect(card).toBeFocused();
@@ -91,11 +92,9 @@ test("named projects open with the chosen marks and keep client engagements sepa
     ["nutra-zone-death-metal", "nutra-zone-death-metal-wordmark", 3],
   ] as const) {
     await page.locator('[data-brand="' + slug + '"]').click();
-    const story = page.locator(".brand-story");
-    await expect(story.locator("img")).toHaveCount(count);
-    await expect(story.locator(".brand-story__hero img")).toHaveAttribute("src", new RegExp("/api/proof-media/" + id + "\\.webp$"));
-    const images = await story.locator("img").evaluateAll(nodes => nodes.map(img => img.getAttribute("src")));
-    expect(new Set(images).size).toBe(count);
+    const story = page.locator(".brand-viewer .story");
+    await expect(story.locator(".sec")).toHaveCount(count);
+    await expect(story.locator(".hero .art")).toHaveAttribute("data-artwork", "/api/proof-media/" + id + ".webp");
     await page.keyboard.press("Escape");
     await expect(page.locator(".brand-viewer")).toHaveCount(0);
     await expect(page.getByLabel("Search projects")).toHaveValue("NutraZone");
@@ -114,9 +113,11 @@ test("Flyers groups twenty designs by company and preserves individual brief lin
   expect(new Set(targets).size).toBe(14);
   await page.locator('[data-brand="flyers-simply-decorated-by-riley"]').click();
   const viewer = page.locator(".brand-viewer");
-  for (const slug of ["tehachapi-flyer", "moving-sale-flyer", "simply-decorated-estate-sale"])
-    await expect(viewer.locator("#" + slug + " img")).toHaveCount(1);
+  await expect(viewer.locator(".sec")).toHaveCount(3);
+  await expect(viewer.locator(".hero .art")).toHaveAccessibleName("Tehachapi Estate Sale");
+  await expect(viewer.locator(".k-print img")).toHaveCount(2);
   await page.keyboard.press("Escape");
+  await expect(viewer).toHaveCount(0);
   await page.goto("/portfolio/?service=print-design");
   const print = await page.locator(".brand-card").evaluateAll(nodes => nodes.map(node => node.getAttribute("href")));
   expect(print).toEqual(expect.arrayContaining(targets));
@@ -183,14 +184,14 @@ test("portfolio shows the curated collection and removed pages/media cannot be r
   expect(illustrations).toEqual(expect.arrayContaining(preview.illustrations.map(project => project.slug)));
   expect(illustrations).toContain("mnt-headless-horseman");
   expect(illustrations).toContain("runnin-rowdy-dust-club");
-  for (const [slug, chapter, count] of [
-    ["conspiracy-cards", "logo-concepts", 13],
-    ["runnin-rowdy", "headwear", 8],
+  for (const [slug, count] of [
+    ["conspiracy-cards", 15],
+    ["runnin-rowdy", 9],
   ] as const) {
     await page.locator(`.brand-directory [data-brand="${slug}"]`).click();
     const viewer = page.getByRole("dialog");
-    await expect(viewer.locator(`#${chapter} img`)).toHaveCount(count, { timeout: 20000 });
-    await viewer.getByRole("button", { name: "Close", exact: true }).click();
+    await expect(viewer.locator(".sec")).toHaveCount(count, { timeout: 20000 });
+    await viewer.getByRole("button", { name: "Close project", exact: true }).click();
     await expect(page).toHaveURL(/\/portfolio\/\?service=illustration$/);
   }
   for (const file of ["conspiracy-cards-idea-13.webp", "runnin-rowdy-script-small.webp", "runnin-rowdy-dust-club-full.webp"]) {

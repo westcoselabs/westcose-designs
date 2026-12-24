@@ -275,7 +275,11 @@ export function HomeSceneController({ children }: HomeSceneControllerProps) {
           });
       });
       let refreshId = 0;
-      for (const { el } of scenes) observer.observe(el);
+      for (const { el, stage } of scenes) {
+        observer.observe(el);
+        // Safari can resize a sticky stage without resizing its scroll track.
+        observer.observe(stage);
+      }
       observer.observe(root);
       ScrollTrigger.addEventListener("refresh", measure);
       window.addEventListener("scroll", sync, { passive: true });

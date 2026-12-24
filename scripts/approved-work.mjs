@@ -60,8 +60,12 @@ for (const kind of ["media", "motion"]) {
 }
 for (const file of require("../lib/content/service-design-media.json")) {
   const key = "/api/proof-media/" + path.posix.basename(file);
-  if (!media.has(key))
-    addArtwork(key, { provenance: "Sourced" }, "content/proof-media/" + file);
+  if (!media.has(key)) {
+    const derivative = file.startsWith("portfolio-viewer/")
+      ? require("../recovery/gallery-release.json").viewerDerivatives[path.posix.basename(file)]
+      : undefined;
+    addArtwork(key, derivative ? { provenance: "Adapted", outputHash: derivative } : { provenance: "Sourced" }, "content/proof-media/" + file);
+  }
 }
 
 const reviewedTree = new Map(

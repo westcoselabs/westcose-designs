@@ -3,6 +3,9 @@ import type { CSSProperties } from "react";
 
 import { BrandDevelopmentSceneMotion } from "@/components/home/motion/brand-development-scene-motion";
 import { SceneShell } from "@/components/home/scene-shell";
+import { ArrowLink } from "@/components/ui/arrow-link";
+import { interiorRoutesEnabled } from "@/lib/interior/release";
+import { serviceRoutes } from "@/lib/interior/routes";
 import {
   BRAND_DEVELOPMENT_BEATS,
   BRAND_DEVELOPMENT_MARKS,
@@ -86,6 +89,11 @@ export function Scene03Greenfield() {
                 Identity becomes useful when every choice works together, from
                 the first mark to the system people recognize in the world.
               </p>
+              {interiorRoutesEnabled() && (
+                <ArrowLink className="wc-brand-development__cta" block="mobile" href={serviceRoutes["logo-design"]}>
+                  Explore logo design
+                </ArrowLink>
+              )}
             </div>
 
             {BRAND_DEVELOPMENT_BEATS.map((beat) => (

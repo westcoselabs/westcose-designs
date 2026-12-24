@@ -7,8 +7,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 import {
-  projects,
-  directory,
+  projects as originalProjects,
   receipts,
   output,
   digest,
@@ -30,8 +29,7 @@ const { migrationProblems } = require("../lib/release/readiness.ts");
 const base = path.resolve("output/recovery");
 fs.mkdirSync(base, { recursive: true });
 const refresh = process.argv.includes("--refresh");
-const galleryPreview = process.argv.includes("--gallery-preview");
-const pointer = path.join(base, galleryPreview ? "gallery-preview.txt" : "design.txt");
+const pointer = path.join(base, "design.txt");
 const target = refresh
   ? path.dirname(fs.readFileSync(pointer, "utf8").trim())
   : fs.mkdtempSync(path.join(base, "design-"));
@@ -84,11 +82,20 @@ const approved = (doc) => {
   assert(canPublishDocument(doc), doc.slug);
   return doc;
 };
-const gallery = galleryPreview
-  ? (await import("./portfolio-gallery-preview.mjs")).buildGalleryPreview()
-  : undefined;
-if (gallery) put("public/portfolio-review.html", gallery.review);
 const raw = fixtureContent();
+const release = require("../recovery/gallery-release.json");
+const { previewGalleryProjects, galleryData } = require("../lib/content/portfolio.ts");
+const sourceProjects = previewGalleryProjects(raw.projects);
+const directory = galleryData(sourceProjects, true);
+assert.deepEqual(new Set(directory.cards.map(card => card.slug)), new Set(release.projects));
+const selected = new Set(release.projects);
+const existing = new Set(originalProjects.map(project => project.slug));
+const additions = sourceProjects.filter(project => selected.has(project.slug) && !existing.has(project.slug));
+const projects = [...originalProjects, ...additions.map(project => {
+  project.status = "Published";
+  return projectSchema.parse(approved(project));
+})];
+publishMedia(directory);
 const services = raw.services.map((s) => {
   assert(Object.hasOwn(record.services, s.slug), s.slug);
   s.seo.title = record.services[s.slug];
@@ -124,7 +131,7 @@ const capabilities = {
   publication: "approved",
 };
 const paths = publicRoutes({ projects, services }, editorials, true);
-assert.equal(paths.length, 54, "Unexpected set of canonical pages");
+assert.equal(paths.length, 54 + additions.length, "Unexpected set of canonical pages");
 assert.deepEqual(
   migrationProblems(
     require("../seo/migration-map.json").entries,
@@ -145,11 +152,19 @@ json("content/phase5-projects.json", first(projects, "projects", false));
 json("content/phase5-services.json", first(services, "services", false));
 json("content/capabilities.json", capabilities);
 json("content/editorial-pages.json", editorials);
-json("content/approved-directory.json", gallery?.directory ?? directory);
+json("content/approved-directory.json", directory);
+const scope = require("../content/launch-scope.json");
+assert(additions.every(project => project.kind === "plate"));
+json("content/launch-scope.json", {...scope, projects: {...scope.projects, plates: scope.projects.plates + additions.length}, evidence: scope.evidence + " " + release.scope});
+const viewerArtwork = require("../lib/content/portfolio-viewer/artwork.json");
+const publicArtwork = Object.fromEntries(Object.entries(viewerArtwork).map(([id, [src, w, h, small, full, box]]) => {
+  const variant = size => promote(src.replace(/\.webp$/, "-" + size + ".webp"));
+  return [id, [promote(src), w, h, small ? variant("small") : 0, full ? variant("full") : 0, ...(box ? [box] : [])]];
+}));
+json("lib/content/portfolio-viewer/artwork.json", publicArtwork);
 put("lib/content/portfolio.ts", read("recovery/design/portfolio.ts"));
 for (const file of [
   "content/portfolio-curation.json",
-  "content/launch-scope.json",
   "content/release-approval.json",
   "seo/migration-map.json",
   "seo/legacy-media-manifest.json",
@@ -202,6 +217,7 @@ for (const folder of [
       ) ||
       [
         "lib/content/portfolio.ts",
+        "lib/content/portfolio-viewer/artwork.json",
         "lib/content/seed.ts",
         "components/interior/capabilities-deck.tsx",
       ].includes(file)

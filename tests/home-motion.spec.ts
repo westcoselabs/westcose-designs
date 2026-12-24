@@ -88,6 +88,33 @@ test.describe("phone compositions", () => {
     deviceScaleFactor: 2,
   });
 
+  test("phone stages fill the changing viewport and the logo intro links to logo design", async ({ page }) => {
+    await page.setViewportSize({ width: 430, height: 775 });
+    await home(page);
+    await expect(page.locator("#scene-02")).toHaveAttribute("data-paper-mode", "cinematic");
+    for (const height of [775, 815, 775]) {
+      await page.setViewportSize({ width: 430, height });
+      await seek(page, "02", 0.1);
+      for (const selector of [".wc-home-scene__stage", ".wc-scene-falling__media"]) {
+        await expect.poll(() => page.locator("#scene-02 " + selector).evaluate((node) => {
+          const rect = node.getBoundingClientRect();
+          return Math.abs(rect.top) < 1 && Math.abs(rect.bottom - innerHeight) < 1;
+        })).toBe(true);
+      }
+    }
+    await seek(page, "03", 0);
+    const link = page.getByRole("link", { name: "Explore logo design" });
+    if ((await page.locator("#hero-services a").first().getAttribute("href"))?.startsWith("/")) {
+      await expect(link).toHaveAttribute("href", "/logo-design/");
+      await expect(link).toBeInViewport({ ratio: 1 });
+      await link.tap({ trial: true });
+      await seek(page, "03", 0.18);
+      await expect(link).toBeHidden();
+    } else {
+      await expect(link).toHaveCount(0);
+    }
+  });
+
   test("phone deck, six identity boards and landscape rotation", async ({ page }) => {
     await home(page);
     const hero = page.locator(".wc-molten");

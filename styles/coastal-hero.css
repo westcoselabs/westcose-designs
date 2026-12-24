@@ -7,14 +7,14 @@
   min-height: 100svh;
 }
 .wc-coastal-hero .wc-home-scene__stage {
-  min-height: 100svh;
-  height: 100svh;
+  min-height: 100dvh;
+  height: 100dvh;
   overflow: clip;
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (scripting: enabled) {
   .wc-home-experience:not([data-reduced-motion="true"]) .wc-coastal-hero {
-    min-height: calc(var(--wc-home-scene-height) + 100svh);
-    margin-bottom: -100svh;
+    min-height: calc(var(--wc-home-scene-height) + 100dvh);
+    margin-bottom: -100dvh;
   }
 }
 .wc-molten {
@@ -371,21 +371,21 @@
 @media (max-aspect-ratio: 1/1) {
   .wc-molten {
     & .copy {
-      top: calc(74px + 2.6svh);
+      top: calc(74px + 1.8svh);
       width: calc(100% - var(--gutter) * 2);
     }
     & .wc-hero-display {
-      font-size: clamp(32px, min(7.2svh, 14.35cqw), 86px);
+      font-size: clamp(32px, min(7.55dvh, 14.35cqw), 86px);
       margin-top: 1.1svh;
     }
     & .kicker {
       font-size: clamp(8.5px, 2.62vw, 12px);
     }
     & .lead {
-      font-size: clamp(14px, 1.9svh, 17px);
-      line-height: 1.42;
-      margin-top: 1.3svh;
-      max-width: 22em;
+      font-size: clamp(14px, min(2dvh, 3.85vw), 17px);
+      line-height: 1.32;
+      margin-top: 1svh;
+      max-width: 23em;
     }
     & .copy .btn {
       margin-top: 1.9svh;
@@ -397,10 +397,10 @@
     & .words {
       left: 18px;
       right: 12px;
-      bottom: 1.9svh;
+      bottom: 1.5svh;
     }
     & .words strong {
-      font-size: clamp(18px, 2.75svh, 28px);
+      font-size: clamp(19px, min(3.1dvh, 6.25vw), 28px);
     }
     & .line {
       font-size: clamp(11px, 3.18vw, 14px);
@@ -476,7 +476,7 @@
     }
   }
 }
-@media (max-aspect-ratio: 1/1) and (max-height: 740px) {
+@media (max-aspect-ratio: 1/1) and (max-height: 680px) {
   .wc-molten .lead {
     display: none;
   }

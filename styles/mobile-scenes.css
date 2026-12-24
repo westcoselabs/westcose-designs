@@ -87,6 +87,34 @@
   }
 }
 
+/* Keep the scroll distances in svh, but fill the visible screen when the
+   browser bars retract. The studio overlaps the orbit by exactly one stage. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (scripting: enabled) {
+  .wc-scene-illustrations .wc-home-scene__stage,
+  .wc-scene-illustrations__motion,
+  .wc-scene-falling[data-paper-mode="cinematic"] .wc-home-scene__stage,
+  .wc-scene-falling[data-paper-mode="cinematic"] .wc-scene-falling__motion,
+  .wc-scene-falling[data-paper-mode="cinematic"] .wc-scene-falling__content,
+  .wc-scene-brand-development .wc-home-scene__stage,
+  .wc-brand-development-motion,
+  .wc-scene-studio .wc-home-scene__stage,
+  .wc-studio,
+  .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-home-scene__stage,
+  .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__system {
+    height: 100dvh;
+    min-height: 100dvh;
+  }
+  .wc-paper-stage {
+    height: 100dvh;
+  }
+  .wc-scene-studio {
+    min-height: calc(var(--wc-home-scene-height) + 100dvh - 100svh);
+  }
+  .wc-scene-orbit:not([data-orbit-bridge="off"]) {
+    margin-top: -100dvh;
+  }
+}
+
 /* Keep the gallery print, including its caption, below the fixed heading. */
 @media (min-width: 48rem) and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (scripting: enabled) {
   .wc-scene-illustrations__track {
@@ -102,7 +130,6 @@
 
 /* The first print rests alongside the copy in wide frames, above it in tall ones. */
 .wc-scene-falling[data-paper-mode="cinematic"] .wc-scene-falling__content {
-  height: 100svh;
   padding-block: var(--wc-header-height) 0;
 }
 .wc-scene-falling[data-paper-mode="cinematic"] .wc-scene-falling__copy {

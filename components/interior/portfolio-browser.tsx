@@ -32,7 +32,7 @@ const normalize = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, ""
 function markOrigin(event: MouseEvent<HTMLAnchorElement>) {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   document.querySelector("[data-showcase-origin]")?.removeAttribute("data-showcase-origin");
-  event.currentTarget.setAttribute("data-showcase-origin", "");
+  event.currentTarget.setAttribute("data-showcase-origin", event.detail === 0 ? "keyboard" : "pointer");
 }
 
 function Spotlight({ items }: { items: PortfolioData["spotlights"] }) {
