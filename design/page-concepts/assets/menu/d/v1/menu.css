@@ -1,0 +1,179 @@
+@font-face {font-family:Oswald;src:url("../../../../../../app/fonts/oswald-latin.woff2") format("woff2");font-weight:500 700;font-display:swap}
+@font-face {font-family:Manrope;src:url("../../../../../../app/fonts/manrope-latin.woff2") format("woff2");font-weight:400 800;font-display:swap}
+
+:root {
+  color-scheme:dark;
+  --font-westcose-display:Oswald; --font-westcose-body:Manrope;
+  --bone:#ece8dc; --soft:#c9c4b7; --ember:#ff7a3c; --night:#0c0c0b; --signal:#f15a17; --teal:#4abac1; --line:rgb(236 232 220/.15);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*, *::before, *::after {box-sizing:border-box}
+html, body {margin:0; height:100%; background:var(--night); color:var(--bone); font:500 15px/1.4 Manrope,sans-serif; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%}
+ul {list-style:none; margin:0; padding:0}
+a {color:inherit; text-decoration:none}
+[data-view="desk"] .phone, [data-view="phone"] .desk {display:none}
+
+/* ===== the phone ===== */
+.phone {position:fixed; inset:0; container-type:size; overflow:hidden; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+.page {position:absolute; inset:0; overflow:hidden; background:var(--night); transform-origin:0 0; will-change:transform}
+.page img {display:block; width:100%; height:100%; object-fit:cover; object-position:top}
+.view {position:absolute; inset:0; width:100%; height:100%; visibility:hidden; pointer-events:none}
+.view.on {visibility:visible}
+.wc-site-header {position:absolute; inset:0 0 auto; z-index:3; pointer-events:none}
+.wc-site-header .bar > * {position:relative}
+.wc-site-header .bar > wc-menu-lens {position:absolute}
+.sheet-toggle {touch-action:none}
+.burger {fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round}
+.burger path:nth-child(1) {transform-origin:10px 5.5px}
+.burger path:nth-child(3) {transform-origin:10px 14.5px}
+.burger path {transition:transform .42s var(--ease),opacity .2s}
+[aria-expanded="true"] > .burger path:nth-child(1) {transform-origin:10px 5.5px; transform:translateY(4.5px) rotate(45deg)}
+[aria-expanded="true"] > .burger path:nth-child(2) {opacity:0; transform:scaleX(.2)}
+[aria-expanded="true"] > .burger path:nth-child(3) {transform-origin:10px 14.5px; transform:translateY(-4.5px) rotate(-45deg)}
+
+/* ===== the menu =====
+   The picture on top shows where you'd go; the list under it says so in the site's own type.
+   Sizes follow the phone's own height (cqh), so the browser's bars never push anything off. */
+.menu {
+  --gut:18px; position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; padding:78px 0 max(6px,env(safe-area-inset-bottom)); overflow:hidden auto; overscroll-behavior:contain; scrollbar-width:none;
+  visibility:hidden; touch-action:none; color:var(--bone);
+}
+.menu::-webkit-scrollbar {display:none}
+.menu.scrolls {touch-action:pan-y}
+.menu.open {visibility:visible}
+.menu.warm {visibility:visible; opacity:.002; pointer-events:none}
+.menu a {position:relative; display:flex; cursor:pointer}
+.menu a:focus {outline:none}
+.menu a:focus-visible {outline:2px solid var(--ember); outline-offset:-3px; border-radius:10px}
+.menu i {font-style:normal; color:var(--signal)}
+.menu b {display:block; font:700 clamp(27px,8cqw,34px)/1.06 Oswald,sans-serif; text-transform:uppercase; letter-spacing:-.024em; white-space:nowrap}
+.menu small {display:block; font-size:14px; line-height:1.35; font-weight:500; letter-spacing:-.012em; color:var(--soft); white-space:nowrap}
+.menu .row {position:relative; margin:0 var(--gut)}
+.menu .row::before {content:""; position:absolute; inset:0 0 auto; height:1px; background:var(--line); transform-origin:0 0}
+
+/* touch a word and it fills with ink, left to right */
+.menu :is(b, li a) {--ink:var(--bone); background:linear-gradient(90deg,var(--ember) 50%,var(--ink) 50%) 100% 0/201% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; transition:background-position .26s var(--ease)}
+.menu b i {-webkit-text-fill-color:var(--signal)}
+.menu a.hot :is(b), .menu li a.hot {background-position:0 0}
+.menu a :is(small) {transition:color .2s}
+.menu a.hot small {color:var(--bone)}
+/* the page you're on carries the studio's star */
+.menu a[aria-current]::before {content:""; position:absolute; left:-13px; top:50%; width:10px; height:10px; margin-top:-5px; background:var(--signal); clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.menu .work[aria-current]::before {left:calc(var(--gut) - 14px); top:auto; bottom:calc(clamp(10px,1.7cqh,18px) + 5px)}
+
+/* Portfolio: the whole picture is the link */
+.menu .work {flex:1 0 auto; min-height:clamp(200px,30cqh,400px); flex-direction:column; justify-content:flex-end; padding:0 var(--gut) clamp(10px,1.7cqh,18px)}
+.word {align-self:flex-start; margin-left:-.02em; font:700 min(20cqw,12.2cqh)/.98 Oswald,sans-serif; text-transform:uppercase; letter-spacing:-.03em; white-space:nowrap; color:var(--ember)}
+.word i {color:inherit}
+.menu.drawn .word {color:transparent}
+.work small {margin-top:clamp(0px,.5cqh,5px); color:#e2ddd0}
+
+.services {flex:none; padding:clamp(8px,1.5cqh,18px) 0 clamp(6px,1.1cqh,14px)}
+.menu .head {width:max-content; min-height:40px; align-items:center; padding-right:20px}
+.services ul {display:grid; grid-template-columns:auto auto auto; justify-content:space-between; margin:0 -6px}
+.menu .services li a {align-items:center; min-height:clamp(40px,5.1cqh,47px); padding:0 6px; font-size:clamp(14px,3.85cqw,16.6px); font-weight:600; letter-spacing:-.022em; white-space:nowrap}
+.menu .services li a[aria-current]::before {left:-8px}
+.menu .services .all {--ink:#ff8a4f}
+
+.menu .about {flex:none; align-items:center; min-height:clamp(62px,9.6cqh,90px)}
+.about > span {display:grid; gap:2px}
+.me {position:absolute; right:0; bottom:0; width:auto; height:calc(100% + clamp(12px,2cqh,22px)); object-fit:contain; object-position:bottom; transform-origin:60% 100%; transition:transform .4s var(--ease)}
+.about.hot .me {transform:scale(1.07)}
+
+.contact {flex:none; display:grid; grid-template-columns:1fr auto; align-items:center; min-height:clamp(75px,11.4cqh,104px)}
+.menu .main {flex-direction:column; justify-content:center; gap:2px; align-self:stretch}
+.quick {display:flex; margin-right:-5px}
+.menu .quick a {flex-direction:column; align-items:center; gap:5px; width:55px; padding:2px 0 3px; font-size:12.5px; font-weight:650; letter-spacing:-.005em}
+.quick svg {width:42px; height:42px; padding:10.5px; border-radius:50%; background:#1b1b1a; box-shadow:inset 0 0 0 1px #ece8dc1f; fill:var(--ember); transition:background .2s,fill .2s,transform .3s var(--ease)}
+.quick .hot svg {background:var(--signal); fill:#0c0c0b; transform:scale(1.06)}
+
+.foot {flex:none; display:flex; justify-content:space-between}
+.menu .foot a {--ink:var(--soft); align-items:center; min-height:clamp(40px,6cqh,52px); padding:0 9px; font-size:14px; font-weight:600; letter-spacing:-.012em; white-space:nowrap}
+.foot li:first-child a {padding-left:0; margin-left:0}
+.foot li:last-child a {padding-right:0}
+
+/* arriving: rules draw across, headings rise out of their line, the rest follows. The links work from the first moment. */
+.menu.rise .row::before {animation:rule .7s var(--ease) both; animation-delay:calc(var(--n)*52ms + 270ms)}
+.menu.rise .row b {animation:up .62s var(--ease) both; animation-delay:calc(var(--n)*52ms + 300ms)}
+.menu.rise :is(.row small, .services li, .quick li, .foot li, .work small, .me) {animation:in .55s var(--ease) both; animation-delay:calc(var(--n)*52ms + 340ms)}
+.menu > :nth-child(1) {--n:1} .menu > :nth-child(2) {--n:2} .menu > :nth-child(3) {--n:3.4} .menu > :nth-child(4) {--n:4.6} .menu > :nth-child(5) {--n:5.6}
+.menu.leave {pointer-events:none}
+.menu.leave > * {opacity:0; transform:translateY(26px); transition:opacity .16s,transform .3s cubic-bezier(.5,0,.8,.3)}
+@keyframes rule {from {transform:scaleX(0)}}
+@keyframes up {from {clip-path:inset(0 0 100%); transform:translateY(70%)} to {clip-path:inset(-20% -5%); transform:none}}
+@keyframes in {from {opacity:0; transform:translateY(12px)}}
+
+/* Before the canvas is ready, and where it can't run: the same picture, still. */
+.menu.plain {background:linear-gradient(transparent 60px,#0c0c0b clamp(250px,38cqh,350px)),var(--face,none) -4.7cqw calc(78px - 32.8cqw)/110% auto no-repeat,#0c0c0b; animation:plain .24s ease}
+.menu.plain .word {background:linear-gradient(#ffb45e,#ff7a2a 45%,#f15a17); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
+@keyframes plain {from {opacity:0}}
+
+.toast {
+  position:absolute; z-index:4; left:50%; top:88px; translate:-50% 0; margin:0; padding:12px 18px; width:max-content; max-width:calc(100% - 32px);
+  border-radius:22px; background:#f6f3eb; color:#14110d; font-size:14px; font-weight:700; line-height:1.3; text-align:center; box-shadow:0 10px 30px #0008;
+  opacity:0; transform:translateY(-12px); transition:opacity .2s,transform .35s var(--ease); pointer-events:none;
+}
+.toast.on {opacity:1; transform:none}
+.thumb {position:absolute; z-index:5; left:0; top:0; width:46px; height:46px; margin:-23px; border-radius:50%; background:#fff5; border:1.5px solid #fffc; box-shadow:0 4px 18px #0007; opacity:0; pointer-events:none; will-change:transform}
+
+@container (max-width:374px) {
+  .menu {--gut:15px}
+  .menu .services li a {font-size:13.6px; padding:0 4px}
+  .services ul {margin:0 -4px}
+  .menu small {font-size:13.4px}
+  .menu .quick a {width:49px}
+}
+/* short phones: the picture gives way first, so Contact stays on the first screen */
+@container (max-height:600px) {
+  .menu {padding-top:75px}
+  .menu .work {min-height:168px; padding-bottom:7px}
+  .word {font-size:min(20cqw,58px)}
+  .work small {display:none}
+  .services {padding:3px 0 2px}
+  .menu .about {min-height:58px}
+  .contact {min-height:72px}
+}
+@container (max-width:339px) {
+  .services ul {grid-template-columns:auto auto; justify-content:start; column-gap:26px}
+  .services li:last-child, .about small {display:none}
+  .menu .about {min-height:48px}
+  .main small {white-space:normal; max-width:17ch; line-height:1.25}
+  .menu .quick a {width:47px}
+  .menu .services li a {font-size:15px}
+}
+@media (forced-colors:active) {
+  .menu :is(b, b i, li a, .word) {background:none; -webkit-text-fill-color:currentColor}
+}
+@media (prefers-reduced-motion:reduce) {
+  .menu.rise *, .menu.rise .row::before, .menu.plain {animation:none !important}
+  .burger path, .toast, .me, .menu.leave > *, .menu :is(b, li a), .quick svg {transition:none}
+}
+
+/* ===== on a wide screen ===== */
+.desk {min-height:100%; display:grid; grid-template-columns:minmax(300px,430px) auto; justify-content:center; align-items:center; gap:clamp(40px,8vw,130px); padding:28px clamp(24px,5vw,80px); background:radial-gradient(ellipse 46% 62% at 72% 46%,#5a2410,#25130b 56%,transparent),#0c0c0b}
+.kicker {margin:0 0 10px; color:var(--ember); font-size:14px; font-weight:700}
+.desk h1 {margin:0 0 16px; font:700 clamp(52px,6vw,84px)/.95 Oswald,sans-serif; text-transform:uppercase; letter-spacing:-.03em}
+.desk h1 i {font-style:normal; color:var(--signal)}
+.desk p {margin:0; color:var(--soft); font-size:16px; line-height:1.55; text-wrap:pretty}
+.desk h2 {margin:34px 0 10px; font-size:15px; font-weight:750}
+.visitors li + li {margin-top:6px}
+.visitors button {width:100%; display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:50px; padding:0 18px; border:1px solid #ffffff24; border-radius:16px; background:#ffffff0d; color:inherit; font:650 15px/1.2 Manrope,sans-serif; text-align:left; cursor:pointer; transition:background .2s,border-color .2s}
+.visitors button:hover {background:#ffffff1c; border-color:#ffffff4d}
+.visitors q {quotes:none}
+.visitors span {white-space:nowrap; font-size:13px; font-weight:700}
+.visitors small {margin-left:8px; font-size:13px; font-weight:500; color:#a9a498}
+.desk .hint {margin-top:18px; font-size:14px}
+.other {margin-top:20px !important}
+.other a {text-decoration:underline; text-underline-offset:4px; font-size:14px; font-weight:650; color:var(--bone)}
+.sizes {display:flex; align-items:center; gap:6px; margin:26px 0 0; padding:0; border:0}
+.sizes legend {float:left; margin-right:10px; padding:0; font-size:14px; font-weight:700}
+.sizes input {position:absolute; opacity:0}
+.sizes span {display:block; padding:9px 14px; border-radius:20px; font-size:13px; font-weight:700; color:var(--soft); cursor:pointer}
+.sizes :checked + span {background:var(--bone); color:#14110d}
+:is(.visitors button, .sizes input + span):focus-visible, .sizes :focus-visible + span {outline:2px solid var(--ember); outline-offset:2px}
+@media (max-width:860px) {
+  .desk {grid-template-columns:minmax(0,430px); justify-items:center; gap:36px}
+  .frame {order:-1}
+}
+.frame {width:calc(414px*var(--fit,1)); height:calc((var(--tall,844px) + 24px)*var(--fit,1)); transition:height .4s var(--ease)}
+.frame iframe {display:block; box-sizing:content-box; width:390px; height:var(--tall,844px); border:12px solid #050505; border-radius:62px; background:#000; box-shadow:0 0 0 1.5px #55504a,0 40px 90px #000a; transform:scale(var(--fit,1)); transform-origin:0 0; transition:height .4s var(--ease)}

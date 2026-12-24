@@ -12,6 +12,8 @@
   box-shadow: 0 8px 36px #0004;
   font: 500 14px/1.5 var(--font-westcose-body), sans-serif;
 }
+/* The phone menu has its tabs down here. The question waits until it closes. */
+:global(html[data-wc-phone-menu]) .choice { visibility: hidden; }
 .choice p { margin: 0 0 12px; }
 .choice a { color: #ffab74; text-decoration: underline; }
 .choice div { display: flex; gap: 8px; }

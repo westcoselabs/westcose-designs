@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { useHomeExperience } from "@/lib/home/home-experience-context";
+import { PAGE_COVER_EVENT, pageCovered } from "@/lib/motion/page-cover";
 import { gsap } from "@/lib/motion/gsap";
 import { useReducedMotionPreference } from "@/lib/motion/use-reduced-motion";
 
@@ -334,6 +335,7 @@ export function HomeLiquidBackdrop() {
       const homeScene = document.documentElement.dataset.homeScene;
       const shouldAnimate =
         !document.hidden &&
+        !pageCovered() &&
         !contextLost &&
         (homeScene === "scene-01-5" ||
           (homeScene === "scene-01" && !hero?.hasAttribute("data-covered")));
@@ -392,6 +394,7 @@ export function HomeLiquidBackdrop() {
       attributeFilter: ["data-home-opening", "data-home-scene"],
     });
     document.addEventListener("visibilitychange", syncActivity);
+    window.addEventListener(PAGE_COVER_EVENT, syncActivity);
     canvas.addEventListener("webglcontextlost", handleContextLost);
     canvas.addEventListener("webglcontextrestored", handleContextRestored);
     syncActivity();
@@ -405,6 +408,7 @@ export function HomeLiquidBackdrop() {
       resizeObserver.disconnect();
       attributeObserver.disconnect();
       document.removeEventListener("visibilitychange", syncActivity);
+      window.removeEventListener(PAGE_COVER_EVENT, syncActivity);
       canvas.removeEventListener("webglcontextlost", handleContextLost);
       canvas.removeEventListener("webglcontextrestored", handleContextRestored);
       gl.deleteBuffer(buffer);

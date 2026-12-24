@@ -13,7 +13,7 @@ function wipeCount(page: Page) {
   return page.evaluate(() => performance.getEntriesByName("wipe-start").length);
 }
 
-test("mobile menu, HTML service links and home use a single ink wipe per page", async ({ page }) => {
+test("HTML service links and home use a single ink wipe per page, and the phone menu at most one", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/services/");
   await observeWipes(page);
@@ -25,20 +25,22 @@ test("mobile menu, HTML service links and home use a single ink wipe per page", 
   await expect(page.locator("main h1")).toBeFocused();
   await expect(menu).toBeHidden();
   await expect(layer).toBeHidden();
-  expect(await wipeCount(page)).toBe(1);
+  // The menu goes through its own glass. Only its still version, without WebGL, needs the wipe.
+  const menuWipes = await wipeCount(page);
+  expect(menuWipes).toBeLessThanOrEqual(1);
   await page.locator(".hero-foot a").click();
   await expect(page).toHaveURL(/\/start-a-project\/\?service=print-design$/);
   await expect(page.locator("#project-brief-project-type")).toHaveValue("Business Cards, Flyers & Signs");
   await expect(layer).toBeHidden();
-  expect(await wipeCount(page)).toBe(2);
+  expect(await wipeCount(page)).toBe(menuWipes + 1);
   await page.locator(".bar .brand").click();
   await expect(page.locator("#scene-01-title")).toBeFocused();
   await expect(page.locator("#scene-00")).toHaveCount(0);
   await expect(layer).toBeHidden();
-  expect(await wipeCount(page)).toBe(3);
+  expect(await wipeCount(page)).toBe(menuWipes + 2);
   await page.goBack();
   await expect(page).toHaveURL(/service=print-design$/);
-  expect(await wipeCount(page)).toBe(3);
+  expect(await wipeCount(page)).toBe(menuWipes + 2);
   await page.goto("/");
   await expect(page.locator("#scene-00")).toBeVisible();
   await expect(layer).toBeHidden();

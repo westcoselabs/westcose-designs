@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0c0c0b">
+  <title>Shades · WestCose mobile menu</title>
+  <link rel="icon" href="../../public/brand/westcose-monogram.svg">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/liquid-navigation.css">
+  <link rel="stylesheet" href="assets/menu/d/menu.css">
+  <script>
+    /* On a wide screen this page shows the phone in a frame; on a phone it is the phone. */
+    document.documentElement.dataset.view = innerWidth >= 560 && innerHeight >= 500 && !/[?&]frame/.test(location.search) ? "desk" : "phone";
+  </script>
+</head>
+<body>
+
+<!-- ===== The phone ===== -->
+<div class="phone" id="phone">
+  <!-- Stand-ins: captures of the real pages, so every choice in the menu lands somewhere. -->
+  <main class="page" id="page"><img alt="" src="assets/menu/pages/home.webp" width="780" height="1688"></main>
+
+  <canvas class="view" id="view" aria-hidden="true"></canvas>
+
+  <header class="wc-site-header wc-glass-menu">
+    <div class="dock"><div class="bar">
+      <wc-menu-lens aria-hidden="true"></wc-menu-lens>
+      <a class="brand" href="/" data-page="home" aria-label="WestCose Designs, home"><img src="../../public/brand/westcose-monogram-reversed.svg" width="32" height="33" alt=""><span>WestCose</span></a>
+      <div class="actions">
+        <a class="brief" href="/start-a-project/" data-page="project">Start a Project</a>
+        <button class="sheet-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+          <svg class="burger" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5.5h14"/><path d="M3 10h14"/><path d="M3 14.5h14"/></svg>
+        </button>
+      </div>
+    </div></div>
+  </header>
+
+  <!-- The picture shows where you'd go. One rule under it: anything you can press is a raised button or a stamp, and nothing else looks like one. -->
+  <nav class="menu" id="menu" aria-label="Menu" inert>
+    <a class="work" href="/portfolio/" data-page="portfolio" data-look="portfolio" aria-label="Portfolio, see the work"><span class="slab"><span class="word">Portfolio</span><span class="go">See the work</span></span></a>
+
+    <section class="services" aria-labelledby="menu-services">
+      <div class="head"><h2 id="menu-services">Services<i aria-hidden="true">.</i></h2><p>Tap one to see examples</p></div>
+      <ul>
+        <li><a class="key" href="/logo-design/" data-page="logo" data-look="logo">Logo Design</a></li>
+        <li><a class="key" href="/services/brand-identity/" data-page="identity" data-look="identity">Brand Identity</a></li>
+        <li><a class="key" href="/website-design/" data-page="web" data-look="web">Web Design</a></li>
+        <li><a class="key" href="/illustration-design/" data-page="illustration" data-look="illustration">Illustration</a></li>
+        <li><a class="key" href="/services/apparel-merchandise/" data-page="apparel" data-look="apparel">Apparel &amp; Merch</a></li>
+        <li><a class="key" href="/services/print-design/" data-page="print" data-look="print">Print Design</a></li>
+        <li><a class="key" href="/services/packaging-labels/" data-page="packaging" data-look="packaging">Packaging &amp; Labels</a></li>
+        <li><a class="key" href="/services/game-artwork/" data-page="game" data-look="game">Game Artwork</a></li>
+        <li><a class="key all" href="/services/" data-page="services" data-look="services" aria-label="See all services">See all</a></li>
+      </ul>
+    </section>
+
+    <a class="key wide about" href="/studio/" data-page="about" data-look="about"><span><b>About Brandon</b><small>Meet your designer</small></span><img class="me" alt="" width="303" height="310"></a>
+
+    <div class="contact">
+      <a class="key wide main" href="/contact-us/" data-page="contact" data-look="contact"><b>Contact</b><small>Ask a question</small></a>
+      <ul class="quick" aria-label="Reach me directly">
+        <li><a class="key" href="tel:+16127417277" data-look="contact" data-app="Your phone would call (612) 741-7277"><svg data-icon="call"></svg>Call</a></li>
+        <li><a class="key" href="sms:+16127417277" data-look="contact" data-app="A new text to (612) 741-7277 would open"><svg data-icon="text"></svg>Text</a></li>
+        <li><a class="key" href="mailto:westcose.co@gmail.com" data-look="contact" data-app="A new email to westcose.co@gmail.com would open"><svg data-icon="email"></svg>Email</a></li>
+      </ul>
+    </div>
+
+    <ul class="stamps" aria-label="More from WestCose">
+      <li><a class="stamp" href="/capabilities/" data-page="capabilities" data-look="capabilities"><span class="paper"><img alt="" data-stamp="capabilities" width="270" height="210"><b>Capabilities</b></span></a></li>
+      <li><a class="stamp" href="/shop/" data-page="shop" data-look="shop" aria-label="WestCose Shop"><span class="paper"><img alt="" data-stamp="shop" width="270" height="210"><b>Shop</b></span></a></li>
+      <li><a class="stamp" href="https://westcoselabs.com" data-look="labs" data-app="westcoselabs.com would open" aria-label="WestCose Labs, websites and software"><span class="paper"><img alt="" data-stamp="labs" width="270" height="210"><b>Labs</b></span></a></li>
+      <li><a class="stamp" href="https://world.westcose.com" data-look="world" data-app="world.westcose.com would open" aria-label="WestCose World, a game to play"><span class="paper"><img alt="" data-stamp="world" width="270" height="210"><b>World</b></span></a></li>
+    </ul>
+  </nav>
+
+  <p class="toast" role="status" aria-live="polite"></p>
+  <i class="thumb" aria-hidden="true"></i>
+</div>
+
+<!-- ===== Only on a wide screen: the phone in a frame, with a few visitors to try ===== -->
+<div class="desk" id="desk">
+  <div class="notes">
+    <p class="kicker">Mobile menu mockup, version D</p>
+    <h1>Shades<i>.</i></h1>
+    <p>Open the menu and the page you’re on turns out to be a reflection in the sunglasses from the homepage. Touch a choice and the lenses show it. Let go and you go through the glass.</p>
+    <p class="rule">Everything you can press looks like it: raised buttons that sink and light up under your finger, and picture stamps like the ones on the Contact page.</p>
+    <h2>Try it as a visitor</h2>
+    <ul class="visitors">
+      <li><button type="button" data-demo="portfolio"><q>Show me your work.</q><span>2 taps <small>today 2</small></span></button></li>
+      <li><button type="button" data-demo="packaging"><q>Do you do packaging?</q><span>2 taps <small>today 2</small></span></button></li>
+      <li><button type="button" data-demo="about"><q>Who would I be working with?</q><span>2 taps <small>today 3</small></span></button></li>
+      <li><button type="button" data-demo="contact"><q>I just have a question.</q><span>2 taps <small>today 3</small></span></button></li>
+      <li><button type="button" data-demo="call"><q>Can I call someone?</q><span>2 taps <small>today 4</small></span></button></li>
+      <li><button type="button" data-demo="project"><q>I’m ready to start.</q><span>1 tap <small>today 1</small></span></button></li>
+    </ul>
+    <p class="hint">Or use the phone yourself: press the menu button, keep holding, slide to what you want and let go.</p>
+    <fieldset class="sizes"><legend>Phone screen</legend>
+      <label><input type="radio" name="size" value="844" checked><span>Tall</span></label>
+      <label><input type="radio" name="size" value="664"><span>With browser bars</span></label>
+      <label><input type="radio" name="size" value="553"><span>Small phone</span></label>
+    </fieldset>
+    <p class="other">Compare with <a href="mobile-menu-a.html">A, The Pour</a>, <a href="mobile-menu-b.html">B, The Drop</a> and <a href="mobile-menu-c.html">C, Golden Hour</a></p>
+  </div>
+  <div class="frame"><iframe title="The menu on a phone" width="390" height="844"></iframe></div>
+</div>
+
+<script src="assets/home-glass/sources.js"></script>
+<script src="assets/menu/d/pack.js"></script>
+<script src="assets/menu/metal.js"></script>
+<script src="assets/menu/d/engine.js"></script>
+<script src="assets/menu/d/menu.js"></script>
+</body>
+</html>

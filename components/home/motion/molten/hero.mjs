@@ -1,4 +1,5 @@
 import { Stage } from "./stage.mjs";
+import { PAGE_COVER_EVENT, pageCovered } from "../../../../lib/motion/page-cover";
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const mix = (a, b, t) => a + (b - a) * t;
 const ss = (a, b, v) => {
@@ -732,7 +733,7 @@ export function mountMolten(stageEl, ready, failed) {
   }
   function wake() {
     const live =
-      heroStage.ready && playing && progress < 0.915 && !document.hidden && !abort.signal.aborted;
+      heroStage.ready && playing && progress < 0.915 && !document.hidden && !pageCovered() && !abort.signal.aborted;
     if (!live) {
       cancelAnimationFrame(raf);
       raf = last = 0;
@@ -817,6 +818,7 @@ export function mountMolten(stageEl, ready, failed) {
     if (!resizeFrame) resizeFrame = requestAnimationFrame(resize);
   });
   listen(document, "visibilitychange", wake);
+  listen(window, PAGE_COVER_EVENT, wake);
   async function start() {
     await Promise.all([
       document.fonts.ready,

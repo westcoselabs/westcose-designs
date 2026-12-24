@@ -18,11 +18,21 @@ import {
 import { WESTCOSE_MARK_PATH } from "@/lib/home/westcose-mark";
 import { gsap } from "@/lib/motion/gsap";
 
-type Options = Pick<ComponentProps<typeof NextLink>, "replace" | "scroll">;
+type Options = Pick<ComponentProps<typeof NextLink>, "replace" | "scroll"> & {
+  /** False when something else already carries the visitor over, as the phone menu does. */
+  cover?: boolean;
+};
 type Navigate = (href: string, options: Options) => void;
 const Navigation = createContext<Navigate | null>(null);
 const HomeIntro = createContext(true);
 export const useHomeIntro = () => useContext(HomeIntro);
+
+/** Goes to a page of this site the way a TransitionLink would. */
+export function useNavigate() {
+  const navigate = useContext(Navigation);
+  if (!navigate) throw Error("useNavigate needs a PageTransition above it");
+  return navigate;
+}
 
 const skipMotion = "(prefers-reduced-motion: reduce), (forced-colors: active)";
 const compact = "(max-width: 1080px)";
@@ -103,7 +113,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
     };
   }, [cancel, clearLayer]);
 
-  const navigate = useCallback<Navigate>((href, { replace, scroll }) => {
+  const navigate = useCallback<Navigate>((href, { replace, scroll, cover: covered = true }) => {
     cancel();
     let sent = false;
     const commit = () => {
@@ -121,7 +131,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
       commit();
       timeout.current = window.setTimeout(cancel, 13000);
     }, 1800);
-    if (!layer.current || matchMedia(skipMotion).matches) {
+    if (!covered || !layer.current || matchMedia(skipMotion).matches) {
       commit();
       return;
     }

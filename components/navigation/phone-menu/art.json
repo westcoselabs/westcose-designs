@@ -1,0 +1,65 @@
+{
+  "size": [
+    2600,
+    2900
+  ],
+  "span": 60,
+  "lenses": [
+    [
+      0.10802197161202473,
+      0.2905419209426643,
+      0.38196844610652136,
+      0.5093773993393634
+    ],
+    [
+      0.4810126489279099,
+      0.32404309618541527,
+      0.7340882871400095,
+      0.5392068806026451
+    ]
+  ],
+  "tile": [
+    400,
+    360
+  ],
+  "names": [
+    "seaside",
+    "bones",
+    "kraken",
+    "motel",
+    "golf",
+    "crows",
+    "vibes",
+    "wavey",
+    "chevy",
+    "floatin",
+    "bigwave",
+    "pizza",
+    "patch",
+    "bee",
+    "lowriders",
+    "secret",
+    "praying",
+    "walk",
+    "sunshine",
+    "carton",
+    "gull",
+    "waves",
+    "london",
+    "barber",
+    "estate",
+    "island",
+    "diver",
+    "brandon",
+    "tag",
+    "postcard",
+    "sign",
+    "letters",
+    "seven",
+    "neon",
+    "shop",
+    "liquor",
+    "labs",
+    "world"
+  ]
+}

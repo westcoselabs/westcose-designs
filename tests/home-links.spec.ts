@@ -88,7 +88,7 @@ test("home, footer and both menus use reachable destinations", async ({
   await page.getByRole("button", { name: "Menu", exact: true }).click();
   const sheet = page.getByRole("navigation", { name: "Mobile navigation" });
   await expect(sheet).toBeVisible();
-  await expect(sheet.getByRole("link", { name: "Portfolio", exact: true })).toHaveAttribute("href", work);
+  await expect(sheet.getByRole("link", { name: "Portfolio" })).toHaveAttribute("href", work);
   if (interiors) {
     await expect(sheet.locator('a[href="/shop/"]')).toHaveCount(1);
     await expect(page.locator('footer a[href="/shop/"]')).toHaveCount(1);

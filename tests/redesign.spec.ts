@@ -63,46 +63,33 @@ test("same-route selection closes immediately and navigating through the menu pr
   await expect.poll(async () => Math.abs((await page.evaluate(() => scrollY)) - before)).toBeLessThan(50);
 });
 
-test("phone menu keeps Portfolio in the hamburger and resets the compact accordion on every open", async ({ page }) => {
+test("the phone menu shows every choice at once, with Portfolio first and Start a Project still in the bar", async ({ page }) => {
   await page.goto("/services/");
   const header = page.locator("[data-site-header]");
   const toggle = header.locator(".sheet-toggle");
-  const menu = header.getByRole("navigation", { name: "Mobile navigation" });
-  const services = menu.getByRole("button", { name: "Services", exact: true });
-  const studio = menu.getByRole("button", { name: "Studio", exact: true });
+  const menu = page.getByRole("navigation", { name: "Mobile navigation" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(menu).toBeHidden();
   for (const [width, height] of [[390,844], [320,568], [375,667], [430,932], [768,1024], [1080,800]]) {
     await page.setViewportSize({ width, height });
     await expect(header.getByRole("link", { name: /^(Work|Portfolio)$/ })).toHaveCount(0);
     const project = header.getByRole("link", { name: "Start a Project" });
     await expect(project).toBeInViewport({ ratio: 1 });
-    await expect(project.locator(".arrow")).toBeHidden();
     await expect(toggle).toBeInViewport({ ratio: 1 });
     await toggle.click();
     await expect(menu).toBeVisible();
     await expect(toggle).toHaveAccessibleName("Close menu");
-    await expect(header.getByRole("link", { name: "Portfolio", exact: true })).toHaveCount(1);
-    const first = menu.locator("a,button").first();
-    await expect(first).toHaveAccessibleName("Portfolio");
-    await expect(first.locator("svg")).toHaveCount(0);
+    await expect(project).toBeInViewport({ ratio: 1 });
+    const first = menu.getByRole("link").first();
+    await expect(first).toHaveAccessibleName("Portfolio See the work");
     await expect(first).toHaveAttribute("href", "/portfolio/");
-    await expect(first).toBeInViewport({ ratio: 1 });
-    await expect(services).toHaveAttribute("aria-expanded", "true");
-    await expect(studio).toHaveAttribute("aria-expanded", "false");
-    await expect(menu.locator("small,h2,.tile")).toHaveCount(0);
-    await expect(menu.getByRole("link")).toHaveText([
-      "Portfolio", "Logo Design", "Brand Identity", "Illustration", "Web Design",
-      "Game Artwork", "Apparel & Merch", "Packaging & Labels", "Print Design", "All services",
-    ]);
-    if (height >= 800) expect(await menu.evaluate(el => el.scrollHeight <= el.clientHeight)).toBe(true);
+    await expect(menu.getByRole("link")).toHaveCount(19);
+    for (const link of await menu.getByRole("link").all()) await expect(link).toBeInViewport({ ratio: 0.99 });
+    await expect(menu.getByRole("link", { name: "See all services" })).toHaveAttribute("aria-current", "page");
     if (width === 390) {
-      const result = await new AxeBuilder({ page }).include(".wc-glass-menu").analyze();
+      const result = await new AxeBuilder({ page }).include(".wc-glass-menu").include(".wc-phone-menu").analyze();
       expect(result.violations).toEqual([]);
     }
-    await studio.click();
-    await expect(services).toHaveAttribute("aria-expanded", "false");
-    await expect(studio).toHaveAttribute("aria-expanded", "true");
-    await expect(menu.getByRole("link", { name: "Contact" })).toBeVisible();
-    await expect(toggle).toBeInViewport({ ratio: 1 });
     await expect(page.locator("html")).toHaveAttribute("data-wc-interaction-scroll-lock", "");
     await page.keyboard.press("Escape");
     await expect(menu).toBeHidden();
@@ -111,13 +98,12 @@ test("phone menu keeps Portfolio in the hamburger and resets the compact accordi
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   }
   await toggle.press("Enter");
+  await expect(menu).toBeVisible();
   await page.keyboard.press("Tab");
-  await expect(menu.locator(".sheet-work")).toBeFocused();
-  await page.mouse.click(5, 410);
-  await expect(menu).toBeHidden();
-  await toggle.click();
+  await expect(menu.getByRole("link").first()).toBeFocused();
   await page.setViewportSize({ width: 1081, height: 800 });
   await expect(toggle).toBeHidden();
+  await expect(menu).toBeHidden();
   await expect(page.locator("html")).not.toHaveAttribute("data-wc-interaction-scroll-lock");
 });
 test("active groups cover flat services and Studio pages and the header follows each surface", async ({ page }) => {
@@ -183,8 +169,8 @@ test("Studio and Capabilities have distinct links on desktop and phone without P
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://westcosedesigns.com" + path);
     const header = page.locator("[data-site-header]");
     if (width < 600) await header.getByRole("button", { name: "Menu", exact: true }).click();
-    await header.getByRole("button", { name: "Studio", exact: true }).press("Enter");
-    const menu = header.locator(width < 600 ? ".sheet" : ".panel");
+    else await header.getByRole("button", { name: "Studio", exact: true }).press("Enter");
+    const menu = width < 600 ? page.getByRole("navigation", { name: "Mobile navigation" }) : header.locator(".panel");
     await expect(menu.getByRole("link", { name: /About Brandon/ })).toHaveAttribute("href", "/studio/");
     await expect(menu.getByRole("link", { name: /Capabilities/ })).toHaveAttribute("href", "/capabilities/");
     await expect(page.locator('a[href="/process/"], a[href="/studio/#capabilities"]')).toHaveCount(0);

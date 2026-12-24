@@ -1,0 +1,143 @@
+@font-face {font-family:Oswald;src:url("../../../../app/fonts/oswald-latin.woff2") format("woff2");font-weight:500 700;font-display:swap}
+@font-face {font-family:Manrope;src:url("../../../../app/fonts/manrope-latin.woff2") format("woff2");font-weight:400 800;font-display:swap}
+
+:root {
+  color-scheme:dark;
+  --font-westcose-display:Oswald; --font-westcose-body:Manrope;
+  --bone:#f6f3eb; --soft:#d6d2c7; --ember:#ff7a3c; --night:#0b0a09;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*, *::before, *::after {box-sizing:border-box}
+html, body {margin:0; height:100%; background:var(--night); color:var(--bone); font:500 15px/1.4 Manrope,sans-serif; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%}
+ul {list-style:none; margin:0; padding:0}
+a {color:inherit; text-decoration:none}
+[data-view="desk"] .phone, [data-view="phone"] .desk {display:none}
+
+/* ===== the phone ===== */
+.phone {position:fixed; inset:0; overflow:hidden; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+.page {position:absolute; inset:0; overflow:hidden; background:var(--night)}
+.page img {display:block; width:100%; height:100%; object-fit:cover; object-position:top}
+.page.arriving img {animation:arrive .7s var(--ease)}
+@keyframes arrive {from {transform:scale(1.07)} to {transform:none}}
+.pour {position:absolute; inset:0; width:100%; height:100%; visibility:hidden; pointer-events:none}
+.pour.on {visibility:visible}
+.wc-site-header {position:absolute; inset:0 0 auto; z-index:3; pointer-events:none}
+.wc-site-header .bar > * {position:relative}
+.wc-site-header .bar > wc-menu-lens {position:absolute}
+.sheet-toggle {touch-action:none}
+.burger {fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round}
+.burger path:nth-child(1) {transform-origin:10px 5.5px}
+.burger path:nth-child(3) {transform-origin:10px 14.5px}
+.burger path {transition:transform .42s var(--ease),opacity .2s}
+[aria-expanded="true"] > .burger path:nth-child(1) {transform-origin:10px 5.5px; transform:translateY(4.5px) rotate(45deg)}
+[aria-expanded="true"] > .burger path:nth-child(2) {opacity:0; transform:scaleX(.2)}
+[aria-expanded="true"] > .burger path:nth-child(3) {transform-origin:10px 14.5px; transform:translateY(-4.5px) rotate(-45deg)}
+
+/* ===== the menu =====
+   Everything fits one phone screen. Portfolio is loudest, Contact sits where the thumb rests. */
+.menu {
+  position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; gap:clamp(8px,calc(2.2vh - 7px),12px);
+  padding:84px 12px max(8px,env(safe-area-inset-bottom)); overflow:hidden auto; overscroll-behavior:contain; scrollbar-width:none;
+  visibility:hidden; touch-action:none;
+}
+.menu::-webkit-scrollbar {display:none}
+.menu.scrolls {touch-action:pan-y}
+.menu.open {visibility:visible}
+.slab {position:relative; border-radius:26px; flex:none}
+.menu a {position:relative; display:flex; align-items:center; border-radius:18px; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.menu svg {flex:none; fill:currentColor}
+.menu a:focus {outline:none}
+.menu a:focus-visible {outline:2px solid #fff; outline-offset:-2px}
+
+.menu .work {
+  height:clamp(72px,calc(20vh - 57px),116px); padding:0 clamp(90px,14vh,122px) 1px 26px; border-radius:60px; color:#031425;
+  font:700 clamp(36px,5.6vh,48px)/1 Oswald,sans-serif; letter-spacing:-.005em; text-transform:uppercase;
+}
+.services {flex:1 1 auto; display:flex; flex-direction:column; padding:4px 5px 7px; max-height:300px}
+.head {justify-content:space-between; gap:12px}
+.head b {font:700 23px/1 Oswald,sans-serif; text-transform:uppercase; letter-spacing:.005em}
+.head span {font-size:13px; font-weight:600; color:var(--soft)}
+.services .head {flex:none; height:44px; padding:2px 14px 0 13px}
+.services ul {flex:1; display:grid; grid-template:repeat(4,minmax(43px,1fr))/1fr 1.13fr; grid-auto-flow:column}
+.services li {display:grid}
+.services li a {gap:10px; padding:0 8px 0 13px; font-size:15px; font-weight:650; letter-spacing:-.022em; white-space:nowrap}
+.services li svg {width:21px; height:21px; color:#8fd3da}
+
+.contact {padding:6px 8px 8px}
+.contact .head {height:clamp(50px,calc(12vh - 26px),78px); padding:0 14px 2px 14px; color:#1c0a03}
+.contact .head b {font-size:clamp(34px,5.7vh,50px)}
+.contact .head span {max-width:13ch; font-size:13px; font-weight:750; line-height:1.25; text-align:right; color:#2a1005; text-wrap:balance}
+.contact ul {display:grid; grid-template-columns:repeat(4,1fr); gap:7px}
+.contact li a {flex-direction:column; justify-content:center; gap:4px; height:clamp(60px,calc(13vh - 24px),88px); font-size:13px; font-weight:700; letter-spacing:-.01em; color:#fff3e4}
+.contact li svg {width:24px; height:24px; color:#ffb27a}
+
+.pair {display:grid; grid-template-columns:1fr 1fr; gap:8px; flex:none}
+.pair .slab {height:clamp(48px,7.4vh,64px); justify-content:center; border-radius:24px; font-size:15px; font-weight:700; letter-spacing:-.02em}
+.elsewhere {display:flex; justify-content:space-between; flex:none; margin-top:-4px; padding:0 6px}
+.elsewhere a {min-height:44px; white-space:nowrap; padding:0 10px; font-size:13px; font-weight:650; letter-spacing:-.01em; color:#ece4d6}
+
+/* While the canvas draws the words, the page's own words are see-through (still selectable by tap, keyboard and screen reader). */
+.menu.drawn :is(a, b, span) {color:transparent !important}
+.menu.drawn svg {opacity:0}
+
+/* Before the canvas is ready, and where it can't run: the same layout in plain CSS glass. */
+.menu.plain {background:radial-gradient(ellipse 90% 46% at 70% 78%,#8a3410e6,#10191bf2 70%),#0c1012; animation:plain .24s ease}
+.menu.plain .slab {background:#ffffff14; box-shadow:inset 0 1px 1px #ffffff52,inset 0 -1px 1px #ffffff1f}
+.menu.plain .work {background:linear-gradient(176deg,#808e9e,#fafdff 20%,#d4dde5 44%,#a6b3c0 53%,#e9eef1 78%,#8a99a8)}
+.menu.plain .work::after {content:""; position:absolute; right:12px; top:50%; translate:0 -50%; height:78%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 33% 24%,#fff 4%,transparent 25%),linear-gradient(150deg,#acfbff,#1eaeff 34%,#0040ce 68%,#00c6ff)}
+.menu.plain .contact {background:linear-gradient(170deg,#ffb566,#ff7a24 48%,#ec4a0c)}
+.menu.plain .contact li a {background:#1d0a05e0}
+.menu.plain :is(a:hover, a:active, a[aria-current]) {background-color:#ffffff24}
+@keyframes plain {from {opacity:0}}
+
+.toast {
+  position:absolute; z-index:4; left:50%; top:86px; translate:-50% 0; margin:0; padding:12px 18px; width:max-content; max-width:calc(100% - 32px);
+  border-radius:22px; background:#f6f3eb; color:#14110d; font-size:14px; font-weight:700; line-height:1.3; text-align:center; box-shadow:0 10px 30px #0008;
+  opacity:0; transform:translateY(-12px); transition:opacity .2s,transform .35s var(--ease); pointer-events:none;
+}
+.toast.on {opacity:1; transform:none}
+.thumb {position:absolute; z-index:5; left:0; top:0; width:46px; height:46px; margin:-23px; border-radius:50%; background:#fff5; border:1.5px solid #fffc; box-shadow:0 4px 18px #0007; opacity:0; pointer-events:none; will-change:transform}
+
+@media (max-width:374px) {
+  .services li a {gap:7px; padding-left:9px; font-size:13.5px}
+  .services li svg {width:18px; height:18px}
+  .menu .work {padding-left:22px}
+  .elsewhere {padding:0 2px}
+  .elsewhere a {padding:0 3px; font-size:12px}
+}
+@media (max-height:645px) {
+  .menu {gap:7px; padding-top:80px}
+  .menu .work {height:66px; font-size:34px}
+  .services .head {height:40px}
+  .services ul {grid-template-rows:repeat(4,40px)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .page.arriving img, .menu.plain {animation:none}
+  .burger path, .toast {transition:none}
+}
+
+/* ===== on a wide screen ===== */
+.desk {min-height:100%; display:grid; grid-template-columns:minmax(300px,430px) auto; justify-content:center; align-items:center; gap:clamp(40px,8vw,130px); padding:28px clamp(24px,5vw,80px); background:radial-gradient(ellipse 60% 80% at 74% 60%,#2a1a10,transparent),var(--night)}
+.kicker {margin:0 0 10px; color:var(--ember); font-size:14px; font-weight:700}
+.desk h1 {margin:0 0 16px; font:700 clamp(52px,6vw,84px)/.95 Oswald,sans-serif; text-transform:uppercase; letter-spacing:-.02em}
+.desk p {margin:0; color:var(--soft); font-size:16px; line-height:1.55; text-wrap:pretty}
+.desk h2 {margin:34px 0 10px; font-size:15px; font-weight:750}
+.visitors li + li {margin-top:6px}
+.visitors button {width:100%; display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:50px; padding:0 18px; border:1px solid #ffffff24; border-radius:16px; background:#ffffff0d; color:inherit; font:650 15px/1.2 Manrope,sans-serif; text-align:left; cursor:pointer; transition:background .2s,border-color .2s}
+.visitors button:hover {background:#ffffff1c; border-color:#ffffff4d}
+.visitors q {quotes:none}
+.visitors span {white-space:nowrap; font-size:13px; font-weight:700}
+.visitors small {margin-left:8px; font-size:13px; font-weight:500; color:#a9a498}
+.desk .hint {margin-top:18px; font-size:14px}
+.sizes {display:flex; align-items:center; gap:6px; margin:26px 0 0; padding:0; border:0}
+.sizes legend {float:left; margin-right:10px; padding:0; font-size:14px; font-weight:700}
+.sizes input {position:absolute; opacity:0}
+.sizes span {display:block; padding:9px 14px; border-radius:20px; font-size:13px; font-weight:700; color:var(--soft); cursor:pointer}
+.sizes :checked + span {background:var(--bone); color:#14110d}
+:is(.visitors button, .sizes input + span):focus-visible, .sizes :focus-visible + span {outline:2px solid var(--ember); outline-offset:2px}
+@media (max-width:860px) {
+  .desk {grid-template-columns:minmax(0,430px); justify-items:center; gap:36px}
+  .frame {order:-1}
+}
+.frame {width:calc(414px*var(--fit,1)); height:calc((var(--tall,844px) + 24px)*var(--fit,1)); transition:height .4s var(--ease)}
+.frame iframe {display:block; box-sizing:content-box; width:390px; height:var(--tall,844px); border:12px solid #050505; border-radius:62px; background:#000; box-shadow:0 0 0 1.5px #55504a,0 40px 90px #000a; transform:scale(var(--fit,1)); transform-origin:0 0; transition:height .4s var(--ease)}

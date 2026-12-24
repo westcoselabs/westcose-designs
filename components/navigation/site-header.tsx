@@ -11,43 +11,66 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type RefObject,
 } from "react";
-import { CaretDown, List, X } from "@phosphor-icons/react";
-import { MenuContents, MobileMenuContents } from "./site-index";
+import { CaretDown } from "@phosphor-icons/react";
+import { MenuContents } from "./site-index";
+import { PhoneMenuScreen, usePhoneMenuToggle } from "./phone-menu";
+import type { PhoneMenu } from "./phone-menu/runtime";
 import { useMenuMetal } from "./use-menu-metal";
-import { homeAnchors } from "@/lib/home/anchors";
 import { interiorNavCurrent, routes } from "@/lib/interior/routes";
-import { lockInteractionScroll } from "@/lib/interior/interaction-lock";
 import type { NavigationModel } from "@/lib/navigation";
 
 export function SiteHeader({ navigation }: { navigation: NavigationModel }) {
   const pathname = usePathname();
+  const phoneMenu = useRef<PhoneMenu>(null);
+  const phoneMenuId = useId();
+  const [phoneMenuOpen, setPhoneMenuOpen] = useState(false);
   return (
-    <Navigation key={pathname} pathname={pathname} navigation={navigation} />
+    <>
+      <Navigation
+        key={pathname}
+        pathname={pathname}
+        navigation={navigation}
+        phoneMenu={phoneMenu}
+        phoneMenuId={phoneMenuId}
+        phoneMenuOpen={phoneMenuOpen}
+      />
+      {/* Outside the header, which is new on every page: the menu carries you from one to the next. */}
+      <PhoneMenuScreen
+        id={phoneMenuId}
+        navigation={navigation}
+        menuRef={phoneMenu}
+        onOpenChange={setPhoneMenuOpen}
+      />
+    </>
   );
 }
 
 function Navigation({
   pathname,
   navigation,
+  phoneMenu,
+  phoneMenuId,
+  phoneMenuOpen,
 }: {
   pathname: string;
   navigation: NavigationModel;
+  phoneMenu: RefObject<PhoneMenu | null>;
+  phoneMenuId: string;
+  phoneMenuOpen: boolean;
 }) {
   const normalized = pathname.replace(/\/$/, "") + "/";
   const uid = useId();
   const [active, setActive] = useState<string | null>(null);
   const [desktopId, setDesktopId] = useState<string | null>(null);
-  const [mobileOpen, setMobileOpen] = useState(false);
   const dock = useRef<HTMLDivElement>(null);
   const tabs = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
-  const sheet = useRef<HTMLElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const reveal = useRef<HTMLDivElement>(null);
   const pill = useRef<HTMLSpanElement>(null);
   const brief = useRef<HTMLAnchorElement>(null);
-  const portfolio = useRef<HTMLAnchorElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const hovered = useRef<string | null>(null);
   const selected = navigation.groups.find((g) => g.id === active);
@@ -56,7 +79,6 @@ function Navigation({
     clearTimeout(timer.current);
     hovered.current = null;
     setActive(null);
-    setMobileOpen(false);
   }, []);
 
   useEffect(() => {
@@ -72,11 +94,7 @@ function Navigation({
       media.removeEventListener("change", close);
     };
   }, [close]);
-  useLayoutEffect(() => {
-    if (!mobileOpen) return;
-    if (sheet.current) sheet.current.scrollTop = 0;
-    return lockInteractionScroll();
-  }, [mobileOpen]);
+  usePhoneMenuToggle(phoneMenu, toggle);
 
   useLayoutEffect(() => {
     const button = tabs.current?.querySelector<HTMLElement>(
@@ -85,7 +103,7 @@ function Navigation({
     function measure() {
       if (reveal.current)
         reveal.current.style.height =
-          active && !mobileOpen && panel.current
+          active && panel.current
             ? panel.current.offsetHeight + "px"
             : "0px";
       if (!button || !pill.current) return;
@@ -97,24 +115,22 @@ function Navigation({
     if (panel.current) observer.observe(panel.current);
     if (tabs.current) observer.observe(tabs.current);
     return () => observer.disconnect();
-  }, [active, mobileOpen]);
+  }, [active]);
 
   function clickSection(id: string, pointerClick: boolean) {
     clearTimeout(timer.current);
-    if (!mobileOpen) setDesktopId(id);
+    setDesktopId(id);
     if (!(pointerClick && hovered.current === id && active === id))
       setActive(active === id ? null : id);
     hovered.current = null;
   }
   const work = navigation.primary.find(item => item.href === routes.work);
-  const open = !!selected || mobileOpen;
-  useMenuMetal(brief, "brief", true);
-  useMenuMetal(portfolio, "portfolio", mobileOpen);
+  useMenuMetal(brief);
   return (
     <header
       className="wc-site-header wc-glass-menu"
       data-site-header
-      data-index-open={open || undefined}
+      data-index-open={!!selected || phoneMenuOpen || undefined}
       data-interior={pathname !== "/" || undefined}
       data-nav-theme={
         pathname === "/"
@@ -124,19 +140,16 @@ function Navigation({
             : "light"
       }
     >
-      <div className="scrim" data-open={open} aria-hidden="true" />
+      <div className="scrim" data-open={!!selected} aria-hidden="true" />
       <div
         className="dock"
         ref={dock}
-        onClick={(e) => {
-          if (
-            (e.target as Element).closest("a") &&
-            !e.ctrlKey &&
-            !e.metaKey &&
-            !e.shiftKey &&
-            !e.altKey
-          )
-            close();
+        onClickCapture={(e) => {
+          const link = (e.target as Element).closest("a");
+          if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          close();
+          // With the phone menu open, a link in the bar goes the way the menu's own links do.
+          if (phoneMenu.current?.follow(link)) e.preventDefault();
         }}
         onBlur={(e) => {
           if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
@@ -147,22 +160,20 @@ function Navigation({
           clearTimeout(timer.current);
           if (
             e.pointerType === "mouse" &&
-            !mobileOpen &&
             hovered.current &&
             !dock.current?.querySelector(":focus-visible")
           )
             timer.current = setTimeout(close, 260);
         }}
         onKeyDown={(e) => {
-          if (e.key === "Escape" && open) {
+          if (e.key === "Escape" && selected) {
             e.preventDefault();
-            const trigger = mobileOpen
-              ? toggle.current
-              : tabs.current?.querySelector<HTMLButtonElement>('[aria-expanded="true"]');
-            trigger?.focus({ preventScroll: true });
+            tabs.current
+              ?.querySelector<HTMLButtonElement>('[aria-expanded="true"]')
+              ?.focus({ preventScroll: true });
             close();
           }
-          if (e.key !== "Tab" || !active || mobileOpen) return;
+          if (e.key !== "Tab" || !active) return;
           const button = tabs.current?.querySelector<HTMLButtonElement>(
             '[aria-expanded="true"]',
           );
@@ -209,7 +220,7 @@ function Navigation({
                 type="button"
                 key={group.id}
                 className="tab"
-                aria-expanded={active === group.id && !mobileOpen}
+                aria-expanded={active === group.id}
                 aria-controls={uid + "-desktop"}
                 aria-current={
                   interiorNavCurrent(pathname, group.href)
@@ -248,19 +259,15 @@ function Navigation({
                 type="button"
                 ref={toggle}
                 className="sheet-toggle"
-                aria-label={mobileOpen ? "Close menu" : "Menu"}
-                aria-controls={uid + "-sheet"}
-                aria-expanded={mobileOpen}
-                onClick={() => {
-                  if (mobileOpen) return close();
-                  clearTimeout(timer.current);
-                  hovered.current = null;
-                  setActive(navigation.groups.find(group => group.id === "services")?.id
-                    ?? navigation.groups[0]?.id ?? null);
-                  setMobileOpen(true);
-                }}
+                aria-label={phoneMenuOpen ? "Close menu" : "Menu"}
+                aria-controls={phoneMenuId}
+                aria-expanded={phoneMenuOpen}
               >
-                {mobileOpen ? <X size={20} /> : <List size={20} />}
+                <svg className="burger" viewBox="0 0 20 20" width={20} height={20} aria-hidden="true">
+                  <path d="M3 5.5h14" />
+                  <path d="M3 10h14" />
+                  <path d="M3 14.5h14" />
+                </svg>
               </button>
             )}
           </div>
@@ -268,8 +275,8 @@ function Navigation({
         <div
           className="panel-reveal"
           ref={reveal}
-          data-open={!!selected && !mobileOpen}
-          inert={!selected || mobileOpen}
+          data-open={!!selected}
+          inert={!selected}
         >
           <div
             className="panel"
@@ -285,52 +292,6 @@ function Navigation({
             )}
           </div>
         </div>
-        <nav
-          ref={sheet}
-          className="sheet"
-          id={uid + "-sheet"}
-          hidden={!mobileOpen}
-          aria-label="Mobile navigation"
-          data-lenis-prevent
-        >
-          <Link
-            ref={portfolio}
-            className="sheet-work"
-            href={work?.href ?? homeAnchors.work}
-            aria-current={normalized === work?.href ? "page" : undefined}
-          >
-            Portfolio
-          </Link>
-          {navigation.groups.map((group) => (
-            <div className="sheet-group" key={group.id}>
-              <button
-                type="button"
-                className="section-toggle"
-                aria-expanded={active === group.id && mobileOpen}
-                aria-controls={uid + group.id}
-                aria-current={
-                  interiorNavCurrent(pathname, group.href)
-                    ? "location"
-                    : undefined
-                }
-                onClick={() => clickSection(group.id, false)}
-              >
-                {group.label}
-                <CaretDown className="caret" aria-hidden="true" />
-              </button>
-              <div
-                className="sheet-body"
-                id={uid + group.id}
-                inert={active !== group.id || !mobileOpen}
-                aria-hidden={active !== group.id || !mobileOpen}
-              >
-                <div className="sheet-list">
-                  {mobileOpen && <MobileMenuContents group={group} pathname={normalized} />}
-                </div>
-              </div>
-            </div>
-          ))}
-        </nav>
         <noscript>
           <nav className="wc-menu-noscript" aria-label="Site navigation">
             {(navigation.footer.length

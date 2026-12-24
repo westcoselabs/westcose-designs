@@ -1,20 +1,15 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
-import type { MenuMetalKind } from "./menu-metal.mjs";
 
 const PLAIN =
   "(forced-colors: active), (prefers-contrast: more), (prefers-reduced-transparency: reduce)";
 
-/** Casts a menu button in the hero's liquid metals. The CSS finish stays as the fallback. */
-export function useMenuMetal(
-  ref: RefObject<HTMLElement | null>,
-  kind: MenuMetalKind,
-  on: boolean,
-) {
+/** Casts Start a Project in the hero's liquid metals. The CSS finish stays as the fallback. */
+export function useMenuMetal(ref: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const host = ref.current;
-    if (!on || !host) return;
+    if (!host) return;
     const plain = matchMedia(PLAIN);
     let player: { dispose(): void } | undefined;
     let alive = true;
@@ -28,9 +23,9 @@ export function useMenuMetal(
       if (player) return;
       import("./menu-metal.mjs")
         .then(({ mountMenuMetal }) => {
-          if (wanted() && !player) player = mountMenuMetal(host, kind);
+          if (wanted() && !player) player = mountMenuMetal(host);
         })
-        .catch((error) => console.warn("Menu buttons: showing the CSS finish.", error));
+        .catch((error) => console.warn("Start a Project: showing the CSS finish.", error));
     };
     sync();
     plain.addEventListener("change", sync);
@@ -39,5 +34,5 @@ export function useMenuMetal(
       plain.removeEventListener("change", sync);
       player?.dispose();
     };
-  }, [ref, kind, on]);
+  }, [ref]);
 }

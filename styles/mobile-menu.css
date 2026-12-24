@@ -1,0 +1,755 @@
+/* The phone menu (components/navigation/phone-menu): an icon for every service, rows for Brandon and
+   Contact, tabs along the bottom, over a close-up of the homepage's Low Tide portrait. The canvas draws
+   the picture, the glass and the orange button; this file sets what sits on them. Sizes follow the
+   screen's own height (cqh), so the browser's bars never push anything off. */
+.wc-phone-menu {
+  --gut: max(12px, (100cqw - 650px) / 2); /* as wide as the bar above it */
+  --gap: 8px;
+  --ember: #ff7d33;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ico: clamp(46px, 7.3cqh, 60px);
+  --mark: clamp(38px, 6.2cqh, 48px);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: calc(var(--wc-z-header) - 1);
+  height: 100dvh;
+  overflow: hidden;
+  container-type: size;
+  visibility: hidden;
+  pointer-events: none;
+  color: #ece8dc;
+  color-scheme: dark;
+  font: 500 15px/1.4 var(--font-westcose-body), sans-serif;
+  letter-spacing: normal;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+
+  &.open {
+    visibility: visible;
+    pointer-events: auto;
+  }
+  /* Drawn once out of sight, so the first tap is quick. */
+  &.warm {
+    visibility: visible;
+    opacity: 0.002;
+  }
+  > canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  &.drawn > canvas {
+    visibility: inherit;
+  }
+  > nav {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .pane {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    padding: 74px var(--gut) var(--gap);
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    touch-action: none;
+  }
+  .pane::-webkit-scrollbar {
+    display: none;
+  }
+  &.scrolls .pane {
+    touch-action: pan-y;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 16px), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 16px), transparent);
+  }
+  [data-rise] {
+    will-change: transform, opacity;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    position: relative;
+    display: flex;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: inherit;
+  }
+  a:focus {
+    outline: none;
+  }
+  a:not(.work):focus-visible,
+  .work:focus-visible .slab {
+    outline: 3px solid #fff;
+    outline-offset: -2px;
+    border-radius: 16px;
+  }
+  :is(h2, b, .word) {
+    font-family: var(--font-westcose-display), sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.018em;
+    white-space: nowrap;
+  }
+  small {
+    display: block;
+    font-weight: 550;
+    letter-spacing: -0.006em;
+    white-space: nowrap;
+  }
+  svg {
+    flex: none;
+    max-width: none;
+  }
+  svg [opacity] {
+    opacity: 0.32; /* Phosphor's second tone, a little stronger on glass */
+  }
+  .go {
+    width: 15px;
+    height: 15px;
+    opacity: 0.62;
+    transition: transform 0.2s var(--ease), opacity 0.15s;
+  }
+  .hot > .go,
+  .hot .slab > .go {
+    opacity: 1;
+    transform: translateX(3px);
+  }
+
+  /* An icon is a small piece of the homepage's service card, rays and all. */
+  .ico {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    border-radius: 28%;
+    color: #ffa564;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 118%, #ff8a3466, transparent 62%),
+      repeating-conic-gradient(from 3deg at 50% 54%, #ffb06a14 0 7.5deg, transparent 7.5deg 15deg),
+      linear-gradient(#ffffff42, #ffffff17 48%, #ffffff1f);
+    box-shadow:
+      inset 0 1px 0.5px #fff9,
+      inset 0 0 0 1px #ffffff2e,
+      inset 0 -1px 1px #ffb27a59,
+      0 3px 8px #0007;
+    transition: background-color 0.14s, color 0.1s, transform 0.2s var(--ease), box-shadow 0.14s;
+  }
+  .hot > .ico {
+    background-color: var(--ember);
+    color: #1a0b04;
+    transform: scale(0.93);
+    box-shadow:
+      inset 0 1px 0.5px #ffe9c8,
+      inset 0 0 0 1px #ffc48e,
+      0 0 20px #ff6a1f80;
+  }
+
+  /* The picture above Portfolio belongs to the button, so either one opens it. */
+  .work {
+    flex: 1 0 auto;
+    align-items: flex-end;
+    min-height: clamp(130px, 22.6cqh, 430px);
+    margin: 0 calc(var(--gut) * -1);
+    padding: 0 var(--gut);
+  }
+  .slab {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    height: clamp(56px, 9.1cqh, 74px);
+    padding: 0 clamp(13px, 3.8cqw, 18px) 0 clamp(16px, 4.7cqw, 22px);
+    border-radius: 24px;
+    color: #1a0b04;
+    transition: transform 0.12s;
+  }
+  .copy {
+    display: grid;
+    margin-right: auto;
+  }
+  .word {
+    font-size: clamp(25px, min(5cqh, 9.3cqw), 37px);
+    line-height: 1.06;
+  }
+  .slab small {
+    font-size: clamp(13px, 3.5cqw, 14.5px);
+    line-height: 1.2;
+    font-weight: 750;
+    color: #3a1403;
+  }
+  &.drawn .word {
+    color: transparent; /* the canvas presses the letters into the button */
+  }
+  .slab .go {
+    width: 17px;
+    height: 17px;
+    margin-left: clamp(8px, 2.6cqw, 12px);
+    opacity: 0.85;
+  }
+  .prints {
+    display: flex;
+  }
+  .prints img {
+    width: clamp(38px, 6.4cqh, 48px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 26%;
+    background: #1b0b05;
+    box-shadow: 0 0 0 2px #ffd3a0, 0 4px 9px #6b230099;
+    transition: transform 0.3s var(--ease);
+  }
+  .prints img + img {
+    margin-left: -12px;
+  }
+  .work.hot .slab {
+    transform: translateY(1.5px);
+  }
+  .work.hot .prints img:first-child {
+    transform: translate(-5px, -2px) rotate(-7deg);
+  }
+  .work.hot .prints img:last-child {
+    transform: translate(5px, -2px) rotate(7deg);
+  }
+
+  .glass {
+    flex: none;
+    border-radius: 26px;
+  }
+  .services {
+    padding: clamp(6px, 1.05cqh, 13px) 6px clamp(7px, 1.25cqh, 14px);
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 30px;
+    padding: 0 2px 0 clamp(9px, 2.7cqw, 12px);
+  }
+  .head h2 {
+    margin: 0;
+    font-size: clamp(19px, 3.3cqh, 25px);
+    line-height: 1.15;
+    text-shadow: 0 1px 4px #0009;
+  }
+  .head i {
+    font-style: normal;
+    color: #f15a17;
+  }
+  .all {
+    align-items: center;
+    gap: 4px;
+    min-height: 40px;
+    margin: -11px 0 -2px;
+    padding: 9px 10px 0 14px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-shadow: 0 1px 3px #000a;
+  }
+  .all .go {
+    width: 12px;
+    height: 12px;
+    opacity: 1;
+    color: #ff9a55;
+  }
+  .all.hot {
+    color: #ffb27a;
+  }
+  .apps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(6px, 1.15cqh, 13px) 0;
+    margin-top: clamp(3px, 0.6cqh, 9px);
+  }
+  .app {
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(4px, 0.75cqh, 7px);
+    font-size: clamp(11.5px, 3.15cqw, 13.5px);
+    line-height: 1.2;
+    font-weight: 650;
+    letter-spacing: -0.012em;
+    white-space: nowrap;
+    text-shadow: 0 1px 3px #000c;
+  }
+  .app .ico {
+    width: var(--ico);
+    aspect-ratio: 1;
+  }
+  .app .ico svg {
+    width: 54%;
+    height: 54%;
+  }
+  .app.hot {
+    color: #fff;
+  }
+
+  .people {
+    padding: clamp(3px, 0.45cqh, 6px) 0 clamp(7px, 1.15cqh, 12px);
+  }
+  .row {
+    align-items: center;
+    gap: 12px;
+    min-height: clamp(46px, 7.2cqh, 62px);
+    margin: 0 5px;
+    padding: 0 14px 0 8px;
+    border-radius: 20px;
+    transition: background-color 0.14s;
+  }
+  .row > span:nth-child(2) {
+    margin-right: auto;
+  }
+  .row.hot {
+    background-color: #ff8a3a33;
+  }
+  .row .ico {
+    width: var(--mark);
+    aspect-ratio: 1;
+  }
+  .row .ico svg {
+    width: 56%;
+    height: 56%;
+  }
+  .row b {
+    display: block;
+    font-size: clamp(18px, 3cqh, 23px);
+    line-height: 1.14;
+  }
+  .row small {
+    font-size: 13.5px;
+    line-height: 1.25;
+    color: #cfc9bc;
+  }
+  .row + .row::before {
+    content: "";
+    position: absolute;
+    left: calc(20px + var(--mark));
+    right: 12px;
+    top: -0.5px;
+    height: 1px;
+    background: #ece8dc26;
+  }
+  /* The postcard's paper, so Contact is the one light thing down here. */
+  .main .ico {
+    background: linear-gradient(#fffaf0, #eadfc9);
+    color: #c8420a;
+  }
+  .main.hot .ico {
+    background: linear-gradient(#ffb06e, var(--ember));
+    color: #1a0b04;
+  }
+  .row .face {
+    background: linear-gradient(#ffac68, #f0621c 60%, #b8390a);
+  }
+  .me {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 96%;
+    height: auto;
+    margin-left: -48%;
+    object-fit: contain;
+    transform-origin: 50% 100%;
+    transition: transform 0.3s var(--ease);
+  }
+  .hot .me {
+    transform: scale(1.08);
+  }
+  .quick {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin: clamp(3px, 0.6cqh, 7px) 12px 0;
+  }
+  .quick a {
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: clamp(40px, 6.1cqh, 46px);
+    border-radius: 99px;
+    background: linear-gradient(#ffffff26, #ffffff12);
+    box-shadow: inset 0 1px 0.5px #ffffff80, inset 0 0 0 1px #ffffff24;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    transition: background-color 0.14s, color 0.1s, transform 0.2s var(--ease);
+  }
+  .quick svg {
+    width: 19px;
+    height: 19px;
+    color: #ff9a55;
+  }
+  .quick .hot {
+    background-color: var(--ember);
+    color: #1a0b04;
+    transform: scale(0.96);
+  }
+  .quick .hot svg {
+    color: inherit;
+  }
+
+  /* The tab bar is always there, whatever the screen's height. */
+  .tabs {
+    display: flex;
+    justify-content: space-between;
+    height: clamp(52px, 8.2cqh, 64px);
+    margin: 0 var(--gut) max(10px, env(safe-area-inset-bottom));
+    padding: 0 clamp(5px, 2.1cqw, 12px);
+  }
+  .tabs li {
+    flex: 1 1 auto;
+  }
+  .tabs a {
+    height: 100%;
+    padding: 0 5px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: clamp(11.5px, 3.08cqw, 13px);
+    line-height: 1.15;
+    font-weight: 650;
+    letter-spacing: -0.014em;
+    white-space: nowrap;
+    transition: color 0.1s;
+  }
+  .tabs svg {
+    position: relative;
+    width: clamp(23px, 3.7cqh, 27px);
+    height: clamp(23px, 3.7cqh, 27px);
+    color: #ff9a55;
+    transition: transform 0.2s var(--ease);
+  }
+  .tabs a::before {
+    content: "";
+    position: absolute;
+    inset: 5px 0;
+    border-radius: 18px;
+    background: var(--ember);
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.12s, transform 0.2s var(--ease);
+  }
+  .tabs .hot {
+    isolation: isolate;
+    color: #1a0b04;
+  }
+  .tabs .hot::before {
+    z-index: -1;
+    opacity: 1;
+    transform: none;
+  }
+  .tabs .hot svg {
+    color: inherit;
+  }
+
+  /* The page you're on carries the studio's star. */
+  a[aria-current]:not(.work)::after,
+  .work[aria-current] .slab::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    width: 17px;
+    height: 17px;
+    background: #ff6a22;
+    filter: drop-shadow(0 0 3px #000);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  }
+  .app[aria-current]:not(.work)::after {
+    left: calc(50% + var(--ico) / 2 - 12px);
+    top: -5px;
+  }
+  .row[aria-current]:not(.work)::after {
+    right: 36px;
+    top: calc(50% - 8.5px);
+  }
+  .all[aria-current]:not(.work)::after {
+    left: -6px;
+    top: calc(50% - 8.5px);
+  }
+  .tabs a[aria-current]:not(.work)::after {
+    left: calc(50% + 9px);
+    top: 3px;
+  }
+  .work[aria-current] .slab::after {
+    right: 20px;
+    top: -8px;
+    background: #fff;
+  }
+
+  /* The page is taking a moment to arrive. */
+  &.waiting .hot :is(.ico, svg),
+  &.waiting .hot.work .prints {
+    animation: wc-phone-menu-wait 0.9s ease-in-out infinite alternate;
+  }
+
+  /* Before the canvas is ready, and where it can't run: the same picture, glass and button, still. */
+  &.plain {
+    background:
+      linear-gradient(#0000 60px, #1a0f08cc 52cqh, #140c07),
+      url("/experience/menu/face-phone.webp") -4.7cqw calc(78px - 32.8cqw) / 110% auto no-repeat,
+      #1c0f07;
+    animation: wc-phone-menu-in 0.24s ease;
+  }
+  &.plain .slab {
+    background: linear-gradient(#ffb45e, #ff7a2a 45%, #f15a17);
+    box-shadow: inset 0 1px 0 #ffe3b8, 0 0 30px #ff6a1f59;
+  }
+  &.plain .glass {
+    background: #1b1512e6;
+    box-shadow:
+      inset 0 0 0 1px #ffffff38,
+      inset 0 1px 1px #ffffff80,
+      0 10px 20px #0006;
+  }
+
+  @media (orientation: landscape) {
+    &.plain {
+      background:
+        linear-gradient(90deg, #0000 20cqw, #1c0f07 48cqw),
+        linear-gradient(#0000 60px, #1c0f0799 calc(74px + 22cqw), #1c0f07 calc(70px + 40cqw)),
+        url("/experience/menu/face-phone.webp") -2cqw calc(74px - 15cqw) / 50% auto no-repeat,
+        #1c0f07;
+    }
+  }
+
+  /* Short phones: Call, Text and Email move up beside Contact, so everything still fits. */
+  @container (max-height: 630px) and (max-aspect-ratio: 1) {
+    > nav {
+      --gap: 6px;
+    }
+    .pane {
+      padding-top: 72px;
+    }
+    .work {
+      min-height: 116px;
+    }
+    .slab {
+      height: 52px;
+      border-radius: 21px;
+    }
+    .word {
+      font-size: 25px;
+    }
+    .people {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      padding: 3px 0;
+    }
+    .about {
+      grid-column: 1 / -1;
+    }
+    .row {
+      min-height: 46px;
+    }
+    .main .go {
+      display: none;
+    }
+    .row + .main::before {
+      right: -134px;
+    }
+    .main[aria-current]:not(.work)::after {
+      right: auto;
+      left: calc(var(--mark) - 4px);
+      top: 0;
+    }
+    .quick {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 11px 0 0;
+    }
+    .quick a {
+      width: 42px;
+      height: 40px;
+    }
+    .quick span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .tabs {
+      margin-bottom: 7px;
+    }
+  }
+  /* The bar sits closer to the edge on narrow phones, so the glass under it does too. */
+  @container (max-width: 360px) {
+    > nav {
+      --gut: 8px;
+    }
+  }
+  @container (max-width: 339px) {
+    .app {
+      font-size: 10.6px;
+      letter-spacing: -0.02em;
+    }
+    .main {
+      gap: 9px;
+      padding-right: 3px;
+    }
+    .quick {
+      gap: 4px;
+      margin-right: 7px;
+    }
+    .quick a {
+      width: 40px;
+    }
+    .tabs a {
+      font-size: 10.5px;
+    }
+    .prints img:first-child {
+      display: none;
+    }
+  }
+  /* Turned sideways: the portrait and Portfolio on the left, the lists beside them. */
+  @container (min-aspect-ratio: 1.001) {
+    > nav {
+      --gut: max(12px, (100cqw - 1000px) / 2);
+    }
+    .pane {
+      display: grid;
+      grid-template: "work services" auto "work people" auto / minmax(0, 1fr) minmax(0, 1.1fr);
+      align-content: safe end;
+      gap: var(--gap) 12px;
+    }
+    .work {
+      grid-area: work;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+    }
+    .services {
+      grid-area: services;
+    }
+    .people {
+      grid-area: people;
+    }
+    .slab {
+      padding: 0 14px 0 18px;
+    }
+    .word {
+      font-size: clamp(25px, 5cqh, 34px);
+    }
+    .app {
+      font-size: clamp(11.5px, 1.55cqw, 13.5px);
+    }
+  }
+  @container (min-aspect-ratio: 1.001) and (max-height: 520px) {
+    .pane {
+      grid-template: "work services" auto "people people" auto / minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+    .prints {
+      display: none;
+    }
+    .quick {
+      gap: 6px;
+      margin-inline: 9px;
+    }
+    .quick a {
+      gap: 5px;
+      font-size: 13.5px;
+    }
+    .quick svg {
+      width: 17px;
+      height: 17px;
+    }
+  }
+  @container (min-aspect-ratio: 1.001) and (max-height: 520px) and (min-width: 720px) {
+    .pane {
+      grid-template: "work services people" 1fr / minmax(0, 0.84fr) minmax(0, 1.38fr) minmax(0, 0.94fr);
+      align-items: end;
+    }
+    .work {
+      align-self: stretch;
+    }
+    .app {
+      font-size: clamp(11.2px, 1.4cqw, 13px);
+    }
+    .row {
+      gap: 10px;
+      padding-right: 6px;
+    }
+    .row .go {
+      display: none;
+    }
+    .row[aria-current]:not(.work)::after {
+      right: auto;
+      left: calc(var(--mark) - 4px);
+      top: 0;
+    }
+    .quick {
+      gap: 5px;
+      margin-inline: 7px;
+    }
+    .quick a {
+      gap: 4px;
+      font-size: 13px;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    &.plain .glass {
+      background: #0c0c0b;
+      box-shadow: inset 0 0 0 1px #fff;
+    }
+    .row small {
+      color: #fff;
+    }
+  }
+  @media (forced-colors: active) {
+    &.plain {
+      background: Canvas;
+    }
+    .glass,
+    .slab,
+    .ico,
+    .quick a {
+      border: 1px solid;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0s !important;
+      animation: none !important;
+    }
+  }
+}
+@media (min-width: 1081px) {
+  .wc-phone-menu {
+    display: none;
+  }
+}
+@keyframes wc-phone-menu-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes wc-phone-menu-wait {
+  to {
+    opacity: 0.45;
+  }
+}

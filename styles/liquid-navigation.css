@@ -81,11 +81,6 @@
   .wc-ink-wipe { display: none; }
 }
 
-@keyframes wc-sheet-in {
-  from { opacity: 0; transform: translateY(-9px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 @keyframes wc-menu-orb {
   0%, 100% { border-radius: 48% 52% 51% 49% / 54% 48% 52% 46%; }
   50% { border-radius: 55% 45% 48% 52% / 46% 55% 45% 54%; }
@@ -205,8 +200,7 @@
       opacity 0.16s;
     opacity: 0;
   }
-  .tab,
-  .section-toggle {
+  .tab {
     position: relative;
     border: 0;
     background: transparent;
@@ -261,12 +255,39 @@
     border: 1px solid #ffffff66;
     background: #ffffff1f;
     border-radius: 50%;
+    touch-action: none; /* press, slide to a choice and let go */
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
   }
   .sheet-toggle[aria-expanded="true"] {
     background: #ffffff30;
   }
-  .panel,
-  .sheet {
+  .burger {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+  }
+  .burger path {
+    transition: transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s;
+  }
+  .burger path:first-child {
+    transform-origin: 10px 5.5px;
+  }
+  .burger path:last-child {
+    transform-origin: 10px 14.5px;
+  }
+  [aria-expanded="true"] > .burger path:first-child {
+    transform: translateY(4.5px) rotate(45deg);
+  }
+  [aria-expanded="true"] > .burger path:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  [aria-expanded="true"] > .burger path:last-child {
+    transform: translateY(-4.5px) rotate(-45deg);
+  }
+  .panel {
     position: relative;
     margin-top: 10px;
     border: 1px solid #ffffff56;
@@ -499,7 +520,6 @@
     font-size: 12px;
     font-weight: 700;
   }
-  .sheet,
   .sheet-toggle,
   [hidden] {
     display: none;
@@ -530,63 +550,16 @@
     .panel {
       display: none;
     }
-    .sheet-toggle,
-    .sheet:not([hidden]) {
+    .sheet-toggle {
       display: flex;
     }
     .bar > .brand {
       margin-right: auto;
     }
-    .scrim[data-open="true"] {
-      background: rgb(0 0 0 / 48%);
-    }
-    .sheet {
-      flex-direction: column;
-      gap: 6px;
-      padding: 10px;
-      max-height: calc(100dvh - 98px - env(safe-area-inset-bottom));
-      overflow-y: auto;
-      overflow-anchor: none;
-      overscroll-behavior: contain;
-      scrollbar-width: thin;
-      border-radius: 24px;
-      background: rgb(12 12 12 / 96%);
-      border-color: #ffffff30;
-      box-shadow: inset 0 1px 1px #ffffff24, 0 18px 44px #0006;
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
-      animation: wc-sheet-in 220ms var(--ease);
-    }
-    .sheet > * {
-      flex: none;
-    }
-    .sheet-work,
-    .sheet-row,
-    .sheet-shortcut {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      min-height: 48px;
-      padding: 0 14px;
-      color: var(--wc-off-white);
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-    .sheet :is(a, button) {
-      transition: transform 120ms var(--ease), background-color 150ms, color 150ms;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .sheet :is(a, button):active {
-      transform: scale(0.98);
-    }
-    .sheet svg {
-      flex: none;
-    }
   }
 
-  /* One finish for the project button at every width and its chrome counterpart in the sheet. */
-  :is(.brief, .sheet-work) {
+  /* One finish for the project button at every width. */
+  .brief {
     --blue: radial-gradient(ellipse at 76% 4%, #99e4ff, transparent 68%),
       linear-gradient(165deg, #68cfff, #369eff 62%, #68caff);
     --chrome: linear-gradient(112deg, transparent 6%, #fff9 20%, transparent 35% 55%, #fffd 77%, transparent 91%),
@@ -608,30 +581,13 @@
     -webkit-tap-highlight-color: transparent;
     transition: transform 150ms var(--ease);
   }
-  .sheet-work {
-    --orb-x: calc(100% - 37px);
-    --orb-size: 34px;
-    --orb: var(--blue-orb);
-    --active-orb: var(--silver-orb);
-    --pour: var(--blue);
-    min-height: 70px;
-    padding: 0 78px 0 22px;
-    border-radius: 999px;
-    font: 700 32px/1 var(--wc-font-display, var(--font-westcose-display)), sans-serif;
-    text-transform: uppercase;
-    background: var(--chrome);
-    box-shadow:
-      inset 0 1px 1px #fff, inset 0 -1px 2px #fff,
-      inset 0 0 0 2px #ffffff85, inset 0 0 6px 2px #2432448c,
-      0 3px 10px #0006;
-  }
-  :is(.brief, .sheet-work)::before,
-  :is(.brief, .sheet-work)::after {
+  .brief::before,
+  .brief::after {
     content: "";
     position: absolute;
     pointer-events: none;
   }
-  :is(.brief, .sheet-work)::before {
+  .brief::before {
     z-index: -1;
     inset: 0;
     border-radius: inherit;
@@ -640,7 +596,7 @@
     clip-path: circle(var(--reach, 0%) at var(--orb-x) 50%);
     transition: clip-path 460ms var(--ease);
   }
-  :is(.brief, .sheet-work)::after {
+  .brief::after {
     top: 50%;
     left: var(--orb-x);
     translate: -50% -50%;
@@ -651,127 +607,51 @@
     box-shadow: inset 0 1px 1px #fff9, 0 2px 5px #001431a8, 0 0 9px #dbffffbd;
     animation: wc-menu-orb 3.6s ease-in-out infinite;
   }
-  .sheet-work::after {
-    box-shadow: inset 0 1px 2px #fff, 0 1px 5px #02154591, 0 0 12px #008cff, 0 0 23px #009dff85;
-  }
-  :is(.brief, .sheet-work):is(:focus-visible, :active) {
+  .brief:is(:focus-visible, :active) {
     --reach: 145%;
     --lit-orb: var(--active-orb, var(--blue-orb));
   }
   @media (hover: hover) {
-    :is(.brief, .sheet-work):hover {
+    .brief:hover {
       --reach: 145%;
       --lit-orb: var(--active-orb, var(--blue-orb));
     }
   }
-  :is(.brief, .sheet-work):focus-visible {
+  .brief:focus-visible {
     outline: 2px solid #071522;
     outline-offset: -4px;
   }
-  :is(.brief, .sheet-work):active {
+  .brief:active {
     transform: scale(0.97);
   }
   /* The live finish (menu-metal.mjs): the hero button's chrome and blue, drawn on a
      canvas behind the label. The CSS finish above shows until it draws, and wherever it can't. */
-  :is(.brief, .sheet-work) > .metal {
+  .brief > .metal {
     position: absolute;
     z-index: -1;
     max-width: none;
     pointer-events: none;
   }
-  :is(.brief, .sheet-work):not([data-metal="on"]) > .metal {
+  .brief:not([data-metal="on"]) > .metal {
     visibility: hidden;
   }
-  :is(.brief, .sheet-work)[data-metal="on"] {
+  .brief[data-metal="on"] {
     background: none;
     box-shadow: none;
   }
-  /* The labels are pressed into the metal: shade along the top of each letter, light along the foot. */
+  /* The label is pressed into the metal: shade along the top of each letter, light along the foot. */
   .actions .brief[data-metal="on"] {
     text-shadow: 0 1px 0 rgb(214 242 255 / 42%);
   }
-  .sheet .sheet-work[data-metal="on"] {
-    text-shadow:
-      0 1px 0 rgb(255 255 255 / 72%),
-      0 -1px 0 rgb(0 18 44 / 22%);
-  }
-  :is(.brief, .sheet-work)[data-metal="on"]::before,
-  :is(.brief, .sheet-work)[data-metal="on"]::after {
+  .brief[data-metal="on"]::before,
+  .brief[data-metal="on"]::after {
     display: none;
   }
   /* The canvas squeezes the button itself when pressed. */
-  .sheet .sheet-work[data-metal="on"]:active,
   .actions .brief[data-metal="on"]:active {
     transform: none;
   }
 
-  @media (max-width: 1080px) {
-    .sheet-group + .sheet-group {
-      border-top: 1px solid #ffffff26;
-    }
-    .section-toggle {
-      width: 100%;
-      min-height: 52px;
-      padding: 0 14px;
-      justify-content: space-between;
-      font-size: 19px;
-      font-weight: 750;
-      letter-spacing: -0.04em;
-      border-radius: 12px;
-    }
-    .section-toggle .caret {
-      width: 18px;
-      height: 18px;
-    }
-    .sheet-body {
-      display: grid;
-      grid-template-rows: 1fr;
-      transition: grid-template-rows 200ms var(--ease);
-    }
-    .sheet-body[aria-hidden="true"] {
-      grid-template-rows: 0fr;
-    }
-    .sheet-list {
-      min-height: 0;
-      overflow: hidden;
-    }
-    .sheet-row {
-      position: relative;
-    }
-    .sheet-row + .sheet-row::before {
-      content: "";
-      position: absolute;
-      inset: 0 14px auto 48px;
-      height: 1px;
-      background: #ffffff12;
-    }
-    .sheet-row svg:first-child {
-      color: #d9d6ce;
-    }
-    .sheet-row svg:last-child {
-      margin-left: auto;
-      color: #a3a3a3;
-    }
-    .sheet-shortcut {
-      padding-left: 48px;
-      gap: 6px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--wc-signal-bright);
-    }
-    .sheet :is(.sheet-row, .sheet-shortcut, .section-toggle):is(:active, :focus-visible),
-    .sheet-row[aria-current] {
-      background: #ffffff10;
-      border-radius: 10px;
-    }
-    .sheet-row[aria-current] svg:first-child {
-      color: var(--wc-signal-bright);
-    }
-    .sheet :is(.sheet-work, .sheet-shortcut)[aria-current] {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-  }
   @media (max-width: 389px) {
     .brand {
       gap: 5px;
@@ -809,13 +689,11 @@
     .bar {
       background: #252525;
     }
-    .panel,
-    .sheet {
+    .panel {
       background: #222;
     }
     .bar,
-    .panel,
-    .sheet {
+    .panel {
       backdrop-filter: none !important;
       box-shadow: none;
     }
@@ -838,8 +716,7 @@
   .inside:has(.directory:only-child) {
     grid-template-columns: 1fr;
   }
-  .tab[aria-current],
-  .section-toggle[aria-current] {
+  .tab[aria-current] {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
@@ -859,34 +736,21 @@
     padding: 1rem;
     background: #222;
   }
-  @media (min-width: 1081px) {
-    .section-toggle {
-      display: none;
-    }
-  }
   @media (forced-colors: active) {
     @media (prefers-color-scheme: light) {
       .brand img {
         filter: brightness(0);
       }
     }
-    .sheet .sheet-row svg {
-      color: LinkText;
-    }
-    :is(.brief, .sheet-work)::before,
-    :is(.brief, .sheet-work)::after {
+    .brief::before,
+    .brief::after {
       display: none;
     }
     .brief {
       padding-inline: 14px;
     }
-    .sheet-work {
-      padding-inline: 18px;
-      border: 2px solid LinkText;
-    }
     .bar,
     .panel,
-    .sheet,
     .brief,
     .pill {
       background: Canvas;
