@@ -1,0 +1,268 @@
+{
+  "tools": [
+    {
+      "id": "procreate",
+      "name": "Procreate",
+      "alt": "The logo as a pencil sketch on paper",
+      "description": "Most things start as a drawing. I work out the lettering, the pose and the layout by hand, then build on top of it.",
+      "uses": [
+        "Sketches",
+        "Linework",
+        "Illustration"
+      ]
+    },
+    {
+      "id": "illustrator",
+      "name": "Illustrator",
+      "alt": "The logo as a vector shape with its anchor points showing",
+      "description": "Then I rebuild it as clean vector so it stays sharp at any size. You’re looking at every point in my logo. Go ahead, grab one.",
+      "uses": [
+        "Logos",
+        "Lettering",
+        "Patterns",
+        "Dielines"
+      ]
+    },
+    {
+      "id": "photoshop",
+      "name": "Photoshop",
+      "alt": "The logo as a neon sign on a brick wall",
+      "description": "This is where the art gets light, texture and somewhere to live. Turn the layers off and you’ll see what each one does.",
+      "uses": [
+        "Mockups",
+        "Product images",
+        "Textures"
+      ]
+    },
+    {
+      "id": "print-setup",
+      "name": "Print setup",
+      "alt": "The logo printed in four inks with registration marks",
+      "description": "A press lays down one ink at a time. I split the art into plates, add the trim and bleed, and make sure it all lines up before it goes to the printer.",
+      "uses": [
+        "Screen print",
+        "DTF",
+        "Packaging",
+        "Cards & signs"
+      ]
+    },
+    {
+      "id": "embroidery",
+      "name": "Embroidery",
+      "alt": "The logo sewn in raised satin stitch on black twill",
+      "description": "I draw the art and size it for thread, then a digitizer turns it into stitches. These are the real ones from my cap, in sewing order.",
+      "uses": [
+        "Caps",
+        "Patches",
+        "Polos"
+      ]
+    },
+    {
+      "id": "threejs",
+      "name": "Three.js",
+      "alt": "The logo as a polished metal 3D model",
+      "description": "Same vector, now with depth. I fit artwork onto 3D models for games and the web, then check it where a player would see it.",
+      "uses": [
+        "Game textures",
+        "Shirts & decks",
+        "3D for the web"
+      ]
+    },
+    {
+      "id": "html-css",
+      "name": "HTML & CSS",
+      "alt": "The logo spelled out of lines of code",
+      "description": "I build the websites too. Those letters are spelled out of this page’s own stylesheet. Change a value and watch.",
+      "uses": [
+        "Websites",
+        "Next.js",
+        "WordPress"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "service": "logo-design",
+      "title": "Logo design",
+      "description": "One mark that holds up on a pen, a patch and the side of a building.",
+      "deliverables": "Vector master, color and one-color versions, print and screen files",
+      "tools": "Procreate, Illustrator",
+      "src": "/experience/capabilities/patch.svg",
+      "alt": "Round WestCose patch",
+      "caption": "WestCose patch",
+      "style": {
+        "--bg": "#f15a17",
+        "--fit": "contain",
+        "--in": "13%"
+      }
+    },
+    {
+      "service": "brand-identity",
+      "title": "Brand identity",
+      "description": "Everything around the logo, so your cap, your card and your website look like the same company.",
+      "deliverables": "A logo family, colors, type, patterns and where to use them",
+      "tools": "Illustrator, Photoshop",
+      "src": "/api/proof-media/service-identity-cap-heather.webp",
+      "alt": "White WestCose script on a heather gray cap",
+      "caption": "Cap mockup",
+      "style": {
+        "--bg": "#fff",
+        "--zoom": "1.3"
+      }
+    },
+    {
+      "service": "illustration",
+      "title": "Illustration",
+      "description": "Big, detailed drawings for shirt backs, posters and walls.",
+      "deliverables": "Final art sized for where it’s going, plus a mockup to approve",
+      "tools": "Procreate, Illustrator, Photoshop",
+      "src": "/api/proof-media/shirt-art.webp",
+      "alt": "Low Tide, High Risk illustration with West Cose lettering",
+      "caption": "Low Tide, High Risk",
+      "style": {
+        "--bg": "#0f1111",
+        "--fit": "contain",
+        "--in": "5%"
+      }
+    },
+    {
+      "service": "web-interface",
+      "title": "Web design",
+      "description": "Websites that work on a phone first and don’t look like a template.",
+      "deliverables": "A designed and built site, with a walkthrough for updating it",
+      "tools": "HTML & CSS, Next.js, WordPress",
+      "src": "/experience/capabilities/web.webp",
+      "alt": "WestCose Designs homepage",
+      "caption": "This website",
+      "style": {
+        "--pos": "0 30%"
+      }
+    },
+    {
+      "service": "game-artwork",
+      "title": "Game artwork",
+      "description": "Signs, shirts, decks and menus that hold up when a player walks right up to them.",
+      "deliverables": "Textures fitted to your models, checked in the game",
+      "tools": "Illustrator, Photoshop, Three.js",
+      "src": "/api/proof-media/shop-front.webp",
+      "alt": "The WestCose shop inside WestCose World",
+      "caption": "WestCose World, in the game",
+      "style": {
+        "--pos": "52% 50%",
+        "--zoom": "1.07",
+        "--from": "50% 0"
+      }
+    },
+    {
+      "service": "apparel-merchandise",
+      "title": "Apparel & merch",
+      "description": "Tees, hoodies and hats, from the first drawing to the file your printer asks for.",
+      "deliverables": "Sized print files, separations, placement proofs and mockups",
+      "tools": "Illustrator, Photoshop, print setup",
+      "src": "/api/proof-media/westcose-summer-2026-westcose-designs-sign-flat-lay.webp",
+      "alt": "Black WestCose Designs sign tee laid flat on a desk",
+      "caption": "Shirt mockup",
+      "style": {}
+    },
+    {
+      "service": "packaging-labels",
+      "title": "Packaging & labels",
+      "description": "Art built on your printer’s template, with the folds and cuts already worked out.",
+      "deliverables": "A proof with measurements and a production PDF",
+      "tools": "Illustrator, print setup",
+      "src": "/experience/capabilities/sticker-fold.png",
+      "alt": "Dead Coast Sticker Pack carton",
+      "caption": "Studio concept",
+      "style": {
+        "--bg": "#d9d2c3",
+        "--fit": "contain",
+        "--in": "9%"
+      }
+    },
+    {
+      "service": "print-design",
+      "title": "Cards, flyers & signs",
+      "description": "The everyday printed stuff, designed well and set up right the first time.",
+      "deliverables": "Print-ready PDFs with bleed, color and finishing notes",
+      "tools": "Illustrator, print setup",
+      "src": "/api/proof-media/westcose-stationery-plastic-card-red.webp",
+      "alt": "Red and black marbled WestCose card",
+      "caption": "WestCose card",
+      "style": {
+        "--pos": "100% 50%"
+      }
+    }
+  ],
+  "shelves": [
+    {
+      "title": "Draw and design",
+      "items": [
+        {
+          "name": "Illustrator",
+          "description": "Logos, lettering, repeat patterns and packaging.",
+          "href": "#illustrator"
+        },
+        {
+          "name": "Photoshop",
+          "description": "Mockups, product images, textures and separations.",
+          "href": "#photoshop"
+        },
+        {
+          "name": "Procreate",
+          "description": "Sketches, linework and finished drawings.",
+          "href": "#procreate"
+        },
+        {
+          "name": "After Effects",
+          "description": "Logo reveals and short promo clips."
+        }
+      ]
+    },
+    {
+      "title": "Print and production",
+      "items": [
+        {
+          "name": "Color separations",
+          "description": "Spot color and halftone plates for screen printing.",
+          "href": "#print-setup"
+        },
+        {
+          "name": "Dielines and preflight",
+          "description": "Trim, bleed, folds and your printer’s PDF spec."
+        },
+        {
+          "name": "DTF files",
+          "description": "Set up to your print shop’s spec, ready to run."
+        },
+        {
+          "name": "Embroidery artwork",
+          "description": "Cleaned up and sized, ready for the digitizer.",
+          "href": "#embroidery"
+        }
+      ]
+    },
+    {
+      "title": "Build",
+      "items": [
+        {
+          "name": "HTML, CSS & JavaScript",
+          "description": "Everything on this page.",
+          "href": "#html-css"
+        },
+        {
+          "name": "React & Next.js",
+          "description": "Full websites and the tools behind them."
+        },
+        {
+          "name": "WordPress & Divi",
+          "description": "Sites the owner can update without calling me."
+        },
+        {
+          "name": "Three.js",
+          "description": "3D for the web, and the engine under WestCose World.",
+          "href": "#threejs"
+        }
+      ]
+    }
+  ]
+}

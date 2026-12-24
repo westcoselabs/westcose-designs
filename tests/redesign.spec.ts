@@ -129,7 +129,7 @@ test("active groups cover flat services and Studio pages and the header follows 
   for (const [route, theme] of [
     ["/services/game-artwork/", "dark"],
     ["/portfolio/kern-energy/", "light"],
-    ["/capabilities/", "light"],
+    ["/capabilities/", "dark"],
   ]) {
     await page.goto(route);
     await expect(page.locator("[data-site-header]")).toHaveAttribute("data-nav-theme", theme);
