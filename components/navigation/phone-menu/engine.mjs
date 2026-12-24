@@ -1,12 +1,13 @@
 /* The phone menu's picture. The homepage's Low Tide portrait, close up, with the menu's cards set on
  * glass in front of it: they bend the drawing at their edges, frost it in the middle, and carry the
  * homepage service cards' bright rim and travelling light (CARD in home/motion/molten/stage.mjs).
- * Portfolio is the homepage's Ember button.
+ * Portfolio uses the homepage button's movement with the menu's gold finish.
  *
  * It is one canvas over the page. A lens of the sunglasses can be see-through, and that is how the
  * menu opens and closes: you look out at the page through the glass.
  */
 import { HEAD, METAL } from "../../home/motion/molten/glsl.mjs";
+import { MENU_GOLD } from "../menu-gold.mjs";
 import ART from "./art.json";
 
 const ROOT = "/experience/menu/";
@@ -81,13 +82,15 @@ vec4 pane(vec2 p0,vec4 card,float seed){
   vec3 c; if(k>.0){ float s=.10+.34*k; c=vec3(behind(p0+off*(1.+s*.35),3.4).r,behind(p0+off,3.4).g,behind(p0+off*(1.-s*.35),3.4).b); } else c=behind(p0+off,3.9);
   c=mix(c,melted(p0+off*.5,5.4),.62*(1.-k*.6)); c*=vec3(.94,.95,.92); c*=.62/(.62+max(dot(c,vec3(.3,.59,.11))-.06,0.));   // bright skin is held back so white type stays easy to read
  
-  c=mix(c,vec3(.040,.030,.024),.47+.12*uv.y-.22*k*k);
-  c+=vec3(.75,.95,1.)*(.045*exp(-dist*.055)*smoothstep(.35,-.8,p.y/b.y)+.012);
-  vec2 q=uv+.05*vec2(sin(uv.y*5.+t*.7*live+seed),sin(uv.x*5.5-t*.55*live)); c+=vec3(1.,.50,.16)*exp(-pow((q.x-.5)/.5,2.)-pow((q.y-1.05)/.5,2.))*.15;
-  vec2 ld=(p0-lamp.xy)/vec2(95.,62.); c+=vec3(1.,.52,.20)*exp(-dot(ld,ld))*lamp.z*.17;
+  // Smoked glass with a gold edge. Only shade the panes, leaving the portrait untouched.
+  c=mix(c,vec3(.028,.027,.024),.89+.04*uv.y-.19*k*k);
+  c+=vec3(1.,.96,.88)*(.045*exp(-dist*.055)*smoothstep(.35,-.8,p.y/b.y)+.055*bell(uv.x+uv.y*.29,.23));
+  vec2 q=uv+.05*vec2(sin(uv.y*5.+t*.7*live+seed),sin(uv.x*5.5-t*.55*live)); c+=vec3(1.,.78,.35)*exp(-pow((q.x-.93)/.46,2.)-pow((q.y-1.05)/.5,2.))*.09;
+  vec2 ld=(p0-lamp.xy)/vec2(95.,62.); c+=vec3(1.,.79,.38)*exp(-dot(ld,ld))*lamp.z*.17;
   float top=pow(max(dot(outw,normalize(vec2(-.35,-1.))),0.),3.), bot=pow(max(dot(outw,normalize(vec2(.35,1.))),0.),4.), lip=bell(dist-1.4,1.05), inner=bell(dist-4.6,3.), ang=atan(p.y/b.y,p.x/b.x);
-  float cp=fract(ang*.15915494+.5-t*.05*live+seed*.29), comet=(exp(-cp*60.)+exp(-(1.-cp)*6.))*.62; vec3 rim=mix(vec3(.88,.94,.94),spectrum(ang*2.+t*.2*live+seed),.10);
-  c+=rim*lip*(.24+top*.85+bot*.45+comet*.85)+rim*inner*(top*.17+comet*.15)+mix(vec3(1.),vec3(1.,.5,.16),.6)*bell(dist-9.,4.2)*bot*.13+pow(1.-z,3.)*.08;
+  float cp=fract(ang*.15915494+.5-t*.05*live+seed*.29), comet=(exp(-cp*60.)+exp(-(1.-cp)*6.))*.62;
+  vec3 rim=mix(vec3(1.,.74,.30),vec3(1.,.95,.76),sat(top+bot+comet)) + .05*spectrum(ang*2.+t*.2*live+seed);
+  c+=rim*lip*(.20+top*.72+bot*.45+comet*.85)+rim*inner*(top*.11+comet*.15)+vec3(1.,.79,.40)*bell(dist-9.,4.2)*bot*.08+pow(1.-z,3.)*.07;
   float a=smoothstep(aa,-aa,d); return vec4(c*a,a+(1.-a)*sh); }
 
 void main(){
@@ -127,8 +130,8 @@ void main(){
   c=max(c,0.)*(1.-G0.a)+G0.rgb; alpha=alpha*(1.-G0.a)+G0.a;
   o=vec4(dither(max(c,0.)),alpha); if(alpha<.003) o=vec4(0.); }`;
 
-// Portfolio: the homepage's Ember button ("View our work") as a card, with the name pressed into it.
-const TYPE = HEAD + METAL + `
+// Portfolio: gold with the name pressed into it.
+const TYPE = HEAD + METAL + MENU_GOLD + `
 uniform sampler2D glyphs; uniform vec4 box, slab; uniform float heat, show, live, press, rad;
 float sd(vec2 p){ vec2 u=(p-box.xy)/box.zw; return any(greaterThan(abs(u-.5),vec2(.5)))?-20.:textureLod(glyphs,u,0.).r; }
 float pill(vec2 p,vec2 b){ float R=min(rad,b.y); vec2 q=abs(p)-b+R; return min(max(q.x,q.y),0.)+length(max(q,0.))-R; }
@@ -138,16 +141,17 @@ void main(){
   // off the button: the light it throws, a thin edge below it, and its shadow
   float lip=pill(q-vec2(0.,4.*(1.-press)),b), under=smoothstep(aa,-aa,lip)*(1.-a);
   float glow=exp(-max(d,0.)/(13.+9.*press))*(.40+.28*press)*on*smoothstep(46.,14.,d), shade=.62*exp(-max(pill(q-vec2(0.,11.),b-3.),0.)/13.)*smoothstep(46.,14.,d);
-  vec3 side=mix(vec3(.60,.17,.02),vec3(.30,.07,.01),smoothstep(b.y*.4,b.y+4.,q.y));
-  if(a<=0.){ vec3 g=vec3(1.,.34,.07)*glow*(1.-under)+side*under; float al=max(under,shade); if(al<.004&&glow<.004){ o=vec4(0.); return; } o=vec4(dither(g)*show,al*show); return; }
+  vec3 side=mix(vec3(.72,.53,.22),vec3(.26,.18,.06),smoothstep(b.y*.4,b.y+4.,q.y));
+  if(a<=0.){ vec3 g=vec3(.57,.43,.17)*glow*(1.-under)+side*under; float al=max(under,shade); if(al<.004&&glow<.004){ o=vec4(0.); return; } o=vec4(dither(g)*show,al*show); return; }
   vec2 e=vec2(.75,0.), out_=normalize(vec2(pill(q+e,b)-pill(q-e,b),pill(q+e.yx,b)-pill(q-e.yx,b))+1e-5), uv=q/b*.5+.5;
   vec3 c=ember(uv,max(-d,0.),-out_,b.y*.62,t*.7*live,0.,vec2(.5+.44*sin(t*.42*live),.3),.22+.55*press);
+  c=menuGold(uv,c);
   // a slow glint, as on the homepage's lettering, and the heat running in from the left as it opens
   float gx=fract(t*.09*live+.35)*3.-1.; c+=vec3(1.,.93,.8)*bell(uv.x-gx+(uv.y-.5)*.10,.030)*.55; float run=heat*1.5-uv.x*.6; c+=vec3(1.,.86,.62)*bell(run-.15,.06)*(1.-heat)*1.3;
   // the letters: ink, sunk a little, with light on their lower edge
   float g=sd(px-vec2(0.,1.5*press)), l=smoothstep(-aa,aa,g), low=smoothstep(-aa,aa,sd(px-vec2(0.,1.5*press+1.5)));
-  c+=vec3(1.,.80,.50)*low*(1.-l)*.55; c=mix(c,vec3(.085,.030,.014)+vec3(.16,.05,.01)*sat(1.-g/2.2)*(1.-low),l);
-  c=mix(vec3(.957,.380,.114)*(1.-l*.9),c,on);
+  c+=vec3(1.,.95,.72)*low*(1.-l)*.55; c=mix(c,vec3(.11,.07,.012)+vec3(.16,.11,.02)*sat(1.-g/2.2)*(1.-low),l);
+  c=mix(vec3(.91,.74,.38)*(1.-l*.9),c,on);
   o=vec4(mix(side*under,dither(knee(c)),a)*show,max(a,under)*show); }`;
 
 const same = (a, b) => a && a.length === b.length && a.every((v, i) => v === b[i]);

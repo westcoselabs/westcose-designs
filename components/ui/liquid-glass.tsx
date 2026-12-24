@@ -3,6 +3,7 @@
 import {
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -16,7 +17,8 @@ import {
  * curve and a thin key light on the top and bottom edges.
  *
  * The bevel is rasterized to a displacement map and applied to the live page
- * with `backdrop-filter: url()`; the rim light is drawn from the same field.
+ * with `backdrop-filter: var(--wc-refraction)` on the parent surface. The rim
+ * light is drawn from the same field.
  * Chromium refracts the real backdrop. Other engines keep the frosted tint and
  * the rim, which CSS supplies. Children render crisp above the material.
  */
@@ -31,8 +33,8 @@ type Maps = {
 
 const MARGIN = 0.5333;
 const BLUR_SIGMA = 1.2;
-const DISPERSION = 0.035;
-const MAX_DPR = 2;
+// Reuse the bar and recent dropdown sizes across route and section changes.
+const recentMaps = new Map<string, Maps>();
 
 function bias(u: number, amount: number) {
   return (amount * u) / Math.max(amount * u + (1 - amount) * (1 - u), 1e-5);
@@ -79,16 +81,18 @@ function rasterize(
   width: number,
   height: number,
   radius: number,
-  dpr: number,
 ): Maps | null {
-  const pw = Math.max(1, Math.round(width * dpr));
-  const ph = Math.max(1, Math.round(height * dpr));
+  const key = `${width}x${height}@${radius}`;
+  const cached = recentMaps.get(key);
+  if (cached) return cached;
+  // One sample per CSS pixel is enough for the 1.2px frost.
   const displacementCanvas = document.createElement("canvas");
   const rimCanvas = document.createElement("canvas");
-  displacementCanvas.width = rimCanvas.width = pw;
-  displacementCanvas.height = rimCanvas.height = ph;
-  const dctx = displacementCanvas.getContext("2d");
-  const rctx = rimCanvas.getContext("2d");
+  displacementCanvas.width = rimCanvas.width = width;
+  displacementCanvas.height = rimCanvas.height = height;
+  // Both bitmaps go straight back to the CPU for PNG encoding.
+  const dctx = displacementCanvas.getContext("2d", { willReadFrequently: true });
+  const rctx = rimCanvas.getContext("2d", { willReadFrequently: true });
   if (!dctx || !rctx) return null;
 
   const r = Math.min(radius, width / 2, height / 2);
@@ -100,17 +104,25 @@ function rasterize(
     (80 + 10 * Math.min(1, Math.max(0, (m - 96) / 96)));
   const scale = 2 * amount;
 
-  const displacement = dctx.createImageData(pw, ph);
-  const rim = rctx.createImageData(pw, ph);
+  const displacement = dctx.createImageData(width, height);
+  const rim = rctx.createImageData(width, height);
   const dd = displacement.data;
   const rd = rim.data;
   const eps = 0.5;
-
-  for (let py = 0; py < ph; py++) {
-    const y = (py + 0.5) / dpr;
-    for (let px = 0; px < pw; px++) {
-      const x = (px + 0.5) / dpr;
-      const i = (py * pw + px) * 4;
+  // Between corners the cross section is constant. Copy complete RGBA
+  // pixels along each straight run instead of evaluating the field again.
+  const edge = Math.ceil(Math.max(r, bevelHeight) + 2);
+  const pixels = [new Uint32Array(dd.buffer), new Uint32Array(rd.buffer)];
+  for (let py = 0; py < height; py++) {
+    const row = py * width;
+    if (py > edge && py < height - edge) {
+      for (const map of pixels) map.copyWithin(row, row - width, row);
+      continue;
+    }
+    const y = py + 0.5;
+    for (let px = 0; px < width; px++) {
+      const x = px + 0.5;
+      const i = (row + px) * 4;
       let d = insideDistance(x, y, width, height, r);
       let gx =
         insideDistance(x + eps, y, width, height, r) -
@@ -145,17 +157,24 @@ function rasterize(
       rd[i + 1] = 255;
       rd[i + 2] = 255;
       rd[i + 3] = Math.round(alpha * 255);
+      if (px === edge && width > edge * 2 + 1) {
+        for (const map of pixels) map.fill(map[row + px], row + px + 1, row + width - edge);
+        px = width - edge - 1;
+      }
     }
   }
   dctx.putImageData(displacement, 0, 0);
   rctx.putImageData(rim, 0, 0);
-  return {
+  const maps = {
     width,
     height,
     displacement: displacementCanvas.toDataURL("image/png"),
     rim: rimCanvas.toDataURL("image/png"),
     scale,
   };
+  if (recentMaps.size >= 4) recentMaps.delete(recentMaps.keys().next().value!);
+  recentMaps.set(key, maps);
+  return maps;
 }
 
 function detectBackdropRefraction() {
@@ -191,7 +210,6 @@ export function LiquidGlass({
   const filterId = `wc-glass-${id}`;
   const rootRef = useRef<HTMLDivElement>(null);
   const [maps, setMaps] = useState<Maps | null>(null);
-  const [refracts, setRefracts] = useState(false);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -203,22 +221,17 @@ export function LiquidGlass({
     ];
     let capable = false;
     let frame = 0;
-    let last = "";
     const render = () => {
       frame = 0;
       if (!capable) return;
       const rect = root.getBoundingClientRect();
       const width = Math.round(rect.width);
       const height = Math.round(rect.height);
-      if (width < 2 || height < 2) return;
+      if (width < 12 || height < 12) return;
       const computed = getComputedStyle(root).borderTopLeftRadius;
       const corner =
         radius ?? (parseFloat(computed) || Math.min(width, height) / 2);
-      const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
-      const key = `${width}x${height}@${corner}@${dpr}`;
-      if (key === last) return;
-      last = key;
-      setMaps(rasterize(width, height, corner, dpr));
+      setMaps(rasterize(width, height, corner));
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(render);
@@ -227,9 +240,12 @@ export function LiquidGlass({
     observer.observe(root);
     const preferenceChanged = () => {
       capable = strength > 0 && detectBackdropRefraction() && !preferences.some(query => query.matches);
-      setRefracts(capable);
-      if (capable) { last = ""; schedule(); }
-      else { cancelAnimationFrame(frame); frame = 0; setMaps(null); }
+      if (capable) schedule();
+      else {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        setMaps(null);
+      }
     };
     preferences.forEach(query => query.addEventListener("change", preferenceChanged));
     preferenceChanged();
@@ -240,8 +256,17 @@ export function LiquidGlass({
     };
   }, [radius, strength]);
 
-  const active = refracts && maps && strength > 0;
+  const active = maps !== null && strength > 0;
   const scale = maps ? maps.scale * strength : 0;
+
+  // A nested backdrop cannot see through an isolated glass surface. Apply
+  // the filter to the surface itself and frost the page before bending it.
+  useLayoutEffect(() => {
+    const surface = rootRef.current?.parentElement;
+    if (!active || !surface) return;
+    surface.style.setProperty("--wc-refraction", `blur(${BLUR_SIGMA}px) url(#${filterId})`);
+    return () => { surface.style.removeProperty("--wc-refraction"); };
+  }, [active, filterId]);
 
   return (
     <div
@@ -274,63 +299,12 @@ export function LiquidGlass({
             <feDisplacementMap
               in="SourceGraphic"
               in2="map"
-              scale={scale * (1 - DISPERSION)}
-              xChannelSelector="R"
-              yChannelSelector="G"
-              result="red"
-            />
-            <feColorMatrix
-              in="red"
-              type="matrix"
-              values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
-              result="redOnly"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="map"
               scale={scale}
               xChannelSelector="R"
               yChannelSelector="G"
-              result="green"
-            />
-            <feColorMatrix
-              in="green"
-              type="matrix"
-              values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"
-              result="greenOnly"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="map"
-              scale={scale * (1 + DISPERSION)}
-              xChannelSelector="R"
-              yChannelSelector="G"
-              result="blue"
-            />
-            <feColorMatrix
-              in="blue"
-              type="matrix"
-              values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
-              result="blueOnly"
-            />
-            <feComposite
-              in="redOnly"
-              in2="greenOnly"
-              operator="arithmetic"
-              k2="1"
-              k3="1"
-              result="rg"
-            />
-            <feComposite
-              in="rg"
-              in2="blueOnly"
-              operator="arithmetic"
-              k2="1"
-              k3="1"
               result="refracted"
             />
-            <feGaussianBlur in="refracted" stdDeviation={BLUR_SIGMA} result="frosted" />
-            <feColorMatrix in="frosted" type="saturate" values="1.06" result="vivid" />
+            <feColorMatrix in="refracted" type="saturate" values="1.06" result="vivid" />
             <feComponentTransfer in="vivid">
               <feFuncR type="linear" slope="0.955" intercept="0.125" />
               <feFuncG type="linear" slope="0.955" intercept="0.125" />
@@ -339,17 +313,6 @@ export function LiquidGlass({
           </filter>
         </svg>
       )}
-      <div
-        className="wc-glass-lens__refract"
-        style={
-          active
-            ? ({
-                backdropFilter: `url(#${filterId})`,
-                WebkitBackdropFilter: `url(#${filterId})`,
-              } as CSSProperties)
-            : undefined
-        }
-      />
       <div className="wc-glass-lens__tint" />
       <div
         className="wc-glass-lens__rim"

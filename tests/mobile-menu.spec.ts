@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import sharp from "sharp";
 
 // The menu is drawn with WebGL. Ask for the real GPU, so these check what a phone shows.
 test.use({
@@ -56,6 +57,29 @@ async function slide(page: Page, from: { x: number; y: number }, to: () => Promi
   }
   await touch("touchEnd");
 }
+
+test("the mobile header stays gold before opening, while open and after closing", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await visit(page, "/");
+  const project = page.locator(".wc-glass-menu .brief");
+  const expectGold = async () => {
+    await expect(toggle(page)).toHaveCSS("color", "rgb(255, 223, 145)");
+    await expect(project).toHaveCSS("color", "rgb(28, 18, 3)");
+    // Check the pixels too. The animated canvas can cover a correct CSS fallback.
+    const rgb = await sharp(await project.screenshot()).removeAlpha().raw().toBuffer();
+    let gold = 0;
+    for (let i = 0; i < rgb.length; i += 3) {
+      if (rgb[i] > 160 && rgb[i + 1] > 100 && rgb[i] > rgb[i + 2] + 45) gold++;
+    }
+    expect(gold).toBeGreaterThan((rgb.length / 3) * 0.35);
+  };
+  await expectGold();
+  await open(page);
+  await expectGold();
+  await toggle(page).tap();
+  await expectClosed(page);
+  await expectGold();
+});
 
 test("every choice is a real, clearly named link", async ({ page }) => {
   await visit(page, "/contact-us/");

@@ -1,4 +1,23 @@
-/* Shared optical layers are also used by the portfolio filters. */
+/* The desktop and phone menus share the same gold finish. */
+.wc-phone-menu,
+.wc-site-header.wc-glass-menu {
+  --menu-ink: #1c1203;
+  --menu-gold: #ffdf91;
+  --menu-foil:
+    linear-gradient(112deg, #a76c161a, #fff9d499 27%, transparent 49%, #fff2b5b3 80%, transparent),
+    linear-gradient(175deg, #f9d577, #ffea9c 28%, #d29d40 58%, #ffda7f 85%, #fff0b8);
+  --menu-edge: linear-gradient(134deg, #c99844 1%, #fff8d9 10%, #936827 21%, #73562380 35%,
+    #ffea9eac 48%, #6743148c 68%, #ffd473 83%, #fff5d5 92%, #a66c15);
+  --menu-bevel:
+    0 5px 9px #000a, 0 0 15px #e9bc613d, inset 0 2px 3px #fffb, inset 0 -3px 3px #705122,
+    inset 3px 0 4px #fff6, inset -2px 0 4px #fff8;
+  --menu-tile:
+    radial-gradient(ellipse at 50% 120%, #e9bc6138, transparent 65%),
+    repeating-conic-gradient(from 3deg at 50% 54%, #ffffff09 0 7.5deg, transparent 7.5deg 15deg),
+    linear-gradient(158deg, #fff0c33b, #fff5db09 43%, transparent 61%, #b37c212e), #0c0b0a;
+  --menu-tile-shadow: inset 0 3px 5px #ffffff14, inset 0 -2px 3px #ffffff12, 0 4px 8px #0009;
+}
+
 /* Liquid glass lens: refraction layer, tint, rim light. */
 .wc-glass-lens {
   position: absolute;
@@ -15,17 +34,11 @@
   overflow: hidden;
 }
 
-.wc-glass-lens__refract,
 .wc-glass-lens__tint,
 .wc-glass-lens__rim {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-}
-
-.wc-glass-lens__refract {
-  -webkit-backdrop-filter: blur(16px) saturate(128%);
-  backdrop-filter: blur(16px) saturate(128%);
 }
 
 .wc-glass-lens__tint {
@@ -88,12 +101,12 @@
 
 .wc-site-header.wc-glass-menu {
   padding: 0;
-  color: #eceeeb;
+  color: #fff9ed;
   font:
     500 15px/1.45 var(--wc-font-body, var(--font-westcose-body)),
     sans-serif;
-  --muted: #dddeda;
-  --line: #e4eff139;
+  --muted: #dfd6c5;
+  --line: #ffdf9138;
   --ease: cubic-bezier(0.22, 0.79, 0.22, 1);
   .dock {
     pointer-events: auto;
@@ -189,11 +202,11 @@
     left: 0;
     height: 44px;
     border-radius: 24px;
-    background: linear-gradient(166deg, #ffffff37, #ffffff14 60%, #ffffff25);
+    background: linear-gradient(172deg, #ffdf9135, #ffdf9109 44%, transparent 60%, #e9bc6124), #100f0c;
     box-shadow:
-      inset 0 1.5px 2px #ffffff88,
-      inset 0 -1px 2px #ffffff68,
-      0 1px 4px #0004;
+      inset 0 1.5px 2px #fff3d044,
+      inset 0 -1px 2px #f3bc4936,
+      0 2px 6px #0007;
     transition:
       transform 0.26s var(--ease),
       width 0.26s var(--ease),
@@ -223,11 +236,14 @@
   .caret {
     width: 13px;
     height: 13px;
-    color: currentColor;
+    color: var(--menu-gold);
     transition: transform 0.2s;
   }
   [aria-expanded="true"] > .caret {
     transform: rotate(180deg);
+  }
+  .tab[aria-expanded="true"] {
+    color: var(--menu-gold);
   }
   .actions {
     display: flex;
@@ -289,18 +305,54 @@
   }
   .panel {
     position: relative;
-    margin-top: 10px;
-    border: 1px solid #ffffff56;
+    border: 1px solid transparent;
     border-radius: 28px;
-    background:
-      var(--glass-rim, none) center / 100% 100% no-repeat,
-      rgb(18 18 18 / 76%);
-    -webkit-backdrop-filter: blur(7px);
-    backdrop-filter: var(--live-optics, blur(1px)) blur(6px);
-    box-shadow:
-      inset 0 1px 2px #ffffff52,
-      inset 0 -1px 2px #ffffff28,
-      0 18px 48px #0006;
+    overflow: hidden;
+    --wc-glass-tint:
+      radial-gradient(ellipse 70% 65% at 96% 113%, #e9bc6126, transparent),
+      linear-gradient(118deg, #ffffff0d, transparent 17% 34%, #ffffff06 40%, transparent 56%),
+      linear-gradient(180deg, #100e0b66, #0b0a09ed 23px, #080807ed calc(100% - 23px), #100d0766);
+  }
+  .panel .wc-glass-lens__tint {
+    mask-image: linear-gradient(90deg, #0005, #000 21px, #000 calc(100% - 21px), #0005);
+  }
+  /* The tint sits above the lens. Blurring the whole panel after refraction
+     would soften the bevel along with the page underneath it. */
+  &[data-desktop] .bar {
+    --wc-glass-tint:
+      linear-gradient(163deg, #fff4da12, transparent 50%, #ffdf910c),
+      linear-gradient(#0b090778, #0b0907cc 20px, #0b0907cc calc(100% - 20px), #0b090770);
+    color: #fff9ed;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: 0 6px 22px #0006;
+  }
+  &[data-desktop] :is(.bar, .panel) {
+    isolation: isolate;
+    -webkit-backdrop-filter: blur(2px) saturate(115%);
+    backdrop-filter: var(--wc-refraction, blur(2px) saturate(115%));
+  }
+  .wc-glass-lens {
+    z-index: -1;
+    inset: -1px;
+  }
+  .bar .wc-glass-lens::after,
+  .panel::after,
+  .pill::after,
+  .tile::after {
+    position: absolute;
+    content: "";
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: var(--menu-edge);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+  .wc-glass-lens__rim {
+    box-shadow: inset 0 3px 8px #fff1bc28, inset 0 -2px 6px #e9bc6130;
+    opacity: .74;
   }
   .panel-reveal {
     overflow: clip;
@@ -316,10 +368,6 @@
     visibility: visible;
     transition-delay: 0s;
     box-shadow: 0 18px 48px #0006;
-  }
-  .panel {
-    margin-top: 0;
-    overflow: hidden;
   }
   .inside {
     display: grid;
@@ -352,7 +400,7 @@
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 1.65px;
-    color: #dfdfdf;
+    color: var(--menu-gold);
     margin: 0 0 6px;
     padding: 0 0 9px;
     border-bottom: 1px solid var(--line);
@@ -367,21 +415,31 @@
   }
   .item:hover,
   .item:focus-visible {
-    background: #d5e2ef15;
+    background: #e9bc611f;
   }
   .tile {
+    position: relative;
     width: 36px;
     height: 36px;
     flex: none;
     display: grid;
     place-items: center;
     border-radius: 11px;
-    background: var(--tint);
-    color: var(--tone);
+    background: var(--menu-tile);
+    box-shadow: var(--menu-tile-shadow);
+    color: var(--menu-gold);
   }
-  .tile {
-    --tint: #ffffff18;
-    --tone: #efefef;
+  .tile svg {
+    fill: url(#wc-menu-gilt) currentColor;
+    filter: drop-shadow(0 1px 1px #0009);
+  }
+  .item:is(:hover, :focus-visible) .tile {
+    background: var(--menu-foil);
+    color: var(--menu-ink);
+  }
+  .item:is(:hover, :focus-visible) .tile svg {
+    fill: currentColor;
+    filter: none;
   }
   .copy {
     min-width: 0;
@@ -415,8 +473,12 @@
     min-height: 44px;
   }
   .foot a:last-child {
-    color: #e4e4e4;
+    color: var(--menu-gold);
     font-weight: 550;
+  }
+  .foot a svg,
+  .foot a:hover {
+    color: var(--menu-gold);
   }
   .feature {
     align-self: stretch;
@@ -558,26 +620,20 @@
     }
   }
 
-  /* One finish for the project button at every width. */
+  /* Match the canvas even on the first paint, before the menu hydrates. */
   .brief {
-    --blue: radial-gradient(ellipse at 76% 4%, #99e4ff, transparent 68%),
-      linear-gradient(165deg, #68cfff, #369eff 62%, #68caff);
-    --chrome: linear-gradient(112deg, transparent 6%, #fff9 20%, transparent 35% 55%, #fffd 77%, transparent 91%),
-      linear-gradient(176deg, #808e9e, #fafdff 20%, #d4dde5 44%, #a6b3c0 53%, #e9eef1 78%, #8a99a8);
-    --silver-orb: linear-gradient(175deg, #afb9cb, #fff 27%, #e6ebf3 46%, #273345 72%, #83d8ff);
-    --blue-orb: radial-gradient(circle at 52% 95%, #a8f7ff, transparent 40%),
-      linear-gradient(150deg, #acfbff, #1eaeff 34%, #0040ce 68%, #00c6ff);
     --orb-x: 20px;
     --orb-size: 12px;
-    --orb: var(--silver-orb);
-    --pour: var(--chrome);
+    --orb: linear-gradient(174deg, #fff4d1, #8e6c35 24%, #241701 46%, #080601 68%, #866124 88%, #ffe69d);
+    --active-orb: var(--menu-foil);
+    --orb-shadow: inset 0 1px 1px #fff9, 0 2px 3px #0008, 0 0 6px #fff3d0;
+    --pour: linear-gradient(168deg, #ffefbc, #e3b453 58%, #fff3d0);
     position: relative;
     isolation: isolate;
-    color: #031425;
-    background: var(--blue);
-    box-shadow:
-      inset 0 1px 1px #edfbff, inset 0 -2px 3px #c3efffad,
-      inset 0 0 6px 2px #1074ce61, 0 0 15px #179cff66;
+    color: var(--menu-ink);
+    text-shadow: 0 1px 0 #fff6;
+    background: var(--menu-foil);
+    box-shadow: var(--menu-bevel);
     -webkit-tap-highlight-color: transparent;
     transition: transform 150ms var(--ease);
   }
@@ -604,28 +660,28 @@
     aspect-ratio: 1;
     border-radius: 50%;
     background: radial-gradient(circle at 33% 24%, white 4%, transparent 25%), var(--lit-orb, var(--orb));
-    box-shadow: inset 0 1px 1px #fff9, 0 2px 5px #001431a8, 0 0 9px #dbffffbd;
+    box-shadow: var(--orb-shadow);
     animation: wc-menu-orb 3.6s ease-in-out infinite;
   }
   .brief:is(:focus-visible, :active) {
     --reach: 145%;
-    --lit-orb: var(--active-orb, var(--blue-orb));
+    --lit-orb: var(--active-orb);
   }
   @media (hover: hover) {
     .brief:hover {
       --reach: 145%;
-      --lit-orb: var(--active-orb, var(--blue-orb));
+      --lit-orb: var(--active-orb);
     }
   }
   .brief:focus-visible {
-    outline: 2px solid #071522;
+    outline: 2px solid var(--menu-ink);
     outline-offset: -4px;
   }
   .brief:active {
     transform: scale(0.97);
   }
-  /* The live finish (menu-metal.mjs): the hero button's chrome and blue, drawn on a
-     canvas behind the label. The CSS finish above shows until it draws, and wherever it can't. */
+  /* menu-metal.mjs paints the active finish behind the label. CSS covers
+     the first frame and devices without WebGL. */
   .brief > .metal {
     position: absolute;
     z-index: -1;
@@ -638,10 +694,6 @@
   .brief[data-metal="on"] {
     background: none;
     box-shadow: none;
-  }
-  /* The label is pressed into the metal: shade along the top of each letter, light along the foot. */
-  .actions .brief[data-metal="on"] {
-    text-shadow: 0 1px 0 rgb(214 242 255 / 42%);
   }
   .brief[data-metal="on"]::before,
   .brief[data-metal="on"]::after {
@@ -685,16 +737,13 @@
       animation: none !important;
     }
   }
-  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-    .bar {
-      background: #252525;
-    }
-    .panel {
-      background: #222;
-    }
-    .bar,
-    .panel {
-      backdrop-filter: none !important;
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+    &[data-desktop] :is(.bar, .panel),
+    .bar, .panel {
+      background: #0b0a09;
+      border-color: var(--menu-gold);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
       box-shadow: none;
     }
     .brief {
@@ -721,7 +770,7 @@
     text-underline-offset: 4px;
   }
   .item[aria-current] {
-    background: #d5e2ef20;
+    background: #e9bc6124;
   }
   .foot:empty {
     display: none;
@@ -737,6 +786,13 @@
     background: #222;
   }
   @media (forced-colors: active) {
+    &[data-desktop] .bar, .tile, .panel {
+      background: Canvas;
+      border-color: CanvasText;
+    }
+    .tile svg {
+      fill: currentColor;
+    }
     @media (prefers-color-scheme: light) {
       .brand img {
         filter: brightness(0);

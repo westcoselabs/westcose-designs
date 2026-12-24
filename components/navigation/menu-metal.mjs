@@ -1,9 +1,10 @@
-/* Start a Project, cast in the hero button's metals: blue glass with a chrome bead. Hover or press,
- * and the chrome pours out of the bead across the button, as it does on the hero's button.
+/* Start a Project uses gold glass and a dark bead at every menu size.
+ * Hover or press to pour the polished metal across the button.
  * The button gets a small canvas behind its label; the label, link and focus stay in the DOM.
  * The header remounts on every route change, so the context is kept for a while after unmount.
  */
 import { HEAD, METAL } from "../home/motion/molten/glsl.mjs";
+import { MENU_GOLD } from "./menu-gold.mjs";
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 class Spring {
@@ -36,6 +37,7 @@ void main(){ px=a*res; gl_Position=vec4(a.x*2.-1.,1.-a.y*2.,0.,1.); }`;
 
 const FRAG =
   METAL +
+  MENU_GOLD +
   `
 uniform vec4 card; uniform vec3 state; uniform vec2 touch; uniform vec2 tilt; uniform float show, seed, glint, tease, slosh, edge;
 // state: flood 0-1, hover 0-1, press 0-1. glint: where a sheen crosses (0-1 across, off past 1.5).
@@ -85,8 +87,8 @@ vec3 sapphire(vec2 uv,float dist,vec2 inward,float bev,float time,vec2 tc,float 
 void main(){
   vec2 p=px-card.xy, b=card.zw*(1.-.022*state.z); float R=b.y, d=box(p,b,R), aa=.75/dpr;
   float fl=state.x;
-  vec3 hot=vec3(.25,.62,1.);
-  // now and then the chrome bead swells and shivers, as if about to pour
+  vec3 hot=vec3(.76,.57,.24);
+  // now and then the bead swells and shivers, as if about to pour
   vec2 bc=vec2(-b.x+b.y*.96,0.); float br=b.y*.25*(1.+.42*tease*(1.-fl));
   float gl=(.30+.30*state.y+.16*tease)*(.93+.07*sin(t*1.7));
   float ease=fl*fl*(3.-2.*fl);
@@ -104,7 +106,8 @@ void main(){
   // a sheen crosses the button with each tease
   float sheen=bell(uv.x-glint+(uv.y-.5)*.3,.05);
   base=sapphire(uv,dist,-outw,b.y*.62,t*.75+seed,tu,state.y*.6)+vec3(.85,.96,1.)*sheen*.30;
-  pour=metal(p,b,dist,outw,b.y*.82);
+  base=menuGold(uv,base);
+  pour=metal(p,b,dist,outw,b.y*.82)*vec3(1.18,.94,.55);
   vec3 c=base;
   if(fl>.001){
     float m=smoothstep(aa,-aa,bead), bd=-bead;
@@ -119,8 +122,8 @@ void main(){
     float hi=pow(sat(dot(nn,normalize(vec3(-.45-tilt.x*.3,-.65-tilt.y*.3,.75)))),16.);
     vec3 chrome=mix(vec3(1.),vec3(.15,.12,.12),smoothstep(-.35,.75,nn.y)); chrome=mix(chrome,mix(vec3(1.,.62,.34),vec3(.55,.80,1.),COOL),smoothstep(.55,.95,nn.y)*.8);
     chrome=mix(chrome,vec3(.45,.48,.50),smoothstep(-.6,-.95,nn.y)*.7)+hi*.8;
-    vec3 dd;
-    dd=swap>.5?mix(vec3(.62,.90,1.),vec3(.02,.30,.90),sat(nn.y*.9+.35))+vec3(.9,.97,1.)*hi*.9+vec3(.35,.75,1.)*smoothstep(.75,1.,nn.y)*.35:chrome;
+    vec3 dark=mix(vec3(.045,.033,.012),vec3(.70,.51,.21),smoothstep(.49,.97,abs(nn.y)));
+    vec3 dd=(swap>.5?chrome*vec3(1.16,.91,.46):dark)+hi*.90;
     c*=1.-.42*exp(-max(rd,0.)/4.)*(1.-m)*grow;
     c=mix(c,dd,m); }
   c*=1.-.10*state.z;
@@ -130,7 +133,7 @@ void main(){
 const MARGIN = 22;
 const UNIFORMS = ["res", "t", "dpr", "card", "state", "touch", "show", "seed", "glint", "tease", "slosh", "tilt", "edge"];
 const T0 = performance.now();
-// Start a Project invites a press every few seconds: a little chrome swells out of the bead
+// Start a Project invites a press every few seconds: a little gold swells out of the bead
 // and a sheen crosses the glass. The first comes once the page has settled.
 const INVITE = { first: 3.5, every: 7.5 };
 let kept = null;

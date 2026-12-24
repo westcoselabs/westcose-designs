@@ -11,15 +11,19 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type RefObject,
 } from "react";
 import { CaretDown } from "@phosphor-icons/react";
 import { MenuContents } from "./site-index";
+import { LiquidGlass } from "@/components/ui/liquid-glass";
 import { PhoneMenuScreen, usePhoneMenuToggle } from "./phone-menu";
 import type { PhoneMenu } from "./phone-menu/runtime";
 import { useMenuMetal } from "./use-menu-metal";
 import { interiorNavCurrent, routes } from "@/lib/interior/routes";
 import type { NavigationModel } from "@/lib/navigation";
+
+const phoneWidth = "(max-width: 1080px)";
 
 export function SiteHeader({ navigation }: { navigation: NavigationModel }) {
   const pathname = usePathname();
@@ -28,6 +32,17 @@ export function SiteHeader({ navigation }: { navigation: NavigationModel }) {
   const [phoneMenuOpen, setPhoneMenuOpen] = useState(false);
   return (
     <>
+      <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+        <defs>
+          <linearGradient id="wc-menu-gilt" x1=".4" y1="0" x2=".6" y2="1">
+            <stop stopColor="#fff5c8" />
+            <stop offset=".36" stopColor="#ffdb7d" />
+            <stop offset=".53" stopColor="#d1993d" />
+            <stop offset=".8" stopColor="#ffe69b" />
+            <stop offset="1" stopColor="#e0aa4a" />
+          </linearGradient>
+        </defs>
+      </svg>
       <Navigation
         key={pathname}
         pathname={pathname}
@@ -81,17 +96,29 @@ function Navigation({
     setActive(null);
   }, []);
 
+  const subscribeToWidth = useCallback((notify: () => void) => {
+    const media = matchMedia(phoneWidth);
+    const change = () => {
+      close();
+      notify();
+    };
+    media.addEventListener("change", change);
+    return () => media.removeEventListener("change", change);
+  }, [close]);
+  const desktop = useSyncExternalStore(
+    subscribeToWidth,
+    () => !matchMedia(phoneWidth).matches,
+    () => null,
+  );
+
   useEffect(() => {
-    const media = matchMedia("(max-width:1080px)");
     const outside = (e: PointerEvent) => {
       if (!dock.current?.contains(e.target as Node)) close();
     };
     document.addEventListener("pointerdown", outside);
-    media.addEventListener("change", close);
     return () => {
       clearTimeout(timer.current);
       document.removeEventListener("pointerdown", outside);
-      media.removeEventListener("change", close);
     };
   }, [close]);
   usePhoneMenuToggle(phoneMenu, toggle);
@@ -130,6 +157,7 @@ function Navigation({
     <header
       className="wc-site-header wc-glass-menu"
       data-site-header
+      data-desktop={desktop || undefined}
       data-index-open={!!selected || phoneMenuOpen || undefined}
       data-interior={pathname !== "/" || undefined}
       data-nav-theme={
@@ -196,7 +224,8 @@ function Navigation({
         }}
       >
         <div className="bar">
-          {createElement("wc-menu-lens", { "aria-hidden": true })}
+          {desktop && <LiquidGlass />}
+          {desktop === false && createElement("wc-menu-lens", { "aria-hidden": true })}
           <Link href="/" className="brand" aria-label="WestCose Designs, home">
             <Image
               src="/brand/westcose-monogram-reversed.svg"
@@ -284,7 +313,7 @@ function Navigation({
             ref={panel}
             data-lenis-prevent
           >
-            {createElement("wc-menu-lens", { "aria-hidden": true })}
+            {desktop && <LiquidGlass />}
             {desktopGroup && (
               <div className="inside" key={desktopId}>
                 <MenuContents group={desktopGroup} pathname={normalized} />

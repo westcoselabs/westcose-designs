@@ -1,11 +1,32 @@
 /* The phone menu (components/navigation/phone-menu): an icon for every service, rows for Brandon and
    Contact, tabs along the bottom, over a close-up of the homepage's Low Tide portrait. The canvas draws
-   the picture, the glass and the orange button; this file sets what sits on them. Sizes follow the
+   the picture, the black glass and the gold button; this file sets what sits on them. Sizes follow the
    screen's own height (cqh), so the browser's bars never push anything off. */
+/* The phone bar keeps the same finish before, during and after the menu reveal. */
+@media (max-width: 1080px) and (forced-colors: none) {
+  .wc-site-header.wc-glass-menu {
+    .bar {
+      border-color: #ffdf9190;
+      background:
+        var(--glass-rim, none) center / 100% 100% no-repeat,
+        linear-gradient(163deg, #ffffff1f, transparent 50%, #ffffff12), #0b0907cf;
+      box-shadow: inset 0 1px 2px #fff3d075, inset 0 -1px 1px #e9bc6140, 0 6px 22px #0006;
+    }
+    .sheet-toggle,
+    .sheet-toggle[aria-expanded="true"] {
+      color: var(--menu-gold);
+      border-color: #ffdf91b3;
+      background: linear-gradient(154deg, #ffffff31, #ffffff05 65%, #ffffff20);
+    }
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+      .bar { background: #0b0a09; }
+    }
+  }
+}
+
 .wc-phone-menu {
   --gut: max(12px, (100cqw - 650px) / 2); /* as wide as the bar above it */
   --gap: 8px;
-  --ember: #ff7d33;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ico: clamp(46px, 7.3cqh, 60px);
   --mark: clamp(38px, 6.2cqh, 48px);
@@ -17,7 +38,7 @@
   container-type: size;
   visibility: hidden;
   pointer-events: none;
-  color: #ece8dc;
+  color: #fff9ed;
   color-scheme: dark;
   font: 500 15px/1.4 var(--font-westcose-body), sans-serif;
   letter-spacing: normal;
@@ -137,27 +158,37 @@
     place-items: center;
     flex: none;
     border-radius: 28%;
-    color: #ffa564;
+    color: var(--menu-gold);
     overflow: hidden;
-    background:
-      radial-gradient(circle at 50% 118%, #ff8a3466, transparent 62%),
-      repeating-conic-gradient(from 3deg at 50% 54%, #ffb06a14 0 7.5deg, transparent 7.5deg 15deg),
-      linear-gradient(#ffffff42, #ffffff17 48%, #ffffff1f);
-    box-shadow:
-      inset 0 1px 0.5px #fff9,
-      inset 0 0 0 1px #ffffff2e,
-      inset 0 -1px 1px #ffb27a59,
-      0 3px 8px #0007;
+    background: var(--menu-tile);
+    box-shadow: var(--menu-tile-shadow);
     transition: background-color 0.14s, color 0.1s, transform 0.2s var(--ease), box-shadow 0.14s;
   }
+  .app .ico::after,
+  .quick a::after,
+  &.plain .glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--menu-edge);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+  :is(.app, .quick a, .tabs a):not(.hot) svg {
+    fill: url(#wc-menu-gilt) currentColor;
+    filter: drop-shadow(0 1px 1px #0009);
+  }
   .hot > .ico {
-    background-color: var(--ember);
-    color: #1a0b04;
+    background-color: var(--menu-gold);
+    color: var(--menu-ink);
     transform: scale(0.93);
     box-shadow:
-      inset 0 1px 0.5px #ffe9c8,
-      inset 0 0 0 1px #ffc48e,
-      0 0 20px #ff6a1f80;
+      inset 0 1px 0.5px #fff4d1,
+      inset 0 0 0 1px #ffe9a6,
+      0 0 20px #e9bc6173;
   }
 
   /* The picture above Portfolio belongs to the button, so either one opens it. */
@@ -177,7 +208,7 @@
     height: clamp(56px, 9.1cqh, 74px);
     padding: 0 clamp(13px, 3.8cqw, 18px) 0 clamp(16px, 4.7cqw, 22px);
     border-radius: 24px;
-    color: #1a0b04;
+    color: var(--menu-ink);
     transition: transform 0.12s;
   }
   .copy {
@@ -192,7 +223,7 @@
     font-size: clamp(13px, 3.5cqw, 14.5px);
     line-height: 1.2;
     font-weight: 750;
-    color: #3a1403;
+    color: var(--menu-ink);
   }
   &.drawn .word {
     color: transparent; /* the canvas presses the letters into the button */
@@ -212,8 +243,8 @@
     aspect-ratio: 1;
     object-fit: cover;
     border-radius: 26%;
-    background: #1b0b05;
-    box-shadow: 0 0 0 2px #ffd3a0, 0 4px 9px #6b230099;
+    background: #0b0a09;
+    box-shadow: 0 0 0 2px #fff3d0, 0 4px 9px #0006;
     transition: transform 0.3s var(--ease);
   }
   .prints img + img {
@@ -251,7 +282,7 @@
   }
   .head i {
     font-style: normal;
-    color: #f15a17;
+    color: #ffd57d;
   }
   .all {
     align-items: center;
@@ -269,10 +300,10 @@
     width: 12px;
     height: 12px;
     opacity: 1;
-    color: #ff9a55;
+    color: #ffd57d;
   }
   .all.hot {
-    color: #ffb27a;
+    color: var(--menu-gold);
   }
   .apps {
     display: grid;
@@ -319,7 +350,7 @@
     margin-right: auto;
   }
   .row.hot {
-    background-color: #ff8a3a33;
+    background-color: #e9bc612b;
   }
   .row .ico {
     width: var(--mark);
@@ -337,7 +368,7 @@
   .row small {
     font-size: 13.5px;
     line-height: 1.25;
-    color: #cfc9bc;
+    color: #d3c9b5;
   }
   .row + .row::before {
     content: "";
@@ -346,19 +377,17 @@
     right: 12px;
     top: -0.5px;
     height: 1px;
-    background: #ece8dc26;
+    background: #ffdf9133;
   }
-  /* The postcard's paper, so Contact is the one light thing down here. */
   .main .ico {
-    background: linear-gradient(#fffaf0, #eadfc9);
-    color: #c8420a;
+    background: var(--menu-foil);
+    color: var(--menu-ink);
   }
   .main.hot .ico {
-    background: linear-gradient(#ffb06e, var(--ember));
-    color: #1a0b04;
+    background: linear-gradient(#fff3d0, var(--menu-gold));
   }
   .row .face {
-    background: linear-gradient(#ffac68, #f0621c 60%, #b8390a);
+    background: linear-gradient(130deg, #ffebba, #dbab58 57%, #a16e22);
   }
   .me {
     position: absolute;
@@ -386,8 +415,8 @@
     gap: 7px;
     height: clamp(40px, 6.1cqh, 46px);
     border-radius: 99px;
-    background: linear-gradient(#ffffff26, #ffffff12);
-    box-shadow: inset 0 1px 0.5px #ffffff80, inset 0 0 0 1px #ffffff24;
+    background: linear-gradient(172deg, #ffdf9135, #ffdf9109 44%, transparent 60%, #e9bc6124), #100f0c;
+    box-shadow: 0 2px 6px #0007, inset 0 2px 2px #ffffff21;
     font-size: 14.5px;
     font-weight: 700;
     letter-spacing: -0.01em;
@@ -396,11 +425,11 @@
   .quick svg {
     width: 19px;
     height: 19px;
-    color: #ff9a55;
+    color: var(--menu-gold);
   }
   .quick .hot {
-    background-color: var(--ember);
-    color: #1a0b04;
+    background-color: var(--menu-gold);
+    color: var(--menu-ink);
     transform: scale(0.96);
   }
   .quick .hot svg {
@@ -436,7 +465,7 @@
     position: relative;
     width: clamp(23px, 3.7cqh, 27px);
     height: clamp(23px, 3.7cqh, 27px);
-    color: #ff9a55;
+    color: #ffd57d;
     transition: transform 0.2s var(--ease);
   }
   .tabs a::before {
@@ -444,14 +473,14 @@
     position: absolute;
     inset: 5px 0;
     border-radius: 18px;
-    background: var(--ember);
+    background: var(--menu-foil);
     opacity: 0;
     transform: scale(0.8);
     transition: opacity 0.12s, transform 0.2s var(--ease);
   }
   .tabs .hot {
     isolation: isolate;
-    color: #1a0b04;
+    color: var(--menu-ink);
   }
   .tabs .hot::before {
     z-index: -1;
@@ -470,7 +499,7 @@
     z-index: 1;
     width: 17px;
     height: 17px;
-    background: #ff6a22;
+    background: var(--menu-gold);
     filter: drop-shadow(0 0 3px #000);
     clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
   }
@@ -511,15 +540,22 @@
     animation: wc-phone-menu-in 0.24s ease;
   }
   &.plain .slab {
-    background: linear-gradient(#ffb45e, #ff7a2a 45%, #f15a17);
-    box-shadow: inset 0 1px 0 #ffe3b8, 0 0 30px #ff6a1f59;
+    background:
+      linear-gradient(116deg, transparent 3%, #fff1a663 12%, transparent 25%, #fffce485 42%, transparent 54%, #ffe99f4d 70%, #fffce5b5 80%, transparent 94%),
+      linear-gradient(176deg, #ae7626, #f5cf74 12%, #ffedaf 29%, #e9bc61 48%, #d19a3a 55%, #f2c964 76%, #ffeeb2 92%, #b47c21);
+    box-shadow: var(--menu-bevel);
+    text-shadow: 0 1px 0 #fffb;
   }
   &.plain .glass {
-    background: #1b1512e6;
-    box-shadow:
-      inset 0 0 0 1px #ffffff38,
-      inset 0 1px 1px #ffffff80,
-      0 10px 20px #0006;
+    position: relative;
+    background:
+      radial-gradient(ellipse 72% 55% at 96% 113%, #e9bc6129, transparent),
+      linear-gradient(118deg, #ffffff0f, transparent 17% 34%, #ffffff06 40%, transparent 56%),
+      linear-gradient(164deg, #29292aea -13%, #11100d 26%, #070707f7 64%, #11100d);
+    box-shadow: 0 6px 16px #000b, inset 0 3px 9px #ffffff1c, inset 0 -2px 5px #e9bc611c;
+  }
+  &.plain .tabs {
+    background: linear-gradient(165deg, #ffffff22, transparent 40%, #ffffff05 74%), #0b0a09;
   }
 
   @media (orientation: landscape) {

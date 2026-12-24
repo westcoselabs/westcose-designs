@@ -1,5 +1,40 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import sharp from "sharp";
+
+test("desktop glass bends the live page under the bar and dropdown without WebGL", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "SVG backdrop displacement needs Chromium's compositor");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...args: unknown[]) {
+      return type.startsWith("webgl") ? null : (get as (...a: unknown[]) => unknown).call(this, type, ...args);
+    } as typeof get;
+  });
+  await page.goto("/contact-us/");
+  const menu = page.locator(".wc-glass-menu");
+  await menu.getByRole("button", { name: "Services", exact: true }).click();
+  // A fixed pattern behind the real surfaces makes refraction distinguishable from plain blur.
+  await page.addStyleTag({ content: `body::after {
+    content: ""; position: fixed; inset: 0; z-index: calc(var(--wc-z-header) - 1);
+    background: repeating-linear-gradient(47deg, black 0 16px, white 16px 32px);
+  }` });
+  for (const surface of [menu.locator(".bar"), menu.locator(".panel")]) {
+    const map = surface.locator("feDisplacementMap");
+    await expect(map).toBeAttached();
+    const bounds = (await surface.boundingBox())!;
+    // Crop after capture so Chromium can sample the page beyond the bevel.
+    const sample = async () => sharp(await page.screenshot())
+      .extract({ left: Math.round(bounds.x) + 100, top: Math.round(bounds.y) + 4, width: 500, height: 10 })
+      .greyscale().raw().toBuffer();
+    const bent = await sample();
+    // Keep all illumination, tint and blur identical for the reference.
+    await map.evaluate(node => node.setAttribute("scale", "0"));
+    const flat = await sample();
+    const moved = bent.filter((value, i) => Math.abs(value - flat[i]) > 24);
+    expect(moved.length).toBeGreaterThan(bent.length * .14);
+  }
+});
 
 test("desktop menu links to Portfolio and keeps service descriptions in the dropdown", async ({ page }) => {
   await page.goto("/portfolio/");
@@ -177,16 +212,22 @@ test("Studio and Capabilities have distinct links on desktop and phone without P
   }
 });
 
-test("preference changes settle atmosphere and glass without taking away navigation", async ({ page }) => {
-  await page.goto("/services/game-artwork/");
+test("preference changes settle atmosphere and glass without taking away navigation", async ({ page, browserName }) => {
+  // Labs renders both InkAtmosphere and the glass navigation.
+  await page.goto("/westcose-labs/");
+  const bar = page.locator(".wc-glass-menu .bar");
+  const effect = browserName === "chromium" ? /url\(/ : /blur\(/;
+  await expect(bar).toHaveCSS("backdrop-filter", effect);
   await page.emulateMedia({ reducedMotion: "reduce", forcedColors: "active" });
   await expect(page.locator(".wi-atmosphere canvas")).toBeHidden();
   await expect(page.locator(".wi-atmosphere")).toHaveAttribute("data-renderer", "fallback");
   await expect(page.locator(".wc-glass-lens svg")).toHaveCount(0);
+  await expect(bar).toHaveCSS("backdrop-filter", "none");
   await page.getByRole("button", { name: "Services", exact: true }).click();
   await expect(page.locator(".wc-glass-menu .panel")).toBeVisible();
   await page.keyboard.press("Escape");
   await page.emulateMedia({ reducedMotion: "no-preference", forcedColors: "none" });
+  await expect(bar).toHaveCSS("backdrop-filter", effect);
   await expect(page.locator("main h1")).toBeVisible();
 });
 
