@@ -60,15 +60,15 @@ corepack npm run build
 - Both forms use the same server-only `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` and `CONTACT_TO_EMAIL`. Run `node --import tsx --test scripts/test-note.mjs scripts/test-contact.mjs` to check both delivery paths without sending mail.
 - Patch Logo 02 is the served navigation mark. The supplied six-up `W.svg` source is preserved, while its isolated monogram geometry is served as a clean derivative.
 - `Portfolio`, `scenes`, and the original `illustrations` files remain protected source assets except for the two source files explicitly moved into their canonical public locations for Phase 6. Web derivatives live under `public/experience` and `public/brand`.
-- The portfolio contains 27 client and studio projects. Garces remains deferred for attribution review. New project content is private during review.
+- The public portfolio uses the approved selection of 101 projects. New project content is private during review.
 
-See [the rollout and review guide](docs/13-westcose-designs-rollout.md) for local URLs, preview protection, validation commands, remaining dependencies and the next gate. Interior proofs are enabled in development; production requires explicitly configured authenticated preview access. Do not enable indexing or deploy the proofs as a completed launch.
+Every push to `main` triggers a Vercel production build. Successful builds automatically go live at [westcosedesigns.com](https://westcosedesigns.com/). See [automatic production releases](seo/launch-record.md#automatic-production-releases) for the packaging steps and production settings. Use a separate branch for a protected preview.
 
 Local development defaults to `WESTCOSE_CONTENT_SOURCE=local`. The Sanity integration is opt-in and a CMS account is optional for local development.
 
 `npm run capture:phase6` records desktop and phone views of the earlier interior interactions against port 3011.
 
-[Phase 7 release verification](docs/17-westcose-designs-phase7-release-verification.md) implements the migration map, public content/indexing path, headers, optional measurement and release tools. `npm run release:check` intentionally exits nonzero until the actual approvals, URL decisions and host/delivery evidence are complete. `npm run release:verify` tests local production boundaries; `npm run release:audit` records throttled mobile diagnostics. `vercel.json` runs the guarded npm build. Nothing has been deployed or publicly indexed.
+[Phase 7 release verification](docs/17-westcose-designs-phase7-release-verification.md) covers the migration map, public content, indexing, headers and measurement. Run `npm run release:check` on the approved package with the production settings. `npm run release:verify` tests local production boundaries and `npm run release:audit` records throttled mobile diagnostics.
 
 `npm run release:review` generates [the owner decision packet](output/release/owner-review.md), grouping pending shop URLs and identifying exact content/artwork questions. `npm run release:review -- --check` detects stale review material. `npm run release:package` captures the current application into a separate source candidate with verified hashes and an upload allowlist; see [the first-preview guide](docs/18-westcose-designs-first-vercel-preview.md). Neither command changes approvals, creates a hosting project or deploys the site.
 

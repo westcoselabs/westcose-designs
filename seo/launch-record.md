@@ -33,9 +33,13 @@ The [preflight report](redesign-preflight.md) covers performance, layouts and de
 
 The deployed package passed ESLint and TypeScript. Six simulated mail tests and seven release tests passed. Repository-wide lint also scans prototype and QA files excluded from deployment and still reports errors. The protected production crawl passed 54 pages, 124 legacy entries, 19 additional query-string variants and 491 rendered media paths. Both form endpoints returned 422 on empty submissions. The temporary Vercel test credential was revoked.
 
-## Repeat a release
+## Automatic production releases
 
-Use `npm run design:package` and deploy only the folder named in `output/recovery/design.txt`. Verify it is linked to `westcoselabs/westcose-designs`. Keep automatic domain assignment off. Set these public values in both the build and runtime environments of the intentional production deployment. The production Resend credentials remain in Vercel.
+Push to `main` to release to [westcosedesigns.com](https://westcosedesigns.com/). The Vercel project `westcoselabs/westcose-designs` automatically assigns the production domains after a successful build. Other branches use protected previews.
+
+In the Vercel production checkout, `scripts/prepare-vercel.mjs` runs the approved design packager before `npm run build`. Packaging checks the reviewed catalog and media, strips draft routes and prepares public assets. The release checker then validates that package before Next.js builds it. A failed check leaves the last good release live. Investigate the first failing check in the deployment logs before retrying.
+
+Keep these values scoped to Production in Vercel for both build and runtime. The production Resend credentials remain in Vercel.
 
 ```text
 WESTCOSE_INTERIOR_PUBLIC=1
@@ -45,7 +49,7 @@ WESTCOSE_ANALYTICS_ENABLED=1
 GA4_MEASUREMENT_ID=G-2NL548CXW6
 ```
 
-Run `node scripts/check-analytics.mjs http://127.0.0.1:3434` against a local production rehearsal on that port. The test serves the local build using a simulated public hostname and intercepts vendor requests. Use the [cutover checklist](phase-2-launch.md#cutover) for staging and checks. Verify domain assignments directly with Vercel's alias records after promotion. Routine previews must stay protected and analytics must stay off.
+To rehearse locally, run `npm run design:package` and use the isolated folder named in `output/recovery/design.txt`. Run `node scripts/check-analytics.mjs http://127.0.0.1:3434` against a local production rehearsal on that port. The test uses a simulated public hostname and intercepts vendor requests. For a manual recovery deployment, use only the packaged folder and verify the linked project first. Keep previews protected with analytics off.
 
 ## Rollback and monitoring
 
