@@ -31,6 +31,7 @@ const files = [
   "eslint.config.mjs",
   ".vercelignore",
   "scripts/check-release.ts",
+  "scripts/prepare-vercel.mjs",
   "seo/migration-map.json",
   "seo/legacy-media-manifest.json",
   "content/editorial-fixtures.json",

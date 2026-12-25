@@ -201,6 +201,7 @@ for (const file of [
   "seo/migration-map.json",
   "seo/legacy-media-manifest.json",
   "scripts/check-release.ts",
+  "scripts/prepare-vercel.mjs",
   "design/liquid-glass-2.glsl",
   "package.json",
   "package-lock.json",

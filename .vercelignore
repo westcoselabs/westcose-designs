@@ -18,6 +18,9 @@
 !/scripts
 /scripts/*
 !/scripts/check-release.ts
+!/scripts/prepare-vercel.mjs
+!/scripts/package-design.mjs
+!/scripts/approved-work.mjs
 !/seo
 /seo/*
 !/seo/migration-map.json
@@ -40,6 +43,11 @@
 !/recovery
 /recovery/*
 !/recovery/gallery-release.json
+!/recovery/approval.json
+!/recovery/design-release.json
+!/recovery/greenfield-selection.json
+!/recovery/legacy-media-blobs.json
+!/recovery/design
 !/design
 /design/*
 !/design/liquid-glass-2.glsl

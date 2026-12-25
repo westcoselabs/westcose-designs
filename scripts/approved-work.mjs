@@ -1,7 +1,6 @@
 /** Shared owner-approved portfolio. The source content stays private. */
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createRequire, registerHooks } from "node:module";
 import assert from "node:assert/strict";
@@ -75,25 +74,10 @@ for (const file of require("../lib/content/service-design-media.json")) {
   }
 }
 
+// Pin the d23efb1 Git blob IDs for derivatives without an outputHash.
+// A Vercel checkout need not include the original commit or even .git.
 const reviewedTree = new Map(
-  execFileSync(
-    "git",
-    [
-      "ls-tree",
-      "-r",
-      "d23efb1",
-      "--",
-      "content/proof-media",
-      "content/proof-motion",
-    ],
-    { encoding: "utf8", maxBuffer: 4 * 1024 * 1024 },
-  )
-    .trim()
-    .split("\n")
-    .map((line) => {
-      const [mode, name] = line.split("\t");
-      return [name, mode.split(" ").at(-1)];
-    }),
+  Object.entries(require("../recovery/legacy-media-blobs.json")),
 );
 const output = new Map();
 const receipts = new Map();
