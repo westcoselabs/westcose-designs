@@ -1,3 +1,5 @@
+import { controlLensMarkup } from "@/components/ui/control-lens";
+
 export const packagingMarkup = `
 <!-- ============ 1 · See the package before it goes to press ============ -->
 <section class="hero" id="top" data-tone="dark" data-nav-surface="dark" aria-labelledby="hH">
@@ -6,7 +8,7 @@ export const packagingMarkup = `
     <div tabindex="-1" class="h1" id="hH"><span class="ln"><span>See how it</span></span><span class="ln"><span>will <span class="w-print">print,</span></span></span><span class="ln"><span><span class="w-cut">cut</span> and <span class="w-fold">fold.</span></span></span></div>
     <p class="lede" id="lede" data-intro>I design labels and packaging artwork on your printer’s template and prepare an approval proof you can check before production.</p>
     <p class="key mono" data-intro aria-hidden="true"><span><i></i>Print</span><span class="kc"><i></i>Cut</span><span class="kf"><i></i>Fold</span></p>
-    <div class="cta-row" data-intro><a class="btn btn-accent" href="/start-a-project/?service=packaging-labels">Start a packaging project<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn btn-line" href="#open">Inspect the dieline ↓</a></div>
+    <div class="cta-row" data-intro><a class="btn btn-accent" href="/start-a-project/?service=packaging-labels" data-wc-control="primary">${controlLensMarkup}Start a packaging project<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn btn-line" href="#open" data-wc-control="secondary">${controlLensMarkup}Inspect the dieline ↓</a></div>
     <p class="cap mono" id="cap" data-intro><i></i><span>Studio concept · Dead Coast Sticker Pack, with artwork from WestCose World</span></p>
   </div>
   <div class="hero-stage" id="heroStage">
@@ -26,10 +28,10 @@ export const packagingMarkup = `
       <h2 class="eyebrow mono">01 — Open up the carton</h2>
       <div class="h2" id="oH">Take it apart.<br><em>Lay it flat.</em></div>
       <p class="lede">Keep scrolling: the seal lifts, the panels separate and the carton unfolds onto the printer’s template with the lines that cut, fold and glue it.</p>
-      <div class="views" id="views" data-v="0" role="group" aria-label="Carton view"><i class="thumb"></i><button aria-pressed="true" data-v="0">Finished</button><button aria-pressed="false" data-v="1">Flat template</button></div>
+      <div class="views" id="views" data-v="0" role="group" aria-label="Carton view" data-wc-control="group">${controlLensMarkup}<i class="thumb"></i><button aria-pressed="true" data-v="0">Finished</button><button aria-pressed="false" data-v="1">Flat template</button></div>
       <div class="calls-w" id="callsW"><ol class="calls" id="calls"></ol><p class="src concept st-src">Dead Coast Sticker Pack · illustrative dieline; the printer supplies the production template</p></div>
     </div>
-    <div class="tools glass" id="tools" role="group" aria-label="Template layers">
+    <div class="tools glass" id="tools" role="group" aria-label="Template layers" data-wc-control="group">${controlLensMarkup}
       <span class="mono">Layers</span>
       <button aria-pressed="true" data-ly="art"><i class="sw sw-art"></i>Artwork</button>
       <button aria-pressed="true" data-ly="cut"><i class="sw sw-cut"></i>Cut</button>
@@ -127,11 +129,11 @@ export const packagingMarkup = `
     <h2 class="eyebrow mono">Packaging &amp; Labels</h2>
     <div class="h2" id="sH" data-split>Start a packaging <em>project.</em></div>
     <p class="lede">Bring an approved design or a package that still needs its look. Artwork development and production setup are scoped to the job.</p>
-    <div class="cta-row"><a class="btn btn-accent" href="/start-a-project/?service=packaging-labels">Start a packaging project<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    <div class="cta-row"><a class="btn btn-accent" href="/start-a-project/?service=packaging-labels" data-wc-control="primary">${controlLensMarkup}Start a packaging project<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   </div>
   <div class="ticket glass" data-rise>
     <div class="tq"><h3>What helps at the start</h3><ol id="ask"><li><div><b>What are you making?</b><span>A carton, a label, a sleeve or a set.</span></div></li><li><div><b>Which versions do you need?</b><span>Flavors, sizes, scents or languages.</span></div></li><li><div><b>Is there an existing brand or artwork?</b><span>Or does the package need its look developed?</span></div></li><li><div><b>Has your printer sent a template?</b><span>If so, it sets the dieline and the measurements.</span></div></li></ol></div>
-    <div class="tb"><h3>Send these if you have them</h3><ul id="bring"><li>Supplied dimensions</li><li>Material</li><li>Print process</li><li>Required copy</li></ul><p id="early">An early project can start with the product and the format you have in mind. Final production dimensions and output requirements come from your printer.</p><a class="btn btn-solid" href="/start-a-project/?service=packaging-labels">Start a packaging project<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    <div class="tb"><h3>Send these if you have them</h3><ul id="bring"><li>Supplied dimensions</li><li>Material</li><li>Print process</li><li>Required copy</li></ul><p id="early">An early project can start with the product and the format you have in mind. Final production dimensions and output requirements come from your printer.</p><a class="btn btn-solid" href="/start-a-project/?service=packaging-labels" data-wc-control="primary">${controlLensMarkup}Start a packaging project<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   </div>
   
 </section>

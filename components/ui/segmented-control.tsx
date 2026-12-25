@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { ControlLens } from "./control-lens";
 
 type SegmentedControlProps<Value extends string> = {
   label: string;
@@ -24,8 +25,10 @@ export function SegmentedControl<Value extends string>({
     <div
       className={["wc-segmented", className].filter(Boolean).join(" ")}
       role="group"
+      data-wc-control="group"
       aria-label={label}
     >
+      <ControlLens />
       {options.map((option) => (
         <button
           key={option.value}

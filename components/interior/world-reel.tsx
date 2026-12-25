@@ -1,4 +1,5 @@
 "use client";
+import { ControlLens } from "@/components/ui/control-lens";
 import { useEffect, useRef, useState } from "react";
 import { Play } from "@phosphor-icons/react";
 import { Artwork } from "./artwork";
@@ -70,7 +71,9 @@ export function WorldReel({
             type="button"
             hidden={!enhanced}
             onClick={() => choose(0)}
+            data-wc-control="primary"
           >
+            <ControlLens />
             <Play size={20} aria-hidden="true" />
             {error ? "Retry the reel" : "Play the artwork reel"}
           </button>
@@ -129,10 +132,12 @@ export function WorldReel({
       )}
       <div
         className="wi-reel__chapters"
+        data-wc-control="group"
         role="group"
         aria-label="Reel chapters"
         hidden={!enhanced}
       >
+        <ControlLens />
         {chapters.map((entry, index) => (
           <button
             type="button"

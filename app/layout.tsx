@@ -26,6 +26,7 @@ import { getNavigationModel } from "@/lib/navigation-model";
 
 import "lenis/dist/lenis.css";
 import "./globals.css";
+import "@/styles/glass-controls.css";
 
 const displayFont = localFont({
   src: "./fonts/oswald-latin.woff2",

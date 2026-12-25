@@ -151,48 +151,58 @@ test.describe("Orbit on a touch screen", () => {
     hasTouch: true,
     deviceScaleFactor: 2,
   });
-  test("scrolling and reversing brings each planet forward and previews match the cards", async ({
-    page,
-  }) => {
-    test.setTimeout(90000);
+  test("the planets scroll past together and each preview stays in the viewport", async ({ page }) => {
+    test.setTimeout(120000);
     await openHome(page);
+    await expect(page.locator("#scene-01-5-title")).toHaveText("Welcome to WestCose");
     const scene = page.locator("#scene-06");
     const system = scene.locator("[data-orbit-renderer]");
-    for (const [p, id] of [
-      [0.31, "designs"],
-      [0.52, "labs"],
-      [0.78, "shop"],
-      [0.52, "labs"],
+    await expect(scene).toHaveAttribute("data-orbit-flow", "true");
+    await expect(scene.locator(".wc-home-scene__stage")).toHaveCSS("position", "relative");
+    await scene.evaluate(el => el.scrollIntoView({ behavior: "instant" }));
+    await expect(system).toHaveAttribute("data-orbit-renderer", "webgl", { timeout: 25000 });
+    const canvas = scene.locator(".wc-scene-orbit__canvas-layer");
+    await expect(canvas).toBeInViewport({ ratio: 0.99 });
+    await expect(scene.locator(".wc-destination-card__action")).toHaveText([
+      "Portfolio", "Visit Labs", "Shop info",
+    ]);
+
+    // Tap the visible models, including one after scrolling partway down.
+    // Also exercise the alternate trigger used for keyboard navigation.
+    for (const [id, x, y] of [
+      ["designs", .71, .25],
+      ["labs", .25, .5],
+      ["shop", .71, .75],
+      ["labs", 0, 0],
     ] as const) {
-      await scene.evaluate(
-        (el, p) =>
-          scrollTo({
-            top:
-              scrollY +
-              el.getBoundingClientRect().top +
-              (el.clientHeight - innerHeight) * p,
-            behavior: "instant",
-          }),
-        p,
-      );
-      await expect(system).toHaveAttribute("data-orbit-renderer", "webgl", {
-        timeout: 20000,
-      });
-      await expect(scene).toHaveAttribute("data-orbit-featured", id);
-      const preview = scene.locator(
-        `button.wc-destination-card__preview[data-orbit-world="${id}"]`,
-      );
-      await expect(preview).toBeInViewport({ ratio: 1 });
-      const href = await scene
-        .locator(`.wc-destination-card[data-world="${id}"] a`)
-        .getAttribute("href");
-      await preview.tap();
-      await expect(
-        scene.locator(".wc-scene-orbit__inspector-cta"),
-      ).toHaveAttribute("href", href!);
-      await page.keyboard.press("Escape");
+      if (id === "shop") {
+        const top = (await canvas.boundingBox())!.y;
+        await page.evaluate(() => scrollBy({ top: 150, behavior: "instant" }));
+        await expect.poll(async () => (await canvas.boundingBox())!.y).toBeCloseTo(top - 150, 0);
+      }
+      const preview = scene.locator(`.wc-destination-card__preview[data-orbit-world="${id}"]`);
+      const action = scene.locator(`.wc-destination-card[data-world="${id}"] a`);
+      const scrollTop = await page.evaluate(() => scrollY);
+      if (x) {
+        const box = (await canvas.boundingBox())!;
+        await page.touchscreen.tap(box.x + box.width * x, box.y + box.height * y);
+      } else {
+        await preview.tap();
+      }
+      await expect(system).toHaveAttribute("data-orbit-active", id);
+      const dialog = scene.getByRole("dialog");
+      const close = dialog.getByRole("button", { name: /Close WestCose/ });
+      const link = dialog.getByRole("link");
+      await expect(close).toBeInViewport({ ratio: 1 });
+      await expect(canvas).toBeInViewport({ ratio: 0.99 });
+      await expect(link).toBeInViewport({ ratio: 1 });
+      await expect(link).toHaveAttribute("href", (await action.getAttribute("href"))!);
+      await expect(link).not.toHaveText(/[→↗]/);
+      if (x) await close.tap();
+      else await page.keyboard.press("Escape");
       await expect(system).toHaveAttribute("data-orbit-inspecting", "false");
       await expect(preview).toBeFocused();
+      await expect.poll(() => page.evaluate(() => scrollY)).toBe(scrollTop);
     }
   });
 });

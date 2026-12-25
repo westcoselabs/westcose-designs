@@ -408,15 +408,9 @@
 }
 
 .wc-arrow-link.wc-brand-development__cta {
-  display: none;
-}
-
-@media (max-width: 47.999rem) and (orientation: portrait) {
-  .wc-arrow-link.wc-brand-development__cta {
-    display: flex;
-    margin-top: 1svh;
-    pointer-events: auto;
-  }
+  --wc-control-accent: var(--wc-brand-accent);
+  justify-self: start;
+  pointer-events: auto;
 }
 
 .wc-brand-development__intro .wc-body,
@@ -650,6 +644,40 @@
   }
 }
 
+/* Keep the same board above the caption on short tablets. Reserve space for
+   the link and the rail even when the longest heading wraps to three lines. */
+@media (min-width: 48rem) and (max-aspect-ratio: 5/4) and (min-height: 601px) and (max-height: 1080px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) and (forced-colors: none) {
+  .wc-brand-development-motion {
+    --wc-brand-development-anchor-y: 34%;
+    --wc-brand-development-board: min(84vw, 70svh);
+  }
+  .wc-brand-development__copy {
+    top: calc(37% + var(--wc-brand-development-board) * 9 / 32);
+  }
+  .wc-brand-development__copy > * { gap: 1.25svh }
+  .wc-brand-development__intro .wc-heading-1 { max-width: none; font-size: 4.5svh }
+  .wc-brand-development__caption h3 { font-size: 4.2svh }
+  .wc-brand-development__detail, .wc-brand-development__intro .wc-body {
+    max-width: 43em;
+    font-size: clamp(14px, 1.85svh, 18px);
+    line-height: 1.38;
+  }
+  .wc-brand-development__rail {
+    bottom: 3.5svh;
+    gap: 8px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .wc-brand-development__rail li { font-size: 10px; letter-spacing: 0 }
+}
+
+@media (aspect-ratio > 5/4) and (min-height: 601px) and (max-height: 760px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) and (forced-colors: none) {
+  .wc-brand-development__copy { top: 50% }
+  .wc-brand-development__copy > * { gap: 1.8svh }
+  .wc-brand-development__intro .wc-heading-1 { font-size: min(5.2vw, 8.2svh) }
+  .wc-brand-development__caption h3 { font-size: min(3.8vw, 7svh) }
+  .wc-brand-development__intro .wc-body, .wc-brand-development__detail { font-size: 16px; line-height: 1.4 }
+}
+
 /* Let a phone use the same camera path while reserving the lower part
    of the stage for the captions. All six steps remain in the indicator. */
 .wc-home-experience:not([data-active-scene="scene-03"]) .wc-brand-development__grain {
@@ -732,6 +760,7 @@
   }
 
   .wc-brand-development__atmosphere,
+  :root .wc-home-main .wc-brand-development__intro .wc-brand-development__cta,
   .wc-brand-development__scrim,
   .wc-brand-development__letterbox,
   .wc-brand-development__grain,

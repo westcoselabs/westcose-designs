@@ -234,42 +234,6 @@
 .wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn:hover .ext {
   transform: rotate(-45deg) translateX(4px);
 }
-.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-solid {
-  background: var(--bone);
-  color: var(--ink);
-}
-.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-solid:hover {
-  background: var(--accent);
-  color: var(--ink);
-}
-.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-accent {
-  background: var(--accent);
-  color: var(--ink);
-}
-.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-accent:hover {
-  background: var(--white);
-}
-.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-ink {
-  background: var(--ink);
-  color: var(--bone);
-}
-.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-ink:hover {
-  background: var(--accent);
-  color: var(--ink);
-}
-.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-line {
-  box-shadow: inset 0 0 0 1.5px currentColor;
-}
-.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-line:hover {
-  background: currentColor;
-}
-.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-line:hover > * {
-  color: var(--ink);
-}
-.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-line:hover span,
-.wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .btn-line:hover svg {
-  filter: invert(1);
-}
 .wc-interior :is(.wc-game-service, .wc-packaging-service, .wc-print-service) .cta-row {
   display: flex;
   flex-wrap: wrap;

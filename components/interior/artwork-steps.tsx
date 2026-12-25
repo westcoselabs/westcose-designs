@@ -1,4 +1,6 @@
 "use client";
+
+import { ControlLens } from "@/components/ui/control-lens";
 import { useId, useRef, useState, useLayoutEffect } from "react";
 import type { Artwork as ArtworkData } from "@/lib/interior/types";
 import { Artwork } from "./artwork";
@@ -55,11 +57,13 @@ export function ArtworkSteps({
     <div className="wi-steps">
       <div
         className="wi-steps__tabs"
+        data-wc-control="group"
         ref={list}
         role="tablist"
         aria-label={label}
         hidden={!enhanced}
       >
+        <ControlLens />
         {labels.map((label, index) => (
           <button
             key={label}

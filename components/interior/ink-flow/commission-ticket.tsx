@@ -1,5 +1,7 @@
 "use client";
 
+import { ControlLens } from "@/components/ui/control-lens";
+
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/motion/gsap";
@@ -99,7 +101,8 @@ export function CommissionTicket({ art }: { art: InkArtwork }) {
           has to be. Here’s the ticket for MNT’s Golfing Bear — select an
           element to find it in the drawing.
         </p>
-        <a className="if-secondary" href="#drawn">
+        <a className="if-secondary" href="#drawn" data-wc-control="secondary">
+          <ControlLens />
           See how it was built <span aria-hidden="true">→</span>
         </a>
       </div>

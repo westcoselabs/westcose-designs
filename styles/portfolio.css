@@ -31,9 +31,6 @@
   align-self: start;
   position: sticky;
   top: var(--offset);
-  max-height: calc(100dvh - var(--offset) - 18px);
-  overflow: auto;
-  scrollbar-width: thin;
   --pf-tint: rgb(25 26 28 / 72%);
   color: inherit;
 }
@@ -50,12 +47,49 @@
 }
 .pf-nav button[aria-pressed=true] svg { color: #ff9b72 }
 .pf-nav small { margin-left: auto; font: 500 12px var(--wc-font-mono) }
-.pf-drawer { position: fixed; inset: 0 auto 0 0; width: min(86%,320px); height: 100dvh; max-height: none; --pf-tint: rgb(19 20 23 / 90%); border-radius: 0 25px 25px 0; padding: 0 }
-.pf-drawer > div { min-height: 100%; padding: 18px }
+/* Share the available height between the two lists, even when a discipline
+   has no projects. The drawer retains its own full-size touch targets. */
+@media (width > 980px) and (height > 580px) {
+  aside.pf-nav {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - var(--offset) - 16px);
+    padding: clamp(9px, 1.6dvh, 16px) clamp(9px, 1vw, 16px);
+  }
+  aside.pf-nav nav { display: flex; flex-direction: column; min-height: 0 }
+  aside.pf-nav nav + nav { margin-top: 10px; padding-top: 8px }
+  aside.pf-nav .pf-filter-label { margin-block: 3px 5px }
+  aside.pf-nav nav button { flex: 0 1 42px; min-height: 30px; white-space: nowrap }
+  @media (max-height: 700px) {
+    aside.pf-nav nav { gap: 2px }
+    aside.pf-nav nav + nav { margin-top: 5px; padding-top: 4px }
+    aside.pf-nav .pf-filter-label { margin-block: 1px 2px; font-size: 11px }
+    aside.pf-nav nav button { min-height: 27px; font-size: 13px }
+    aside.pf-nav nav svg { width: 16px; height: 16px }
+  }
+}
+.pf-drawer {
+  position: fixed; inset: 0 auto 0 0; margin: 0; padding: 0;
+  width: min(86vw, 340px); height: 100dvh; max-height: none; overflow: hidden; flex-direction: column;
+  border: 0; border-right: 1px solid var(--line); border-radius: 0 24px 24px 0;
+  --pf-tint: rgb(24 25 28 / 93%); color: #faf8f2; box-shadow: 12px 0 40px #0004;
+}
+.pf-drawer[open] { display: flex }
+.pf-drawer-head {
+  display: flex; flex: none; align-items: center; justify-content: space-between;
+  padding: max(14px, env(safe-area-inset-top)) 14px 14px max(22px, env(safe-area-inset-left));
+  border-bottom: 1px solid var(--line);
+}
+.pf-drawer-head h2 { font-size: 22px }
+.pf-close { width: 44px; height: 44px; border-radius: 50%; background: var(--raised) }
+.pf-drawer-body {
+  flex: 1; overflow-y: auto; overscroll-behavior: contain;
+  padding: 16px 12px max(20px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
 .pf-drawer::backdrop { background: #030406a6; backdrop-filter: blur(4px) }
-.pf-close { position: absolute; top: 12px; right: 14px; width: 44px; height: 44px }
-.pf-drawer .pf-filter-label { margin-bottom: 18px }
-.pf-drawer nav button { min-height: 44px; font-size: 15px }
+.pf-drawer .pf-filter-label { margin: 6px 12px 8px }
+.pf .pf-drawer nav button { min-height: 46px; padding-inline: 12px; gap: 12px; border-radius: 12px; font-size: 15px }
+.pf-drawer nav small { color: var(--soft); font-variant-numeric: tabular-nums }
 
 /* Search and spotlight */
 .pf-top, .pf-search, .pf-tools, .pf-views, .pf-tools form, .pf-active, .pf-active a, .pf-kicker, .pf-paging, .pf-spot a { display: flex; align-items: center; gap: 10px }
@@ -95,9 +129,10 @@
 .pf-spot .pf-slide-title { font: 700 clamp(36px,6cqw,95px)/.98 var(--wc-font-display); letter-spacing: -.035em; text-transform: uppercase; margin: .32em 0 .25em; text-wrap: balance; overflow-wrap: anywhere }
 .pf-spot p { font-size: clamp(14px,1.28cqw,19px); line-height: 1.5; font-weight: 550; color: #ede8df }
 .pf-spot p span { color: #ff9e70; margin-inline: .15em }
-.pf-spot a { min-height: 44px; border-radius: 24px; padding: 0 18px; gap: 14px; background: #fcf9f2; color: #141414; margin-top: clamp(18px,2.3cqw,36px); font: 700 14px var(--wc-font-sans); width: fit-content }
+/* Keep the filter on the inner pill. The link still covers the whole spotlight. */
+.pf-spot a { border-radius: 24px; margin-top: clamp(18px,2.3cqw,36px); width: fit-content }
 .pf-spot a::after { content: ""; position: absolute; inset: 0 }
-.pf-spot a:hover { background: var(--orange) }
+.pf-spot a:hover > span { filter: brightness(1.1) }
 .pf-paging { position: relative; border-radius: 36px; padding: 5px; gap: 3px; --pf-tint: #19191baa; max-width: 100% }
 .pf-paging button { width: clamp(37px,3.65cqw,51px); height: clamp(37px,3.65cqw,51px); border-radius: 50%; min-width: 0; color: white }
 .pf-paging button:hover { background: #ffffff26 }
@@ -129,8 +164,6 @@
 .pf-empty svg { font-size: 28px; color: var(--orange) }
 .pf-end { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 28px; display: flex; gap: 16px; justify-content: space-between; flex-wrap: wrap }
 .pf-end a { display: flex; align-items: center; gap: 8px; font-size: clamp(13px,1.15vw,18px); font-weight: 650 }
-.pf-end a:last-child, .pf-end a:hover { color: var(--orange) }
-.pf-end a:hover { text-decoration: underline }
 .pf .brand-directory { display: grid; gap: calc(1.5 * var(--gap)) var(--gap); grid-template-columns: repeat(3,minmax(0,1fr)) }
 .pf-project { position: relative; min-width: 0; container-type: inline-size }
 .pf .brand-card { display: block; border-radius: var(--radius) }
@@ -162,6 +195,23 @@
 [data-list=true] .pf-copy { padding-top: 0; padding-right: 40px }
 
 @media (prefers-reduced-motion:no-preference) {
+  .pf-drawer {
+    transform: translateX(-100%);
+    transition: transform .24s cubic-bezier(.4,0,.8,.3), display .24s allow-discrete, overlay .24s allow-discrete;
+  }
+  .pf-drawer[open] {
+    transform: translateX(0);
+    transition: transform .32s cubic-bezier(.2,.8,.2,1), display .32s allow-discrete, overlay .32s allow-discrete;
+  }
+  .pf-drawer::backdrop {
+    opacity: 0;
+    transition: opacity .24s ease, display .24s allow-discrete, overlay .24s allow-discrete;
+  }
+  .pf-drawer[open]::backdrop { opacity: 1 }
+  @starting-style {
+    .pf-drawer[open] { transform: translateX(-100%) }
+    .pf-drawer[open]::backdrop { opacity: 0 }
+  }
   .brand-card:hover .pf-tile img { transform: scale(1.025) }
   .pf-scene { animation: pf-enter .42s ease-out }
   @keyframes pf-enter { from { opacity: .3; transform: translateX(12px) } }
@@ -173,19 +223,19 @@
   .pf-nav nav button { gap: 7px; padding-inline: 7px }
   .pf-tools select { width: 134px; font-size: 12px }
 }
-@media (max-width:980px) {
+@media (max-width:980px), (max-height:580px) {
   .pf-shell { display: block; width: 92% }
   .pf aside { display: none }
-  .pf .pf-open { display: flex; width: auto; padding: 0 14px; gap: 7px }
+  .pf .pf-open { display: flex; flex: none; width: auto; height: 44px; padding: 0 16px; gap: 8px }
   .pf-top { justify-content: start }
-  .pf-search { margin-left: auto }
+  .pf-top .pf-page-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .pf-top .pf-page-title p { display: none }
+  .pf-search { flex: 1; width: auto; min-width: 0; height: 44px }
 }
 @media (max-width:740px) {
   .pf.wi-ink { --offset: 94px; --gap: 14px; --radius: 11px }
   .pf-shell { width: 91% }
-  .pf-top { display: grid; grid-template-columns: 1fr auto; margin-bottom: 16px; gap: 13px }
-  .pf-top .pf-page-title p { font-size: 23px }
-  .pf-search { grid-column: 1/-1; width: 100% }
+  .pf-top { margin-bottom: 16px; gap: 8px }
   .pf-search input { font-size: 16px }
   .pf-search kbd, .pf-paging span { display: none }
   .pf-spot { min-height: 0; padding: 0 16px 16px; align-items: stretch; gap: 16px; border-radius: 20px }

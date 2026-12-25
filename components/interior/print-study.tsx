@@ -1,4 +1,5 @@
 "use client";
+import { ControlLens } from "@/components/ui/control-lens";
 import { useEffect, useRef, useState } from "react";
 import type { Artwork as ArtworkData } from "@/lib/interior/types";
 import { useEnhanced } from "@/lib/interior/enhancement";
@@ -77,7 +78,9 @@ export function PrintStudy({ artwork }: { artwork: ArtworkData }) {
         role="group"
         aria-label="Artwork treatment"
         hidden={!enhanced}
+        data-wc-control="group"
       >
+        <ControlLens />
         <button
           type="button"
           aria-pressed={!study}

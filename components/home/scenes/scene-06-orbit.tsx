@@ -97,7 +97,6 @@ export function Scene06Orbit() {
                   description={world.summary}
                   href={destinations[world.id]}
                   actionLabel={world.cardLabel}
-                  actionSymbol={world.id === "labs" ? "↗" : "→"}
                   // Designs keeps the studio's warm glass; Labs and Shop wear their planet's light.
                   accent={world.id === "designs" ? undefined : world.accent}
                   previewAction={{

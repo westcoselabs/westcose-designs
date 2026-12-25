@@ -1,3 +1,5 @@
+import { controlLensMarkup } from "@/components/ui/control-lens";
+
 export const identityMarkup = `
 <!-- ===== 01 THE BOOK — hero, then the kit opens and its pages pop up ===== -->
 <section class="bk" id="top" aria-label="Brand identity">
@@ -15,8 +17,8 @@ export const identityMarkup = `
         <div class="step glass now"><i>Step 02 · This page</i><b>The brand kit</b><span>Optional. Quoted individually.</span></div>
       </div>
       <div class="cta-row" data-intro>
-        <a class="btn btn-solid" href="/start-a-project/?service=brand-identity">Request a brand kit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-        <a class="btn glass" href="#family">See the logo family</a>
+        <a class="btn btn-solid" href="/start-a-project/?service=brand-identity" data-wc-control="primary">${controlLensMarkup}Request a brand kit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="btn glass" href="#family" data-wc-control="secondary">${controlLensMarkup}See the logo family</a>
       </div>
     </div>
 
@@ -135,7 +137,7 @@ export const identityMarkup = `
               <div class="run"><span>p. 07</span><span>Pull back</span></div>
               <div class="rep"><canvas id="farCv" aria-label="The full WestCose repeat with row guides"></canvas></div>
               <div class="ptrack" id="patTrack" role="slider" aria-label="Zoom from close crop to full repeat" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" tabindex="0"><span>Close crop</span><span>Full repeat</span><b class="ptab" id="patTab">Pull</b></div>
-              <div class="prow"><div class="flip"><button class="pbtn" data-k="dark" aria-pressed="true">Dark on light</button><button class="pbtn" data-k="light" aria-pressed="false">Light on dark</button></div><span class="lab" id="patLab">pattern-02.svg</span></div>
+              <div class="prow"><div class="flip" data-wc-control="group">${controlLensMarkup}<button class="pbtn" data-k="dark" aria-pressed="true">Dark on light</button><button class="pbtn" data-k="light" aria-pressed="false">Light on dark</button></div><span class="lab" id="patLab">pattern-02.svg</span></div>
               <div class="specs"><div><b>Rows</b><span>Every 36 units</span></div><div><b>Offset</b><span>Row B shifts ½ tile</span></div><div><b>Lines up</b><span>Script over monogram</span></div></div>
               <span class="pno">07</span>
             </div></div>
@@ -195,7 +197,7 @@ export const identityMarkup = `
   </div>
   <div class="fam-foot">
     <p class="open-note"><b>Alternates</b>The badge and arched wordmark are studies. Their use in the kit is still open.</p>
-    <div class="open-note" style="justify-content:space-between;align-items:center"><span>No mark yet? A logo project establishes it — the kit builds on it.</span><a class="btn glass" href="/logo-design/" style="height:44px">Logo Design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    <div class="open-note" style="justify-content:space-between;align-items:center"><span>No mark yet? A logo project establishes it — the kit builds on it.</span><a class="btn glass" href="/logo-design/" style="height:44px" data-wc-control="secondary">${controlLensMarkup}Logo Design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 
@@ -218,8 +220,8 @@ export const identityMarkup = `
     <h2 class="cta-h"><span>Request a</span><span><em>brand kit.</em></span></h2>
     <p>Send your approved logo files and the first places it has to go. We’ll quote the rest of the book.</p>
     <div class="btns">
-      <a class="btn btn-solid" href="/start-a-project/?service=brand-identity">Request a brand kit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-      <a class="btn glass" href="/logo-design/">Need the logo first?</a>
+      <a class="btn btn-solid" href="/start-a-project/?service=brand-identity" data-wc-control="primary">${controlLensMarkup}Request a brand kit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn glass" href="/logo-design/" data-wc-control="secondary">${controlLensMarkup}Need the logo first?</a>
     </div>
   </div>
 </section>

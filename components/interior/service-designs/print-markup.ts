@@ -1,3 +1,4 @@
+import { controlLensMarkup } from "@/components/ui/control-lens";
 import { briefUrl, serviceRoutes } from "@/lib/interior/routes";
 
 const arrow =
@@ -87,7 +88,7 @@ export const printMarkup = `
     <div class="hero-foot" data-nav-surface="light">
       <div><h1 class="mono print-kicker" tabindex="-1">Print design</h1><p>I design <strong>business cards, flyers, signs and stickers.</strong> You get print&#8209;ready files for the printer you choose.</p></div>
       <span class="mono">Drag to toss · Click to add</span>
-      <a class="btn btn-accent" href="${briefUrl("print-design")}">Start a print project${arrow}</a>
+      <a class="btn btn-accent" href="${briefUrl("print-design")}" data-wc-control="primary">${controlLensMarkup}Start a print project${arrow}</a>
     </div>
   </section>
 
@@ -115,7 +116,7 @@ export const printMarkup = `
         <p class="label mono"><span>02</span> Open Studio design study</p>
         <h2 class="h2" id="study-title">One event.<br>Four designs.</h2>
       </div>
-      <div class="options" role="group" aria-label="Compare Open Studio designs">
+      <div class="options" role="group" aria-label="Compare Open Studio designs" data-wc-control="group">${controlLensMarkup}
         <button type="button" aria-pressed="true" data-format="flyer">Flyer</button>
         <button type="button" aria-pressed="false" data-format="sign">Sign</button>
         <button type="button" aria-pressed="false" data-format="duplex">Card</button>
@@ -219,7 +220,7 @@ export const printMarkup = `
         <button type="button" aria-label="Next design" aria-controls="rack">${arrow}</button>
       </div>
     </div>
-    <div class="wrap work-filter" role="group" aria-label="Portfolio collection">
+    <div class="wrap work-filter" role="group" aria-label="Portfolio collection" data-wc-control="group">${controlLensMarkup}
       <button type="button" aria-pressed="true" data-collection="print">Cards, flyers &amp; signs</button>
       <button type="button" aria-pressed="false" data-collection="stickers">Stickers</button>
     </div>
@@ -280,7 +281,7 @@ export const printMarkup = `
         <div class="invite-text paper">
           <h2 class="h2">Let’s get it<br> ready for print.</h2>
           <p>Tell me what you need designed, where it’ll go and when you need the files.</p>
-          <a class="btn btn-ink" href="${briefUrl("print-design")}">Start a print project${arrow}</a>
+          <a class="btn btn-ink" href="${briefUrl("print-design")}" data-wc-control="primary">${controlLensMarkup}Start a print project${arrow}</a>
         </div>
         <div class="tabs">${'<button type="button" aria-label="Tear off a westcosedesigns.com tab">westcosedesigns.com</button>'.repeat(10)}</div>
       </div>

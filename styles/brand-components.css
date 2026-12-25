@@ -70,36 +70,9 @@
   text-transform: uppercase;
 }
 
-/* Arrow link: the primary in-scene call to action */
-.wc-arrow-link {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  gap: 1rem;
-  color: var(--wc-signal-bright);
-  font-family: var(--wc-font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.wc-arrow-link__rule {
-  width: 4.5rem;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.7;
-  transition: width 260ms var(--wc-ease-soft);
-}
-
+/* The shared glass surface owns the label and shape. */
 .wc-arrow-link svg {
   transition: transform 220ms var(--wc-ease-soft);
-}
-
-.wc-arrow-link:hover .wc-arrow-link__rule,
-.wc-arrow-link:focus-visible .wc-arrow-link__rule {
-  width: 5.5rem;
 }
 
 .wc-arrow-link:hover svg,
@@ -110,17 +83,7 @@
 /* On phones the link can become a full-width tap target. */
 @media (max-width: 47.999rem) {
   .wc-arrow-link[data-block="mobile"] {
-    display: flex;
     width: 100%;
-    min-height: 3.25rem;
-    justify-content: center;
-    border: 1px solid color-mix(in srgb, var(--wc-signal-bright) 55%, transparent);
-    border-radius: var(--wc-radius-pill);
-    background: color-mix(in srgb, var(--wc-signal) 8%, transparent);
-  }
-
-  .wc-arrow-link[data-block="mobile"] .wc-arrow-link__rule {
-    display: none;
   }
 }
 
@@ -322,7 +285,6 @@ a.wc-glass-card:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wc-arrow-link__rule,
   .wc-arrow-link svg,
   .wc-icon-button,
   .wc-segmented__option {

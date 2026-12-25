@@ -89,19 +89,11 @@
 .wc-destination-card .wc-destination-card__action {
   grid-area: action;
   justify-self: end;
-  min-height: 2rem;
-  gap: var(--wc-space-2);
+  min-width: clamp(5.5rem, 24vw, 6.5rem);
+  min-height: 2.5rem;
   margin: 0;
   padding: 0 var(--wc-space-4);
-  border-radius: var(--wc-radius-pill);
-  font-family: var(--wc-font-sans);
-  font-size: 0.75rem;
-  font-weight: var(--wc-weight-medium);
-  letter-spacing: 0.01em;
-  text-transform: none;
   white-space: nowrap;
-  transition: border-color var(--wc-destination-duration) var(--wc-ease-soft),
-    background-color var(--wc-destination-duration) var(--wc-ease-soft);
 }
 
 .wc-destination-card:focus-within,
@@ -109,13 +101,7 @@
   --wc-card-lit: 1;
   transform: translateY(var(--wc-destination-hover-lift));
 }
-.wc-destination-card:focus-within .wc-destination-card__action,
-.wc-destination-card[data-highlighted="true"] .wc-destination-card__action {
-  border-color: var(--wc-card-accent);
-  background-color: color-mix(in srgb, var(--wc-card-accent) 17%, transparent);
-}
 
-/* Tinted glass: the planet's light carried by the title and a lit glass CTA. */
 .wc-destination-card[data-accent="tinted"] {
   --wc-card-accent-ink: color-mix(in oklab, var(--wc-card-accent) 70%, var(--wc-card-accent-soft));
   background:
@@ -124,21 +110,41 @@
     color-mix(in srgb, var(--wc-warm-surface) 66%, transparent);
 }
 .wc-destination-card[data-accent="tinted"] .wc-destination-card__title { color: var(--wc-card-accent-ink); }
-.wc-destination-card[data-accent="tinted"] .wc-destination-card__action,
-.wc-destination-card[data-accent="tinted"]:focus-within .wc-destination-card__action,
-.wc-destination-card[data-accent="tinted"][data-highlighted="true"] .wc-destination-card__action {
-  border-color: color-mix(in srgb, var(--wc-card-accent) calc(52% + var(--wc-card-lit) * 40%), transparent);
-  background:
-    linear-gradient(180deg,
-      color-mix(in srgb, var(--wc-card-accent-soft) calc(20% + var(--wc-card-lit) * 10%), transparent),
-      color-mix(in srgb, var(--wc-card-accent) calc(12% + var(--wc-card-lit) * 14%), transparent) 52%,
-      color-mix(in srgb, var(--wc-card-accent) calc(22% + var(--wc-card-lit) * 16%), transparent));
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--wc-card-accent-soft) calc(42% + var(--wc-card-lit) * 18%), transparent),
-    inset 0 -1px 0 color-mix(in srgb, var(--wc-card-accent) 26%, transparent),
-    0 0.45rem calc(1.25rem + var(--wc-card-lit) * 0.5rem) -0.5rem
-      color-mix(in srgb, var(--wc-card-accent) calc(50% + var(--wc-card-lit) * 25%), transparent);
-  color: color-mix(in srgb, var(--wc-white) calc(var(--wc-card-lit) * 100%), var(--wc-card-accent-soft));
+
+/* Match the menu foil with one set of reflections per destination.
+   Both the card and the inspector inherit their planet's colors. */
+.wc-scene-orbit [data-world="designs"] {
+  --chrome-light: #fff1ac;
+  --chrome-mid: #ffda7f;
+  --chrome-deep: #d29d40;
+}
+.wc-scene-orbit [data-world="labs"] {
+  --chrome-light: #ccf2ff;
+  --chrome-mid: #73caff;
+  --chrome-deep: #4199da;
+}
+.wc-scene-orbit [data-world="shop"] {
+  --chrome-light: #ffdcac;
+  --chrome-mid: #ffa055;
+  --chrome-deep: #f67932;
+}
+@media (forced-colors: none) {
+  .wc-scene-orbit [data-world] .wc-button:is(.wc-destination-card__action, .wc-scene-orbit__inspector-cta) {
+    background:
+      linear-gradient(112deg, transparent 6%, #ffffff68 27%, transparent 48%, #ffffff66 80%, transparent),
+      linear-gradient(175deg, var(--chrome-mid), var(--chrome-light) 26%, var(--chrome-deep) 56%, var(--chrome-mid) 84%, var(--chrome-light));
+    color: #150f0a;
+    border: 1px solid var(--chrome-mid);
+    border-radius: var(--wc-radius-pill);
+    box-shadow:
+      inset 0 2px 3px #fffe, inset 0 -2px 3px #37160055, inset 3px 0 5px #fff6, inset -2px 0 4px #fff8,
+      0 4px 9px #0007, 0 0 1rem color-mix(in srgb, var(--chrome-deep) 32%, transparent);
+    text-shadow: 0 1px 1px #fff6;
+    font: 750 .8125rem/1.15 var(--wc-font-sans);
+    text-transform: none;
+    letter-spacing: -.015em;
+    transition: filter 180ms, transform 180ms;
+  }
 }
 
 .wc-destination-card__preview:focus-visible,
@@ -154,9 +160,8 @@
     --wc-card-lit: 1;
     transform: translateY(var(--wc-destination-hover-lift));
   }
-  .wc-destination-card:hover .wc-destination-card__action {
-    border-color: var(--wc-card-accent);
-    background-color: color-mix(in srgb, var(--wc-card-accent) 17%, transparent);
+  .wc-scene-orbit :is(.wc-destination-card__action, .wc-scene-orbit__inspector-cta):hover {
+    filter: brightness(1.1);
   }
 }
 @media (pointer: coarse) {

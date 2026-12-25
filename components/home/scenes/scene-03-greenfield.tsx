@@ -5,10 +5,11 @@ import { BrandDevelopmentSceneMotion } from "@/components/home/motion/brand-deve
 import { SceneShell } from "@/components/home/scene-shell";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { interiorRoutesEnabled } from "@/lib/interior/release";
-import { serviceRoutes } from "@/lib/interior/routes";
+import { projectUrl } from "@/lib/interior/routes";
 import {
   BRAND_DEVELOPMENT_BEATS,
   BRAND_DEVELOPMENT_MARKS,
+  type BrandDevelopmentBeat,
 } from "@/lib/home/brand-development-manifest";
 
 type AccentStyle = CSSProperties & {
@@ -47,6 +48,21 @@ function MaskedWords({ text }: { text: string | readonly string[] }) {
   ));
 }
 
+function ProjectLink({ beat }: { beat: BrandDevelopmentBeat }) {
+  if (!interiorRoutesEnabled()) return null;
+  return (
+    <ArrowLink
+      className="wc-brand-development__cta"
+      block="mobile"
+      href={projectUrl(beat.slug)}
+      aria-label={`View Project — ${beat.project}`}
+      prefetch={false}
+    >
+      View Project
+    </ArrowLink>
+  );
+}
+
 export function Scene03Greenfield() {
   return (
     <SceneShell
@@ -81,6 +97,7 @@ export function Scene03Greenfield() {
               className="wc-brand-development__intro"
               data-brand-development-intro
               data-state="active"
+              style={{ "--wc-brand-accent": BRAND_DEVELOPMENT_BEATS[0].accent } as AccentStyle}
             >
               <h2 id="scene-03-title" className="wc-heading-1">
                 <MaskedWords text={["A logo", "is only", "the start."]} />
@@ -89,11 +106,7 @@ export function Scene03Greenfield() {
                 Identity becomes useful when every choice works together, from
                 the first mark to the system people recognize in the world.
               </p>
-              {interiorRoutesEnabled() && (
-                <ArrowLink className="wc-brand-development__cta" block="mobile" href={serviceRoutes["logo-design"]}>
-                  Explore logo design
-                </ArrowLink>
-              )}
+              <ProjectLink beat={BRAND_DEVELOPMENT_BEATS[0]} />
             </div>
 
             {BRAND_DEVELOPMENT_BEATS.map((beat) => (
@@ -109,6 +122,7 @@ export function Scene03Greenfield() {
                   <MaskedWords text={beat.title} />
                 </h3>
                 <p className="wc-brand-development__detail">{beat.detail}</p>
+                <ProjectLink beat={beat} />
               </div>
             ))}
           </div>
@@ -201,6 +215,7 @@ export function Scene03Greenfield() {
                     <p>{beat.project}</p>
                     <h3>{beat.title}</h3>
                     <small>{beat.detail}</small>
+                    <ProjectLink beat={beat} />
                   </figcaption>
                 </figure>
               ))}

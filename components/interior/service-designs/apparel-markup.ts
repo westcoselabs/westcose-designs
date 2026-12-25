@@ -1,3 +1,5 @@
+import { controlLensMarkup } from "@/components/ui/control-lens";
+
 export const apparelMarkup = `
 <div class="grainfx" aria-hidden="true"></div>
 
@@ -12,8 +14,8 @@ export const apparelMarkup = `
       <div class="hc-bot">
         <p class="lede" data-intro>I draw original graphics and build them into tees, sweatshirts, hats, patches and stickers. You see how the artwork sits on each piece, then get the approved designs and files set up for production.</p>
         <div class="cta-row" data-intro>
-          <a class="btn btn-ink" href="/start-a-project/?service=apparel-merchandise">Design a merch collection<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-line dk" href="#featured"><span>Explore the featured collection</span></a>
+          <a class="btn btn-ink" href="/start-a-project/?service=apparel-merchandise" data-wc-control="primary">${controlLensMarkup}Design a merch collection<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-line dk" href="#featured" data-wc-control="secondary">${controlLensMarkup}<span>Explore the featured collection</span></a>
         </div>
       </div>
     </div>
@@ -55,13 +57,13 @@ export const apparelMarkup = `
 
   <div class="pair" id="pair">
     <div class="pair-bar">
-      <div class="seg" role="group" aria-label="Pairings">
+      <div class="seg" role="group" aria-label="Pairings" data-wc-control="group">${controlLensMarkup}
         <span class="mono lbl">Matched pairs</span>
         <button class="chip" aria-pressed="true" data-pair="0">WestCose or Nothing</button>
         <button class="chip" aria-pressed="false" data-pair="1">WestCose Designs</button>
         <button class="chip mixbtn" aria-pressed="false" data-mix>Mix front &amp; back</button>
       </div>
-      <div class="side-tog" role="group" aria-label="Side shown">
+      <div class="side-tog" role="group" aria-label="Side shown" data-wc-control="group">${controlLensMarkup}
         <button class="chip" aria-pressed="true" data-side="f">Front</button><button class="chip" aria-pressed="false" data-side="b">Back</button>
       </div>
     </div>
@@ -84,7 +86,7 @@ export const apparelMarkup = `
       <div class="verdict" id="verdict" aria-live="polite"><b>Matched pair</b><span>The released front and back of one design.</span></div>
       <p class="src mock" style="text-align:center;margin-top:6px">Summer 2026 product views · the homepage mixer's artwork</p>
     </div>
-    <div class="feat-cta"><a class="btn btn-accent" href="/start-a-project/?service=apparel-merchandise">Design a merch collection<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn btn-line" href="/shop/"><span>Shop and order help</span><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    <div class="feat-cta"><a class="btn btn-accent" href="/start-a-project/?service=apparel-merchandise" data-wc-control="primary">${controlLensMarkup}Design a merch collection<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn btn-line" href="/shop/" data-wc-control="secondary">${controlLensMarkup}<span>Shop and order help</span><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   </div>
 
   <div class="closer" id="closer">
@@ -330,7 +332,7 @@ export const apparelMarkup = `
     <h2 class="cta-h" data-split>Design a merch <em>collection.</em></h2>
     <p class="lede">The project can start from a concept or from a mark you already have. Send what you know, rough is fine:</p>
     <ol class="ask" id="ask"></ol>
-    <div class="cta-row" style="margin-top:28px"><a class="btn btn-accent" href="/start-a-project/?service=apparel-merchandise">Design a merch collection<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn btn-line" href="/shop/"><span>Shop and order help</span><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    <div class="cta-row" style="margin-top:28px"><a class="btn btn-accent" href="/start-a-project/?service=apparel-merchandise" data-wc-control="primary">${controlLensMarkup}Design a merch collection<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn btn-line" href="/shop/" data-wc-control="secondary">${controlLensMarkup}<span>Shop and order help</span><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   </div>
   <p class="src styled close-src">Summer 2026 campaign · motel</p>
 </section>

@@ -6,8 +6,8 @@ import { TransitionLink } from "@/components/navigation/page-transition";
 import { createElement, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BookmarkSimple, CaretDown, FileText, GameController,
-  Globe, MagnifyingGlass, Package, PencilSimple, PenNib, Printer, Rows, Shapes,
-  SlidersHorizontal, Sparkle, SquaresFour, Stack, TShirt, X,
+  Globe, List, MagnifyingGlass, Package, PencilSimple, PenNib, Printer, Rows, Shapes,
+  Sparkle, SquaresFour, Stack, TShirt, X,
 } from "@phosphor-icons/react";
 import type { PortfolioData } from "@/lib/interior/portfolio-types";
 import { audiences } from "@/lib/interior/audiences";
@@ -73,7 +73,9 @@ function Spotlight({ items }: { items: PortfolioData["spotlights"] }) {
           <p>{slide.client} <span>/</span> {slide.caption}</p>
         </div>
         <Link prefetch={false} scroll={false} href={projectUrl(slide.slug)} onClick={markOrigin}
-          aria-label={"View project " + slide.title}>View project <ArrowUpRight aria-hidden /></Link>
+          aria-label={"View project " + slide.title}>
+          <span data-wc-control="primary">{lens}View project <ArrowUpRight aria-hidden /></span>
+        </Link>
       </div>
       {items.length > 1 && (
         <div className="pf-paging pf-glass">
@@ -161,7 +163,7 @@ export function PortfolioBrowser({ cards, spotlights, filters, reviewHref, inqui
         setCurrent(Object.fromEntries(new URLSearchParams(window.location.search)));
     }
     function closeDrawer() { drawer.current?.close(); }
-    const wide = matchMedia("(min-width: 981px)");
+    const wide = matchMedia("(width > 980px) and (height > 580px)");
     wide.addEventListener("change", closeDrawer);
     readSaved();
     window.addEventListener("storage", readSaved);
@@ -242,13 +244,16 @@ export function PortfolioBrowser({ cards, spotlights, filters, reviewHref, inqui
   return (
     <div className="pf wi-ink">
       <div className="pf-shell">
-        <aside className="pf-nav pf-glass" data-lenis-prevent aria-label="Portfolio filters">{lens}{navigation}</aside>
-        <dialog ref={drawer} className="pf-nav pf-drawer pf-glass" data-lenis-prevent aria-label="Portfolio filters"
+        <aside className="pf-nav pf-glass" aria-label="Portfolio filters">{lens}{navigation}</aside>
+        <dialog ref={drawer} id="pf-menu" className="pf-nav pf-drawer pf-glass" data-lenis-prevent aria-labelledby="pf-menu-title"
           onClick={e => { if (e.target === drawer.current) drawer.current.close(); }}
           onClose={() => { unlock.current?.(); unlock.current = null; }}>
           {lens}
-          <div>
-            <button className="pf-close" aria-label="Close filters" onClick={() => drawer.current?.close()}><X /></button>
+          <header className="pf-drawer-head">
+            <h2 id="pf-menu-title">Browse projects</h2>
+            <button className="pf-close" aria-label="Close menu" onClick={() => drawer.current?.close()}><X aria-hidden /></button>
+          </header>
+          <div className="pf-drawer-body">
             {navigation}
           </div>
         </dialog>
@@ -258,10 +263,10 @@ export function PortfolioBrowser({ cards, spotlights, filters, reviewHref, inqui
               <h1 className="pf-kicker" tabIndex={-1}>Graphic design portfolio</h1>
               <p>Portfolio</p>
             </div>
-            <button className="pf-open pf-glass" aria-haspopup="dialog" onClick={() => {
+            <button className="pf-open pf-glass" aria-haspopup="dialog" aria-controls="pf-menu" onClick={() => {
               unlock.current = lockInteractionScroll();
               drawer.current?.showModal();
-            }}>{lens}<SlidersHorizontal />Filters</button>
+            }}>{lens}<List aria-hidden weight="bold" />Menu</button>
             <label className="pf-search pf-glass">{lens}
               <MagnifyingGlass aria-hidden />
               <input ref={search} type="search" placeholder="Search projects" aria-label="Search projects" name="q" form="pf-filter"
@@ -333,8 +338,8 @@ export function PortfolioBrowser({ cards, spotlights, filters, reviewHref, inqui
           </section>
           <div className="pf-end">
             {reviewHref && <a href={reviewHref}>Review remaining work <ArrowUpRight aria-hidden /></a>}
-            <TransitionLink href={routes.services}>Explore services <ArrowUpRight aria-hidden /></TransitionLink>
-            <TransitionLink href={inquiry}>Start a project <ArrowUpRight aria-hidden /></TransitionLink>
+            <TransitionLink href={routes.services} data-wc-control="secondary">{lens}Explore services <ArrowUpRight aria-hidden /></TransitionLink>
+            <TransitionLink href={inquiry} data-wc-control="primary">{lens}Start a project <ArrowUpRight aria-hidden /></TransitionLink>
           </div>
         </div>
       </div>

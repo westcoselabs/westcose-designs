@@ -13,7 +13,6 @@ export type DestinationCardProps = HTMLAttributes<HTMLElement> & {
   description: string;
   href: ButtonLinkProps["href"];
   actionLabel: string;
-  actionSymbol?: string;
   tone?: GlassCardTone;
   /** Tints the title and CTA glass; omit to keep the tone's default. */
   accent?: DestinationCardAccent;
@@ -27,7 +26,6 @@ export function DestinationCard({
   description,
   href,
   actionLabel,
-  actionSymbol = "→",
   tone = "warm",
   accent,
   previewAction,
@@ -65,7 +63,7 @@ export function DestinationCard({
         size="sm"
         className="wc-destination-card__action"
       >
-        {actionLabel}<span aria-hidden="true">{actionSymbol}</span>
+        {actionLabel}
       </ButtonLink>
     </GlassCard>
   );

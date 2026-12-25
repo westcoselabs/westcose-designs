@@ -163,33 +163,26 @@ try {
     const mobile = await open({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion });
     await at(mobile.page, 'scene-05');
     await shot(mobile.page, `mobile-studio-${reducedMotion}`);
-    if (reducedMotion === 'no-preference') {
-      // Phones pin both scenes: the orbit opens on the studio's last frame and
-      // the cards land once the planets have assembled.
-      await at(mobile.page, 'scene-05', 1);
-      const phoneStudioEnd = await mobile.page.screenshot();
-      await mobile.page.evaluate(() => scrollBy(0, 2));
-      await mobile.page.waitForTimeout(850);
-      assert.equal(await mobile.page.locator('#scene-06').getAttribute('data-orbit-entered'), 'true');
-      assert(await pixelDifference(phoneStudioEnd, await mobile.page.screenshot()) < 3, 'Phone studio hands over without a seam');
-      await at(mobile.page, 'scene-06', .45);
-      await mobile.page.waitForTimeout(2000);
-      await shot(mobile.page, `mobile-worlds-${reducedMotion}`);
-      await shot(mobile.page, `mobile-cards-${reducedMotion}`);
-    } else {
-      await at(mobile.page, 'scene-06');
-      await mobile.page.waitForTimeout(2000);
-      await shot(mobile.page, `mobile-worlds-${reducedMotion}`);
-      await mobile.page.locator('.wc-scene-orbit__editorial').scrollIntoViewIfNeeded();
-      await shot(mobile.page, `mobile-cards-${reducedMotion}`);
-    }
-    await mobile.page.locator('.wc-destination-card__preview[data-orbit-world="labs"]').click();
+    await at(mobile.page, 'scene-06');
+    const scene = mobile.page.locator('#scene-06');
+    assert.equal(await scene.getAttribute('data-orbit-flow'), 'true');
+    assert.equal(await scene.locator('.wc-home-scene__stage').evaluate(el => getComputedStyle(el).position), 'relative');
+    await mobile.page.waitForTimeout(2000);
+    await shot(mobile.page, `mobile-worlds-${reducedMotion}`);
+    await mobile.page.evaluate(() => scrollBy(0, 140));
+    await mobile.page.waitForTimeout(450);
+    await shot(mobile.page, `mobile-cards-${reducedMotion}`);
+    const before = await mobile.page.evaluate(() => scrollY);
+    await mobile.page.locator('.wc-destination-card__preview[data-orbit-world="labs"]').tap();
     await mobile.page.waitForTimeout(800);
     await shot(mobile.page, `mobile-popup-${reducedMotion}`);
-    await mobile.page.getByRole('button', { name: 'Close WestCose Labs inspector' }).click();
+    const cta = await scene.locator('.wc-scene-orbit__inspector-cta').boundingBox();
+    assert(cta && cta.y >= 0 && cta.y + cta.height <= 844, 'Inspector action fits on screen');
+    await mobile.page.getByRole('button', { name: 'Close WestCose Labs inspector' }).tap();
     assert.equal(await mobile.page.getByRole('dialog').count(), 0);
+    assert.equal(await mobile.page.evaluate(() => scrollY), before);
     await mobile.context.close();
-    cases.push(`Mobile ${reducedMotion}: ${reducedMotion === 'reduce' ? 'normal flow' : 'pinned handover'}, cards, popup, close, no horizontal overflow`);
+    cases.push(`Mobile ${reducedMotion} with normal flow, cards, popup, restored scroll position and no horizontal overflow`);
   }
   const reducedDesktop = await open({ reducedMotion: 'reduce' });
   await at(reducedDesktop.page, 'scene-06');

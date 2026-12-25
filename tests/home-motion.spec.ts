@@ -1,5 +1,20 @@
 import { expect, test, type Page } from "@playwright/test";
 
+const projects = ["hillbilly-flannel", "proformance", "full-cycle-glass", "vested", "eightysixd", "nineteenth-hole"];
+
+async function checkProject(page: Page, index: number) {
+  const link = page.locator("#scene-03").getByRole("link", { name: /^View Project/ });
+  await expect(link).toHaveCount(1);
+  await expect(link).toHaveAttribute("href", `/portfolio/${projects[index]}/`);
+  await expect(link).toBeInViewport({ ratio: 1 });
+  await expect.poll(() => link.evaluate(a => {
+    const r = a.getBoundingClientRect();
+    const rail = document.querySelector(".wc-brand-development__rail")!;
+    return r.height >= 44 && r.bottom < rail.getBoundingClientRect().top &&
+      document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest("a") === a;
+  })).toBe(true);
+}
+
 async function home(page: Page) {
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.locator("html")).toHaveAttribute("data-home-opening", "complete", {
@@ -23,6 +38,34 @@ async function seek(page: Page, id: string, progress: number, offset = 0) {
     [progress, offset],
   );
 }
+
+test("identity links follow the active caption on tablet, desktop and short landscape", async ({ page }) => {
+  await home(page);
+  test.skip((await page.locator("#hero-services a").first().getAttribute("href"))?.startsWith("#") === true);
+  for (const [width, height] of [[1440, 900], [820, 820], [568, 320], [667, 375]]) {
+    await page.setViewportSize({ width, height });
+    await expect.poll(() => page.locator(".wc-brand-development-motion").evaluate(el => el.clientHeight)).toBe(height);
+    for (const [progress, index] of [[0, 0], [0.38, 2], [0.97, 5], [0.24, 1]]) {
+      await seek(page, "03", progress);
+      await checkProject(page, index);
+    }
+  }
+});
+
+test("the static identity story has one direct link per caption", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  test.skip((await page.locator("#hero-services a").first().getAttribute("href"))?.startsWith("#") === true);
+  await expect(page.locator("#scene-03 .wc-brand-development__intro a")).toBeHidden();
+  const links = page.locator("#scene-03 figcaption a");
+  await expect(links).toHaveCount(projects.length);
+  for (const [index, slug] of projects.entries()) {
+    const link = links.nth(index);
+    await expect(link).toHaveAttribute("href", `/portfolio/${slug}/`);
+    await expect(link).toHaveAccessibleName(/^View Project .+\w/);
+    await link.click({ trial: true });
+  }
+});
 
 test("pin boundaries have the same owner in either direction and covered scenes sleep", async ({
   page,
@@ -88,7 +131,7 @@ test.describe("phone compositions", () => {
     deviceScaleFactor: 2,
   });
 
-  test("phone stages fill the changing viewport and the logo intro links to logo design", async ({ page }) => {
+  test("phone stages fill the changing viewport and the intro opens Hillbilly Flannel", async ({ page }) => {
     await page.setViewportSize({ width: 430, height: 775 });
     await home(page);
     await expect(page.locator("#scene-02")).toHaveAttribute("data-paper-mode", "cinematic");
@@ -103,13 +146,13 @@ test.describe("phone compositions", () => {
       }
     }
     await seek(page, "03", 0);
-    const link = page.getByRole("link", { name: "Explore logo design" });
+    const link = page.getByRole("link", { name: /View Project.*Hillbilly Flannel/ });
     if ((await page.locator("#hero-services a").first().getAttribute("href"))?.startsWith("/")) {
-      await expect(link).toHaveAttribute("href", "/logo-design/");
+      await expect(link).toHaveAttribute("href", "/portfolio/hillbilly-flannel/");
       await expect(link).toBeInViewport({ ratio: 1 });
       await link.tap({ trial: true });
-      await seek(page, "03", 0.18);
-      await expect(link).toBeHidden();
+      await seek(page, "03", 0.1);
+      await checkProject(page, 0);
     } else {
       await expect(link).toHaveCount(0);
     }
@@ -131,12 +174,14 @@ test.describe("phone compositions", () => {
     await expect(cards.nth(2)).toBeFocused();
     await expect(cards.nth(2)).toHaveClass(/open/);
     const beats = ["mark", "typography", "color", "architecture", "application", "complete-system"];
+    const hasProjects = (await page.locator("#hero-services a").first().getAttribute("href"))?.startsWith("/");
     for (const [i, beat] of beats.entries()) {
       await seek(page, "03", 0.1 + 0.14 * i);
       await expect(page.locator(".wc-brand-development-motion")).toHaveAttribute(
         "data-brand-development-beat",
         beat,
       );
+      if (hasProjects) await checkProject(page, i);
     }
     await seek(page, "01", 0);
     await page.setViewportSize({ width: 568, height: 320 });

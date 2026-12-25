@@ -236,42 +236,6 @@
 .wc-interior .wc-apparel-service .btn:hover .ext {
   transform: rotate(-45deg) translateX(4px);
 }
-.wc-interior .wc-apparel-service .btn-solid {
-  background: var(--bone);
-  color: var(--ink);
-}
-.wc-interior .wc-apparel-service .btn-solid:hover {
-  background: var(--accent);
-  color: var(--ink);
-}
-.wc-interior .wc-apparel-service .btn-accent {
-  background: var(--accent);
-  color: var(--ink);
-}
-.wc-interior .wc-apparel-service .btn-accent:hover {
-  background: var(--white);
-}
-.wc-interior .wc-apparel-service .btn-ink {
-  background: var(--ink);
-  color: var(--bone);
-}
-.wc-interior .wc-apparel-service .btn-ink:hover {
-  background: var(--accent);
-  color: var(--ink);
-}
-.wc-interior .wc-apparel-service .btn-line {
-  box-shadow: inset 0 0 0 1.5px currentColor;
-}
-.wc-interior .wc-apparel-service .btn-line:hover {
-  background: currentColor;
-}
-.wc-interior .wc-apparel-service .btn-line:hover > * {
-  color: var(--ink);
-}
-.wc-interior .wc-apparel-service .btn-line:hover span,
-.wc-interior .wc-apparel-service .btn-line:hover svg {
-  filter: invert(1);
-}
 .wc-interior .wc-apparel-service .cta-row {
   display: flex;
   flex-wrap: wrap;
@@ -880,9 +844,6 @@
 .wc-interior .wc-apparel-service .hero-copy .eyebrow {
   color: #6a655a;
 }
-.wc-interior .wc-apparel-service .btn-line.dk {
-  color: var(--ink);
-}
 .wc-interior .wc-apparel-service .hero-table {
   position: absolute;
   right: 0;
@@ -1142,17 +1103,6 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 6px 18px;
-  }
-  .wc-interior .wc-apparel-service .hero-copy .btn-line {
-    border: 0;
-    height: auto;
-    padding: 6px 0;
-    box-shadow: none;
-    background: none;
-  }
-  .wc-interior .wc-apparel-service .hero-copy .btn-line span {
-    border-bottom: 1.5px solid var(--sun);
-    padding-bottom: 3px;
   }
   .wc-interior .wc-apparel-service .hero-table {
     order: 2;

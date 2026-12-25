@@ -1,3 +1,4 @@
+import { ControlLens } from "@/components/ui/control-lens";
 import { TransitionLink as Link } from "@/components/navigation/page-transition";
 import { StructuredData } from "./structured-data";
 import { articleStructuredData } from "@/lib/seo/structured-data";
@@ -90,7 +91,8 @@ export function EditorialDocument({
               <p>{doc.summary}</p>
               {contact && (
                 <div className="wi-opening-actions">
-                  <a className="wi-action" href={emailHref}>
+                  <a className="wi-action" href={emailHref} data-wc-control="primary">
+                    <ControlLens />
                     <span>Email the studio</span>
                   </a>
                   <a className="wi-text-link" href={introCallHref}>

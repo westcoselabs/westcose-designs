@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { Eye } from "@phosphor-icons/react/dist/ssr";
+import { ControlLens } from "@/components/ui/control-lens";
 
 function Swatches({
   kind,
@@ -101,7 +102,8 @@ export function Dials({ tool }: { tool: string }) {
       return (
         <div className="dial">
           <div className="mono">Layers</div>
-          <div className="layers" role="group" aria-label="Layers">
+          <div className="layers" role="group" aria-label="Layers" data-wc-control="group">
+            <ControlLens />
             {["Wall", "Shadow", "Tubes", "Glow", "Grain"].map(
               (label, index) => (
                 <button
@@ -128,7 +130,8 @@ export function Dials({ tool }: { tool: string }) {
             max={100}
             start={100}
           />
-          <div className="inks" role="group" aria-label="Ink plates">
+          <div className="inks" role="group" aria-label="Ink plates" data-wc-control="group">
+            <ControlLens />
             {[
               ["Teal", "#1c9a98"],
               ["Yellow", "#f8c42f"],
@@ -182,7 +185,8 @@ export function Dials({ tool }: { tool: string }) {
             max={60}
             start={0}
           />
-          <div className="row" role="group" aria-label="Surface">
+          <div className="row" role="group" aria-label="Surface" data-wc-control="group">
+            <ControlLens />
             <button type="button" data-wire="0" aria-pressed="true">
               Metal
             </button>

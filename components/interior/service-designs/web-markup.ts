@@ -1,3 +1,5 @@
+import { controlLensMarkup } from "@/components/ui/control-lens";
+
 const media = "/website-design/media";
 const arrowUp =
   '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>';
@@ -5,7 +7,7 @@ const arrowDown =
   '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg>';
 const plus =
   '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>';
-const labsLink = `<a class="cta" href="https://westcoselabs.com/projects" target="_blank" rel="noopener">Visit WestCose Labs ${arrowUp}</a>`;
+const labsLink = `<a class="cta" href="https://westcoselabs.com/projects" target="_blank" rel="noopener" data-wc-control="primary">${controlLensMarkup}Visit WestCose Labs ${arrowUp}</a>`;
 const contactLink = `<a class="link" href="https://westcoselabs.com/contact" target="_blank" rel="noopener">Discuss a website ${arrowUp}</a>`;
 
 const sites = [
@@ -222,7 +224,7 @@ export const webMarkup = `
             : `<p>${site.desktop}</p>`
         }</div>
         <p class="facts mono">${site.stack} <span>${site.status}</span></p>
-        <a class="go mono" href="${site.href}" target="_blank" rel="noopener">${site.link} ${arrowUp}</a>
+        <a class="go mono" href="${site.href}" target="_blank" rel="noopener" data-wc-control="secondary">${controlLensMarkup}${site.link} ${arrowUp}</a>
       </article>`,
         )
         .join("")}

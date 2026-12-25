@@ -1,0 +1,275 @@
+/* Shared page controls. Navigation retains its own gold finish. */
+:root {
+  --wc-control-accent: #ff7947;
+  --wc-control-rim: inset 0 1px 1px #fff9, inset 1px 0 2px #fff2,
+    inset 0 -1px 1px #ffefda55, 0 2px 5px #0003;
+  --wc-control-sheen: linear-gradient(175deg, #fff2, #ffffff05 48%, #fff1);
+  --wc-control-smoke: rgb(23 22 22 / 89%);
+  --wc-control-text: #fff8ef;
+  --wc-control-radius: 100vmax;
+}
+
+/* Use the colors already in the artwork. The shared surface lifts the darkest
+   pigments enough for dark lettering. */
+.wc-packaging-service { --wc-control-accent: #ff4f6d }
+.wc-identity-service, .wc-logo-service { --wc-control-accent: #f34f40 }
+.wc-apparel-service, .wc-scene-apparel { --wc-control-accent: #ff623f }
+.wc-game-service { --wc-control-accent: #f3dc31 }
+.wc-print-service { --wc-control-accent: #ff783e }
+.wc-web-service :is(.finale,.index,.last) { --wc-control-accent: var(--labs) }
+.ink-flow { --wc-control-accent: var(--gold) }
+.wc-contact { --wc-control-accent: #ff713d }
+.studio-brief { --wc-control-accent: var(--sb-orange) }
+.pf { --wc-control-accent: var(--orange) }
+
+/* Keep the filter definitions outside flex/grid sizing, including in hosts
+   that style every descendant SVG as an icon. */
+[data-wc-control] > wc-menu-lens,
+.pf-glass > wc-menu-lens {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Legacy templates own positioning, breakpoints, and choreography. Only the
+   face and the interaction states are shared. */
+:root body :is(.wc-interior,.wc-home-main) [data-wc-control] {
+  --edge: color-mix(in srgb, var(--wc-control-accent) 58%, white);
+  --face: var(--wc-control-sheen), var(--wc-control-smoke);
+  --depth: var(--wc-control-rim);
+  --optics: blur(1.2px) var(--live-optics, blur(5px)) saturate(115%);
+  border: 1px solid #ffffff45;
+  border-radius: var(--wc-control-radius);
+  background: var(--glass-rim, none) center / 100% 100% no-repeat, var(--face);
+  box-shadow: var(--depth);
+  -webkit-backdrop-filter: blur(6px) saturate(115%);
+  backdrop-filter: var(--optics);
+  color: var(--wc-control-text);
+
+  &:is(a,button,span):where(:not([hidden])) {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.65em;
+    min-height: 46px;
+    max-width: 100%;
+    padding: 0.72em clamp(16px, 1.65vw, 26px);
+    font: 700 clamp(14px, 1.07vw, 16px)/1.25 var(--wc-font-sans);
+    letter-spacing: -0.015em;
+    text-transform: none;
+    text-decoration: none;
+    text-align: center;
+    text-shadow: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: box-shadow 180ms, filter 180ms, scale 160ms, transform 260ms var(--wc-ease-soft);
+  }
+
+  &[data-wc-control="primary"] {
+    --pigment: color-mix(in srgb, var(--wc-control-accent) 82%, #fff1cf);
+    --face: linear-gradient(176deg, #fff9, #fff1 35%, transparent 58%, #45120017 83%, #fff4),
+      color-mix(in srgb, var(--pigment) 93%, transparent);
+    --depth: var(--wc-control-rim), inset 0 -3px 8px #fff4d65c,
+      0 4px 19px color-mix(in srgb, var(--wc-control-accent) 32%, transparent);
+    color: #130f0c;
+    border-color: var(--edge);
+    min-height: 48px;
+  }
+
+  &[data-wc-control="secondary"] {
+    --optics: blur(3px) var(--live-optics, blur(4px));
+  }
+
+  &[data-wc-control="group"] {
+    border-radius: 22px;
+    --face: linear-gradient(165deg,#ffffff0d, transparent 80%), rgb(18 18 19 / 84%);
+    --depth: inset 0 1px 1px #fff3, inset 0 -2px 4px #0004, 0 2px 6px #0002;
+  }
+}
+
+/* The hero and the closing contact cards already draw their glass on canvas.
+   Preserve the artwork, glints, and pointer response once the canvas is ready. */
+.wc-home-main .wc-molten:not([data-molten="ready"]) .copy .wc-coastal-hero__cta {
+  background: linear-gradient(172deg,#ffbd80,#ff7938 58%,#ffa453);
+  box-shadow: var(--wc-control-rim), 0 3px 16px #ff763d66;
+}
+.wc-home-main .wc-daylight__card .wc-daylight__face {
+  box-shadow: inset 0 1px 1px #fff9, inset 0 -1px 1px #fff4;
+}
+.wc-home-main .wc-daylight__motion:not(.gl-on) .wc-daylight__card:not([data-way="start"]) > a {
+  background: var(--wc-control-sheen), #ffffff80;
+  box-shadow: var(--wc-control-rim);
+}
+.wc-site-footer .wc-site-footer__base a[href="#main-content"] {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 16px;
+  min-height: 44px;
+  color: var(--wc-control-text);
+  font: 650 13px/1.2 var(--wc-font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  border-radius: var(--wc-control-radius);
+  background: var(--wc-control-sheen), var(--wc-control-smoke);
+  box-shadow: var(--wc-control-rim);
+}
+
+/* Lift the darker slide colors beneath the shadow of the bevel. */
+:root .wc-home-main .wc-arrow-link.wc-brand-development__cta[data-wc-control] {
+  --pigment: color-mix(in srgb, var(--wc-brand-accent) 62%, white);
+}
+:root .wc-interior :is(.stages, .wi-segmented, .seg, .side-tog,
+  .flip, .sr-t, .sizes, .inks, .layers, .options, .wi-reel__chapters, .wi-viewer__controls, .wi-steps__tabs)[data-wc-control="group"] {
+  padding: 5px;
+  gap: 4px;
+}
+:root .wc-interior .wc-apparel-service .seg > .lbl { padding-inline: 8px }
+:root .wc-interior .wc-apparel-service .seg > button { flex-grow: 1 }
+:root .wc-interior .wc-studio-page .stages > button { flex: auto }
+:root .wc-interior .wc-studio-page .headline .cta[data-wc-control] { padding-inline: 15px }
+:root .wc-interior .wi-steps__tabs button { padding-inline: 16px }
+
+/* Small standalone actions and icon buttons use a light rim without a second
+   displacement filter. Keep gallery tiles, swatches and text links intact. */
+:root :is(.wc-home-main,.wc-interior) :is(
+  .wc-icon-button, .wc-scene-orbit__inspector-close, .wc-scene-orbit__inspector-reset,
+  .wi-action:not([data-wc-control]), .wi-editorial-utility > a, .wi-print-button, .wi-share > a,
+  .wi-close__actions > .wi-text-link, .wi-opening-actions > .wi-text-link,
+  .pf-close, .pf-save, .pf-active > a, .pf-end > a:not([data-wc-control]), .exhibit__zoom,
+  .brand-viewer .bar button, .brand-viewer .closer, .brand-viewer .zoom button,
+  .wc-contact .turn, .wc-contact .copy, .wc-contact .ctas > button:not(.ember),
+  .sb-failure button, .wc-studio-page .actions .link, .wc-studio-page [data-replay], .wc-studio-page .turn button,
+  .wc-studio-page .nn-controls button:not(.nn-inspect), .wc-studio-page .nn-close,
+  .wc-capabilities :is([data-wipe],[data-undo]),
+  .wc-game-service .lbx-nav button, .wc-logo-service .lb-close,
+  .wc-packaging-service :is(.ckb button,#platesBtn,.studies a),
+  .wc-print-service :is(.work-nav button,.proof-actions button,.trace-button),
+  .wc-apparel-service .cyc button, .wc-identity-service .fin a
+) {
+  color: var(--wc-control-text);
+  background: var(--wc-control-sheen), var(--wc-control-smoke);
+  border-radius: var(--wc-control-radius);
+  border: 1px solid #ffffff38;
+  box-shadow: var(--wc-control-rim);
+  font-family: var(--wc-font-sans);
+  font-weight: 650;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+:root .wc-interior :is(.wi-close__actions > .wi-text-link, .wi-opening-actions > .wi-text-link,
+  .pf-end > a:not([data-wc-control]), .pf-active > a, .wi-share > a, .wi-print-button,
+  .wc-studio-page .actions .link, .wc-studio-page [data-replay], .wc-contact .copy,
+  .wc-contact .ctas > button:not(.ember), .wc-capabilities [data-wipe],
+  .wc-capabilities [data-undo], .wc-game-service .lbx-nav button) {
+  padding-inline: 16px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Choice styling follows the existing state, including elements added by the
+   service viewers. The short line stays visible in monochrome. */
+:root body :is(.wc-interior,.wc-home-main) :is(
+  [data-wc-control="group"] > button:not(.wc-icon-button),
+  .pf-nav nav button, .pf-views button, .wc-segmented__option,
+  .wc-apparel-service .chip, .wc-identity-service :is(.pbtn, .tab), .if-steps button span,
+  .wc-packaging-service :is(.chip,.seg2 button,.what button,.stops button),
+  .wc-print-service .proof-actions [aria-pressed],
+  .wc-studio-page [data-view], .wc-studio-page .actions [aria-pressed], .wc-studio-page .role .stages button,
+  .wc-capabilities :is(.layers,.inks,[aria-label="Surface"]) button,
+  .wc-contact .reply label span
+) {
+  --choice-color: #f7f1e9;
+  --choice-face: var(--wc-control-sheen), var(--wc-control-smoke);
+  --choice-depth: inset 0 0 0 1px #ffffff26, inset 0 1px 1px #fff3;
+  --choice-mark: none;
+  color: var(--choice-color);
+  background: var(--choice-mark) center bottom 4px / 13px 2px no-repeat, var(--choice-face);
+  box-shadow: var(--choice-depth);
+  border-color: transparent;
+  border-radius: var(--wc-control-radius);
+  font-family: var(--wc-font-sans);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  cursor: pointer;
+  transition: box-shadow 175ms, color 175ms, filter 175ms, scale 160ms;
+
+  &:is([aria-pressed="true"],[aria-selected="true"],[aria-current="true"],.on,.active,input:checked + span,.if-steps [aria-pressed="true"] span) {
+    --choice-color: color-mix(in srgb, var(--wc-control-accent) 28%, #fffaf3);
+    --choice-face: var(--wc-control-sheen), color-mix(in srgb, var(--wc-control-accent) 25%, #151210);
+    --choice-depth: inset 0 0 0 1px var(--wc-control-accent), var(--wc-control-rim);
+    --choice-mark: linear-gradient(currentColor, currentColor);
+  }
+}
+
+/* A neutral segment rests directly on its parent glass. */
+:root body .wc-interior :is(.pf-nav nav,.pf-views,[data-wc-control="group"]) > button[aria-pressed="false"] {
+  --choice-face: transparent;
+  --choice-depth: none;
+  --choice-color: #eee9e2;
+}
+:root .wc-interior .wc-packaging-service .views .thumb {
+  background: color-mix(in srgb, var(--wc-control-accent) 19%, transparent);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--wc-control-accent) 38%, transparent);
+}
+:root .wc-interior .wc-packaging-service .tools > span { color: #eee8dc }
+:root .wc-interior .pf-views button { width: 44px; height: 44px }
+:root .wc-interior .pf :is(.pf-drawer nav button,.pf-save,.pf-close) { min-height: 44px }
+:root .wc-interior .pf :is(.pf-save,.pf-close) { width: 44px; height: 44px }
+:root .wc-interior .pf-save[aria-pressed="true"] { color: var(--wc-control-accent) }
+:root .wc-interior .pf-nav button[aria-pressed="true"] svg { color: var(--wc-control-accent) }
+:root .wc-interior .pf-views { gap: 2px }
+:root .wc-interior :is(.pf-glass,.pf-open) { box-shadow: var(--wc-control-rim) }
+:root .wc-interior .sb-types > div[data-wc-control] { padding: 5px; gap: 4px }
+:root .wc-interior :is(.sb-types,.wi-segmented) button { min-height: 44px }
+:root .wc-interior .wc-capabilities .dot[aria-pressed="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+:root .wc-interior .wc-contact .reply input:focus-visible + span { outline: 2px solid #171412; outline-offset: 2px }
+
+/* Keep the focus outline independent of both the tinted surface and its mark. */
+:root :is(.wc-home-main,.wc-interior,.wc-site-footer) :is(button,a,[role="button"],summary):focus-visible {
+  outline: 3px solid #fffdf6;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #161514;
+}
+@media (hover:hover) {
+  :root :is(.wc-interior,.wc-home-main) :is(button[data-wc-control],button[aria-pressed],.wc-icon-button,.pf-save,.pf-close):enabled:hover,
+  :root :is(.wc-interior,.wc-home-main) a[data-wc-control]:hover {
+    filter: brightness(1.1);
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  :root :is(.wc-interior,.wc-home-main) :is(a[data-wc-control],button[data-wc-control],button[aria-pressed],.wc-icon-button):not(:disabled):active {
+    scale: .97;
+  }
+}
+:root :is(.wc-interior,.wc-home-main) :is([data-wc-control],button):is(:disabled,[aria-disabled="true"]) {
+  opacity: .62;
+  cursor: not-allowed;
+}
+:root .wc-interior :is(.sb-actions,.wc-contact .send) button:is(:disabled,[aria-disabled="true"]) { cursor: wait }
+
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more), (forced-colors:active) {
+  :root body :is(.wc-home-main,.wc-interior) [data-wc-control] {
+    /* Accessibility preferences take precedence over all surface variants. */
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: var(--pigment, #191817) !important;
+    box-shadow: none !important;
+  }
+}
+@media (forced-colors:active) {
+  :root :is(.wc-home-main,.wc-interior) :is([aria-pressed="true"],[aria-selected="true"],input:checked + span) {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+  }
+}

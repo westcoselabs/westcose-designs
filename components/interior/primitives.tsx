@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { briefUrl, routes, type ServiceSlug } from "@/lib/interior/routes";
 import { introCallHref } from "@/lib/contact";
 import { EditorialLines } from "./content-sections";
+import { ControlLens } from "@/components/ui/control-lens";
 
 export type TicketTrail = readonly { label: string; href?: string }[];
 
@@ -78,9 +79,11 @@ export function Action({
   return (
     <Link
       className={`wi-action${secondary ? " wi-action--secondary" : ""}`}
+      data-wc-control={secondary ? "secondary" : "primary"}
       href={href}
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
     >
+      <ControlLens />
       <span>{children}</span>
       {external ? (
         <ArrowUpRight size={21} aria-hidden="true" />

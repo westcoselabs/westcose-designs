@@ -1,5 +1,6 @@
 "use client";
 
+import { ControlLens } from "@/components/ui/control-lens";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { createPass, loadArt, watchCanvas } from "./canvas";
@@ -173,7 +174,9 @@ export function InkLens({ art }: { art: InkArtwork }) {
           className="if-tools if-lens-controls"
           role="group"
           aria-label="Glass overlay"
+          data-wc-control="group"
         >
+          <ControlLens />
           <span>Lens</span>
           {["Artwork", "Ink only", "Full color"].map((label) => (
             <button

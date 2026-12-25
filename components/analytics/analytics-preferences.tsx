@@ -1,4 +1,5 @@
 "use client";
+import { ControlLens } from "@/components/ui/control-lens";
 import { useState } from "react";
 import { consentKey, consentEvent } from "@/lib/analytics/events";
 import { useAnalyticsConsent } from "@/lib/analytics/consent";
@@ -46,7 +47,9 @@ export function AnalyticsPreferences({ enabled }: { enabled: boolean }) {
         className="wi-segmented"
         role="group"
         aria-label="Optional analytics"
+        data-wc-control="group"
       >
+        <ControlLens />
         <button
           type="button"
           disabled={!enabled || !available}

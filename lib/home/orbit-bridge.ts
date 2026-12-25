@@ -7,10 +7,9 @@ export type OrbitBridgeTarget = {
   width: number;
 };
 
-/** Every width with motion gets the studio handover; static fallbacks on
- * stacked layouts opt out at runtime (see EcosystemOrbitRuntime). */
+/** The studio handover only runs on split desktop layouts. */
 export const ORBIT_BRIDGE_QUERY =
-  "(prefers-reduced-motion: no-preference) and (forced-colors: none)";
+  "(min-width: 64rem) and (prefers-reduced-motion: no-preference) and (forced-colors: none)";
 
 /** Arrival progress at which the still has landed on the Designs world. */
 export const ORBIT_BRIDGE_LANDED = 0.6;

@@ -1,5 +1,6 @@
 "use client";
 
+import { ControlLens } from "@/components/ui/control-lens";
 import Image from "next/image";
 import { TransitionLink as Link } from "@/components/navigation/page-transition";
 import { useEffect, useRef, useState } from "react";
@@ -104,7 +105,7 @@ function Introduction({ plain }: { plain: boolean }) {
           <div className="studio-name"><span>Brandon</span> <span>Francis.</span></div>
           <p>Designer, illustrator and developer<br /> in Bakersfield, California.</p>
           <div className="actions">
-            <a className="cta" href="#studios">Meet the studios <ArrowDown className="icon" /></a>
+            <a className="cta" href="#studios" data-wc-control="primary"><ControlLens />Meet the studios <ArrowDown className="icon" /></a>
             <a className="link" href="#experience">Read my résumé <ArrowDown className="icon" /></a>
           </div>
         </div>
@@ -187,7 +188,7 @@ function WestCoseWorld() {
         <h2>WestCose World</h2>
         <p>My playable portfolio. I took the art off the page and put it on shop walls, shirts and skateboards. Pick a board and take a look around.</p>
         <div className="actions">
-          <a href="https://world.westcose.com" className="cta" target="_blank" rel="noopener">Play WestCose World <ArrowUpRight className="icon" /></a>
+          <a href="https://world.westcose.com" className="cta" target="_blank" rel="noopener" data-wc-control="primary"><ControlLens />Play WestCose World <ArrowUpRight className="icon" /></a>
           <Link href={projectUrl("westcose-world")} className="link">See the artwork <ArrowUpRight className="icon" /></Link>
           <a href="https://westcoselabs.com/projects/westcose-world" className="link" target="_blank" rel="noopener">How I built it <ArrowUpRight className="icon" /></a>
         </div>

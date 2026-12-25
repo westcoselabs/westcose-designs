@@ -290,11 +290,6 @@
 }
 .wc-interior .wc-print-service .hero-foot .btn {
   flex-shrink: 0;
-  background: var(--accent);
-}
-.wc-interior .wc-print-service .hero-foot .btn:hover {
-  background: var(--ink);
-  color: var(--cream);
 }
 @media (max-width: 1050px) {
   .wc-interior .wc-print-service .hero-foot .mono {

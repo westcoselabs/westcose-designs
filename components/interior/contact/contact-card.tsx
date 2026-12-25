@@ -1,5 +1,6 @@
 "use client";
 
+import { ControlLens } from "@/components/ui/control-lens";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   ArrowsClockwise, ArrowUpRight, ChatCircleText, CopySimple, EnvelopeSimple, NotePencil, PaperPlaneTilt, Phone, VideoCamera,
@@ -232,10 +233,11 @@ export function ContactCard() {
             <div className="intro">
               <p className="lede">Turn the card over, write a few words and put it in the mail. I reply within one business day.</p>
               <div className="ctas">
-                <button type="button" className="ember" onClick={() => card.current?.show("back", matchMedia("(pointer: fine)").matches)}>
+                <button type="button" className="ember" onClick={() => card.current?.show("back", matchMedia("(pointer: fine)").matches)} data-wc-control="primary">
+                  <ControlLens />
                   <NotePencil weight="bold" aria-hidden />Write your card
                 </button>
-                <a href={`sms:${studioContact.dial}`}><ChatCircleText aria-hidden />Text me</a>
+                <a href={`sms:${studioContact.dial}`} data-wc-control="secondary"><ControlLens /><ChatCircleText aria-hidden />Text me</a>
               </div>
             </div>
             {wide && <div className="sheet-side">{sheet}</div>}
@@ -296,7 +298,8 @@ export function ContactCard() {
                 <div className="trap" aria-hidden><label>Leave this empty<input type="text" tabIndex={-1} autoComplete="off" {...register("website")} /></label></div>
 
                 <div className="send">
-                  <button type="submit" className="ember" disabled={!enhanced} aria-disabled={busy}>
+                  <button type="submit" className="ember" disabled={!enhanced} aria-disabled={busy} data-wc-control="primary">
+                    <ControlLens />
                     <PaperPlaneTilt weight="bold" aria-hidden />{busy ? "Mailing…" : status === "returned" ? "Try again" : "Mail it"}
                   </button>
                   <p>{enhanced
@@ -343,7 +346,7 @@ export function ContactCard() {
                 ? <>A confirmation is on its way to {sent?.email}.</>
                 : <>Your card reached me, but the confirmation email didn’t send. Keep the reference in case you need it.</>}</p>
               <div className="ctas">
-                <Link className="ember" href={routes.work}>See the work<ArrowUpRight weight="bold" aria-hidden /></Link>
+                <Link className="ember" href={routes.work} data-wc-control="primary"><ControlLens />See the work<ArrowUpRight weight="bold" aria-hidden /></Link>
                 <button type="button" onClick={writeAnother}>Write another</button>
               </div>
             </div>

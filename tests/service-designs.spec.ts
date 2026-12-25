@@ -5,6 +5,8 @@ test.use({ reducedMotion: "reduce" });
 test("game artwork combines a shirt and board and supports keyboard browsing", async ({ page }) => {
   await page.goto("/services/game-artwork/");
   await expect(page.locator(".wc-game-service")).toHaveClass(/is-enhanced/);
+  await expect(page.locator("#lo [data-wc-control]")).toHaveCount(0);
+  await expect(page.locator("#lo .lo-equip strong")).toHaveCSS("text-transform", "uppercase");
   await page.locator('label:has([value="perks-kick-push"])').click();
   await page.locator('button[data-side="front"]').click();
   await expect(page.locator("[data-skater]")).toHaveAttribute("src", /kick-push-front\.webp$/);

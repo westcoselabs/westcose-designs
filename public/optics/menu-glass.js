@@ -226,7 +226,7 @@
         // black type behind the lower bevel stays black as the page scrolls.
         this.svg.innerHTML = `<filter id="${this.idForFilter}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
           <feImage href="${lens.displacement}" width="${w}" height="${h}" preserveAspectRatio="none" result="offset"/>
-          <feDisplacementMap in="SourceGraphic" in2="offset" scale="${lens.scale}" xChannelSelector="R" yChannelSelector="G"/>
+          <feDisplacementMap in="SourceGraphic" in2="offset" scale="${lens.scale * (el.dataset.wcControl === "secondary" ? 0.5 : 1)}" xChannelSelector="R" yChannelSelector="G"/>
         </filter>`;
         el.style.setProperty("--live-optics", "url(#" + this.idForFilter + ")");
       } catch (error) {

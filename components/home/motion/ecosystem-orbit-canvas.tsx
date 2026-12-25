@@ -32,8 +32,6 @@ import {
   ORBIT_WORLDS,
   getOrbitModelSrc,
   getOrbitMotionProgress,
-  getOrbitSpotlight,
-  stackedOrbitMark,
   type OrbitQualityTier,
   type OrbitWorld,
   type OrbitWorldId,
@@ -147,29 +145,28 @@ function frameStackedWorld(
   target: THREE.Vector3,
   aspect: number,
   wide: boolean,
-  focus: number,
   phase: number,
 ) {
   const shortSide = Math.min(1, aspect);
-  const depth = -0.9 + 2.3 * focus + Math.cos(phase) * 0.24;
+  const depth = -0.35 + Math.cos(phase) * 0.24;
   const units = (ORBIT_FRAMING.stacked.minCameraZ - depth) * 2 * CAMERA_HALF_FOV_TAN;
   const size = wide
-    ? Math.min(0.47 + 0.143 * focus, aspect * (0.299 + 0.055 * focus))
-    : Math.min(0.368 + 0.096 * focus, aspect * (0.397 + 0.14 * focus));
+    ? Math.min(0.5, aspect * 0.31)
+    : Math.min(0.4, aspect * 0.42);
   const inset = 0.046 + 0.52 * size;
   let x, y;
   switch (world.id) {
     case "designs":
-      x = wide ? 0.5 : 0.705 - 0.046 * focus;
+      x = wide ? 0.5 : 0.71;
       y = wide ? Math.max(inset, 0.315) : inset;
       break;
     case "labs":
-      x = wide ? 0.195 + 0.022 * focus : 0.248 + 0.069 * focus;
-      y = wide ? 0.617 - 0.04 * focus : 0.505;
+      x = wide ? 0.2 : 0.25;
+      y = wide ? 0.61 : 0.505;
       break;
     case "shop":
-      x = wide ? 0.805 - 0.022 * focus : 0.71 - 0.047 * focus;
-      y = wide ? 0.595 - 0.04 * focus : 1 - inset;
+      x = wide ? 0.8 : 0.71;
+      y = wide ? 0.59 : 1 - inset;
       break;
   }
   target.set(
@@ -1102,7 +1099,6 @@ function OrbitUniverse({
     const stacked = layout === "stacked" && !hasActiveWorld;
     const aspect = state.size.width / state.size.height;
     const wide = aspect >= ORBIT_PANORAMA_ASPECT;
-    const spotlight = getOrbitSpotlight(progressRef.current);
 
     ORBIT_WORLDS.forEach((world, index) => {
       const angle =
@@ -1130,8 +1126,7 @@ function OrbitUniverse({
           orbitTarget,
           aspect,
           wide,
-          Math.max(0, 1 - Math.abs(spotlight - index)),
-          orbitElapsedRef.current * 0.48 + index * 2.1 + spotlight * 0.6,
+          orbitElapsedRef.current * 0.48 + index * 2.1,
         );
       } else {
         getOrbitPoint(world, angle, orbitTarget);
@@ -1299,9 +1294,8 @@ function OrbitUniverse({
 
     if (center) {
       const units = 2 * CAMERA_HALF_FOV_TAN * framing.minCameraZ;
-      const mark = stacked && stackedOrbitMark(wide, spotlight);
-      const x = mark ? (mark.x - 0.5) * aspect : 0;
-      const y = mark ? 0.5 - mark.y : 0;
+      const x = stacked && !wide ? 0.02 * aspect : 0;
+      const y = stacked && wide ? -0.27 : 0;
       const emblemScale = stacked
         ? (units * Math.min(1, aspect) * 0.132) / CENTER_MODEL_TARGET_SIZE
         : framing.emblemScale;
@@ -1452,8 +1446,7 @@ function OrbitUniverse({
       }
     }
 
-    const focusWorldId = activeWorldId ?? hoveredWorldId ??
-      (stacked ? ORBIT_WORLDS[Math.round(spotlight)].id : null);
+    const focusWorldId = activeWorldId ?? hoveredWorldId;
     const focusGroup = focusWorldId ? worldRefs.current[focusWorldId] : null;
     const focusLight = focusLightRef.current;
 

@@ -1,3 +1,4 @@
+import { ControlLens } from "@/components/ui/control-lens";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Code, FileText, PenNib, Plus, Printer, Stack } from "@phosphor-icons/react";
@@ -40,7 +41,8 @@ function Journey() {
   const { icon: Icon, note } = stages[stage];
   return (
     <div className="journey">
-      <div className="stages" role="group" aria-label="My roles at Citryn">
+      <div className="stages" role="group" aria-label="My roles at Citryn" data-wc-control="group">
+        <ControlLens />
         {stages.map(({ label }, index) => (
           <button key={label} aria-pressed={stage === index} onClick={() => setStage(index)}>{label}</button>
         ))}
@@ -81,7 +83,7 @@ export function Resume({ plain, onPlain }: { plain: boolean; onPlain: (plain: bo
         <h2>Experience</h2>
         <p>Working in a print shop meant thinking about what happened to my drawing after I sent the file. I still think about that.</p>
         <div className="actions">
-          <button className="cta" data-print onClick={() => window.print()}><Printer className="icon" /> Print résumé</button>
+          <button className="cta" data-print onClick={() => window.print()} data-wc-control="primary"><ControlLens /><Printer className="icon" /> Print résumé</button>
           <button className="link" data-text aria-pressed={plain} onClick={() => {
             onPlain(!plain);
             requestAnimationFrame(() => section.current?.scrollIntoView({ block: "start" }));

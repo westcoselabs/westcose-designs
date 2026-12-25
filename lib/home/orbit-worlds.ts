@@ -37,22 +37,7 @@ export function getOrbitHandoffProgress(progress: number) {
   return smoothstep(progress, ORBIT_HANDOFF_START, 1);
 }
 
-/** Continuous index into ORBIT_WORLDS. Hold each close-up between camera moves. */
-export function getOrbitSpotlight(progress: number) {
-  return smoothstep(progress, 0.32, 0.48) + smoothstep(progress, 0.56, 0.74);
-}
-
 export const ORBIT_PANORAMA_ASPECT = 1.35;
-
-/** Fractions of the measured planet stage, shared by the 3D mark and closing iris. */
-export function stackedOrbitMark(wide: boolean, spotlight: number) {
-  if (wide) return { x: 0.5, y: 0.77 };
-  const labs = 1 - Math.abs(spotlight - 1);
-  return {
-    x: 0.527 + labs * 0.15 - Math.max(0, spotlight - 1) * 0.028,
-    y: 0.5 + (1 - spotlight) * 0.072,
-  };
-}
 
 export function getOrbitMotionProgress(progress: number) {
   const clampedProgress = clamp01(progress);
@@ -130,7 +115,7 @@ export const ORBIT_WORLDS = [
     id: "designs",
     label: "WestCose Designs",
     href: routes.work,
-    ctaLabel: "View portfolio →",
+    ctaLabel: "View portfolio",
     cardLabel: "Portfolio",
     previewSrc: "/experience/orbit/stills/designs.webp",
     assets: {
@@ -181,7 +166,7 @@ export const ORBIT_WORLDS = [
     id: "labs",
     label: "WestCose Labs",
     href: "https://westcoselabs.com",
-    ctaLabel: "Visit WestCose Labs ↗",
+    ctaLabel: "Visit WestCose Labs",
     cardLabel: "Visit Labs",
     previewSrc: "/experience/orbit/stills/labs.webp",
     assets: {
@@ -232,7 +217,7 @@ export const ORBIT_WORLDS = [
     id: "shop",
     label: "WestCose Shop",
     href: routes.shop,
-    ctaLabel: "Shop & orders →",
+    ctaLabel: "Shop & orders",
     cardLabel: "Shop info",
     previewSrc: "/experience/orbit/stills/shop.webp",
     assets: {

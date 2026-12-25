@@ -72,7 +72,6 @@ html:has(.wc-studio-page) { background: #0c0c0b; color-scheme: dark; }
   .journey{margin-top:22px}
   .stages{display:flex;gap:5px;flex-wrap:wrap}
   .stages button{padding:11px 15px;font-size:14px;border-radius:28px;background:var(--line);font-weight:580;min-height:44px}
-  .stages button[aria-pressed=true]{background:var(--ink);color:white}
   .note{display:flex;align-items:center;gap:12px;margin-top:15px;min-height:48px;max-width:52ch;font-size:15px}
   .note .icon{width:24px;height:24px}
   .school{border-top:1px solid var(--line);padding:30px 0}
@@ -246,14 +245,11 @@ html:has(.wc-studio-page) { background: #0c0c0b; color-scheme: dark; }
   .headline .studio-name>span:last-child{color:var(--accent)}
   .headline p{margin:30px 0 24px;font-size:clamp(17px,1.42vw,24px);letter-spacing:-.018em;line-height:1.55}
   .headline .cta,.headline .link,.scroll-hint,.variant,.turn .reset{font:600 12px/1.25 var(--wc-font-mono);letter-spacing:.06em;text-transform:uppercase}
-  .headline .cta{color:var(--wc-signal-bright);background:none;padding:0;gap:11px}
   .headline .where{display:flex;align-items:center;gap:16px;color:var(--aqua);font:600 11px/1.3 var(--wc-font-mono);text-transform:uppercase;letter-spacing:.08em;margin-bottom:clamp(14px,2.6svh,32px)}
   .headline .where::before{content:"";width:15px;height:15px;background:var(--accent);clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
-  .headline .cta::after{content:"";height:1px;background:currentColor;width:clamp(30px,4vw,75px);order:1;transition:transform .4s var(--ease)}
   .headline .cta svg{order:2;width:21px;height:21px;transform:rotate(-90deg)}
   .headline .cta:hover{transform:none}
   .headline .cta:hover svg{transform:translateX(4px) rotate(-90deg)}
-  .headline .cta:hover:after{transform:scaleX(.7)}
   .headline .actions{gap:30px}
   .paste-up{width:min(61vw,1030px,101svh);top:51%;right:max(0px,(100vw - 1720px)/2)}
   .paint{width:107%;left:7%;top:8%;filter:saturate(1.15);transform:rotate(-11deg) translate3d(var(--tx,0px),var(--drift,0px),0)}
@@ -318,7 +314,6 @@ html:has(.wc-studio-page) { background: #0c0c0b; color-scheme: dark; }
   .stardust{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
   .stardust i{position:absolute;display:block;width:2px;height:2px;border-radius:100%;background:var(--tint)}
   .role .dates,.audience a:hover{color:var(--aqua)}
-  .role .stages button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
   .stamp img{opacity:.86}
   .world h2{font-size:clamp(3rem,6vw,98px)}
   .world-picture button{background:var(--paper);color:var(--ink)}

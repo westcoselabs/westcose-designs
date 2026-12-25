@@ -1,3 +1,4 @@
+import { ControlLens } from "@/components/ui/control-lens";
 import Image from "next/image";
 import { TransitionLink as Link } from "@/components/navigation/page-transition";
 import { useWatch, type UseFormReturn } from "react-hook-form";
@@ -153,7 +154,8 @@ export function StudioBriefFields({
           defaultValue={type} {...register("projectType")}>
           {choices.map(value => <option key={value} value={value}>{types[value].label}</option>)}
         </select>
-        <div>
+        <div data-wc-control="group">
+          <ControlLens />
           {choices.map(value => {
             const { label, Icon } = types[value];
             return (
@@ -190,7 +192,8 @@ export function StudioBriefFields({
             <button type="button" onClick={openDraft}>Open email draft <ArrowUpRight aria-hidden /></button>
           </div>
         )}
-        <button type="submit" disabled={!enhanced || isSubmitting}>
+        <button type="submit" disabled={!enhanced || isSubmitting} data-wc-control="primary">
+          <ControlLens />
           {isSubmitting ? "Sending brief…" : "Send project brief"} <ArrowUpRight aria-hidden />
         </button>
         <p>I’ll use these details to reply to your inquiry. <Link href={routes.privacy}>Privacy policy</Link></p>

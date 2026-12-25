@@ -1,3 +1,4 @@
+import { ControlLens } from "@/components/ui/control-lens";
 import { TransitionLink as Link } from "@/components/navigation/page-transition";
 import Image from "next/image";
 import type { ContentService } from "@/lib/content/model";
@@ -70,10 +71,12 @@ export async function IllustrationService({
             size it for print.
           </p>
           <div className="if-actions">
-            <Link className="if-primary" href={inquiry}>
+            <Link className="if-primary" href={inquiry} data-wc-control="primary">
+              <ControlLens />
               Commission an illustration <span aria-hidden="true">→</span>
             </Link>
-            <a className="if-secondary" href="#drawn">
+            <a className="if-secondary" href="#drawn" data-wc-control="secondary">
+              <ControlLens />
               Watch one get drawn
             </a>
           </div>
@@ -181,7 +184,7 @@ export async function IllustrationService({
             <h2 id={gallery.id + "-title"}>{gallery.title}</h2>
             {gallery.description && <p className="if-lede">{gallery.description}</p>}
             {gallery.id === "studio-portfolio" && hasStudioPortfolio && (
-              <Link className="if-secondary" href={projectUrl("westcose-illustration")}>See the full collection</Link>
+              <Link className="if-secondary" href={projectUrl("westcose-illustration")} data-wc-control="secondary"><ControlLens />See the full collection</Link>
             )}
           </div>
           <div className="if-marks">
@@ -242,7 +245,8 @@ export async function IllustrationService({
             Tell us the idea, where it’s going and how big. The first thing
             you’ll see is a composition you can react to.
           </p>
-          <Link className="if-primary" href={inquiry}>
+          <Link className="if-primary" href={inquiry} data-wc-control="primary">
+            <ControlLens />
             Commission an illustration <span aria-hidden="true">→</span>
           </Link>
         </div>

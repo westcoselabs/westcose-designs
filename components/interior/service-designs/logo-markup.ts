@@ -1,3 +1,5 @@
+import { controlLensMarkup } from "@/components/ui/control-lens";
+
 export const logoMarkup = `
 <!-- ===== 01 HERO — liquid-glass loupe over the studio's wall of marks ===== -->
 <section class="hero" id="top" data-nav-surface="dark" aria-label="Logo design">
@@ -14,8 +16,8 @@ export const logoMarkup = `
     </div>
     <p class="lede">Custom logo design that starts with several distinct directions, narrows with your feedback and finishes as one signature — in color, in one color and in every file you need.</p>
     <div class="cta-row">
-      <a class="btn btn-solid" href="/start-a-project/?service=logo-design">Start a logo project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-      <a class="btn glass" href="#rounds">See a real project</a>
+      <a class="btn btn-solid" href="/start-a-project/?service=logo-design" data-wc-control="primary">${controlLensMarkup}Start a logo project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn glass" href="#rounds" data-wc-control="secondary">${controlLensMarkup}See a real project</a>
     </div>
   </div>
   <p class="hero-hint mono"><b>Move</b> to inspect<br><b>Hold</b> to zoom</p>
@@ -151,7 +153,7 @@ export const logoMarkup = `
     <div class="k glass w2"><div class="vis vec"><svg viewBox="0 0 200 120" aria-hidden="true" class="vec-anim"><path d="M20 90 C 40 20, 90 10, 100 60 S 160 110, 180 30" fill="none" stroke="#ece8dc" stroke-width="2"/><g stroke="#e18453" stroke-width="1"><line x1="20" y1="90" x2="40" y2="20"/><line x1="100" y1="60" x2="90" y2="10"/><line x1="100" y1="60" x2="110" y2="110"/><line x1="180" y1="30" x2="160" y2="110"/></g><g fill="#0b0c0c" stroke="#e18453" stroke-width="1.5"><rect x="16" y="86" width="8" height="8"/><rect x="96" y="56" width="8" height="8"/><rect x="176" y="26" width="8" height="8"/></g><g fill="#e18453"><circle cx="40" cy="20" r="3"/><circle cx="90" cy="10" r="3"/><circle cx="110" cy="110" r="3"/><circle cx="160" cy="110" r="3"/></g></svg></div><b>Editable vector</b><p>Source artwork that scales to any size.</p><div class="fmt"><span>AI</span><span>EPS</span><span>SVG</span></div></div>
     <div class="k glass w2"><div class="vis pdf"><svg viewBox="0 0 120 120" width="62%" aria-hidden="true"><g stroke="#0c0c0b" stroke-width="1"><path d="M22 14v8M14 22h8M98 14v8M98 22h8M22 98v8M14 98h8M98 98v8M98 98h8"/></g><rect x="26" y="26" width="68" height="68" fill="#fbfaf7" stroke="#0c0c0b" stroke-width="1"/><image href="/api/proof-media/greenfield-seal-small.webp" x="36" y="36" width="48" height="48"/><text x="60" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#0c0c0b">PRINT · CMYK</text></svg></div><b>Print PDF</b><p>Ready for the printer, the sign shop and the embroiderer.</p><div class="fmt"><span>PDF</span></div></div>
     <div class="k glass w2"><div class="vis png"><img loading="lazy" decoding="async" src="/api/proof-media/greenfield-seal.webp" alt="Transparent digital export"></div><b>Transparent exports</b><p>Clean edges on any background — web, social, slides.</p><div class="fmt"><span>PNG</span><span>SVG</span></div></div>
-    <div class="k glass xlink w6"><div class="xl"><div class="vis"><img loading="lazy" decoding="async" src="/api/proof-media/greenfield-lockup.webp" alt="Greenfield Union horizontal lockup"></div><div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><b>Need the whole system?</b><p>Horizontal and vertical lockups, palettes, type, patterns and applications are a brand kit — that’s Brand Identity.</p><a class="btn glass" href="/services/brand-identity/" style="height:46px">Explore Brand Identity <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div></div>
+    <div class="k glass xlink w6"><div class="xl"><div class="vis"><img loading="lazy" decoding="async" src="/api/proof-media/greenfield-lockup.webp" alt="Greenfield Union horizontal lockup"></div><div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><b>Need the whole system?</b><p>Horizontal and vertical lockups, palettes, type, patterns and applications are a brand kit — that’s Brand Identity.</p><a class="btn glass" href="/services/brand-identity/" style="height:46px" data-wc-control="secondary">${controlLensMarkup}Explore Brand Identity <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div></div>
   </div>
 </section>
 
@@ -162,7 +164,7 @@ export const logoMarkup = `
     <p class="lede">Every identity ships with the alternates around it. Open a family sheet and run the loupe over it.</p>
   </div>
   <div class="case-grid" id="caseGrid"></div>
-  <div class="case-foot"><a class="btn glass" href="/portfolio/">See all work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+  <div class="case-foot"><a class="btn glass" href="/portfolio/" data-wc-control="secondary">${controlLensMarkup}See all work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
 </section>
 
 <!-- ===== 09 FAQ ===== -->
@@ -184,8 +186,8 @@ export const logoMarkup = `
     <h2 class="cta-h" id="ctaH"><span class="blur">Bring it</span><span class="blur">into focus.</span></h2>
     <p>Tell us the name, who it’s for and where it has to live. Your first round arrives as a set of distinct directions.</p>
     <div class="btns">
-      <a class="btn btn-solid" href="/start-a-project/?service=logo-design">Start a logo project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-      <a class="btn glass" href="/services/brand-identity/">Need a full brand kit?</a>
+      <a class="btn btn-solid" href="/start-a-project/?service=logo-design" data-wc-control="primary">${controlLensMarkup}Start a logo project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn glass" href="/services/brand-identity/" data-wc-control="secondary">${controlLensMarkup}Need a full brand kit?</a>
     </div>
   </div>
 </section>

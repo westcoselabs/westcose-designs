@@ -48,14 +48,50 @@ test("only visible stories can add a removable reference to the existing brief",
   );
 });
 
+test("desktop library fits every filter without an inner scrollbar", async ({ page }) => {
+  await page.goto("/portfolio/");
+  const sidebar = page.locator("aside.pf-nav");
+  await expect(sidebar.getByRole("button", { name: /Game Artwork/ })).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, height] of [[1440, 900], [1366, 768], [1280, 720], [1024, 620], [1280, 581]]) {
+    await page.setViewportSize({ width, height });
+    const fits = await sidebar.evaluate(el => {
+      const bounds = el.getBoundingClientRect();
+      return bounds.bottom <= innerHeight && el.scrollHeight <= el.clientHeight &&
+        Array.from(el.querySelectorAll("button")).every(button =>
+          button.getBoundingClientRect().bottom <= bounds.bottom &&
+          button.scrollWidth <= button.clientWidth + 1);
+    });
+    expect(fits, `All filters fit at ${width} x ${height}`).toBe(true);
+  }
+  await page.setViewportSize({ width: 1280, height: 540 });
+  await page.locator(".pf-open").click();
+  await expect(page.locator("#pf-menu")).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await expect(page.locator("#pf-menu")).toBeHidden();
+  await expect(sidebar).toBeVisible();
+});
+
 test("mobile library searches new artwork and remembers bookmarks", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/portfolio/");
-  const open = page.getByRole("button", { name: "Filters", exact: true });
+  const open = page.locator(".pf-top").getByRole("button", { name: "Menu", exact: true });
+  const menu = page.getByRole("dialog", { name: "Browse projects" });
+  const search = page.getByRole("searchbox", { name: "Search projects" });
+  const toolbarButton = await open.boundingBox();
+  const searchField = await search.boundingBox();
+  expect(toolbarButton!.x + toolbarButton!.width).toBeLessThan(searchField!.x);
+  expect(Math.abs(toolbarButton!.y + toolbarButton!.height / 2 - searchField!.y - searchField!.height / 2)).toBeLessThan(2);
+  await open.click();
+  await expect(menu.getByRole("button", { name: "Close menu" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await expect(open).toBeFocused();
   await open.click();
   await page.getByRole("button", { name: /^New work/ }).click();
   await expect(page.locator(".brand-card")).toHaveCount(preview.imports.length);
-  await page.getByLabel("Search projects").fill("Burgersfield");
+  await expect(menu).toBeHidden();
+  await search.fill("Burgersfield");
   await expect(page.locator(".brand-card")).toHaveCount(1);
   await page.getByRole("button", { name: "Save Burgersfield" }).click();
   await page.goto("/portfolio/?collection=saved");

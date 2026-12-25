@@ -7,6 +7,7 @@ import {
   Component,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -35,10 +36,6 @@ import {
   getOrbitEditorialProgress,
   getOrbitHandoffProgress,
   getOrbitMotionProgress,
-  getOrbitSpotlight,
-  ORBIT_PANORAMA_ASPECT,
-  ORBIT_WORLDS,
-  stackedOrbitMark,
   getOrbitWorld,
   isOrbitWorldId,
   type OrbitQualityTier,
@@ -199,10 +196,6 @@ function acquireNativeScrollLock() {
     snapshotInlineProperty(root, "overscroll-behavior"),
     snapshotInlineProperty(body, "overflow"),
     snapshotInlineProperty(body, "overscroll-behavior"),
-    snapshotInlineProperty(body, "position"),
-    snapshotInlineProperty(body, "top"),
-    snapshotInlineProperty(body, "left"),
-    snapshotInlineProperty(body, "width"),
     snapshotInlineProperty(body, "padding-right"),
   ];
   const scrollbarWidth = Math.max(0, window.innerWidth - root.clientWidth);
@@ -216,11 +209,6 @@ function acquireNativeScrollLock() {
   root.style.setProperty("overscroll-behavior", "none");
   body.style.setProperty("overflow", "hidden");
   body.style.setProperty("overscroll-behavior", "none");
-  body.style.setProperty("position", "fixed");
-  body.style.setProperty("top", `${-scrollTop}px`);
-  body.style.setProperty("left", `${-scrollLeft}px`);
-  body.style.setProperty("width", "100%");
-
   if (scrollbarWidth > 0) {
     body.style.setProperty(
       "padding-right",
@@ -235,7 +223,7 @@ function acquireNativeScrollLock() {
 
     released = true;
     properties.forEach(restoreInlineProperty);
-    window.scrollTo(scrollLeft, scrollTop);
+    window.scrollTo({ left: scrollLeft, top: scrollTop, behavior: "instant" });
     signalInteractionScrollLock(hadExistingInteractionLock);
   };
 }
@@ -245,6 +233,7 @@ export function EcosystemOrbitRuntime({
   destinations,
 }: EcosystemOrbitRuntimeProps) {
   const scopeRef = useRef<HTMLDivElement>(null);
+  const layerRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const activatingControlRef = useRef<HTMLElement | null>(null);
   const releaseScrollLockRef = useRef<(() => void) | null>(null);
@@ -337,8 +326,6 @@ export function EcosystemOrbitRuntime({
     };
   }, []);
 
-  // Keep the pinned height while capabilities are unknown. Rendering the
-  // short fallback first moves deep links below Orbit after hydration.
   const fallback =
     webglSupported !== null && (canvasFailed || !webglSupported || !enhancementAllowed);
   const shouldMountCanvas =
@@ -349,7 +336,6 @@ export function EcosystemOrbitRuntime({
 
   useEffect(() => {
     rendererRef.current = renderer;
-    // Static artwork on a stacked layout drops to normal flow.
     syncLayoutRef.current?.();
   }, [renderer]);
 
@@ -367,12 +353,8 @@ export function EcosystemOrbitRuntime({
       const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
       const stackedQuery = window.matchMedia("(max-width: 63.999rem)");
       const bridgeQuery = window.matchMedia(ORBIT_BRIDGE_QUERY);
-      const editorial = section.querySelector<HTMLElement>(".wc-scene-orbit__editorial");
-      // Flow layouts show all destinations without scroll choreography: reduced
-      // motion everywhere, and stacked screens that fall back to static art.
-      const isFlowLayout = () =>
-        reducedMotionQuery.matches ||
-        (stackedQuery.matches && rendererRef.current === "fallback");
+      // Below the split breakpoint all three planets share one in-flow stage.
+      const isFlowLayout = () => reducedMotionQuery.matches || stackedQuery.matches;
       const bridgeArt = section.querySelector<HTMLElement>("[data-orbit-bridge-art]");
       const fallbackDesigns = section.querySelector<HTMLElement>(
         '.wc-scene-orbit__fallback-world[data-world="designs"]',
@@ -402,8 +384,7 @@ export function EcosystemOrbitRuntime({
         );
       };
       const updateProgress = (rawProgress: number, entered: boolean) => {
-        // The inspector's scroll lock pins the body at scroll 0; keep the
-        // last real state rather than reading that as leaving the scene.
+        // Keep the camera still while inspecting a planet.
         if (document.documentElement.hasAttribute(INTERACTION_SCROLL_LOCK_ATTRIBUTE)) {
           return;
         }
@@ -438,12 +419,6 @@ export function EcosystemOrbitRuntime({
         section.dataset.orbitBridge = bridgeActive ? "on" : "off";
         section.dataset.orbitEntered = String(!bridgeActive || entered);
         section.dataset.orbitArrival = arrival >= 1 ? "complete" : "active";
-        const featured = stackedQuery.matches && !flow
-          ? ORBIT_WORLDS[Math.round(getOrbitSpotlight(progress))].id
-          : "none";
-        if (section.dataset.orbitFeatured !== featured) {
-          section.dataset.orbitFeatured = featured;
-        }
         section.dataset.orbitPhase =
           handoffProgress > 0.001
             ? "handoff"
@@ -480,51 +455,19 @@ export function EcosystemOrbitRuntime({
           updateProgress(self.progress, hasEntered(self));
         },
       });
-      // Stacked layouts frame the planets above the card block.
-      const measureEditorial = () => {
-        if (!editorial || !stackedQuery.matches || isFlowLayout()) {
-          section.style.removeProperty("--wc-orbit-editorial-space");
-          return;
-        }
-
-        const stageHeight = editorial.offsetParent?.clientHeight ?? window.innerHeight;
-
-        section.style.setProperty(
-          "--wc-orbit-editorial-space",
-          `${Math.round(stageHeight - editorial.offsetTop + 12)}px`,
-        );
-      };
-      const editorialObserver = new ResizeObserver(measureEditorial);
-      const stage = section.querySelector<HTMLElement>(".wc-scene-orbit__canvas-layer");
-      const irisObserver = new ResizeObserver(([{ contentRect }]) => {
-        if (!stage || !stackedQuery.matches || isFlowLayout() || !contentRect.height) return;
-        const wide = contentRect.width / contentRect.height >= ORBIT_PANORAMA_ASPECT;
-        const mark = stackedOrbitMark(wide, ORBIT_WORLDS.length - 1);
-        section.style.setProperty("--wc-orbit-mark-x", `${stage.offsetLeft + contentRect.width * mark.x}px`);
-        section.style.setProperty("--wc-orbit-mark-y", `${stage.offsetTop + contentRect.height * mark.y}px`);
-        if (bridgeArt) resetOrbitBridgeLayout(bridgeArt);
-      });
       const updateLayout = () => {
         if (bridgeArt) resetOrbitBridgeLayout(bridgeArt);
         updateProgress(trigger.progress, hasEntered(trigger));
-        measureEditorial();
-
       };
 
       updateLayout();
       syncLayoutRef.current = updateLayout;
-      if (editorial) editorialObserver.observe(editorial);
-      if (stage) irisObserver.observe(stage);
       reducedMotionQuery.addEventListener("change", updateLayout);
       stackedQuery.addEventListener("change", updateLayout);
       bridgeQuery.addEventListener("change", updateLayout);
 
       return () => {
         syncLayoutRef.current = null;
-        editorialObserver.disconnect();
-        irisObserver.disconnect();
-        section.style.removeProperty("--wc-orbit-mark-x");
-        section.style.removeProperty("--wc-orbit-mark-y");
         reducedMotionQuery.removeEventListener("change", updateLayout);
         stackedQuery.removeEventListener("change", updateLayout);
         bridgeQuery.removeEventListener("change", updateLayout);
@@ -537,10 +480,8 @@ export function EcosystemOrbitRuntime({
         section.removeAttribute("data-orbit-phase");
         section.removeAttribute("data-orbit-bridge");
         section.removeAttribute("data-orbit-flow");
-        section.style.removeProperty("--wc-orbit-editorial-space");
         section.removeAttribute("data-orbit-entered");
         section.removeAttribute("data-orbit-arrival");
-        section.removeAttribute("data-orbit-featured");
         section.style.removeProperty("--wc-orbit-progress");
         section.style.removeProperty("--wc-orbit-motion-progress");
         section.style.removeProperty("--wc-orbit-arrival");
@@ -585,16 +526,21 @@ export function EcosystemOrbitRuntime({
     setHoveredWorldId(null);
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isInspecting) {
       return;
     }
 
+    // Lift the existing canvas and its controls together above clipped scene
+    // ancestors. Keeping the same canvas also preserves the WebGL context.
+    const layer = layerRef.current;
+    layer?.showPopover?.();
     const release = acquireNativeScrollLock();
 
     releaseScrollLockRef.current = release;
 
     return () => {
+      if (layer?.matches("[popover]") && layer.hidePopover) layer.hidePopover();
       if (releaseScrollLockRef.current === release) {
         releaseScrollLockRef.current = null;
       }
@@ -826,145 +772,151 @@ export function EcosystemOrbitRuntime({
       onFocusCapture={handleFocus}
       onBlurCapture={handleBlur}
     >
-      <div className="wc-scene-orbit__canvas-layer" aria-hidden="true">
-        {shouldMountCanvas ? (
-          <OrbitRuntimeBoundary onFailure={handleCanvasFailure}>
-            <OrbitCanvas
-              hoveredWorldId={hoveredWorldId}
-              activeWorldId={activeWorldId}
-              quality={quality}
-              resetViewToken={resetViewToken}
-              layout={splitLayout ? "split" : "stacked"}
-              progressRef={progressRef}
-              handoffProgressRef={handoffProgressRef}
-              arrivalProgressRef={arrivalProgressRef}
-              bridgeArtRef={bridgeArtRef}
-              motionActive={(isVisible || isInspecting) && documentVisible}
-              onWorldEnter={handleCanvasWorldEnter}
-              onWorldLeave={handleWorldLeave}
-              onWorldActivate={handleCanvasWorldActivate}
-              onDismiss={closeInspector}
-              onReady={handleCanvasReady}
-              onFailure={handleCanvasFailure}
-            />
-          </OrbitRuntimeBoundary>
-        ) : null}
-      </div>
-
       {children}
 
-      {activeWorld ? (
-        <div
-          className="wc-scene-orbit__inspector"
-          data-preview-mode={renderer === "webgl" ? "interactive" : "static"}
-          data-world={activeWorld.id}
-          style={
-            {
-              "--wc-orbit-inspector-accent": activeWorld.accent.primary,
-              "--wc-orbit-inspector-accent-soft": activeWorld.accent.soft,
-            } as CSSProperties
-          }
-        >
-          <div
-            ref={dialogRef}
-            id="orbit-world-inspector"
-            className="wc-scene-orbit__inspector-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={`orbit-inspector-title-${activeWorld.id}`}
-            aria-describedby={`orbit-inspector-disciplines-${activeWorld.id} orbit-inspector-summary-${activeWorld.id} orbit-inspector-controls-${activeWorld.id}`}
-            tabIndex={-1}
-          >
-            {renderer !== "webgl" ? (
-              <>
-                <button
-                  type="button"
-                  className="wc-scene-orbit__inspector-backdrop"
-                  aria-label="Close planet details"
-                  tabIndex={-1}
-                  onClick={closeInspector}
-                />
-                <Image
-                  className="wc-scene-orbit__inspector-preview"
-                  src={activeWorld.previewSrc}
-                  alt={`${activeWorld.label} planet`}
-                  width={640}
-                  height={640}
-                  sizes="(max-width: 1023px) 70vw, 48vw"
-                />
-              </>
-            ) : null}
-            <GlassPanel
-              as="aside"
-              className="wc-scene-orbit__inspector-panel"
-            >
-              <div className="wc-scene-orbit__inspector-header">
-                <span
-                  className="wc-scene-orbit__inspector-accent"
-                  aria-hidden="true"
-                />
-                <Button
-                  className="wc-scene-orbit__inspector-close"
-                  variant="quiet"
-                  size="sm"
-                  aria-label={`Close ${activeWorld.label} inspector`}
-                  onClick={closeInspector}
-                >
-                  Close
-                </Button>
-              </div>
-
-              <p
-                id={`orbit-inspector-disciplines-${activeWorld.id}`}
-                className="wc-scene-orbit__inspector-disciplines"
-              >
-                {activeWorld.disciplines}
-              </p>
-              <h3
-                id={`orbit-inspector-title-${activeWorld.id}`}
-                className="wc-scene-orbit__inspector-title"
-              >
-                {activeWorld.label}
-              </h3>
-              <p
-                id={`orbit-inspector-summary-${activeWorld.id}`}
-                className="wc-scene-orbit__inspector-summary"
-              >
-                {activeWorld.summary}
-              </p>
-              <p
-                id={`orbit-inspector-controls-${activeWorld.id}`}
-                className="wc-scene-orbit__inspector-hint"
-              >
-                {renderer === "webgl"
-                  ? "Drag to rotate. Scroll or pinch to zoom."
-                  : "A static preview is shown on this device."}
-              </p>
-
-              <div className="wc-scene-orbit__inspector-actions">
-                <Button
-                  className="wc-scene-orbit__inspector-reset"
-                  variant="glass"
-                  size="md"
-                  disabled={renderer !== "webgl"}
-                  onClick={handleResetView}
-                >
-                  Reset view
-                </Button>
-                <ButtonLink
-                  className="wc-scene-orbit__inspector-cta"
-                  href={destinations[activeWorld.id]}
-                  variant="solid"
-                  size="md"
-                  onClick={handleInspectorCta}
-                >
-                  {activeWorld.ctaLabel}
-                </ButtonLink>
-              </div>
-            </GlassPanel>
-          </div>
+      <div
+        ref={layerRef}
+        className="wc-scene-orbit__layer"
+        popover={isInspecting ? "manual" : undefined}
+      >
+        <div className="wc-scene-orbit__canvas-layer" aria-hidden="true">
+          {shouldMountCanvas ? (
+            <OrbitRuntimeBoundary onFailure={handleCanvasFailure}>
+              <OrbitCanvas
+                hoveredWorldId={hoveredWorldId}
+                activeWorldId={activeWorldId}
+                quality={quality}
+                resetViewToken={resetViewToken}
+                layout={splitLayout ? "split" : "stacked"}
+                progressRef={progressRef}
+                handoffProgressRef={handoffProgressRef}
+                arrivalProgressRef={arrivalProgressRef}
+                bridgeArtRef={bridgeArtRef}
+                motionActive={(isVisible || isInspecting) && documentVisible}
+                onWorldEnter={handleCanvasWorldEnter}
+                onWorldLeave={handleWorldLeave}
+                onWorldActivate={handleCanvasWorldActivate}
+                onDismiss={closeInspector}
+                onReady={handleCanvasReady}
+                onFailure={handleCanvasFailure}
+              />
+            </OrbitRuntimeBoundary>
+          ) : null}
         </div>
-      ) : null}
+
+        {activeWorld ? (
+          <div
+            className="wc-scene-orbit__inspector"
+            data-preview-mode={renderer === "webgl" ? "interactive" : "static"}
+            data-world={activeWorld.id}
+            style={
+              {
+                "--wc-orbit-inspector-accent": activeWorld.accent.primary,
+                "--wc-orbit-inspector-accent-soft": activeWorld.accent.soft,
+              } as CSSProperties
+            }
+          >
+            <div
+              ref={dialogRef}
+              id="orbit-world-inspector"
+              className="wc-scene-orbit__inspector-dialog"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={`orbit-inspector-title-${activeWorld.id}`}
+              aria-describedby={`orbit-inspector-disciplines-${activeWorld.id} orbit-inspector-summary-${activeWorld.id} orbit-inspector-controls-${activeWorld.id}`}
+              tabIndex={-1}
+            >
+              {renderer !== "webgl" ? (
+                <>
+                  <button
+                    type="button"
+                    className="wc-scene-orbit__inspector-backdrop"
+                    aria-label="Close planet details"
+                    tabIndex={-1}
+                    onClick={closeInspector}
+                  />
+                  <Image
+                    className="wc-scene-orbit__inspector-preview"
+                    src={activeWorld.previewSrc}
+                    alt={`${activeWorld.label} planet`}
+                    width={640}
+                    height={640}
+                    sizes="(max-width: 1023px) 70vw, 48vw"
+                  />
+                </>
+              ) : null}
+              <GlassPanel
+                as="aside"
+                className="wc-scene-orbit__inspector-panel"
+              >
+                <div className="wc-scene-orbit__inspector-header">
+                  <span
+                    className="wc-scene-orbit__inspector-accent"
+                    aria-hidden="true"
+                  />
+                  <Button
+                    className="wc-scene-orbit__inspector-close"
+                    variant="quiet"
+                    size="sm"
+                    aria-label={`Close ${activeWorld.label} inspector`}
+                    onClick={closeInspector}
+                  >
+                    Close
+                  </Button>
+                </div>
+
+                <p
+                  id={`orbit-inspector-disciplines-${activeWorld.id}`}
+                  className="wc-scene-orbit__inspector-disciplines"
+                >
+                  {activeWorld.disciplines}
+                </p>
+                <h3
+                  id={`orbit-inspector-title-${activeWorld.id}`}
+                  className="wc-scene-orbit__inspector-title"
+                >
+                  {activeWorld.label}
+                </h3>
+                <p
+                  id={`orbit-inspector-summary-${activeWorld.id}`}
+                  className="wc-scene-orbit__inspector-summary"
+                >
+                  {activeWorld.summary}
+                </p>
+                <p
+                  id={`orbit-inspector-controls-${activeWorld.id}`}
+                  className="wc-scene-orbit__inspector-hint"
+                >
+                  {renderer === "webgl"
+                    ? splitLayout ? "Drag to rotate. Scroll or pinch to zoom." : "Drag to rotate. Pinch to zoom."
+                    : "A static preview is shown on this device."}
+                </p>
+
+                <div className="wc-scene-orbit__inspector-actions">
+                  <Button
+                    className="wc-scene-orbit__inspector-reset"
+                    variant="glass"
+                    size="md"
+                    disabled={renderer !== "webgl"}
+                    onClick={handleResetView}
+                  >
+                    Reset view
+                  </Button>
+                  <ButtonLink
+                    className="wc-scene-orbit__inspector-cta"
+                    href={destinations[activeWorld.id]}
+                    variant="solid"
+                    size="md"
+                    onClick={handleInspectorCta}
+                  >
+                    {activeWorld.ctaLabel}
+                  </ButtonLink>
+                </div>
+              </GlassPanel>
+            </div>
+          </div>
+        ) : null}
+      </div>
     </div>
   );
 }

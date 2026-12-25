@@ -1,5 +1,7 @@
 "use client";
 
+import { ControlLens } from "@/components/ui/control-lens";
+import { useLenis } from "lenis/react";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { createPass, loadArt } from "./canvas";
@@ -162,6 +164,7 @@ function InkCanvas({
 }
 
 export function InkStage({ media }: { media: InkMedia }) {
+  const lenis = useLenis();
   const section = useRef<HTMLElement>(null),
     stage = useRef<HTMLDivElement>(null),
     cam = useRef<HTMLDivElement>(null);
@@ -279,6 +282,10 @@ export function InkStage({ media }: { media: InkMedia }) {
           ((value - 0.25) / 4.75) * travel,
         behavior: "instant",
       });
+    } else if (lenis?.isScrolling === "smooth") {
+      // A visitor can reach the buttons before the #drawn anchor finishes
+      // scrolling. Keep their place once they take over the preview.
+      lenis.scrollTo(window.scrollY, { immediate: true });
     }
     progress.current = value;
     setStep(i);
@@ -373,7 +380,8 @@ export function InkStage({ media }: { media: InkMedia }) {
           </span>
         </div>
         <div className="if-stage-mobile">
-          <div className="if-segments" role="group" aria-label="Drawing stage">
+          <div className="if-segments" role="group" aria-label="Drawing stage" data-wc-control="group">
+            <ControlLens />
             {stages.map((s, i) => (
               <button
                 key={s.short}

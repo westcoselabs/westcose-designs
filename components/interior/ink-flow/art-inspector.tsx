@@ -1,5 +1,6 @@
 "use client";
 
+import { ControlLens } from "@/components/ui/control-lens";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
@@ -163,7 +164,8 @@ export function ArtInspector({ art }: { art: InkArtwork }) {
           ))}
         </div>
         <div className="if-detail-notes">
-          <div className="if-tools" role="group" aria-label="Detail presets">
+          <div className="if-tools" role="group" aria-label="Detail presets" data-wc-control="group">
+            <ControlLens />
             {details.map((d, i) => (
               <button
                 key={d.name}

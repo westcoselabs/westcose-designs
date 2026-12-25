@@ -551,24 +551,35 @@
   }
 }
 
-.wc-scene-orbit__inspector {
+/* At rest the canvas uses the scene for positioning. During inspection its
+   parent fills the browser top layer, outside the stage's overflow clip. */
+.wc-scene-orbit__layer:not([popover]) { display: contents }
+.wc-scene-orbit__layer[popover] {
   position: fixed;
+  z-index: 5;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: var(--wc-warm-atmosphere);
+  color: var(--wc-bone);
+}
+
+.wc-scene-orbit__inspector {
+  position: absolute;
   z-index: 7;
   inset: 0;
-  overflow: clip;
   pointer-events: none;
 }
 
 .wc-scene-orbit__system[data-orbit-inspecting="true"] {
   transform: none;
   will-change: auto;
-}
-
-.wc-scene-orbit__system[data-orbit-inspecting="true"]
-  .wc-scene-orbit__canvas-layer {
-  position: fixed;
-  z-index: 6;
-  inset: 0;
 }
 
 .wc-scene-orbit__inspector::before {
@@ -686,13 +697,6 @@
   white-space: nowrap;
 }
 
-.wc-scene-orbit__inspector-cta,
-.wc-scene-orbit__inspector-cta[data-variant="solid"] {
-  border-color: var(--wc-orbit-inspector-accent);
-  background: var(--wc-orbit-inspector-accent);
-  color: #0a0d0b;
-}
-
 .wc-scene-orbit__system[data-orbit-inspecting="true"]
   .wc-scene-orbit__editorial {
   opacity: 0;
@@ -749,36 +753,16 @@
   transform: rotate(var(--wc-orbit-world-rotation)) scale(1.04);
 }
 
-/* Compact capable devices keep the cinematic sticky scene while reducing
-   renderer detail. Coarse pointers do not receive camera parallax. */
+/* Compact layouts use one in-flow frame for both live and static planets. */
 @media (max-width: 63.999rem) {
-  .wc-scene-orbit {
-    min-height: var(--wc-home-scene-height);
-  }
-
+  .wc-scene-orbit,
   .wc-scene-orbit .wc-home-scene__stage {
-    position: sticky;
-    display: flex;
-    min-height: 100vh;
-    min-height: 100svh;
-    overflow: clip;
-  }
-
-  .wc-scene-orbit__system {
+    position: relative;
     display: block;
-    min-height: 100vh;
-    min-height: 100svh;
-    padding: 0;
+    min-height: auto;
   }
 
-  .wc-scene-orbit__canvas-layer {
-    display: block;
-  }
-
-  .wc-scene-orbit__fallback {
-    position: absolute;
-    min-height: 0;
-  }
+  .wc-scene-orbit__handoff { display: none }
 
   .wc-scene-orbit__tracks {
     inset: 4% 8%;
@@ -1036,84 +1020,6 @@
     display: none;
   }
 
-  .wc-scene-orbit__inspector {
-    position: fixed;
-  }
-}
-
-/* Data saving and WebGL rejection switch compact layouts to the same static
-   normal-flow presentation without requiring a CSS network preference query. */
-@media (max-width: 63.999rem) {
-  .wc-scene-orbit:has(
-      .wc-scene-orbit__system[data-orbit-renderer="fallback"]
-    ) {
-    min-height: auto;
-  }
-
-  .wc-scene-orbit:has(
-      .wc-scene-orbit__system[data-orbit-renderer="fallback"]
-    )
-    .wc-home-scene__stage {
-    position: relative;
-    display: block;
-    min-height: auto;
-  }
-
-  .wc-scene-orbit__system[data-orbit-renderer="fallback"] {
-    display: grid;
-    min-height: auto;
-    gap: var(--wc-space-8);
-    padding: calc(var(--wc-header-height) + var(--wc-space-10))
-      var(--wc-page-gutter) var(--wc-space-12);
-    opacity: 1;
-    transform: none;
-  }
-
-  .wc-scene-orbit__system[data-orbit-renderer="fallback"]
-    .wc-scene-orbit__fallback {
-    position: relative;
-    min-height: clamp(19rem, 62vw, 31rem);
-    opacity: 1 !important;
-    transform: none;
-    visibility: visible;
-  }
-
-  .wc-scene-orbit__system[data-orbit-renderer="fallback"]
-    .wc-scene-orbit__editorial {
-    position: relative;
-    top: auto;
-    right: auto;
-    left: auto;
-    width: 100%;
-    gap: var(--wc-space-8);
-    opacity: 1;
-    pointer-events: auto;
-    transform: none;
-    visibility: visible;
-  }
-
-  .wc-scene-orbit__system[data-orbit-renderer="fallback"]
-    .wc-scene-orbit__destinations {
-    pointer-events: auto;
-  }
-
-  .wc-scene-orbit__system[data-orbit-renderer="fallback"]
-    .wc-scene-orbit__destinations li {
-    opacity: 1;
-    transform: none;
-  }
-
-  .wc-scene-orbit__system[data-orbit-renderer="fallback"]
-    .wc-scene-orbit__inspector {
-    position: fixed;
-  }
-
-  .wc-scene-orbit:has(
-      .wc-scene-orbit__system[data-orbit-renderer="fallback"]
-    )
-    .wc-scene-orbit__handoff {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

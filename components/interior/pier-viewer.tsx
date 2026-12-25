@@ -1,4 +1,6 @@
 "use client";
+
+import { ControlLens } from "@/components/ui/control-lens";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -295,7 +297,8 @@ export default function PierViewer({
           Retry viewer
         </button>
       )}
-      <div className="wi-viewer__controls">
+      <div className="wi-viewer__controls" data-wc-control="group">
+        <ControlLens />
         <button
           type="button"
           disabled={failed || !ready}

@@ -19,13 +19,9 @@ export function Scene015IllustrationRail() {
     >
       <IllustrationRailMotion>
         <Container className="wc-scene-illustrations__header" width="wide">
-          <p className="wc-home-scene__label">Scene 01.5 / Illustration Rail</p>
           <h2 id="scene-01-5-title" className="wc-heading-2">
-            Illustration in motion.
+            <span>Welcome to</span> WestCose
           </h2>
-          <p className="wc-body">
-            Four works move through one continuous visual sequence.
-          </p>
         </Container>
 
         <div

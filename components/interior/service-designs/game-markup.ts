@@ -1,3 +1,4 @@
+import { controlLensMarkup } from "@/components/ui/control-lens";
 import { gamePerks } from "@/lib/interior/game-perks";
 
 const firstPerk = gamePerks[0];
@@ -181,7 +182,7 @@ export const gameMarkup = `
         <h3 class="eyebrow mono" style="color:#b9cfa0">Sticker → shirt</h3>
         <div class="h3">Gullty as Charged</div>
         <p>The mugshot gull holds its own as a die-cut sticker and as a full back print. Same drawing, two jobs: a silhouette that cuts cleanly, and lettering that still reads across a skater’s shoulders.</p>
-        <button class="btn btn-accent" id="tryOn">Try on the shirt<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        <button class="btn btn-accent" id="tryOn" data-wc-control="primary">${controlLensMarkup}Try on the shirt<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
       </div>
       <div class="minis" id="minis"></div>
     </div>
@@ -245,7 +246,7 @@ export const gameMarkup = `
         <img src="/api/proof-media/dead-coast-zombie-posters-surf-skate-zombie.webp" alt="Surf Skate Zombie poster" loading="lazy">
       </div>
     </div>
-    <div class="sr-t" role="group" aria-label="Show the posters">
+    <div class="sr-t" role="group" aria-label="Show the posters" data-wc-control="group">${controlLensMarkup}
       <button aria-pressed="true">Public service</button>
       <button aria-pressed="false">Outbreak</button>
     </div>
@@ -296,7 +297,7 @@ export const gameMarkup = `
     </div>
     <div class="perk-tools">
       <span class="mono">Select a design to enlarge</span>
-      <div class="sizes" role="group" aria-label="Compare HUD icon sizes">
+      <div class="sizes" role="group" aria-label="Compare HUD icon sizes" data-wc-control="group">${controlLensMarkup}
         <button data-sz="hud" aria-pressed="true">HUD 44 × 53</button>
         <button data-sz="touch" aria-pressed="false">Touch 24 × 30</button>
       </div>
@@ -364,7 +365,7 @@ export const gameMarkup = `
   </div>
   <div class="hire-cta">
     <h2 class="h2">Build the<br>next loadout.</h2>
-    <div class="cta-row"><a class="btn btn-ink" href="/start-a-project/?service=game-artwork">Discuss game artwork<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn btn-line" href="https://world.westcose.com" target="_blank" rel="noopener"><span>Play WestCose World</span><svg aria-hidden="true" class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    <div class="cta-row"><a class="btn btn-ink" href="/start-a-project/?service=game-artwork" data-wc-control="primary">${controlLensMarkup}Discuss game artwork<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn btn-line" href="https://world.westcose.com" target="_blank" rel="noopener" data-wc-control="secondary">${controlLensMarkup}<span>Play WestCose World</span><svg aria-hidden="true" class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 <div class="loupe" id="loupe" aria-hidden="true"><b></b></div>

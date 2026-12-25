@@ -98,9 +98,7 @@
   .wc-scene-brand-development .wc-home-scene__stage,
   .wc-brand-development-motion,
   .wc-scene-studio .wc-home-scene__stage,
-  .wc-studio,
-  .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-home-scene__stage,
-  .wc-scene-orbit:not([data-orbit-flow="true"]) .wc-scene-orbit__system {
+  .wc-studio {
     height: 100dvh;
     min-height: 100dvh;
   }
@@ -110,8 +108,13 @@
   .wc-scene-studio {
     min-height: calc(var(--wc-home-scene-height) + 100dvh - 100svh);
   }
-  .wc-scene-orbit:not([data-orbit-bridge="off"]) {
-    margin-top: -100dvh;
+  @media (min-width: 64rem) {
+    .wc-scene-orbit .wc-home-scene__stage,
+    .wc-scene-orbit__system {
+      height: 100dvh;
+      min-height: 100dvh;
+    }
+    .wc-scene-orbit:not([data-orbit-bridge="off"]) { margin-top: -100dvh; }
   }
 }
 
@@ -164,9 +167,6 @@
   }
   .wc-scene-illustrations__header .wc-heading-2 {
     font-size: min(5vw, 8svh);
-  }
-  .wc-scene-illustrations__header .wc-body {
-    display: none;
   }
   .wc-scene-illustrations__track {
     padding-block: calc(var(--wc-header-height) + 8svh + 1.5rem) 0.5rem;

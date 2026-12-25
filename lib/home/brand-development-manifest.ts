@@ -14,6 +14,7 @@ export type BrandDevelopmentBeat = {
   readonly word: string;
   readonly title: string;
   readonly project: string;
+  readonly slug: string;
   readonly detail: string;
   readonly src: `/experience/brand-development/${string}.webp`;
   readonly sourceFile: `Portfolio/${string}`;
@@ -32,6 +33,7 @@ export const BRAND_DEVELOPMENT_BEATS = [
     word: "Mark",
     title: "The mark sets the signal.",
     project: "Hillbilly Flannel Co.",
+    slug: "hillbilly-flannel",
     detail: "A bearded skull gives the flannel label its signature mark.",
     src: "/experience/brand-development/hillbilly-architecture.webp",
     sourceFile: "Portfolio/Hillbilly-01.webp",
@@ -47,6 +49,7 @@ export const BRAND_DEVELOPMENT_BEATS = [
     word: "Type",
     title: "Type gives the system its voice.",
     project: "Performance Diesel Co.",
+    slug: "proformance",
     detail: "A distinct typographic hierarchy keeps every lockup related.",
     src: "/experience/brand-development/performance-type-system.webp",
     sourceFile: "Portfolio/Logo Design/Logo Design-07.png",
@@ -62,6 +65,7 @@ export const BRAND_DEVELOPMENT_BEATS = [
     word: "Color",
     title: "Color makes recognition repeatable.",
     project: "Full Cycle Glass Gallery",
+    slug: "full-cycle-glass",
     detail: "Controlled colorways create range without losing the identity.",
     src: "/experience/brand-development/full-cycle-colorways.webp",
     sourceFile: "Portfolio/Logo Design/Logo Design-11.png",
@@ -77,6 +81,7 @@ export const BRAND_DEVELOPMENT_BEATS = [
     word: "Family",
     title: "One identity. Multiple expressions.",
     project: "Vested Clothing Co.",
+    slug: "vested",
     detail: "The V monogram ties the wordmarks, shields, and badges together.",
     src: "/experience/brand-development/vested-lockups.webp",
     sourceFile: "Portfolio/Logo Design/Logo Design-06.png",
@@ -92,6 +97,7 @@ export const BRAND_DEVELOPMENT_BEATS = [
     word: "Applied",
     title: "Built for the places people meet it.",
     project: "Eighty Six'd",
+    slug: "eightysixd",
     detail: "The identity carries through alternates, apparel, and production use.",
     src: "/experience/brand-development/eightysixd-applications.webp",
     sourceFile: "Portfolio/Logo Design/Logo Design-03.png",
@@ -107,6 +113,7 @@ export const BRAND_DEVELOPMENT_BEATS = [
     word: "System",
     title: "Built to work everywhere.",
     project: "19th Hole Bar & Grill",
+    slug: "nineteenth-hole",
     detail: "A flexible family resolves into one confident, production-ready system.",
     src: "/experience/brand-development/nineteenth-hole-system.webp",
     sourceFile: "Portfolio/Logo Design/Logo Design-10.png",
