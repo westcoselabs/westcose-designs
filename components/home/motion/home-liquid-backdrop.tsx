@@ -259,7 +259,11 @@ export function HomeLiquidBackdrop() {
     let contextLost = false;
 
     const hero = root?.parentElement?.querySelector<HTMLElement>(".wc-molten");
-    let densityLimit = 2;
+    // The field sits behind full-resolution DOM prints. Save GPU time for
+    // those and the incoming paper layer on high-density phones.
+    const maxDensity = compact ? 1.25 : 2;
+    let densityLimit = maxDensity;
+    let needsResize = false;
     let slowFrames = 0;
     const resize = () => {
       const area = Math.max(1, canvas.clientWidth * canvas.clientHeight);
@@ -343,6 +347,10 @@ export function HomeLiquidBackdrop() {
       if (root) root.dataset.rafActive = String(shouldAnimate);
 
       if (shouldAnimate && !tickerAttached) {
+        if (needsResize) {
+          resize();
+          needsResize = false;
+        }
         lastTickerTime = null;
         gsap.ticker.add(frame);
         tickerAttached = true;
@@ -377,9 +385,13 @@ export function HomeLiquidBackdrop() {
     setRendererMode("webgl");
 
     const resizeObserver = new ResizeObserver(() => {
-      densityLimit = 2;
+      // Safari resizes even offscreen canvases during toolbar movement.
+      // Preserve the measured quality limit and defer hidden buffer changes.
+      if (!tickerAttached) {
+        needsResize = true;
+        return;
+      }
       resize();
-      draw(shaderElapsed);
     });
     const attributeObserver = new MutationObserver(syncActivity);
 

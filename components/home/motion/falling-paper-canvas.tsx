@@ -10,6 +10,8 @@ import {
 } from "@/lib/home/falling-studio-manifest";
 import { clamp01, mix, phase, type PaperFrame } from "@/lib/home/cinematic-motion";
 
+const PHONE_PAPERS = CINEMATIC_PAPERS.filter((art) => art.mobile);
+
 type Props = {
   frame: RefObject<PaperFrame>;
   onReady: () => void;
@@ -31,9 +33,14 @@ function Paper({
   const front = useRef<THREE.MeshLambertMaterial>(null);
   const back = useRef<THREE.MeshLambertMaterial>(null);
   const flatLight = useRef({ value: 0 });
-  const { viewport } = useThree();
+  const viewport = useThree((state) => state.viewport);
+  const mobile = useThree((state) => state.size.width < 768);
   const ratio = art.height / art.width;
-  const geometry = useMemo(() => new THREE.PlaneGeometry(1, ratio, 24, 32), [ratio]);
+  // Each visible vertex is bent and relit on every scrub frame.
+  const geometry = useMemo(
+    () => new THREE.PlaneGeometry(1, ratio, mobile ? 16 : 24, mobile ? 20 : 32),
+    [ratio, mobile],
+  );
   const base = useMemo(() => Float32Array.from(geometry.attributes.position.array), [geometry]);
   useEffect(() => () => geometry.dispose(), [geometry]);
 
@@ -170,11 +177,15 @@ function Paper({
 }
 
 function Papers({ frame, onReady, onInvalidate }: Omit<Props, "onFailure">) {
+  // Keep desktop-only prints out of the phone's decode and upload queue.
+  // Follow canvas width on rotation, independently of the scroll callback.
+  const mobile = useThree((state) => state.size.width < 768);
+  const papers = mobile ? PHONE_PAPERS : CINEMATIC_PAPERS;
   const textures = useLoader(
     THREE.TextureLoader,
-    CINEMATIC_PAPERS.map((art) => art.src),
+    papers.map((art) => art.src),
   );
-  const { invalidate } = useThree();
+  const invalidate = useThree((state) => state.invalidate);
   useEffect(() => {
     textures.forEach((texture) => {
       texture.colorSpace = THREE.SRGBColorSpace;
@@ -204,7 +215,7 @@ function Papers({ frame, onReady, onInvalidate }: Omit<Props, "onFailure">) {
         shadow-normalBias={0.025}
       />
       <directionalLight position={[4, -2, 3]} intensity={0.7} color="#91b9c5" />
-      {CINEMATIC_PAPERS.map((art, i) => (
+      {papers.map((art, i) => (
         <Paper key={art.id} art={art} texture={textures[i]} frame={frame} />
       ))}
     </>

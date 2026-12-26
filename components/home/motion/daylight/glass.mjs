@@ -389,10 +389,10 @@ export function mountGlass(section) {
     lastY = sect[1];
   }
 
-  // Never below one canvas pixel per screen pixel on a 1x display; steps down from 2x only if a device struggles.
-  const floor = () => Math.min(devicePixelRatio || 1, phone() ? 1.5 : 1.25);
+  // Leave capacity for the orbit while the contact scene is entering.
+  const floor = () => Math.min(devicePixelRatio || 1, phone() ? 1 : 1.25);
   function fit() {
-    const want = Math.min(devicePixelRatio || 1, 2),
+    const want = Math.min(devicePixelRatio || 1, phone() ? 1.5 : 2),
       cap = Math.sqrt(3.6e6 / (L.w * L.h));
     stage.limit = Math.min(stage.limit || 9, Math.max(Math.min(want, cap), Math.min(1, want)));
     stage.gl.resize(L.w, L.h, stage.limit);
@@ -431,8 +431,9 @@ export function mountGlass(section) {
   listen(document, "visibilitychange", wake);
   const resize = new ResizeObserver(() => {
     if (!stage.ready) return;
+    const oldWidth = L.w;
     measure();
-    stage.limit = 9;
+    if (oldWidth !== L.w) stage.limit = 9;
     fit();
   });
 

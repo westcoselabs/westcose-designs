@@ -700,7 +700,22 @@
   }
 }
 @media (max-width: 47.999rem) and (prefers-reduced-motion:no-preference) and (forced-colors:none) and (scripting:enabled) {
-  .wc-scene-brand-development {min-height:540svh}
+  /* Keep the next caption legible from its first frame, even when a flick
+     passes several boards before a staggered word reveal could finish. */
+  .wc-brand-development__copy > [data-state="active"],
+  .wc-brand-development__copy .wc-brand-development__word > span,
+  .wc-brand-development__copy .wc-brand-development__project,
+  .wc-brand-development__copy .wc-brand-development__detail,
+  .wc-brand-development__copy .wc-brand-development__intro .wc-body {
+    transition: none;
+  }
+  .wc-brand-development__caption[data-state="active"] {
+    animation: wc-caption-settle 160ms ease-out;
+  }
+  @keyframes wc-caption-settle {
+    from { opacity: .8; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
   .wc-scene-brand-development .wc-home-scene__stage {position:sticky;top:0;min-height:100svh;height:100svh}
   .wc-brand-development-motion {
     --wc-brand-development-inset:6vw;

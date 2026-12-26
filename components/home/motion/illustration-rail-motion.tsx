@@ -50,7 +50,6 @@ export function IllustrationRailMotion({ children }: { children: ReactNode }) {
         "[data-illustration-plane]",
         scope ?? undefined,
       );
-      const finalArtwork = artworks.at(-1);
       const finalPlane = artworkPlanes.at(-1);
       const header = scope?.querySelector<HTMLElement>(
         ".wc-scene-illustrations__header",
@@ -73,6 +72,8 @@ export function IllustrationRailMotion({ children }: { children: ReactNode }) {
       }
 
       const setTrackX = gsap.quickSetter(track, "x", "px");
+      const otherArtworks = artworks.slice(0, -1);
+      let handoffActive = false;
       let startX = 0;
       let endX = 0;
       let width = 1,
@@ -187,7 +188,9 @@ export function IllustrationRailMotion({ children }: { children: ReactNode }) {
           transitionProgress > 0.001,
         );
 
-        if (finalPlane) {
+        // During horizontal travel CSS owns print scale and opacity. Only
+        // write the 3D transforms during the drop, and release them on rewind.
+        if (finalPlane && transitionProgress > 0) {
           gsap.set(finalPlane, {
             y: peeling ? 0 : dropProgress * height * 1.06,
             rotationX:
@@ -199,20 +202,17 @@ export function IllustrationRailMotion({ children }: { children: ReactNode }) {
             transformOrigin: "50% 72%",
             force3D: supportsSpatialTransition,
           });
-        }
-
-        artworks.forEach((artwork) => {
-          if (artwork === finalArtwork) {
-            return;
-          }
-
-          gsap.set(artwork, {
-            opacity: tiltProgress ? Math.max(0, 1 - tiltProgress) : "",
+          gsap.set(otherArtworks, {
+            opacity: Math.max(0, 1 - tiltProgress),
             scale: 1 - tiltProgress * 0.1,
             z: supportsSpatialTransition && !peeling ? tiltProgress * -380 : 0,
             force3D: supportsSpatialTransition,
           });
-        });
+        } else if (finalPlane && handoffActive) {
+          gsap.set(otherArtworks, { clearProps: "opacity,transform" });
+          gsap.set(finalPlane, { clearProps: "transform,transformOrigin" });
+        }
+        handoffActive = transitionProgress > 0;
 
         if (header) {
           gsap.set(header, {

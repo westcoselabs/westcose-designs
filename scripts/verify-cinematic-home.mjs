@@ -134,10 +134,11 @@ async function noOverflow(page) {
   await mobile.getByText('Menu',{exact:true}).click(); await mobile.keyboard.press('Escape'); assert(await mobile.locator('details').evaluate(e=>!e.open));
   for (const id of scenes) { await at(mobile,id,.4); await pause(mobile,600); await shot(mobile,`mobile-${id}`); await noOverflow(mobile); }
   assert(await mobile.locator('#scene-01-5').evaluate(e=>e.offsetHeight>1600));
-  await at(mobile,'scene-02',.4); assert((await mobile.locator('video').evaluate(v=>v.currentSrc)).includes('portrait'));
+  await at(mobile,'scene-02',.4);
+  await mobile.locator('#scene-02 [data-video-state="ready"] canvas.wc-scene-falling__video').waitFor({state:'visible'});
   await mobile.setViewportSize({width:844,height:390});await pause(mobile,1200);await noOverflow(mobile);
   const mobileRecording=await mobile.video().path(); await mobileContext.close(); fs.copyFileSync(mobileRecording,path.join(out,'mobile-walkthrough.webm'));
-  report.cases.push('Portrait gallery, video source, menu Escape, orientation change');
+  report.cases.push('Portrait gallery, film frames, menu Escape, orientation change');
   for (const scenario of ['reduced','save-data','video-failure','no-webgl']) {
     console.log('FALLBACK', scenario);
     const c=await browser.newContext({ viewport:{width:1280,height:800}, reducedMotion:scenario==='reduced'?'reduce':'no-preference' });await prepare(c);

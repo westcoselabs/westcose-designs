@@ -197,6 +197,36 @@ test.describe("phone compositions", () => {
     expect(resets).toBeLessThanOrEqual(2);
   });
 
+  test("toolbar motion preserves the pinned artwork and downstream section positions", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 795 });
+    await home(page);
+    await expect(page.locator("#scene-02")).toHaveAttribute("data-paper-mode", "cinematic");
+    await page.evaluate(() => document.fonts.ready);
+    await seek(page, "03", .173);
+    const brand = page.locator(".wc-brand-development-motion");
+    await expect(brand).toHaveAttribute("data-brand-development-beat", "mark");
+    // Only dvh changes on toolbar collapse. Resizing the entire test viewport
+    // would also change svh and model a different screen instead.
+    const measure = (extra: number) => page.evaluate((px) => {
+      document.documentElement.style.setProperty("--wc-home-stage-height", `calc(100svh + ${px}px)`);
+      return ["01-5", "02", "03", "04", "05", "06", "07"].map(id => {
+        const scene = document.getElementById("scene-" + id)!;
+        const stage = scene.querySelector<HTMLElement>(".wc-home-scene__stage")!;
+        return {
+          id,
+          top: Math.round(scene.getBoundingClientRect().top + scrollY),
+          travel: scene.offsetHeight - stage.offsetHeight,
+        };
+      });
+    }, extra);
+    const baseline = await measure(0);
+    for (const change of [36, 72, 0]) {
+      expect(await measure(change)).toEqual(baseline);
+      await expect(brand).toHaveCSS("height", `${795 + change}px`);
+      await expect(brand).toHaveAttribute("data-brand-development-beat", "mark");
+    }
+  });
+
   test("phone stages fill the changing viewport and the intro opens Hillbilly Flannel", async ({ page }) => {
     await page.setViewportSize({ width: 430, height: 775 });
     await home(page);
@@ -222,6 +252,46 @@ test.describe("phone compositions", () => {
     } else {
       await expect(link).toHaveCount(0);
     }
+  });
+
+  test("portrait film follows the swipe in both directions without loading a second movie", async ({ page }) => {
+    await home(page);
+    const film = page.locator("#scene-02 canvas.wc-scene-falling__video");
+    // Read the actual source cell, independent of GPU colour rounding and the
+    // fractional blend into the following frame.
+    await film.evaluate((canvas: HTMLCanvasElement) => {
+      const ctx = canvas.getContext("2d", { alpha: false })!;
+      ctx.drawImage = new Proxy(ctx.drawImage, {
+        apply(draw, receiver, args) {
+          const [image, x, y] = args;
+          if (ctx.globalAlpha === 1) {
+            const sheet = Number(image.src.match(/portrait-(\d+)\.webp$/)?.[1]);
+            canvas.dataset.frame = String(sheet * 16 + y / canvas.height * 4 + x / canvas.width);
+          }
+          return Reflect.apply(draw, receiver, args);
+        },
+      });
+    });
+    await seek(page, "02", .1);
+    await expect(film).toBeVisible();
+    // The film runs from one screen before the pin through its 160svh travel
+    // and another screen of exit. Check both ends of a long swipe.
+    const expected = (p: number) => String(Math.floor((1 + 1.6 * p) / 3.6 * 159));
+    await expect(film).toHaveAttribute("data-frame", expected(.1));
+    await seek(page, "02", .8);
+    await expect(film).toHaveAttribute("data-frame", expected(.8));
+    await seek(page, "02", .1);
+    await expect(film).toHaveAttribute("data-frame", expected(.1));
+    await expect(page.locator("#scene-02 video")).not.toHaveAttribute("src", /.+/);
+  });
+
+  test("a missing mobile film sheet falls back to the portrait MP4", async ({ page }) => {
+    await page.route("**/falling-studio/portrait-*.webp", route => route.abort());
+    await home(page);
+    await seek(page, "02", .25);
+    const film = page.locator('#scene-02 [data-video-state="ready"]');
+    await expect(film.locator("video")).toHaveAttribute("src", /falling-scrub-portrait\.mp4$/);
+    await expect(film.locator("canvas.wc-scene-falling__video")).toBeHidden();
   });
 
   test("phone deck, six identity boards and landscape rotation", async ({ page }) => {

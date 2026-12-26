@@ -723,7 +723,7 @@ export function mountMolten(stageEl, ready, failed) {
     if (reset) {
       heroStage.limit = Math.max(
         1,
-        Math.min(devicePixelRatio || 1, 2, Math.sqrt(3100000 / (L.w * L.h))),
+        Math.min(devicePixelRatio || 1, L.small ? 1.5 : 2, Math.sqrt(3100000 / (L.w * L.h))),
       );
       heroStage.slow = false;
       gaps.length = 0;
@@ -777,13 +777,19 @@ export function mountMolten(stageEl, ready, failed) {
   function update(value) {
     dirty = dirty || progress !== value;
     progress = value;
+    if (pendingResize && progress < 0.915 && !resizeFrame)
+      resizeFrame = requestAnimationFrame(resize);
     wake();
   }
+  let pendingResize = false;
   function resize() {
     resizeFrame = 0;
     if (!heroStage.ready) return;
+    // A toolbar animation further down the page must not redraw the hero.
+    pendingResize = progress >= 0.915;
+    if (pendingResize) return;
     try {
-      const old = L.small;
+      const old = L.small, oldWidth = L.w;
       measure();
       if (old !== L.small) {
         setActive(-1);
@@ -792,7 +798,7 @@ export function mountMolten(stageEl, ready, failed) {
         slide.v = slide.to = slide.s = 0;
         loadCoast().catch(failed);
       }
-      fit(true);
+      fit(oldWidth !== L.w || old !== L.small);
       drawHero(0);
       wake();
     } catch (error) {

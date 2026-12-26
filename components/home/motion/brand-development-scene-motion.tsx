@@ -136,6 +136,7 @@ export function BrandDevelopmentSceneMotion({
         const fills = query("[data-brand-development-fill]");
         const tiles = query("[data-brand-development-tile]");
         const easeCamera = gsap.parseEase("power3.inOut");
+        const easePhoneCamera = gsap.parseEase("sine.inOut");
         const easeArrive = gsap.parseEase("expo.out");
         const easePull = gsap.parseEase("power2.inOut");
 
@@ -147,6 +148,7 @@ export function BrandDevelopmentSceneMotion({
         let slots: Slot[] = [];
         let activeIndex = Number.NaN;
         let lastProgress = 0;
+        let tilesHidden = false;
 
         const measure = () => {
           const board = boards[0];
@@ -203,7 +205,10 @@ export function BrandDevelopmentSceneMotion({
             normalized(progress, JOURNEY[0], JOURNEY[1]) * (BEAT_COUNT - 1);
           const segment = Math.min(BEAT_COUNT - 2, Math.floor(travel));
 
-          return segment + easeCamera(normalized(travel - segment, HOLD, 1));
+          // Keep the same midpoint and hold, but spread motion over more of
+          // the swipe instead of racing through the middle on small screens.
+          const ease = viewportWidth < 768 ? easePhoneCamera : easeCamera;
+          return segment + ease(normalized(travel - segment, HOLD, 1));
         };
 
         const setActive = (index: number) => {
@@ -347,6 +352,9 @@ export function BrandDevelopmentSceneMotion({
                 : "";
           }
 
+          // Hide the wall once at entry (and once when rewinding out of it).
+          if (!finale && tilesHidden) return;
+          tilesHidden = !finale;
           tiles.forEach((tile, index) => {
             const slot = slots[index];
 

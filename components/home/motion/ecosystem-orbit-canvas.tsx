@@ -487,7 +487,9 @@ function NormalizedModel({
 
     object.updateMatrixWorld(true);
 
-    const bounds = new THREE.Box3().setFromObject(object, true);
+    // The orbit assets use unrotated nodes and include exact local bounds.
+    // Reuse them instead of walking ~485k vertices while Apparel scrolls in.
+    const bounds = new THREE.Box3().setFromObject(object);
     const size = bounds.getSize(new THREE.Vector3());
     const largestDimension = Math.max(size.x, size.y, size.z);
 

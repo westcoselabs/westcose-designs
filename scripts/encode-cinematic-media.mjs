@@ -6,6 +6,11 @@ import path from "node:path";
 const encoder = process.env.FFMPEG_PATH || "ffmpeg";
 const directory = path.resolve("public/experience/falling-studio");
 const master = path.join(directory, "i_want_to_create_a_video_using_scrub.mp4");
+// Ten one-second sheets for portrait-film.ts. The MP4 remains the fallback.
+execFileSync(encoder, ["-y", "-hide_banner", "-loglevel", "error", "-i", master,
+  "-an", "-vf", "crop=312:554:484:84,scale=324:576,fps=16,tile=4x4",
+  "-c:v", "libwebp", "-quality", "70", "-start_number", "0",
+  path.join(directory, "portrait-%02d.webp")], { stdio: "inherit" });
 const variants = [
   { name: "desktop", filter: "crop=984:554:148:84,scale=1280:720,fps=24", crf: "20", poster: "falling-cinema-poster.webp" },
   { name: "portrait", filter: "crop=312:554:484:84,scale=540:960,fps=24", crf: "23", poster: "falling-cinema-portrait.webp" },

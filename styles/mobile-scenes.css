@@ -10,10 +10,6 @@
   }
 
   /* Scene 01.5: one sideways rail, pinned. */
-  .wc-scene-illustrations {
-    min-height: var(--wc-home-scene-height);
-  }
-
   .wc-scene-illustrations .wc-home-scene__stage {
     position: sticky;
     top: 0;
@@ -56,9 +52,9 @@
   .wc-scene-illustrations__artwork {
     --wc-artwork-focus: 0;
     width: min(72vw, 21rem, calc((100svh - var(--wc-header-height) - 11rem) * 0.8));
-    opacity: calc(0.34 + var(--wc-artwork-focus) * 0.66);
-    filter: saturate(calc(0.48 + var(--wc-artwork-focus) * 0.52))
-      brightness(calc(0.62 + var(--wc-artwork-focus) * 0.38));
+    /* Dim the side prints without repainting a full image filter per frame. */
+    opacity: calc(0.22 + var(--wc-artwork-focus) * 0.78);
+    filter: none;
     transform: none;
   }
 
@@ -77,7 +73,10 @@
   /* Reserve the film's scroll distance before WebGL detection so links to
      later scenes don't move when the static gallery is replaced. */
   .wc-scene-falling:not([data-paper-mode="static"]) {
-    min-height: 260svh;
+    --wc-mobile-span: 260svh;
+  }
+  .wc-scene-brand-development {
+    --wc-mobile-span: 540svh;
   }
   .wc-scene-falling:not([data-paper-mode]) .wc-refined-falling__static-story {
     display: none;
@@ -90,6 +89,9 @@
 /* Keep the scroll distances in svh, but fill the visible screen when the
    browser bars retract. The studio overlaps the orbit by exactly one stage. */
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (scripting: enabled) {
+  :root {
+    --wc-home-stage-height: 100dvh;
+  }
   .wc-scene-illustrations .wc-home-scene__stage,
   .wc-scene-illustrations__motion,
   .wc-scene-falling[data-paper-mode="cinematic"] .wc-home-scene__stage,
@@ -99,30 +101,38 @@
   .wc-brand-development-motion,
   .wc-scene-studio .wc-home-scene__stage,
   .wc-studio {
-    height: 100dvh;
-    min-height: 100dvh;
+    height: var(--wc-home-stage-height);
+    min-height: var(--wc-home-stage-height);
   }
   .wc-paper-stage {
-    height: 100dvh;
+    height: var(--wc-home-stage-height);
   }
   .wc-scene-studio {
-    min-height: calc(var(--wc-home-scene-height) + 100dvh - 100svh);
+    min-height: calc(var(--wc-home-scene-height) + var(--wc-home-stage-height) - 100svh);
   }
   @media (max-width: 63.999rem) {
+    /* A sticky scene travels by its height minus the stage height. Grow both
+       equally as Safari's bars retract, then subtract the extra space from
+       flow so the next scene starts at exactly the same document position. */
+    .wc-scene-illustrations,
+    .wc-scene-falling:not([data-paper-mode="static"]),
+    .wc-scene-brand-development {
+      min-height: calc(var(--wc-mobile-span, var(--wc-home-scene-height)) + var(--wc-home-stage-height) - 100svh);
+      margin-bottom: calc(100svh - var(--wc-home-stage-height));
+    }
     /* 120svh for the close-up, then 40svh for the landing. Overlap the
        final frame so changing browser chrome never shifts Explore's start. */
     .wc-scene-studio {
-      min-height: calc(var(--wc-home-scene-height) + 40svh + 100dvh - 100svh);
+      min-height: calc(var(--wc-home-scene-height) + 40svh + var(--wc-home-stage-height) - 100svh);
     }
-    .wc-scene-orbit:not([data-orbit-bridge="off"]) { margin-top: -100dvh; }
   }
+  .wc-scene-orbit:not([data-orbit-bridge="off"]) { margin-top: calc(-1 * var(--wc-home-stage-height)); }
   @media (min-width: 64rem) {
     .wc-scene-orbit .wc-home-scene__stage,
     .wc-scene-orbit__system {
-      height: 100dvh;
-      min-height: 100dvh;
+      height: var(--wc-home-stage-height);
+      min-height: var(--wc-home-stage-height);
     }
-    .wc-scene-orbit:not([data-orbit-bridge="off"]) { margin-top: -100dvh; }
   }
 }
 

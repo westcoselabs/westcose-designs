@@ -7,6 +7,7 @@ import { createPortal } from "react-dom";
 import { gsap, ScrollTrigger } from "@/lib/motion/gsap";
 import { clamp01, phase, PAPER_HANDOFF_START, type PaperFrame } from "@/lib/home/cinematic-motion";
 import { FALLING_STUDIO_MEDIA } from "@/lib/home/falling-studio-manifest";
+import { createPortraitFilm } from "./portrait-film";
 
 const PaperCanvas = dynamic(() => import("./falling-paper-canvas"), { ssr: false });
 class PaperBoundary extends Component<
@@ -29,6 +30,7 @@ type Props = { videoSrc: string; posterSrc: string; children: ReactNode };
 export function FallingVideoScrub({ videoSrc, posterSrc, children }: Props) {
   const scopeRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const filmRef = useRef<HTMLCanvasElement>(null);
   const layerRef = useRef<HTMLDivElement>(null);
   const frame = useRef<PaperFrame>({
     progress: 0,
@@ -41,13 +43,9 @@ export function FallingVideoScrub({ videoSrc, posterSrc, children }: Props) {
   });
   const [near, setNear] = useState(false);
   const [enhanced, setEnhanced] = useState(false);
-  const [paperReady, setPaperReady] = useState(false);
+  const syncPapers = useRef<((ready: boolean) => void) | null>(null);
   const [failed, setFailed] = useState(false);
-  const ready = useCallback(() => {
-    setPaperReady(true);
-    if (layerRef.current)
-      layerRef.current.style.visibility = frame.current.active ? "visible" : "hidden";
-  }, []);
+  const ready = useCallback(() => syncPapers.current?.(true), []);
   const fail = useCallback(() => setFailed(true), []);
   const invalidate = useCallback((draw?: () => void) => {
     frame.current.invalidate = draw;
@@ -83,7 +81,7 @@ export function FallingVideoScrub({ videoSrc, posterSrc, children }: Props) {
     const observer = new IntersectionObserver(
       ([entry]) => {
         setNear(entry.isIntersecting);
-        if (!entry.isIntersecting) setPaperReady(false);
+        if (!entry.isIntersecting) syncPapers.current?.(false);
       },
       { rootMargin: "200% 0px" },
     );
@@ -98,6 +96,7 @@ export function FallingVideoScrub({ videoSrc, posterSrc, children }: Props) {
   useEffect(() => {
     const scope = scopeRef.current;
     const video = videoRef.current;
+    const canvas = filmRef.current;
     const scene = scope?.closest<HTMLElement>("[data-home-scene-id]");
     const next = document.querySelector<HTMLElement>("#scene-03");
     const receiver = next?.querySelector<HTMLElement>("[data-brand-development-handoff-receiver]");
@@ -106,7 +105,7 @@ export function FallingVideoScrub({ videoSrc, posterSrc, children }: Props) {
       "[data-illustration-item]:last-child [data-illustration-plane]",
     );
     const printImage = print?.querySelector<HTMLElement>(".wc-scene-illustrations__image");
-    if (!scope || !video || !scene || !next || !enhanced) return;
+    if (!scope || !video || !canvas || !scene || !next || !enhanced) return;
     const intro = next.querySelector<HTMLElement>(".wc-brand-development__copy");
     const copy = scope.querySelector<HTMLElement>(".wc-scene-falling__copy");
     const legend = scope.querySelector<HTMLElement>(".wc-scene-falling__legend");
@@ -117,6 +116,8 @@ export function FallingVideoScrub({ videoSrc, posterSrc, children }: Props) {
     let timer = 0;
     let decoded = false;
     let active = true;
+    let paperReady = false;
+    let film: ReturnType<typeof createPortraitFilm> = null;
     const readFrame = () => {
       if (!active || decoded || video.readyState < 2 || video.seeking) return;
       // loadeddata/seeked plus HAVE_CURRENT_DATA proves a decoded frame exists.
@@ -134,14 +135,17 @@ export function FallingVideoScrub({ videoSrc, posterSrc, children }: Props) {
       const dt = Math.min(64, time - (last || time - 16));
       last = time;
       smoothed += (target - smoothed) * (1 - Math.exp(-dt / 75));
-      if (video.readyState >= 2 && !video.seeking && Number.isFinite(video.duration)) {
+      if (Math.abs(target - smoothed) <= 0.001) smoothed = target;
+      if (film) {
+        film.seek(smoothed);
+      } else if (video.readyState >= 2 && !video.seeking && Number.isFinite(video.duration)) {
         const nextTime = smoothed * Math.max(0, video.duration - 1 / 30);
         if (Math.abs(video.currentTime - nextTime) > 1 / 24) {
           video.currentTime = nextTime;
           readFrame();
         } else if (!decoded) readFrame();
       }
-      if (Math.abs(target - smoothed) > 0.001 || video.seeking)
+      if (target !== smoothed || (!film && video.seeking))
         animation = requestAnimationFrame(seek);
     };
     const schedule = () => {
@@ -250,18 +254,53 @@ export function FallingVideoScrub({ videoSrc, posterSrc, children }: Props) {
       schedule();
     };
     const mediaError = () => {
+      if (film) return;
       scope.dataset.videoState = "fallback";
       fail();
     };
+    const phone = matchMedia("(max-width: 767px)");
+    let nearby = false;
+    const loadVideo = () => {
+      const src = phone.matches ? FALLING_STUDIO_MEDIA.mobileVideo : videoSrc;
+      if (!film && video.getAttribute("src") === src) return;
+      film?.clear();
+      film = null;
+      canvas.style.display = "none";
+      video.style.display = "";
+      scope.dataset.videoState = "poster";
+      decoded = false;
+      clearTimeout(timer);
+      video.preload = "auto";
+      video.src = src;
+      video.load();
+      timer = window.setTimeout(() => {
+        if (!decoded) mediaError();
+      }, 12000);
+    };
+    const selectMedia = () => {
+      if (!nearby) {
+        film?.clear();
+        return;
+      }
+      if (phone.matches) {
+        film ??= createPortraitFilm(canvas, () => {
+          canvas.style.display = "block";
+          video.style.display = "none";
+          scope.dataset.videoState = "ready";
+        }, loadVideo);
+        if (film) {
+          clearTimeout(timer);
+          film.seek(target);
+          return;
+        }
+      }
+      loadVideo();
+    };
+    phone.addEventListener("change", selectMedia);
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && video.preload === "none") {
-          video.preload = "auto";
-          video.load();
-          timer = window.setTimeout(() => {
-            if (!decoded) mediaError();
-          }, 12000);
-        }
+        nearby = entry.isIntersecting;
+        selectMedia();
       },
       { rootMargin: "120% 0px" },
     );
@@ -270,25 +309,40 @@ export function FallingVideoScrub({ videoSrc, posterSrc, children }: Props) {
     video.addEventListener("seeked", loaded);
     video.addEventListener("error", mediaError);
     document.addEventListener("visibilitychange", render);
+    // The 3D layer mounts ahead of the film and unloads behind it. Keep one
+    // trigger and decoder alive so a late texture never resets a moving shot.
+    syncPapers.current = (ready) => {
+      if (ready === paperReady) return;
+      paperReady = ready;
+      scope.dataset.paperReady = String(ready);
+      measure();
+      render();
+    };
     const trigger = ScrollTrigger.create({
       trigger: gallery ?? scene,
       start: () => {
         measure();
         return entryStart;
       },
-      endTrigger: scene,
-      end: "bottom top",
+      end: () => nextTop,
       onUpdate: render,
       onRefresh: render,
     });
     render();
     return () => {
       active = false;
+      syncPapers.current = null;
+      scope.dataset.paperReady = "false";
       cancelAnimationFrame(animation);
       clearTimeout(timer);
       observer.disconnect();
+      phone.removeEventListener("change", selectMedia);
+      film?.clear();
+      canvas.style.display = "none";
+      video.style.display = "";
       trigger.kill();
       video.pause();
+      video.removeAttribute("src");
       video.removeEventListener("loadeddata", loaded);
       video.removeEventListener("seeked", loaded);
       video.removeEventListener("error", mediaError);
@@ -300,14 +354,14 @@ export function FallingVideoScrub({ videoSrc, posterSrc, children }: Props) {
       print?.style.removeProperty("opacity");
       gsap.set([copy, legend], { clearProps: "opacity,transform" });
     };
-  }, [enhanced, paperReady, fail]);
+  }, [enhanced, fail, videoSrc]);
 
   return (
     <div
       ref={scopeRef}
       className="wc-scene-falling__motion wc-cinematic-falling"
       data-video-state="poster"
-      data-paper-ready={paperReady}
+      data-paper-ready="false"
     >
       <div className="wc-scene-falling__media" aria-hidden="true">
         <picture>
@@ -331,17 +385,14 @@ export function FallingVideoScrub({ videoSrc, posterSrc, children }: Props) {
           poster={posterSrc}
           tabIndex={-1}
           disablePictureInPicture
-        >
-          <source
-            src={FALLING_STUDIO_MEDIA.mobileVideo}
-            media="(max-width: 767px)"
-            type="video/mp4"
-            onError={() => {
-              if (matchMedia("(max-width: 767px)").matches) fail();
-            }}
-          />
-          <source src={videoSrc} type="video/mp4" onError={fail} />
-        </video>
+        />
+        <canvas
+          ref={filmRef}
+          className="wc-scene-falling__video"
+          width={324}
+          height={576}
+          style={{ display: "none" }}
+        />
       </div>
       {children}
       {enhanced &&
