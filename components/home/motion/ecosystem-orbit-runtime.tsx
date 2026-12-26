@@ -26,9 +26,11 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { GlassPanel } from "@/components/ui/glass-panel";
 import {
   ORBIT_BRIDGE_QUERY,
+  STACKED_ORBIT_QUERY,
   getOrbitBridgeLayout,
   resetOrbitBridgeLayout,
   renderOrbitBridgeArt,
+  stackedOrbitApproach,
 } from "@/lib/home/orbit-bridge";
 import {
   ORBIT_REST_PROGRESS,
@@ -256,6 +258,7 @@ export function EcosystemOrbitRuntime({
   const [webglSupported, setWebglSupported] = useState<boolean | null>(null);
   const [isNearViewport, setIsNearViewport] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [hasEntered, setHasEntered] = useState(false);
   const [documentVisible, setDocumentVisible] = useState(true);
   const [canvasFailed, setCanvasFailed] = useState(false);
   const [canvasReady, setCanvasReady] = useState(false);
@@ -350,11 +353,11 @@ export function EcosystemOrbitRuntime({
         return;
       }
 
-      const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const stackedQuery = window.matchMedia("(max-width: 63.999rem)");
+      const stackedQuery = window.matchMedia(STACKED_ORBIT_QUERY);
       const bridgeQuery = window.matchMedia(ORBIT_BRIDGE_QUERY);
-      // Below the split breakpoint all three planets share one in-flow stage.
-      const isFlowLayout = () => reducedMotionQuery.matches || stackedQuery.matches;
+      const studio = document.getElementById("scene-05");
+      const bridgeEnabled = () => bridgeQuery.matches && !!studio;
+      const stackedBridge = () => stackedQuery.matches && bridgeEnabled();
       const bridgeArt = section.querySelector<HTMLElement>("[data-orbit-bridge-art]");
       const fallbackDesigns = section.querySelector<HTMLElement>(
         '.wc-scene-orbit__fallback-world[data-world="designs"]',
@@ -383,16 +386,16 @@ export function EcosystemOrbitRuntime({
             : null,
         );
       };
-      const updateProgress = (rawProgress: number, entered: boolean) => {
+      const updateProgress = (self: ScrollTrigger) => {
         // Keep the camera still while inspecting a planet.
         if (document.documentElement.hasAttribute(INTERACTION_SCROLL_LOCK_ATTRIBUTE)) {
           return;
         }
 
-        const flow = isFlowLayout();
-        const progress = flow ? ORBIT_REST_PROGRESS : rawProgress;
-        const bridgeActive = bridgeQuery.matches && !flow;
-        const arrival = bridgeActive ? getOrbitArrivalProgress(progress) : 1;
+        const bridgeActive = bridgeEnabled();
+        const flow = stackedQuery.matches || !bridgeActive;
+        const progress = flow ? ORBIT_REST_PROGRESS : self.progress;
+        const arrival = !bridgeActive ? 1 : flow ? self.progress : getOrbitArrivalProgress(progress);
         const editorialProgress = getOrbitEditorialProgress(progress);
         const handoffProgress = getOrbitHandoffProgress(progress);
 
@@ -413,11 +416,23 @@ export function EcosystemOrbitRuntime({
           "--wc-orbit-handoff-progress",
           handoffProgress.toFixed(4),
         );
-        // While the stage slides over the studio it stays hidden; it appears
-        // only once pinned, on the studio's identical final frame.
+        // Match the sticky studio's last frame, releasing the entire system
+        // into normal document flow as soon as Explore reaches the top.
+        if (flow && bridgeActive && arrival < 1) {
+          section.style.setProperty("--wc-orbit-offset", `${(arrival - 1) * (self.end - self.start)}px`);
+        } else {
+          section.style.removeProperty("--wc-orbit-offset");
+        }
         section.dataset.orbitFlow = String(flow);
         section.dataset.orbitBridge = bridgeActive ? "on" : "off";
-        section.dataset.orbitEntered = String(!bridgeActive || entered);
+        const entered = !bridgeActive || self.isActive || self.progress > 0;
+        if (section.dataset.orbitEntered !== String(entered)) {
+          section.dataset.orbitEntered = String(entered);
+          // Keep loading in the background, but don't animate a hidden canvas.
+          setHasEntered(entered);
+        }
+        const inert = flow && arrival < 0.55;
+        if (section.inert !== inert) section.inert = inert;
         section.dataset.orbitArrival = arrival >= 1 ? "complete" : "active";
         section.dataset.orbitPhase =
           handoffProgress > 0.001
@@ -436,39 +451,34 @@ export function EcosystemOrbitRuntime({
           renderFallbackBridge(arrival);
         }
       };
-      // Read from the trigger, which stays correct while ScrollTrigger.refresh()
-      // momentarily moves the page; scroll locks are skipped above.
-      const hasEntered = (self: ScrollTrigger) => self.isActive || self.progress > 0;
-
       // Apply the overlap before measuring, so the trigger starts where it pins.
-      section.dataset.orbitBridge =
-        bridgeQuery.matches && !isFlowLayout() ? "on" : "off";
+      section.dataset.orbitBridge = bridgeEnabled() ? "on" : "off";
 
       const trigger = ScrollTrigger.create({
         trigger: section,
-        start: "top top",
-        end: () => "+=" + Math.max(1, section.offsetHeight - (section.firstElementChild?.clientHeight || window.innerHeight)),
+        start: () => stackedBridge() && studio ? `top ${stackedOrbitApproach(studio)}px` : "top top",
+        end: () => stackedBridge() ? "top top" :
+          "+=" + Math.max(1, section.offsetHeight - (section.firstElementChild?.clientHeight || window.innerHeight)),
         invalidateOnRefresh: true,
-        onUpdate: (self) => updateProgress(self.progress, hasEntered(self)),
+        onUpdate: updateProgress,
         onRefresh: (self) => {
           if (bridgeArt) resetOrbitBridgeLayout(bridgeArt);
-          updateProgress(self.progress, hasEntered(self));
+          updateProgress(self);
         },
       });
       const updateLayout = () => {
         if (bridgeArt) resetOrbitBridgeLayout(bridgeArt);
-        updateProgress(trigger.progress, hasEntered(trigger));
+        updateProgress(trigger);
       };
 
       updateLayout();
       syncLayoutRef.current = updateLayout;
-      reducedMotionQuery.addEventListener("change", updateLayout);
       stackedQuery.addEventListener("change", updateLayout);
       bridgeQuery.addEventListener("change", updateLayout);
 
       return () => {
         syncLayoutRef.current = null;
-        reducedMotionQuery.removeEventListener("change", updateLayout);
+        section.inert = false;
         stackedQuery.removeEventListener("change", updateLayout);
         bridgeQuery.removeEventListener("change", updateLayout);
         trigger.kill();
@@ -485,6 +495,7 @@ export function EcosystemOrbitRuntime({
         section.style.removeProperty("--wc-orbit-progress");
         section.style.removeProperty("--wc-orbit-motion-progress");
         section.style.removeProperty("--wc-orbit-arrival");
+        section.style.removeProperty("--wc-orbit-offset");
         section.style.removeProperty("--wc-orbit-editorial-progress");
         section.style.removeProperty("--wc-orbit-handoff-progress");
       };
@@ -764,7 +775,7 @@ export function EcosystemOrbitRuntime({
       data-orbit-active={activeWorldId ?? "none"}
       data-orbit-inspecting={isInspecting ? "true" : "false"}
       data-orbit-quality={quality}
-      data-orbit-visible={isVisible && documentVisible}
+      data-orbit-visible={hasEntered && isVisible && documentVisible}
       onClickCapture={handleSemanticActivation}
       onPointerOver={handlePointerOver}
       onPointerOut={handlePointerOut}
@@ -792,7 +803,7 @@ export function EcosystemOrbitRuntime({
                 handoffProgressRef={handoffProgressRef}
                 arrivalProgressRef={arrivalProgressRef}
                 bridgeArtRef={bridgeArtRef}
-                motionActive={(isVisible || isInspecting) && documentVisible}
+                motionActive={((hasEntered && isVisible) || isInspecting) && documentVisible}
                 onWorldEnter={handleCanvasWorldEnter}
                 onWorldLeave={handleWorldLeave}
                 onWorldActivate={handleCanvasWorldActivate}

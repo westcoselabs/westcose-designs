@@ -68,12 +68,14 @@ export function Scene06Orbit() {
         </div>
 
         {/* Opening frame twin of the studio's last frame; the runtime carries it into orbit. */}
-        <StudioArt
-          className="wc-scene-orbit__bridge-art"
-          data-orbit-bridge-art
-          style={{ "--wc-bridge-scale": ORBIT_BRIDGE_SCALE } as CSSProperties}
-        />
-        <StudioTransitionCopy className="wc-scene-orbit__bridge-copy" aria-hidden="true" />
+        <div className="wc-scene-orbit__bridge-frame" aria-hidden="true">
+          <StudioArt
+            className="wc-scene-orbit__bridge-art"
+            data-orbit-bridge-art
+            style={{ "--wc-bridge-scale": ORBIT_BRIDGE_SCALE } as CSSProperties}
+          />
+          <StudioTransitionCopy className="wc-scene-orbit__bridge-copy" />
+        </div>
 
         <div className="wc-scene-orbit__editorial">
           <div className="wc-scene-orbit__copy">

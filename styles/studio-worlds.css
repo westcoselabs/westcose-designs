@@ -55,6 +55,7 @@
   --wc-orbit-arrival: 1;
   --wc-bridge-copy-exit: clamp(0, calc((var(--wc-orbit-arrival) - 0.3) * 4), 1);
 }
+.wc-scene-orbit__bridge-frame { display: contents; }
 .wc-scene-orbit__bridge-art,
 .wc-scene-orbit__bridge-copy { display: none; }
 .wc-scene-orbit[data-orbit-bridge="on"] .wc-scene-orbit__bridge-art {
@@ -138,6 +139,28 @@ body:has(.wc-scene-orbit__system[data-orbit-inspecting="true"]) .wc-site-header 
 /* A single frame scrolls with the cards. The fallback reserves the same
    space while the models load and while the canvas is in the inspector. */
 @media (max-width: 63.999rem) {
+  .wc-scene-orbit[data-orbit-bridge="on"][data-orbit-arrival="active"] .wc-home-scene__stage {
+    translate: 0 var(--wc-orbit-offset, 0px);
+  }
+  .wc-scene-orbit__bridge-frame {
+    position: absolute;
+    display: block;
+    inset: 0 0 auto;
+    height: 100dvh;
+    /* Keep the still's screen blend in the same context as the backdrop. */
+    pointer-events: none;
+  }
+  .wc-scene-orbit[data-orbit-arrival="active"] .wc-scene-orbit__fallback {
+    transition: none;
+  }
+  .wc-scene-orbit[data-orbit-arrival="active"] .wc-scene-orbit__editorial {
+    opacity: clamp(0, calc((var(--wc-orbit-arrival) - .55) / .45), 1);
+    visibility: inherit;
+  }
+  /* Side-by-side copy clears before the Labs planet occupies its column. */
+  @media (min-width: 48rem), (orientation: landscape) {
+    .wc-scene-orbit { --wc-bridge-copy-exit: clamp(0, calc(var(--wc-orbit-arrival) * 3), 1); }
+  }
   .wc-scene-orbit .wc-scene-orbit__system {
     --planet-height: clamp(19rem, min(102vw, 54svh), 38rem);
     display: block;
@@ -283,13 +306,16 @@ body:has(.wc-scene-orbit__system[data-orbit-inspecting="true"]) .wc-site-header 
     margin-top: calc(min(112vw, 62svh) / -2);
     margin-left: calc(min(112vw, 62svh) / -2);
   }
-  .wc-studio::after {
+  .wc-studio::after, .wc-scene-orbit[data-orbit-arrival="active"] .wc-scene-orbit__system::after {
     position: absolute;
     z-index: 1;
     inset: 45% 0 0;
     background: linear-gradient(180deg, transparent, rgb(12 12 11 / 78%) 48%);
     content: "";
     pointer-events: none;
+  }
+  .wc-scene-orbit[data-orbit-arrival="active"] .wc-scene-orbit__system::after {
+    opacity: calc(1 - var(--wc-orbit-arrival));
   }
   .wc-studio__copy, .wc-studio__transition-placement {
     top: auto;

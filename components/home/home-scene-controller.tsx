@@ -271,7 +271,9 @@ export function HomeSceneController({ children }: HomeSceneControllerProps) {
         if (!refreshId)
           refreshId = requestAnimationFrame(() => {
             refreshId = 0;
-            if (root.isConnected) ScrollTrigger.refresh();
+            // Safari changes every dvh stage as its bars retract. Coalesce
+            // those changes and let momentum finish before measuring pins.
+            if (root.isConnected) ScrollTrigger.refresh(ScrollTrigger.isTouch === 1);
           });
       });
       let refreshId = 0;

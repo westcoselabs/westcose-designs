@@ -7,9 +7,17 @@ export type OrbitBridgeTarget = {
   width: number;
 };
 
-/** The studio handover only runs on split desktop layouts. */
+/** The still travels on both layouts, even when the planets scroll in flow. */
 export const ORBIT_BRIDGE_QUERY =
-  "(min-width: 64rem) and (prefers-reduced-motion: no-preference) and (forced-colors: none)";
+  "(prefers-reduced-motion: no-preference) and (forced-colors: none)";
+export const STACKED_ORBIT_QUERY = "(max-width: 63.999rem)";
+
+// In the stacked layout the last quarter of the studio's sticky travel is
+// the approach to Explore. Both triggers use the same measured distance.
+export function stackedOrbitApproach(studio: HTMLElement) {
+  const stage = studio.firstElementChild;
+  return stage ? Math.max(0, studio.offsetHeight - stage.clientHeight) / 4 : 0;
+}
 
 /** Arrival progress at which the still has landed on the Designs world. */
 export const ORBIT_BRIDGE_LANDED = 0.6;

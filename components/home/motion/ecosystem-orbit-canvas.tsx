@@ -1403,7 +1403,19 @@ function OrbitUniverse({
       lastBridgeArrivalRef.current = bridgeArrival;
 
       const canvasRect = getOrbitBridgeLayout(bridgeArt, gl.domElement);
-      if (bounds && designsGroup && canvasRect) {
+      if (stacked && canvasRect) {
+        // The phone camera looks straight down the Z axis. Match the size
+        // used by frameStackedWorld, not the larger rotated bounding box.
+        const { position, scale } = worldPoses.designs;
+        const point = bridgeCornerRef.current.copy(position).project(state.camera);
+        const units = (state.camera.position.z - position.z) * 2 * CAMERA_HALF_FOV_TAN;
+        renderOrbitBridgeArt(bridgeArt, bridgeArrival, {
+          x: canvasRect.left + ((point.x + 1) / 2) * canvasRect.width,
+          y: canvasRect.top + ((1 - point.y) / 2) * canvasRect.height,
+          width: canvasRect.height * scale * DESIGNS_WORLD.presentation.targetSize /
+            (units * ORBIT_BRIDGE_CONTENT_HEIGHT),
+        });
+      } else if (bounds && designsGroup && canvasRect) {
         // Project the model's resting bounding box (its full size, ignoring the
         // speck it is drawn at while hidden) and land the still on it.
         const matrix = bridgeMatrixRef.current

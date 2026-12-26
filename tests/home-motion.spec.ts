@@ -131,6 +131,72 @@ test.describe("phone compositions", () => {
     deviceScaleFactor: 2,
   });
 
+  test("the studio planet lands in the moving page without a second copy or a scroll stop", async ({ page }) => {
+    await page.setViewportSize({ width: 430, height: 812 });
+    await home(page);
+    const orbit = page.locator("#scene-06");
+    await expect(orbit).toHaveAttribute("data-orbit-flow", "true");
+    await expect(orbit.locator(".wc-home-scene__stage")).toHaveCSS("position", "relative");
+    const art = orbit.locator("[data-orbit-bridge-art]");
+    const studio = page.locator("#scene-05 .wc-studio__art");
+    const move = async (offset: number) => {
+      await orbit.evaluate((el, y) => {
+        scrollTo({ top: scrollY + el.getBoundingClientRect().top - y, behavior: "instant" });
+      }, offset);
+    };
+    await move(330);
+    await expect(studio).toBeInViewport();
+    await expect(orbit.locator(".wc-scene-orbit__system")).toBeHidden();
+    const source = (await studio.boundingBox())!;
+    await move(322);
+    await expect(art).toBeVisible();
+    await expect.poll(async () => {
+      const box = (await art.boundingBox())!;
+      return Math.max(Math.abs(box.y - source.y), Math.abs(box.x - source.x), Math.abs(box.width - source.width));
+    }).toBeLessThan(4);
+    for (const offset of [160, 0, -150, 160]) {
+      await move(offset);
+      if (offset > 0) {
+        await expect(art).toBeVisible();
+        await expect.poll(async () => (await art.boundingBox())!.width).toBeLessThan(source.width * .85);
+        await expect.poll(async () => {
+          const box = (await art.boundingBox())!;
+          return box.x + box.width / 2;
+        }).toBeGreaterThan(260);
+      } else {
+        await expect(art).toBeHidden();
+        await expect.poll(async () => (await orbit.locator(".wc-home-scene__stage").boundingBox())!.y).toBeCloseTo(offset, 0);
+      }
+    }
+  });
+
+  test("a retracting phone toolbar does not reset scroll on every resize", async ({ page }) => {
+    await home(page);
+    await seek(page, "05", .45);
+    await page.waitForTimeout(500);
+    const resets = await page.evaluate(async () => {
+      const stage = document.querySelector<HTMLElement>("#scene-05 .wc-home-scene__stage")!;
+      const height = stage.clientHeight;
+      const original = window.scrollTo;
+      let count = 0;
+      window.scrollTo = (...args: [number, number] | [ScrollToOptions?]) => {
+        if (args[1] === 0) count++;
+        Reflect.apply(original, window, args);
+      };
+      try {
+        for (let i = 1; i <= 10; ++i) {
+          stage.style.minHeight = height + i * 4 + "px";
+          await new Promise(requestAnimationFrame);
+        }
+        return count;
+      } finally {
+        stage.style.removeProperty("min-height");
+        window.scrollTo = original;
+      }
+    });
+    expect(resets).toBeLessThanOrEqual(2);
+  });
+
   test("phone stages fill the changing viewport and the intro opens Hillbilly Flannel", async ({ page }) => {
     await page.setViewportSize({ width: 430, height: 775 });
     await home(page);

@@ -108,6 +108,14 @@
   .wc-scene-studio {
     min-height: calc(var(--wc-home-scene-height) + 100dvh - 100svh);
   }
+  @media (max-width: 63.999rem) {
+    /* 120svh for the close-up, then 40svh for the landing. Overlap the
+       final frame so changing browser chrome never shifts Explore's start. */
+    .wc-scene-studio {
+      min-height: calc(var(--wc-home-scene-height) + 40svh + 100dvh - 100svh);
+    }
+    .wc-scene-orbit:not([data-orbit-bridge="off"]) { margin-top: -100dvh; }
+  }
   @media (min-width: 64rem) {
     .wc-scene-orbit .wc-home-scene__stage,
     .wc-scene-orbit__system {
