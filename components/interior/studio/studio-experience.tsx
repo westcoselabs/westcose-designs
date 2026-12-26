@@ -124,7 +124,7 @@ function Introduction({ plain }: { plain: boolean }) {
             </svg>
           </div>
           <a className="sticky-note" href="#origin">“You spelled ‘coast’ wrong.” <ArrowDown className="icon" /></a>
-          <a href="#never" className="patch" aria-label="WestCose Designs patch — Read the story of Never Nothing">
+          <a href="#never" className="patch" aria-label="WestCose Designs patch. Read the story of Never Nothing">
             <Image unoptimized src="/api/proof-media/service-identity-patch.svg" alt="" width={150} height={150} />
           </a>
         </div>

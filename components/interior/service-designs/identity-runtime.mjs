@@ -447,7 +447,7 @@ void main(){
       return api;
     }
 
-    /* screen references sampled from the kit files — print colors are set with the printer */
+    /* screen references sampled from the kit files · print colors are set with the printer */
     const COL = {
       ink: "#231f20",
       black: "#000000",
@@ -571,7 +571,7 @@ void main(){
       { f: "patch-cap-01.webp", crown: "Khaki · heather charcoal", c: "#b49c7c" },
     ];
 
-    /* ===== the repeat — measured from the swatch inside each pattern file (units = Illustrator points) =====
+    /* ===== the repeat · measured from the swatch inside each pattern file (units = Illustrator points) =====
    rows every 36; row B is shifted half a tile so the script in row A sits over the monogram in row B */
     const PAT = {
       dark: {
@@ -695,7 +695,7 @@ void main(){
           const [ax, ay] = U(P.w * 0.5, 0),
             [bx, by] = U(P.w * 0.5, 36);
           if (s * 36 > 34 * dpr) {
-            tag("ROW A · SCRIPT — MONOGRAM", ax + 8 * dpr, ay - 6 * dpr);
+            tag("ROW A · SCRIPT · MONOGRAM", ax + 8 * dpr, ay - 6 * dpr);
             tag("ROW B · SHIFTED ½ TILE", bx + 8 * dpr, by - 6 * dpr);
           }
         }
@@ -762,7 +762,7 @@ void main(){
         d: "Organized editable sources, print vectors and PDFs, and clearly named screen exports.",
       },
     ];
-    /* example handoff structure — file names illustrate the organization; each kit's names are set in the handoff */
+    /* example handoff structure · file names illustrate the organization; each kit's names are set in the handoff */
     const TREE = [
       {
         d: "01 Logo family",
@@ -810,7 +810,7 @@ void main(){
         t: "Printer",
         s: "Flyers, signs, cards",
         hit: ["print-pdf", "palette"],
-        why: "Vector PDF + the palette sheet — the printer sets final CMYK or Pantone.",
+        why: "Vector PDF + the palette sheet. The printer sets final CMYK or Pantone.",
       },
       maker: {
         t: "Cap & patch maker",
@@ -917,7 +917,7 @@ void main(){
       WC.magnets(".cta .btn, .hero-copy .btn");
       WC.heroIntro($(".hero-copy"));
 
-      /* ===== cover — the horizontal script in live gold foil (design/mercury-shape.glsl optics) ===== */
+      /* ===== cover · the horizontal script in live gold foil (design/mercury-shape.glsl optics) ===== */
       WC.shape($("#foil"), {
         forms: ["script"],
         box: (w, h) => ({ x: w / 2, y: h / 2, s: Math.min(w, h) }),
@@ -930,7 +930,7 @@ void main(){
         pointer: $(".bk-pin"),
       });
 
-      /* ===== p.01 — the first places ===== */
+      /* ===== p.01 · the first places ===== */
       const REF = { cap: "→ pp. 02–03", patch: "→ pp. 04–05", pattern: "→ pp. 06–07" };
       $("#places").innerHTML = PLACES.map(
         (p) =>
@@ -942,7 +942,7 @@ void main(){
         ),
       );
 
-      /* ===== p.02 — contrast of each script on each crown ===== */
+      /* ===== p.02 · contrast of each script on each crown ===== */
       (function ctab() {
         const crowns = [
             ["Grey crown", COL.grey],
@@ -1023,7 +1023,7 @@ void main(){
         };
       }
 
-      /* ===== p.03 — the cap pops up; the pull-tab flips it from crown to crown ===== */
+      /* ===== p.03 · the cap pops up; the pull-tab flips it from crown to crown ===== */
       (function cap() {
         const N = 9,
           slats = $("#slats");
@@ -1051,7 +1051,7 @@ void main(){
           stamp.textContent = (wrong ? "✕ " : "✓ ") + `${scr} script · ${r.toFixed(1)}:1`;
           stamp.classList.toggle("bad", wrong);
           capt.textContent = wrong ? "Recolored from the proof for comparison" : crown.file.split("/").pop();
-          lab.innerHTML = `<b>${crown.name}</b> · ${scr} script — ${v.t.toLowerCase()}`;
+          lab.innerHTML = `<b>${crown.name}</b> · ${scr} script · ${v.t.toLowerCase()}`;
         };
         const flip = (q) => {
           p = q;
@@ -1077,7 +1077,7 @@ void main(){
         WC.capTab = tab;
       })();
 
-      /* ===== p.04 — the monogram's 30° construction, measured from W.svg ===== */
+      /* ===== p.04 · the monogram's 30° construction, measured from W.svg ===== */
       (function grid() {
         const svg = $("#monoGrid"),
           X = 24.054,
@@ -1101,7 +1101,7 @@ void main(){
         };
       })();
 
-      /* ===== p.05 — the patch as a volvelle: the name ring spins and always registers back ===== */
+      /* ===== p.05 · the patch as a volvelle: the name ring spins and always registers back ===== */
       (function volvelle() {
         const vv = $("#vv"),
           base = $("#vvBase"),
@@ -1167,7 +1167,7 @@ void main(){
           .join("");
       })();
 
-      /* ===== pp.06–07 — the repeat: a close crop, then pull back ===== */
+      /* ===== pp.06–07 · the repeat: a close crop, then pull back ===== */
       const closeV = patternView($("#closeCv"), { kind: "dark", guides: false });
       const farV = patternView($("#farCv"), { kind: "dark", close: 150, far: 760 });
       const patTab = pullTab(
@@ -1189,7 +1189,7 @@ void main(){
         }),
       );
 
-      /* ===== p.08 — contents as tab dividers ===== */
+      /* ===== p.08 · contents as tab dividers ===== */
       const DV = [
         ["#e9dcc0", "pp. 02–05", "6%"],
         ["#d8e0d6", "pp. 04–07", "30%"],
@@ -1201,7 +1201,7 @@ void main(){
           `<div class="dv" style="--c:${DV[i][0]};--t:${DV[i][2]}" data-tab="${DV[i][1]}"><span class="n">${p.n}</span><div><b>${p.t}</b><p>${p.d}</p></div></div>`,
       ).join("");
 
-      /* ===== p.09 — the handoff ===== */
+      /* ===== p.09 · the handoff ===== */
       $("#dests").innerHTML = Object.entries(DEST)
         .map(
           ([k, d]) => `<button data-dest="${k}" aria-pressed="false"><b>${d.t}</b><span>${d.s}</span></button>`,
@@ -1211,7 +1211,7 @@ void main(){
       $("#treeHost").style.cssText = "flex:1;min-height:0;display:flex";
       finder($("#hf"), { out: $("#why") })("maker");
 
-      /* ===== THE BOOK — opens on scroll; the cap spread tilts the book back so the proof stands up ===== */
+      /* ===== THE BOOK · opens on scroll; the cap spread tilts the book back so the proof stands up ===== */
       const mm = breakpoints();
       mm.add("(min-width: 981px)", () => {
         const book = $("#book"),
@@ -1400,7 +1400,7 @@ void main(){
         });
       });
 
-      /* ===== LOGO FAMILY — dealt from a fanned hand into the grid ===== */
+      /* ===== LOGO FAMILY · dealt from a fanned hand into the grid ===== */
       (function family() {
         if (reduce) return;
         const cards = $$("#fgrid .fc"),
@@ -1451,7 +1451,7 @@ void main(){
         });
       })();
 
-      /* ===== CTA — design/aurora.glsl, re-colored with the kit (ink, bronze, gold, cream) ===== */
+      /* ===== CTA · design/aurora.glsl, re-colored with the kit (ink, bronze, gold, cream) ===== */
       (function aurora() {
         const FRAG = `precision highp float;
 uniform vec2 u_resolution; uniform float u_time; uniform vec2 u_mouse; uniform vec3 u_color1,u_color2,u_color3,u_color4;

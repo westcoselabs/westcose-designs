@@ -198,7 +198,7 @@ for (const [
           ? "Retail display mockup; not installation photography."
           : slug === "boss-plumbing" && index === 1
             ? "Vehicle-wrap presentation showing the identity across several views."
-            : `${title} — ${index === 0 ? "selected design presentation" : "supporting artwork"}.`;
+            : `${title}: ${index === 0 ? "selected design presentation" : "supporting artwork"}.`;
     artworks.push({
       src: `/api/proof-media/${id}.webp`,
       fullSrc: `/api/proof-media/${id}-full.webp`,
@@ -252,7 +252,7 @@ for (const [
     publication: "review",
     draft: true,
     seo: {
-      title: title + " — Design & Artwork",
+      title: title + ": Design & Artwork",
       description: summary,
       noIndex: true,
     },

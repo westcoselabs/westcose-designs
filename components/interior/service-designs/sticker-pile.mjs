@@ -9,7 +9,7 @@ export const loadImg = (src) =>
     im.src = src;
   });
 
-/* ===== sticker / object pile — the sticker-wall physics, generalised =====
+/* ===== sticker / object pile · the sticker-wall physics, generalised =====
    defs: [{ src | html, w: base width (px), label, die: true|false, k: collider factor }] */
 export function mountStickerPile(
   { listen, delay, observe, frameRequest, cancelFrame, signal },

@@ -1,4 +1,4 @@
-/* Shared base for concepts F and G — WestCose Designs logo-design prototypes */
+/* Shared base for concepts F and G · WestCose Designs logo-design prototypes */
 .wc-interior .wc-logo-service {
   --bg: #0b0c0c;
   --bg2: #111312;
@@ -270,7 +270,7 @@
   font-weight: 600;
 }
 
-/* process — pulled into focus (concept D) */
+/* process · pulled into focus (concept D) */
 .wc-interior .wc-logo-service .focus {
   padding: clamp(100px, 11vw, 170px) var(--gut) clamp(40px, 6vw, 80px);
   background: linear-gradient(var(--bg), var(--bg2));
@@ -370,7 +370,7 @@
   cursor: zoom-in;
 }
 
-/* finalize & prepare — exploded layers (concept C), then version cards */
+/* finalize & prepare · exploded layers (concept C), then version cards */
 .wc-interior .wc-logo-service .sep {
   background: var(--bg3);
 }
@@ -1204,7 +1204,7 @@
   color: var(--muted);
 }
 
-/* ===== ROUND 2 — picks → refined ===== */
+/* ===== ROUND 2 · picks → refined ===== */
 .wc-interior .wc-logo-service .picks-pin {
   height: 100vh;
   display: grid;

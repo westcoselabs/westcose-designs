@@ -46,7 +46,7 @@ export function Scene04Apparel() {
         <div className="wc-apparel">
           <header className="wc-apparel__intro" data-apparel-reveal>
             <Eyebrow className="wc-apparel__eyebrow">
-              Service 03 — Graphic apparel
+              Service 03 · Graphic apparel
             </Eyebrow>
             <DisplayHeading
               id="scene-04-title"

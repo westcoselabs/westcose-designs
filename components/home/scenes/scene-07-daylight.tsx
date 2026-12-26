@@ -22,7 +22,7 @@ const WAYS_IN: readonly WayIn[] = [
   {
     kind: "start",
     title: "Start a project",
-    detail: "Share the brief — we’ll map the next steps.",
+    detail: "Share the brief and we’ll map the next steps.",
     href: startProjectHref,
     icon: PaperPlaneTilt,
     primary: true,
@@ -59,7 +59,7 @@ export function Scene07Daylight() {
         <div className="wc-daylight__inner">
           <div className="wc-daylight__meta">
             <p>WestCose Designs / The next step</p>
-            <p>Bakersfield, CA — Working with brands everywhere</p>
+            <p>Bakersfield, CA · Working with brands everywhere</p>
           </div>
 
           <div className="wc-daylight__headline">

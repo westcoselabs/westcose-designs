@@ -86,7 +86,7 @@ export function buildInternalHtml(inquiry: ProjectInquiry) {
   const reply =
     address +
     "?subject=" +
-    encodeURIComponent("Your WestCose project — " + projectType);
+    encodeURIComponent("Your WestCose project: " + projectType);
   return stationery(
     inquiry,
     [name, company, budget, timeline].filter(Boolean).join(" · "),

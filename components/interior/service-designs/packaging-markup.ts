@@ -25,7 +25,7 @@ export const packagingMarkup = `
 <section class="open" id="open" data-tone="dark" data-nav-surface="dark" aria-labelledby="oH">
   <div class="open-pin" id="openPin">
     <div class="open-side">
-      <h2 class="eyebrow mono">01 — Open up the carton</h2>
+      <h2 class="eyebrow mono">01 · Open up the carton</h2>
       <div class="h2" id="oH">Take it apart.<br><em>Lay it flat.</em></div>
       <p class="lede">Keep scrolling: the seal lifts, the panels separate and the carton unfolds onto the printer’s template with the lines that cut, fold and glue it.</p>
       <div class="views" id="views" data-v="0" role="group" aria-label="Carton view" data-wc-control="group">${controlLensMarkup}<i class="thumb"></i><button aria-pressed="true" data-v="0">Finished</button><button aria-pressed="false" data-v="1">Flat template</button></div>
@@ -57,7 +57,7 @@ export const packagingMarkup = `
 <!-- ============ 3 · Check the label at the edge ============ -->
 <section class="edge sec" id="edge" data-tone="dark" data-nav-surface="dark" aria-labelledby="eH">
   <div class="sec-head">
-    <div><h2 class="eyebrow mono">02 — Check the label at the edge</h2><div class="h2" id="eH" data-split>Move the cutter.<br><em>Watch the edge.</em></div></div>
+    <div><h2 class="eyebrow mono">02 · Check the label at the edge</h2><div class="h2" id="eH" data-split>Move the cutter.<br><em>Watch the edge.</em></div></div>
     <p class="lede">A die can land slightly off its line. Slide the cut off-center to see why background art runs into the bleed and copy stays inside the safe area. The offset is exaggerated so you can see it.</p>
   </div>
   <div class="cmp">
@@ -97,7 +97,7 @@ export const packagingMarkup = `
 <!-- ============ 4 · Approve the proof and hand it off ============ -->
 <section class="proofs sec" id="proof" data-tone="dark" data-nav-surface="dark" aria-labelledby="pH">
   <div class="sec-head">
-    <div><h2 class="eyebrow mono">03 — Approve the proof and hand it off</h2><div class="h2" id="pH" data-split>Check it on the proof.<br><em>Ship a checked file.</em></div></div>
+    <div><h2 class="eyebrow mono">03 · Approve the proof and hand it off</h2><div class="h2" id="pH" data-split>Check it on the proof.<br><em>Ship a checked file.</em></div></div>
     <p class="lede">You check a dimensioned proof of the worked example. The printer receives a vendor-ready PDF that has already been through preflight.</p>
   </div>
   <div class="desk">

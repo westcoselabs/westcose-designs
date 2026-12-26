@@ -98,7 +98,7 @@ export const gameMarkup = `
 <section class="wall" id="decks" aria-label="The deck wall" data-tone="light" data-nav-surface="light">
   <div class="wall-pin" id="wallPin">
     <div class="wall-head">
-      <div><h2 class="eyebrow mono" style="margin-bottom:14px;color:#6a675f">02 — The decks behind the picker</h2><div class="h2">The Deck Wall.</div></div>
+      <div><h2 class="eyebrow mono" style="margin-bottom:14px;color:#6a675f">02 · The decks behind the picker</h2><div class="h2">The Deck Wall.</div></div>
       <p class="lede">The game’s board counter, extended. Twelve decks from the archive at the same height, each one tagged with the name it carries in the Loadout. Tap any deck for the full art.</p>
       <div class="wall-ct" aria-hidden="true"><span id="wallN">01</span> / 12<small>Archive decks</small></div>
     </div>
@@ -148,7 +148,7 @@ export const gameMarkup = `
 <!-- ================= 3 · ART FOR THE WALLS ================= -->
 <section class="walls sec" id="walls" aria-label="Art for the walls" data-tone="light" data-nav-surface="light">
   <div class="sec-head" style="margin-bottom:0">
-    <div><h2 class="eyebrow mono" style="color:#55534c">03 — Art for the walls</h2><div class="h2" data-split style="margin-top:18px">WestCose<br>or nothing.</div></div>
+    <div><h2 class="eyebrow mono" style="color:#55534c">03 · Art for the walls</h2><div class="h2" data-split style="margin-top:18px">WestCose<br>or nothing.</div></div>
     <p class="lede d">From player gear to the graphics that make the town recognizable. The feature piece first, then each graphic with the surface it was drawn for.</p>
   </div>
   <div class="spray" id="spray">
@@ -168,7 +168,7 @@ export const gameMarkup = `
 <!-- ================= 4 · STICKERS ================= -->
 <section class="stk night-sec" id="stickers" aria-label="Dead Coast sticker collection" data-tone="dark" data-nav-surface="dark">
   <div class="sec-head">
-    <div><h2 class="eyebrow mono">04 — Dead Coast sticker collection</h2><div class="h2" data-split>Sixteen stickers.<br><em>One</em> you can wear.</div></div>
+    <div><h2 class="eyebrow mono">04 · Dead Coast sticker collection</h2><div class="h2" data-split>Sixteen stickers.<br><em>One</em> you can wear.</div></div>
     <p class="lede">The whole sheet, dropped on grip tape. Throw them around; tap one to read it properly. Gullty as Charged is the sticker and the shirt from the shop window.</p>
   </div>
   <div class="stk-grid">
@@ -192,7 +192,7 @@ export const gameMarkup = `
 <!-- ================= 5 · TWO IDENTITIES ================= -->
 <section class="ids night-sec" id="identity" aria-label="Two identities within Dead Coast" data-tone="dark" data-nav-surface="dark">
   <div class="sec-head">
-    <div><h2 class="eyebrow mono">05 — Two identities within Dead Coast</h2><div class="h2" data-split>The town<br>has <em>a mascot.</em></div></div>
+    <div><h2 class="eyebrow mono">05 · Two identities within Dead Coast</h2><div class="h2" data-split>The town<br>has <em>a mascot.</em></div></div>
     <p class="lede">Dead Coast is a small family of marks: the seagull, the lettering, the lockup that puts them together, and the signpost that hangs it in the world. They light up across town wherever a player can stand.</p>
   </div>
   <div class="marks" id="marks"></div>
@@ -257,7 +257,7 @@ export const gameMarkup = `
 <section class="perks sec" id="perks" aria-label="The seven perks of Outbreak Reclamation" data-tone="dark" data-nav-surface="dark">
   <div class="perk-feature">
     <div class="perk-intro">
-      <h2 class="eyebrow mono">06 — Outbreak · Reclamation</h2>
+      <h2 class="eyebrow mono">06 · Outbreak · Reclamation</h2>
       <div class="h2" data-split>Seven sodas.<br><em>Seven perks.</em></div>
       <p class="lede">We drew seven perk icons for WestCose World’s zombie survival mode. Spend points at a vending machine and finish the soda to activate a perk. The icon above the machine stays on your HUD until you go down.</p>
     </div>
@@ -335,7 +335,7 @@ export const gameMarkup = `
 <!-- ================= 7 · MORE PRODUCTION + WORK WITH WESTCOSE ================= -->
 <section class="work sec" id="production" aria-label="More production work" data-tone="light" data-nav-surface="light">
   <div class="sec-head">
-    <div><h2 class="eyebrow mono" style="color:#6a675f">07 — More production</h2><div class="h2" data-split style="margin-top:18px">From lettering<br>to boardwalk.</div></div>
+    <div><h2 class="eyebrow mono" style="color:#6a675f">07 · More production</h2><div class="h2" data-split style="margin-top:18px">From lettering<br>to boardwalk.</div></div>
     <p class="lede d">The Dead Coast Pier sign, credited stage by stage, and a 2D sprite study from CITRYN Fight Club.</p>
   </div>
   <div class="pier" id="pier">

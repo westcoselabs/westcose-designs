@@ -1937,7 +1937,7 @@
   }
 }
 
-/* ===== LOGO FAMILY — the first chapter, dealt like a hand of cards ===== */
+/* ===== LOGO FAMILY · the first chapter, dealt like a hand of cards ===== */
 .wc-interior .wc-identity-service .fam {
   padding: clamp(90px, 11vw, 160px) var(--gut);
   background: var(--bg2);
@@ -2019,7 +2019,7 @@
   margin-top: clamp(26px, 3vw, 40px);
 }
 
-/* ===== CTA — design/aurora.glsl in the kit's gold ===== */
+/* ===== CTA · design/aurora.glsl in the kit's gold ===== */
 .wc-interior .wc-identity-service .cta-h em {
   font-style: normal;
   color: transparent;

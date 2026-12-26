@@ -1,7 +1,7 @@
 import { controlLensMarkup } from "@/components/ui/control-lens";
 
 export const identityMarkup = `
-<!-- ===== 01 THE BOOK — hero, then the kit opens and its pages pop up ===== -->
+<!-- ===== 01 THE BOOK · hero, then the kit opens and its pages pop up ===== -->
 <section class="bk" id="top" aria-label="Brand identity">
   <div class="bk-pin">
     <div class="hero-copy" id="heroCopy">
@@ -10,7 +10,7 @@ export const identityMarkup = `
         <span class="ln"><span>The logo is</span></span>
         <span class="ln"><span><em>page one.</em></span></span>
       </div>
-      <p class="lede" data-intro>A logo project gives you the mark. A brand kit — optional, and quoted individually — is the rest of the book: which script goes on which cap, what fills the patch, how the repeat lines up, and every file, named. This one is WestCose’s own.</p>
+      <p class="lede" data-intro>A logo project gives you the mark. A brand kit is optional and quoted individually. It’s the rest of the book: which script goes on which cap, what fills the patch, how the repeat lines up, and every file, named. This one is WestCose’s own.</p>
       <div class="decide" data-intro aria-label="How brand identity is bought">
         <div class="step glass"><i>Step 01 · Logo project</i><b><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12.5l5 5L20 6"/></svg></span>The mark</b><span>Establishes the signature.</span></div>
         <span class="plus" aria-hidden="true">+</span>
@@ -37,7 +37,7 @@ export const identityMarkup = `
               <div class="plate">
                 <div class="run" style="border:0;padding:0"><span>Inside cover</span><span>Before page one</span></div>
                 <h3 class="sec"><small>What you bring</small>Your approved<br>logo files.</h3>
-                <p class="ptxt">The kit starts where the logo project ends — with the approved artwork, or the editable files you already have. These are WestCose’s, from its Logos/svg folder.</p>
+                <p class="ptxt">The kit starts where the logo project ends, with the approved artwork, or the editable files you already have. These are WestCose’s, from its Logos/svg folder.</p>
               </div>
               <div class="pocket-wrap">
                 <div class="fcard"><span class="th"><img src="/api/proof-media/service-identity-script.svg" alt="WestCose horizontal script"></span><b>WestCose logo NEW.svg</b><span>Horizontal script</span></div>
@@ -54,7 +54,7 @@ export const identityMarkup = `
               <div class="run"><span>p. 01</span><span>The first places</span></div>
               <h3 class="sec"><small>And where it goes first</small>Tick the<br>first places.</h3>
               <ul class="check" id="places"></ul>
-              <p class="margin-note">Every place you tick becomes a decision in the kit. WestCose ticked three — they’re the next three spreads.</p>
+              <p class="margin-note">Every place you tick becomes a decision in the kit. WestCose ticked three. They’re the next three spreads.</p>
               <span class="pno">01</span>
             </div></div>
             <div class="face back"><div class="pg">
@@ -115,7 +115,7 @@ export const identityMarkup = `
               <div style="display:flex;justify-content:space-between;gap:2cqw">
                 <span class="vcall">Gold accent · ring</span><span class="vcall">Name wraps the edge</span><span class="vcall">Monogram centered</span>
               </div>
-              <p class="lab"><b>Applied</b> · one emblem works on every crown — its white field and gold ring carry their own contrast</p>
+              <p class="lab"><b>Applied</b> · one emblem works on every crown because its white field and gold ring carry their own contrast</p>
               <div class="pcaps" id="pcaps"></div>
               <span class="srcl" style="margin-top:0">Logos/svg/Patch Logo-01.svg · Website/Summer 2024/SummerFall Hats 2024-02…05</span>
               <span class="pno">05</span>
@@ -124,7 +124,7 @@ export const identityMarkup = `
               <div class="run"><span>WestCose · Brand kit</span><span>Decision 03 · Repeat</span></div>
               <h3 class="sec"><small>Decision 03 · The repeat</small>Up close.</h3>
               <div class="win"><canvas id="closeCv" aria-label="Close crop of the WestCose repeat: the script, a rule, the monogram"></canvas></div>
-              <div class="winlab"><span>Script</span><span>—</span><span>Rule</span><span>—</span><span>Monogram</span><span>—</span><span>Rule</span></div>
+              <div class="winlab"><span>Script</span><span>·</span><span>Rule</span><span>·</span><span>Monogram</span><span>·</span><span>Rule</span></div>
               <p class="ptxt">The repeat is the script alternating with the monogram, joined by a rule. Pull the tab on the next page to see how the rows line up.</p>
               <span class="srcl">Logos/svg/pattern-02.svg · close crop of the swatch</span>
               <span class="pno">06</span>
@@ -197,7 +197,7 @@ export const identityMarkup = `
   </div>
   <div class="fam-foot">
     <p class="open-note"><b>Alternates</b>The badge and arched wordmark are studies. Their use in the kit is still open.</p>
-    <div class="open-note" style="justify-content:space-between;align-items:center"><span>No mark yet? A logo project establishes it — the kit builds on it.</span><a class="btn glass" href="/logo-design/" style="height:44px" data-wc-control="secondary">${controlLensMarkup}Logo Design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    <div class="open-note" style="justify-content:space-between;align-items:center"><span>No mark yet? A logo project establishes it. The kit builds on it.</span><a class="btn glass" href="/logo-design/" style="height:44px" data-wc-control="secondary">${controlLensMarkup}Logo Design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 
@@ -205,8 +205,8 @@ export const identityMarkup = `
 <section class="faq" id="faq">
   <div><h2 class="eyebrow mono">Questions</h2><div class="h2" style="margin-top:18px">Read the<br><em>fine print.</em></div></div>
   <div>
-    <details><summary>Do I need a logo first?<i></i></summary><p>Yes — the kit builds on an approved mark. If you don’t have one yet, a <a href="/logo-design/">logo project</a> establishes it. If you do, bring the editable files.</p></details>
-    <details><summary>What goes on the list of first places?<i></i></summary><p>Wherever the mark has to show up first: caps, patches, an all-over print, tees, your website, signs. Each one becomes a decision the kit settles — like which script goes on which crown.</p></details>
+    <details><summary>Do I need a logo first?<i></i></summary><p>Yes. The kit builds on an approved mark. If you don’t have one yet, a <a href="/logo-design/">logo project</a> establishes it. If you do, bring the editable files.</p></details>
+    <details><summary>What goes on the list of first places?<i></i></summary><p>Wherever the mark has to show up first: caps, patches, an all-over print, tees, your website, signs. Each one becomes a decision the kit settles, like which script goes on which crown.</p></details>
     <details><summary>How is a brand kit priced?<i></i></summary><p>It’s one optional package, quoted individually from your logo files and your list. Pricing, timing and revision rounds are set in your quote.</p></details>
     <details><summary>Will my printer know what to do with it?<i></i></summary><p>That’s what the handoff is for: editable sources, print vectors and PDFs, and clearly named screen exports. Production colors are confirmed with your printer.</p></details>
   </div>

@@ -95,31 +95,31 @@ export function mountDesign(root) {
         });
       }
 
-      /* ===== HERO — liquid-glass loupe over a drifting wall of marks (optics from design/glass-lens.glsl) ===== */
+      /* ===== HERO · liquid-glass loupe over a drifting wall of marks (optics from design/glass-lens.glsl) ===== */
       const POOL = {
-        "ryde-round": "Ryde — Roundel",
-        "ur-circle": "Undr Ridn — Brush mark",
-        "vested-hex": "Vested — Hex badge",
-        "proformance-circle": "Proformance — Roundel",
-        "eightysixd-heritage": "Eighty Sixd — Heritage seal",
-        klean: "Klean — Wordmark",
-        "eg-collective": "EG Collective — Lockup",
-        "smoke-bomb": "Smoke Bomb — Mascot",
-        "eightysixd-head": "Eighty Sixd — Icon",
-        "full-cycle-orange": "Full Cycle — Script",
-        remedies: "Remedies — Wordmark",
-        "ryde-box": "Ryde — Box mark",
-        "vested-shield": "Vested — Shield",
-        "proformance-badge": "Proformance — Badge",
-        "eightysixd-axes": "Eighty Sixd — Axes crest",
-        "ur-box": "Undr Ridn — Box mark",
-        "active-lifestyle": "Active Lifestyle — Badge",
-        "patch-logo": "WestCose — Seal",
-        "visionary-script": "Visionary — Script",
-        "nineteenth-hole": "19th Hole — Lockup",
-        "full-cycle-sky": "Full Cycle — Sky",
-        "vested-badge": "Vested — Badge",
-        "eightysixd-85d": "Eighty Sixd — Monogram",
+        "ryde-round": "Ryde · Roundel",
+        "ur-circle": "Undr Ridn · Brush mark",
+        "vested-hex": "Vested · Hex badge",
+        "proformance-circle": "Proformance · Roundel",
+        "eightysixd-heritage": "Eighty Sixd · Heritage seal",
+        klean: "Klean · Wordmark",
+        "eg-collective": "EG Collective · Lockup",
+        "smoke-bomb": "Smoke Bomb · Mascot",
+        "eightysixd-head": "Eighty Sixd · Icon",
+        "full-cycle-orange": "Full Cycle · Script",
+        remedies: "Remedies · Wordmark",
+        "ryde-box": "Ryde · Box mark",
+        "vested-shield": "Vested · Shield",
+        "proformance-badge": "Proformance · Badge",
+        "eightysixd-axes": "Eighty Sixd · Axes crest",
+        "ur-box": "Undr Ridn · Box mark",
+        "active-lifestyle": "Active Lifestyle · Badge",
+        "patch-logo": "WestCose · Seal",
+        "visionary-script": "Visionary · Script",
+        "nineteenth-hole": "19th Hole · Lockup",
+        "full-cycle-sky": "Full Cycle · Sky",
+        "vested-badge": "Vested · Badge",
+        "eightysixd-85d": "Eighty Sixd · Monogram",
       };
       const INVERT = new Set(["visionary-script", "nineteenth-hole"]);
       const WALL_FRAG = `precision highp float;
@@ -817,7 +817,7 @@ export function mountDesign(root) {
       if (!reduce) focusSteps($$(".fstep"), $(".focus"));
       loupe();
 
-      /* ===== ROUND 1 — the presentation fans out, two routes pull free ===== */
+      /* ===== ROUND 1 · the presentation fans out, two routes pull free ===== */
       (function round1() {
         if (reduce) return;
         const pages = $$(".r1-stage .pg"),
@@ -886,7 +886,7 @@ export function mountDesign(root) {
         });
       })();
 
-      /* ===== ROUND 2 — highlight the picks on the sheet, collect them, show the refined seal ===== */
+      /* ===== ROUND 2 · highlight the picks on the sheet, collect them, show the refined seal ===== */
       (function picks() {
         const SW = 1237,
           SH = 1600;
@@ -949,7 +949,7 @@ export function mountDesign(root) {
         });
       })();
 
-      /* ===== FINALIZE & PREPARE — seal layers by hue, lock them, then fan out the versions ===== */
+      /* ===== FINALIZE & PREPARE · seal layers by hue, lock them, then fan out the versions ===== */
       const sealMasks = reduce
         ? Promise.resolve([])
         : hueMasks(`${PM}greenfield-seal.webp`, [
@@ -971,7 +971,7 @@ export function mountDesign(root) {
           pairLast: true,
         });
 
-      /* ===== THE SIGNATURE — start in the tree, pull back to the seal ===== */
+      /* ===== THE SIGNATURE · start in the tree, pull back to the seal ===== */
       (function finalSeal() {
         if (reduce) return;
         sealMasks.then(run((m) => setMask($("#foil"), m[1]))).catch(() => {});

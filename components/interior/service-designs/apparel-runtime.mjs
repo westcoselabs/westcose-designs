@@ -495,7 +495,7 @@ export function mountDesign(root) {
           role: "Detailed full-color example",
           flat: PM + "westcose-art-low-tide-high-risk.webp",
           setup:
-            "Full color with fine linework and soft shading — set up as one direct-to-film transfer, exported at finished size on a transparent background.",
+            "Full color with fine linework and soft shading, set up as one direct-to-film transfer, exported at finished size on a transparent background.",
           sizes: [["Back", "12 in wide"]],
           inks: ["#f2e3b6", "#e0633a", "#2f8f8b", "#e9a23b", "#c23a2e"],
           scene: {
@@ -525,7 +525,7 @@ export function mountDesign(root) {
           ratio: 1,
           mark: [50.5, 35, 17],
           zone: [33, 14, 68, 56],
-          note: "The full illustration gets the back — the widest flat panel on the shirt.",
+          note: "The full illustration gets the back, the widest flat panel on the shirt.",
           size: "Full back",
         },
         teeFront: {
@@ -545,7 +545,7 @@ export function mountDesign(root) {
           ratio: 1600 / 1080,
           mark: [69, 50.6, 8.5],
           obstacle: { kind: "pocket", d: "M18 72 L61 72 L61 100", label: "Pouch pocket" },
-          note: "The pouch pocket and drawcords box in the chest — the emblem sits between them, above the pocket seam.",
+          note: "The pouch pocket and drawcords box in the chest. The emblem sits between them, above the pocket seam.",
           size: "Left chest",
         },
         zip: {
@@ -680,9 +680,9 @@ export function mountDesign(root) {
         },
       ];
       const ASK = [
-        ["Audience or use", "Who wears it, and where — a team, a launch, a shop drop, an event."],
+        ["Audience or use", "Who wears it, and where they wear it. Is it for a team, a launch, a shop drop, or an event?"],
         ["Product types", "Tees, sweatshirts, hats, patches, stickers, or a mix."],
-        ["Existing art", "A mark or drawing to build from — or start from a new concept."],
+        ["Existing art", "Bring a mark or drawing to build from, or start with a new concept."],
         ["Placements & colorways", "Chest, back, sleeve or crown, and the blank colors you picture."],
         ["Rough quantities", "Per style and size, even as a range."],
         ["Printer requirements", "If you already have a printer, their file specs."],
@@ -1374,7 +1374,7 @@ export function mountDesign(root) {
         function sel(s, play = true) {
           dc?.reset();
           dc = M.dieCut(fig, s);
-          $("#dcPts").textContent = s.cut ? s.cut.pts : "—";
+          $("#dcPts").textContent = s.cut ? s.cut.pts : "N/A";
           $("#dcName").textContent = s.label;
           if (play) dc.play(1.8);
         }

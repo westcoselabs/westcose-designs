@@ -35,7 +35,7 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "Kern Energy — Design & Artwork",
+      "title": "Kern Energy: Design & Artwork",
       "description": "Hydrogen Recovery poster explorations: industrial subject matter, an illustrated landscape and a strong typographic frame.",
       "noIndex": true
     },
@@ -129,7 +129,7 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "Lafferty Daniels — Design & Artwork",
+      "title": "Lafferty Daniels: Design & Artwork",
       "description": "A compact monogram, an expressive script and collection artwork that carry a clothing identity across different applications.",
       "noIndex": true
     },
@@ -279,7 +279,7 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "West Coast Construction — Design & Artwork",
+      "title": "West Coast Construction: Design & Artwork",
       "description": "A saw-blade signature and practical identity applications for a construction business: compact marks, workwear and door-hanger artwork.",
       "noIndex": true
     },
@@ -420,7 +420,7 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "Simply Decorated by Riley — Design & Artwork",
+      "title": "Simply Decorated by Riley: Design & Artwork",
       "description": "A birdcage signature and clear event communications for Simply Decorated by Riley.",
       "noIndex": true
     },
@@ -490,7 +490,7 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "Proformance Diesel — Design & Artwork",
+      "title": "Proformance Diesel: Design & Artwork",
       "description": "Automotive lettering, turbocharger illustration and event artwork with a direct connection to diesel culture.",
       "noIndex": true
     },
@@ -548,7 +548,7 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "Nutra Zone — Design & Artwork",
+      "title": "Nutra Zone: Design & Artwork",
       "description": "Logo and apparel designs for Nutra Zone, social graphics for the Tren Twins meet-and-greet, and the Death Metal apparel collection.",
       "noIndex": true
     },
@@ -1073,7 +1073,7 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "MNT — Design & Artwork",
+      "title": "MNT: Design & Artwork",
       "description": "A recurring bear character moves between surf and golf illustrations, with each setting carrying its own color and supporting detail.",
       "noIndex": true
     },
@@ -1128,7 +1128,7 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "Cal Coast Acidizing — Design & Artwork",
+      "title": "Cal Coast Acidizing: Design & Artwork",
       "description": "An anniversary illustration combines an industrial truck, drilling imagery and a warm, high-contrast sky.",
       "noIndex": true
     },
@@ -1197,7 +1197,7 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "Strands California — Design & Artwork",
+      "title": "Strands California: Design & Artwork",
       "description": "Coastal symbols, expressive lettering and a coordinated garment presentation build a varied collection vocabulary.",
       "noIndex": true
     },
@@ -1266,7 +1266,7 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "Puck Heads — Design & Artwork",
+      "title": "Puck Heads: Design & Artwork",
       "description": "A hockey mascot carries through the illustration and a coordinated jersey presentation.",
       "noIndex": true
     },
@@ -1321,7 +1321,7 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "WestCose Illustration — Design & Artwork",
+      "title": "WestCose Illustration: Design & Artwork",
       "description": "A WestCose portfolio of coastal posters, lowriders, illustrated characters and commissioned graphics.",
       "noIndex": true
     },
@@ -2062,8 +2062,8 @@
       "smallSrc": "/api/proof-media/hog-selected-1-small.webp",
       "width": 1600,
       "height": 1600,
-      "alt": "Line Hawg — selected design presentation.",
-      "caption": "Line Hawg — selected design presentation.",
+      "alt": "Line Hawg: selected design presentation.",
+      "caption": "Line Hawg: selected design presentation.",
       "provenance": "Unverified",
       "approval": "review",
       "fit": "contain"
@@ -2075,8 +2075,8 @@
         "smallSrc": "/api/proof-media/hog-selected-2-small.webp",
         "width": 1600,
         "height": 1600,
-        "alt": "Line Hawg — supporting artwork.",
-        "caption": "Line Hawg — supporting artwork.",
+        "alt": "Line Hawg: supporting artwork.",
+        "caption": "Line Hawg: supporting artwork.",
         "provenance": "Unverified",
         "approval": "review",
         "fit": "contain"
@@ -2085,7 +2085,7 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "Line Hawg — Design & Artwork",
+      "title": "Line Hawg: Design & Artwork",
       "description": "A lineman character, lettering and a compact patch mark give Line Hawg a distinct graphic vocabulary.",
       "noIndex": true
     },
@@ -2131,8 +2131,8 @@
       "smallSrc": "/api/proof-media/lobos-selected-1-small.webp",
       "width": 1600,
       "height": 1600,
-      "alt": "Lobos Construction — selected design presentation.",
-      "caption": "Lobos Construction — selected design presentation.",
+      "alt": "Lobos Construction: selected design presentation.",
+      "caption": "Lobos Construction: selected design presentation.",
       "provenance": "Unverified",
       "approval": "review",
       "fit": "contain"
@@ -2141,7 +2141,7 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "Lobos Construction — Design & Artwork",
+      "title": "Lobos Construction: Design & Artwork",
       "description": "A wolf, crossed tools and a geometric frame anchor the Lobos Construction signature.",
       "noIndex": true
     },
@@ -2187,8 +2187,8 @@
       "smallSrc": "/api/proof-media/purple-riot-selected-1-small.webp",
       "width": 1280,
       "height": 1600,
-      "alt": "Purple Riot — selected design presentation.",
-      "caption": "Purple Riot — selected design presentation.",
+      "alt": "Purple Riot: selected design presentation.",
+      "caption": "Purple Riot: selected design presentation.",
       "provenance": "Unverified",
       "approval": "review",
       "fit": "contain"
@@ -2197,7 +2197,7 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "Purple Riot — Design & Artwork",
+      "title": "Purple Riot: Design & Artwork",
       "description": "Distressed lettering and a purple illustrated scene come together in a large-format apparel composition.",
       "noIndex": true
     },
@@ -2253,7 +2253,7 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "Yorba — Design & Artwork",
+      "title": "Yorba: Design & Artwork",
       "description": "Vegetation-management identity studies explore typography, terrain symbols and a restrained field-inspired palette.",
       "noIndex": true
     },
@@ -2337,7 +2337,7 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "Runnin’ Rowdy — Design & Artwork",
+      "title": "Runnin’ Rowdy: Design & Artwork",
       "description": "Sweeping script and a slanted frame give the Runnin’ Rowdy signature its forward movement.",
       "noIndex": true
     },
@@ -2534,8 +2534,8 @@
           "smallSrc": "/api/proof-media/runnin-rowdy-selected-1-small.webp",
           "width": 1600,
           "height": 914,
-          "alt": "Runnin’ Rowdy — selected design presentation.",
-          "caption": "Runnin’ Rowdy — selected design presentation.",
+          "alt": "Runnin’ Rowdy: selected design presentation.",
+          "caption": "Runnin’ Rowdy: selected design presentation.",
           "provenance": "Unverified",
           "approval": "review",
           "fit": "contain"
@@ -2579,8 +2579,8 @@
       "smallSrc": "/api/proof-media/conspiracy-cards-selected-1-small.webp",
       "width": 1600,
       "height": 1234,
-      "alt": "Conspiracy Cards — selected design presentation.",
-      "caption": "Conspiracy Cards — selected design presentation.",
+      "alt": "Conspiracy Cards: selected design presentation.",
+      "caption": "Conspiracy Cards: selected design presentation.",
       "provenance": "Unverified",
       "approval": "review",
       "fit": "contain"
@@ -2589,7 +2589,7 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "Conspiracy Cards — Design & Artwork",
+      "title": "Conspiracy Cards: Design & Artwork",
       "description": "An eye-and-pyramid emblem, textured lettering and themed packaging connect the Conspiracy Sports Cards collection.",
       "noIndex": true
     },
@@ -2852,8 +2852,8 @@
           "smallSrc": "/api/proof-media/conspiracy-cards-selected-3-small.webp",
           "width": 1080,
           "height": 1350,
-          "alt": "Conspiracy Cards — supporting artwork.",
-          "caption": "Conspiracy Cards — supporting artwork.",
+          "alt": "Conspiracy Cards: supporting artwork.",
+          "caption": "Conspiracy Cards: supporting artwork.",
           "provenance": "Unverified",
           "approval": "review",
           "fit": "contain"
@@ -2895,8 +2895,8 @@
       "smallSrc": "/api/proof-media/lamberts-mobile-mechanic-selected-1-small.webp",
       "width": 1600,
       "height": 1600,
-      "alt": "Lamberts Mobile Mechanic — selected design presentation.",
-      "caption": "Lamberts Mobile Mechanic — selected design presentation.",
+      "alt": "Lamberts Mobile Mechanic: selected design presentation.",
+      "caption": "Lamberts Mobile Mechanic: selected design presentation.",
       "provenance": "Unverified",
       "approval": "review",
       "fit": "contain"
@@ -2908,8 +2908,8 @@
         "smallSrc": "/api/proof-media/lamberts-mobile-mechanic-selected-2-small.webp",
         "width": 1600,
         "height": 1600,
-        "alt": "Lamberts Mobile Mechanic — supporting artwork.",
-        "caption": "Lamberts Mobile Mechanic — supporting artwork.",
+        "alt": "Lamberts Mobile Mechanic: supporting artwork.",
+        "caption": "Lamberts Mobile Mechanic: supporting artwork.",
         "provenance": "Unverified",
         "approval": "review",
         "fit": "contain"
@@ -2918,7 +2918,7 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "Lamberts Mobile Mechanic — Design & Artwork",
+      "title": "Lamberts Mobile Mechanic: Design & Artwork",
       "description": "A red circular badge combines service tools, the business name and an interlocking monogram.",
       "noIndex": true
     },
@@ -2963,8 +2963,8 @@
       "smallSrc": "/api/proof-media/grape-selected-1-small.webp",
       "width": 1600,
       "height": 900,
-      "alt": "GRAPE — selected design presentation.",
-      "caption": "GRAPE — selected design presentation.",
+      "alt": "GRAPE: selected design presentation.",
+      "caption": "GRAPE: selected design presentation.",
       "provenance": "Unverified",
       "approval": "review",
       "fit": "contain"
@@ -2976,8 +2976,8 @@
         "smallSrc": "/api/proof-media/grape-selected-2-small.webp",
         "width": 1056,
         "height": 1600,
-        "alt": "GRAPE — supporting artwork.",
-        "caption": "GRAPE — supporting artwork.",
+        "alt": "GRAPE: supporting artwork.",
+        "caption": "GRAPE: supporting artwork.",
         "provenance": "Unverified",
         "approval": "review",
         "fit": "contain"
@@ -2986,7 +2986,7 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "GRAPE — Design & Artwork",
+      "title": "GRAPE: Design & Artwork",
       "description": "GRAPE Solar Project studies pair typographic explorations with an energetic illustrated campaign direction.",
       "noIndex": true
     },
@@ -3032,8 +3032,8 @@
       "smallSrc": "/api/proof-media/boss-plumbing-selected-1-small.webp",
       "width": 1600,
       "height": 1600,
-      "alt": "Boss Plumbing — selected design presentation.",
-      "caption": "Boss Plumbing — selected design presentation.",
+      "alt": "Boss Plumbing: selected design presentation.",
+      "caption": "Boss Plumbing: selected design presentation.",
       "provenance": "Unverified",
       "approval": "review",
       "fit": "contain"
@@ -3055,7 +3055,7 @@
     "publication": "review",
     "draft": true,
     "seo": {
-      "title": "Boss Plumbing — Design & Artwork",
+      "title": "Boss Plumbing: Design & Artwork",
       "description": "A compact BP symbol and a bold wordmark carry across the Boss Plumbing identity and vehicle-wrap presentation.",
       "noIndex": true
     },

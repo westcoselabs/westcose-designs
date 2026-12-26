@@ -98,7 +98,7 @@ export function CommissionTicket({ art }: { art: InkArtwork }) {
         </h2>
         <p className="if-lede">
           The idea. The elements you want combined. Where it’s going. How big it
-          has to be. Here’s the ticket for MNT’s Golfing Bear — select an
+          has to be. Here’s the ticket for MNT’s Golfing Bear. Select an
           element to find it in the drawing.
         </p>
         <a className="if-secondary" href="#drawn" data-wc-control="secondary">

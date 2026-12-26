@@ -2568,7 +2568,7 @@
               }
             },
             {
-              "title": "Nothing Goes to Waste — Clean water",
+              "title": "Nothing Goes to Waste: Clean water",
               "artwork": {
                 "src": "/api/proof-media/dead-coast-company-posters-nothing-goes-to-waste-clean-water.webp",
                 "smallSrc": "/api/proof-media/dead-coast-company-posters-nothing-goes-to-waste-clean-water-small.webp",
@@ -2576,7 +2576,7 @@
                 "width": 1086,
                 "height": 1448,
                 "alt": "A dark pipe pours into a winding channel beneath the headline.",
-                "caption": "Nothing Goes to Waste — Clean water",
+                "caption": "Nothing Goes to Waste: Clean water",
                 "fit": "contain",
                 "inspectDetail": true,
                 "provenance": "Unverified",
@@ -2584,7 +2584,7 @@
               }
             },
             {
-              "title": "Nothing Goes to Waste — Treatment plant",
+              "title": "Nothing Goes to Waste: Treatment plant",
               "artwork": {
                 "src": "/api/proof-media/dead-coast-company-posters-nothing-goes-to-waste-treatment-plant.webp",
                 "smallSrc": "/api/proof-media/dead-coast-company-posters-nothing-goes-to-waste-treatment-plant-small.webp",
@@ -2592,7 +2592,7 @@
                 "width": 1086,
                 "height": 1448,
                 "alt": "Water winds past a plant under a faded ochre headline.",
-                "caption": "Nothing Goes to Waste — Treatment plant",
+                "caption": "Nothing Goes to Waste: Treatment plant",
                 "fit": "contain",
                 "inspectDetail": true,
                 "provenance": "Unverified",
@@ -2655,7 +2655,7 @@
               }
             },
             {
-              "title": "Nothing Goes to Waste — Outfall",
+              "title": "Nothing Goes to Waste: Outfall",
               "artwork": {
                 "src": "/api/proof-media/dead-coast-zombie-posters-nothing-goes-to-waste-outfall.webp",
                 "smallSrc": "/api/proof-media/dead-coast-zombie-posters-nothing-goes-to-waste-outfall-small.webp",
@@ -2663,7 +2663,7 @@
                 "width": 1536,
                 "height": 1024,
                 "alt": "A skeleton and a pipe sit in churning coastal water.",
-                "caption": "Nothing Goes to Waste — Outfall",
+                "caption": "Nothing Goes to Waste: Outfall",
                 "fit": "contain",
                 "inspectDetail": true,
                 "provenance": "Unverified",
@@ -2671,7 +2671,7 @@
               }
             },
             {
-              "title": "Nothing Goes to Waste — Operator",
+              "title": "Nothing Goes to Waste: Operator",
               "artwork": {
                 "src": "/api/proof-media/dead-coast-zombie-posters-nothing-goes-to-waste-operator.webp",
                 "smallSrc": "/api/proof-media/dead-coast-zombie-posters-nothing-goes-to-waste-operator-small.webp",
@@ -2679,7 +2679,7 @@
                 "width": 1600,
                 "height": 900,
                 "alt": "An operator smiles beside an outfall and reclamation tanks.",
-                "caption": "Nothing Goes to Waste — Operator",
+                "caption": "Nothing Goes to Waste: Operator",
                 "fit": "contain",
                 "inspectDetail": true,
                 "provenance": "Unverified",

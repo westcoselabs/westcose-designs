@@ -31,7 +31,7 @@ export const apparelMarkup = `
     <div class="zoom-copy" id="zoomCopy">
       <h2 class="eyebrow mono" style="color:#b9b4a6">Low Tide High Risk · the flat art</h2>
       <div class="h2">Every piece<br>starts as a <em>drawing.</em></div>
-      <p>Lettering, illustration and a palette drawn for the shirt — then sized, separated and set up for the way it will be printed.</p>
+      <p>Lettering, illustration and a palette drawn for the shirt, then sized, separated and set up for the way it will be printed.</p>
       <p class="src art">WestCose illustration · printed as the Summer 2026 back</p>
     </div>
   </div>
@@ -41,7 +41,7 @@ export const apparelMarkup = `
 <section class="feat" id="featured" data-nav-surface="dark">
   <div class="feat-head">
     <div>
-      <h2 class="eyebrow mono">01 — Featured collection · WestCose Shop, Summer 2026</h2>
+      <h2 class="eyebrow mono">01 · Featured collection · WestCose Shop, Summer 2026</h2>
       <div class="h2" data-split>Built to<br><em>be worn.</em></div>
     </div>
     <div>
@@ -113,7 +113,7 @@ export const apparelMarkup = `
 <!-- ============ 3 · BUILD OUT THE RANGE ============ -->
 <section class="range-h" id="range" data-nav-surface="dark">
   <div class="sec-head" style="margin-bottom:0">
-    <div><h2 class="eyebrow mono">02 — Build out the range</h2><div class="h2" data-split>Good logos end up <em>everywhere.</em></div></div>
+    <div><h2 class="eyebrow mono">02 · Build out the range</h2><div class="h2" data-split>Good logos end up <em>everywhere.</em></div></div>
     <p class="lede">The <a href="/logo-design/">logo page</a> shows how a mark is made. This is what can be made with it, or with artwork drawn just for the collection. Four aisles, four ways the art changes for the piece.</p>
   </div>
 </section>
@@ -190,7 +190,7 @@ export const apparelMarkup = `
 <!-- ============ 4 · BETWEEN THE IDEA AND THE PRINT ============ -->
 <section class="proc-h" id="process" data-nav-surface="dark">
   <div class="sec-head" style="margin-bottom:0">
-    <div><h2 class="eyebrow mono">03 — Between the idea and the print · Surf &amp; Turf, Summer 2025</h2><div class="h2" data-split>One project,<br>start to <em>finish.</em></div></div>
+    <div><h2 class="eyebrow mono">03 · Between the idea and the print · Surf &amp; Turf, Summer 2025</h2><div class="h2" data-split>One project,<br>start to <em>finish.</em></div></div>
     <p class="lede">Surf &amp; Turf has a full back illustration, a chest version and matching tee mockups, so it can show every step on one roll: the drawing, the proofs, the print files and the images that sell it.</p>
   </div>
 </section>
@@ -256,11 +256,11 @@ export const apparelMarkup = `
               <li id="p2"><i id="inkSw" style="background:#dcd2b8"></i><b>Plate 2 · Cream</b><span>The one spot ink in the design</span></li>
             </ol>
             <ul class="check" id="check">
-              <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="10"/><path d="M6 11.5l3.3 3.2L16 7.8"/></svg><span><b>Final output size</b> — 12 in back, 3.5 in chest</span></li>
-              <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="10"/><path d="M6 11.5l3.3 3.2L16 7.8"/></svg><span><b>Fine lines</b> — held above the printer's minimum at size</span></li>
-              <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="10"/><path d="M6 11.5l3.3 3.2L16 7.8"/></svg><span><b>Knockouts</b> — the black shirt shows through the linework</span></li>
-              <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="10"/><path d="M6 11.5l3.3 3.2L16 7.8"/></svg><span><b>Transparency</b> — clean edges, no stray pixels</span></li>
-              <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="10"/><path d="M6 11.5l3.3 3.2L16 7.8"/></svg><span><b>Vendor format</b> — files exported to the printer's spec</span></li>
+              <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="10"/><path d="M6 11.5l3.3 3.2L16 7.8"/></svg><span><b>Final output size</b>: 12 in back, 3.5 in chest</span></li>
+              <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="10"/><path d="M6 11.5l3.3 3.2L16 7.8"/></svg><span><b>Fine lines</b>: held above the printer's minimum at size</span></li>
+              <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="10"/><path d="M6 11.5l3.3 3.2L16 7.8"/></svg><span><b>Knockouts</b>: the black shirt shows through the linework</span></li>
+              <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="10"/><path d="M6 11.5l3.3 3.2L16 7.8"/></svg><span><b>Transparency</b>: clean edges, no stray pixels</span></li>
+              <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="10"/><path d="M6 11.5l3.3 3.2L16 7.8"/></svg><span><b>Vendor format</b>: files exported to the printer's spec</span></li>
             </ul>
             <p class="src demo">Sample separation made from the approved Surf &amp; Turf art, not the job's production film. The print pass is illustrated.</p>
           </div>
@@ -300,7 +300,7 @@ export const apparelMarkup = `
 <!-- ============ 5 · FROM PROOF TO HANDOFF ============ -->
 <section class="handoff" id="handoff" data-nav-surface="dark">
   <div class="sec-head">
-    <div><h2 class="eyebrow mono">04 — From proof to handoff</h2><div class="h2" data-split>Which file<br>goes <em>where.</em></div></div>
+    <div><h2 class="eyebrow mono">04 · From proof to handoff</h2><div class="h2" data-split>Which file<br>goes <em>where.</em></div></div>
     <p class="lede">The kit is grouped by what you do with it: the artwork you keep, the production files your printer needs, and the launch images for the listing and feed. Here is a sample handoff for Surf &amp; Turf: pick where a file is going and see exactly what goes there.</p>
   </div>
   <div class="kit" id="kit">

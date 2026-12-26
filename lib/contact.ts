@@ -23,7 +23,7 @@ export const emailHref = `mailto:${studioContact.email}`;
 
 /** A brief by email: the prompts a form would have asked, without the form. */
 export const startProjectHref = mailto(
-  "New project — WestCose Designs",
+  "New project: WestCose Designs",
   [
     "Hi WestCose,",
     "",
@@ -43,7 +43,7 @@ export const startProjectHref = mailto(
 export const introCallHref =
   studioContact.bookingUrl ??
   mailto(
-    "Intro call — WestCose Designs",
+    "Intro call: WestCose Designs",
     [
       "Hi WestCose,",
       "",

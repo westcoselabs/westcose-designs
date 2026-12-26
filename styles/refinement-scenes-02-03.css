@@ -3,7 +3,7 @@
  * compositions supersede the legacy placeholder geometry.
  */
 
-/* Scene 02 — real work falling through the studio film. */
+/* Scene 02 · real work falling through the studio film. */
 .wc-scene-falling--refined .wc-scene-falling__media::after {
   background:
     radial-gradient(circle at 50% 46%, transparent 0 24%, rgb(12 12 11 / 34%) 88%),
